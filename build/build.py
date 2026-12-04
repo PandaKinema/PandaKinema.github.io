@@ -110,6 +110,8 @@ def btns(g, card=False):
         b += '<span class="wb off" title="準備中">%s%s</span>' % (AR, L('見る', 'View'))
     else:
         b += '<label class="wb" for="c-%s">%s%s</label>' % (g['key'], AR, L('見る', 'View'))
+    if g.get('soldout'):   # 売り切れ:押せない「SOLD OUT」(入荷お知らせは作品ページから)
+        return b + '<span class="wb off">SOLD OUT</span>'
     booth = g.get('booth') or SITE['booth']
     b += '<a class="wb" href="%s" target="_blank" rel="noopener">%s%s</a>' % (e(booth), AR, L('BOOTHで購入', 'Buy on BOOTH'))
     return b

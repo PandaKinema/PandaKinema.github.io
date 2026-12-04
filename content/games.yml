@@ -1,6 +1,7 @@
 - key: bibilu
   name: ビビルの塔
   new: true
+  soldout: true
   front: img/card/bibilu_bdg.webp
   pkg: img/package/pkg_bibilu.webp
   logo: img/logo/logo_bibilu.png
