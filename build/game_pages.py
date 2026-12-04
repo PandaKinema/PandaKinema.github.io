@@ -58,6 +58,13 @@ WEB = TOP_IMG = media.IMG   # 画像はすべて img(作品ごとのフォルダ
 MANUAL_JA = '#'   # 遊び方説明書(日本語)のURLが決まったら差し替え
 MANUAL_EN = '#'   # 英語版のURL
 BOOTH = 'https://pandakinema.booth.pm/'   # 商品ページのURLが決まったら差し替え
+# 売り切れのとき、購入欄の価格の代わりに出す文(<wbr> は折り返してよい位置)
+SOLDOUT_NOTE = ('<p class="soldout"><b>SOLD OUT</b>{{L:'
+                '現在は<wbr>在庫切れです。<br>再販が<wbr>決まり次第<wbr>お知らせします。<br>'
+                'BOOTHで<wbr>「入荷お知らせメール」に<wbr>登録すると、<wbr>再入荷のときに<wbr>メールが<wbr>届きます。'
+                '|'
+                'Currently out of stock. We’ll announce when it’s back.<br>Sign up on BOOTH to get an email when it’s restocked.'
+                '}}</p>')
 
 def L(ja, en):   # 日本語/英語。切替ボタンで表示が変わる
     return '{{L:%s|%s}}' % (ja, en)
@@ -336,6 +343,7 @@ def apply(key):
     if t:
         g['spec'] = [(L('人数', 'Players'), L('%s人' % t['players'], str(t['players']).replace('〜', '–'))), (L('時間', 'Time'), L('%s分' % t['time'], '%s min' % str(t['time']).replace('〜', '–'))), (L('年齢', 'Age'), L('%s歳から' % t['age'], '%s+' % t['age']))]
     g['booth'] = d.get('booth') or (t or {}).get('booth') or site.get('booth') or BOOTH
+    g['soldout'] = bool((t or {}).get('soldout'))   # ボードゲーム(カード)の「売り切れ」
     # Xでシェア:『作品名』+キャッチ+ページのURL+ハッシュタグ(#パンダキネマ と作品名。カードの「ハッシュタグ」で変えられる)
     import urllib.parse as _up
     _nm = str((t or {}).get('name') or d.get('title') or key)
@@ -1838,6 +1846,7 @@ TEMPLATE = r'''<!doctype html>
     .buy-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}   /* BOOTHとXを横並び */
     .buy-box .buy-btns .btn{margin-top:0}
     @media (max-width:650px){ .buy-box .buy-btns .btn{flex:1 1 0;min-width:0;padding-inline:10px;white-space:nowrap} }
+    @media (max-width:650px){ .buy-box .buy-btns.restock .btn.buy{flex:1 1 100%} }   /* 入荷お知らせは長いので1行まるごと、Xはその下 */
     .sr-row .sr-here small{color:#e8343d;font-weight:800}
     .sr-dot{margin-top:64px}
     @media (max-width:650px){ .sr-sec{padding:56px 0 0} .sr-pts{margin:26px auto 32px} .sr-dot{margin-top:48px} }
@@ -1872,6 +1881,9 @@ TEMPLATE = r'''<!doctype html>
     .contents{margin:10px 0 0;font-size:13px;opacity:.8}
     .price{margin:12px 0 0;font-size:22px;font-weight:800}
     .price small{margin-left:.5em;font-size:12px;font-weight:400;opacity:.7}
+    .soldout{margin:14px 0 0;font-size:13.5px;line-height:1.75;text-wrap:balance}   /* 売り切れのお知らせ(価格の代わり) */
+    .soldout b{display:block;margin-bottom:2px;font-size:18px;font-weight:800;letter-spacing:.04em}
+    .soldout [lang="ja"]{word-break:keep-all;overflow-wrap:anywhere}
     .buy-box .btn{margin-top:18px}
 
     /* ===== 5. クレジット(黒・映画のエンドロール) ===== */
@@ -2188,7 +2200,7 @@ TEMPLATE = r'''<!doctype html>
         </dl>
         <p class="contents">{{contents}}</p>
         {{price_html}}
-        <div class="buy-btns"><a class="btn buy" href="{{booth}}" target="_blank" rel="noopener">{{L:BOOTHで購入|Buy on BOOTH}} <span aria-hidden="true">↗</span></a><a class="btn xshare" href="{{share_url}}" target="_blank" rel="noopener"><img src="../../img/site/icon_x_mark.svg" alt="" width="14" height="14">{{L:Xでシェア|Share on X}}</a></div>
+        <div class="buy-btns{{buy_cls}}"><a class="btn buy" href="{{booth}}" target="_blank" rel="noopener">{{buy_label}} <span aria-hidden="true">↗</span></a><a class="btn xshare" href="{{share_url}}" target="_blank" rel="noopener"><img src="../../img/site/icon_x_mark.svg" alt="" width="14" height="14">{{L:Xでシェア|Share on X}}</a></div>
       </div>
     </div>
     </div>
@@ -2580,7 +2592,9 @@ def render(key):
                                 + ['          <figure class="gslide"><div class="gph">{{L:%s(準備中)|%s (coming soon)}}</div></figure>' % (e(t), e(te)) for t, te in g.get('gallery_todo', [])]),
         gdots_html=''.join('<button type="button" aria-label="%d枚目"%s></button>' % (i + 1, ' aria-current="true"' if i == 0 else '') for i in range(len(g.get('gallery', [])) + len(g.get('gallery_todo', [])))),
         pkg=g['pkg'], pkg_w=g['pkg_size'][0], pkg_h=g['pkg_size'][1], contents=br(e(g['contents'])),
-        price_html=('<p class="price">%s<small>{{L:BOOTH価格|on BOOTH}}</small></p>' % e(g['price'])) if g['price'] else '',
+        price_html=SOLDOUT_NOTE if g.get('soldout') else ('<p class="price">%s<small>{{L:BOOTH価格|on BOOTH}}</small></p>' % e(g['price'])) if g['price'] else '',
+        buy_label=L('入荷お知らせを受け取る(BOOTH)', 'Get restock alerts on BOOTH') if g.get('soldout') else L('BOOTHで購入', 'Buy on BOOTH'),
+        buy_cls=' restock' if g.get('soldout') else '',
         credits_html=credits,
         chara_html=g.get('chara_html') or ('<div class="chara-slides"><div class="chara-slide cur"><div class="fig-wrap">%s</div><figcaption><span class="chara-name">%s</span><span class="chara-note">%s</span></figcaption></div></div>' % (g.get('chara_fig', ''), e(g.get('chara_name', '')), e(g.get('chara_note', '')).replace('\n', '<br>'))),
         piece_img=g.get('piece_img', ''), piece_alt=e(g.get('piece_alt', '')),
@@ -2604,6 +2618,8 @@ def render(key):
     s = re.sub(r'\{\{img:([\w.\-/]+)\}\}', lambda m: uri(m.group(1)), s)
     s = re.sub(r'\.\./\.\./img/([\w.\-/]+\.(?:png|webp|jpg|jpeg|gif|svg|mp4))', lambda m: '../../img/' + media.path(m.group(1)), s)   # 名前だけで書いた画像をフォルダの中の場所に
     assert '{{' not in s, re.findall(r'\{\{[^}]*\}\}', s)[:5]
+    if g.get('soldout'):   # 売り切れ:右下に浮かぶ「BOOTHで購入」は出さない
+        s = re.sub(r'\n  <a class="fab buy"[^\n]*</a>', '', s, count=1)
     if not g.get('gallery_show'):
         s = re.sub(r'\n  <section class="band band-c" id="photo".*?\n  </section>\n', '\n', s, count=1, flags=re.S)
         # 遊び方と購入がとなり合うので、境目の模様の帯は1本だけに

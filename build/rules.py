@@ -241,6 +241,10 @@ def build_page(key):
     p = shell
     for k, v in rep.items():
         p = p.replace('{{%s}}' % k, str(v))
+    gm = {g['key']: g for g in (load(os.path.join(ROOT, 'content', 'games.yml')) or [])}.get(key) or {}
+    if gm.get('soldout'):   # 売り切れ(ボードゲームの「売り切れ」がオン):BOOTHのボタンは入荷お知らせに
+        p = p.replace('<span class="ja">BOOTHで購入</span><span class="en">Buy on BOOTH</span>',
+                      '<span class="ja">入荷お知らせを受け取る(BOOTH)</span><span class="en">Get restock alerts on BOOTH</span>')
     if not og:
         p = re.sub(r'<meta property="og:image"[^>]*>\n', '', p)
     p = phrase_all(p, NOBREAK + (meta.get('nobreak') or []))
