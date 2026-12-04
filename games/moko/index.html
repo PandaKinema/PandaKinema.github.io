@@ -544,6 +544,7 @@
     .buy-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}   /* BOOTHとXを横並び */
     .buy-box .buy-btns .btn{margin-top:0}
     @media (max-width:650px){ .buy-box .buy-btns .btn{flex:1 1 0;min-width:0;padding-inline:10px;white-space:nowrap} }
+    @media (max-width:650px){ .buy-box .buy-btns.restock .btn.buy{flex:1 1 100%} }   /* 入荷お知らせは長いので1行まるごと、Xはその下 */
     .sr-row .sr-here small{color:#e8343d;font-weight:800}
     .sr-dot{margin-top:64px}
     @media (max-width:650px){ .sr-sec{padding:56px 0 0} .sr-pts{margin:26px auto 32px} .sr-dot{margin-top:48px} }
@@ -578,6 +579,9 @@
     .contents{margin:10px 0 0;font-size:13px;opacity:.8}
     .price{margin:12px 0 0;font-size:22px;font-weight:800}
     .price small{margin-left:.5em;font-size:12px;font-weight:400;opacity:.7}
+    .soldout{margin:14px 0 0;font-size:13.5px;line-height:1.75;text-wrap:balance}   /* 売り切れのお知らせ(価格の代わり) */
+    .soldout b{display:block;margin-bottom:2px;font-size:18px;font-weight:800;letter-spacing:.04em}
+    .soldout [lang="ja"]{word-break:keep-all;overflow-wrap:anywhere}
     .buy-box .btn{margin-top:18px}
 
     /* ===== 5. クレジット(黒・映画のエンドロール) ===== */

@@ -462,6 +462,7 @@
     .buy-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}   /* BOOTHとXを横並び */
     .buy-box .buy-btns .btn{margin-top:0}
     @media (max-width:650px){ .buy-box .buy-btns .btn{flex:1 1 0;min-width:0;padding-inline:10px;white-space:nowrap} }
+    @media (max-width:650px){ .buy-box .buy-btns.restock .btn.buy{flex:1 1 100%} }   /* 入荷お知らせは長いので1行まるごと、Xはその下 */
     .sr-row .sr-here small{color:#e8343d;font-weight:800}
     .sr-dot{margin-top:64px}
     @media (max-width:650px){ .sr-sec{padding:56px 0 0} .sr-pts{margin:26px auto 32px} .sr-dot{margin-top:48px} }
@@ -496,6 +497,9 @@
     .contents{margin:10px 0 0;font-size:13px;opacity:.8}
     .price{margin:12px 0 0;font-size:22px;font-weight:800}
     .price small{margin-left:.5em;font-size:12px;font-weight:400;opacity:.7}
+    .soldout{margin:14px 0 0;font-size:13.5px;line-height:1.75;text-wrap:balance}   /* 売り切れのお知らせ(価格の代わり) */
+    .soldout b{display:block;margin-bottom:2px;font-size:18px;font-weight:800;letter-spacing:.04em}
+    .soldout [lang="ja"]{word-break:keep-all;overflow-wrap:anywhere}
     .buy-box .btn{margin-top:18px}
 
     /* ===== 5. クレジット(黒・映画のエンドロール) ===== */
@@ -821,8 +825,8 @@
             <div><dt><span lang="ja">年齢</span><span lang="en">Age</span></dt><dd><span lang="ja">6歳から</span><span lang="en">6+</span></dd></div>
         </dl>
         <p class="contents"><span lang="ja">カード40枚、トゥーパ トークン5個、遊び方説明書(JA/EN)各1枚</span><span lang="en">40 cards (1–10 ×4), 5 Tupa tokens, rulebook (JA/EN)</span></p>
-        <p class="price"><span lang="ja">3,300円</span><span lang="en">¥3,300</span><small><span lang="ja">BOOTH価格</span><span lang="en">on BOOTH</span></small></p>
-        <div class="buy-btns"><a class="btn buy" href="https://pandakinema.booth.pm/items/8795134" target="_blank" rel="noopener"><span lang="ja">BOOTHで購入</span><span lang="en">Buy on BOOTH</span> <span aria-hidden="true">↗</span></a><a class="btn xshare" href="https://x.com/intent/post?text=%E3%80%8E%E3%83%93%E3%83%93%E3%83%AB%E3%81%AE%E5%A1%94%E3%80%8F%E3%83%93%E3%83%93%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%98%E3%82%83%E3%81%AA%E3%81%84&amp;url=https%3A%2F%2Fpandakinema.com%2Fgames%2Fbibilu%2F&amp;hashtags=%E3%83%91%E3%83%B3%E3%83%80%E3%82%AD%E3%83%8D%E3%83%9E%2C%E3%83%93%E3%83%93%E3%83%AB%E3%81%AE%E5%A1%94" target="_blank" rel="noopener"><img src="../../img/site/icon_x_mark.svg?v=1f13369f" alt="" width="14" height="14"><span lang="ja">Xでシェア</span><span lang="en">Share on X</span></a></div>
+        <p class="soldout"><b>SOLD OUT</b><span lang="ja">現在は<wbr>在庫切れです。<br>再販が<wbr>決まり次第<wbr>お知らせします。<br>BOOTHで<wbr>「入荷お知らせメール」に<wbr>登録すると、<wbr>再入荷のときに<wbr>メールが<wbr>届きます。</span><span lang="en">Currently out of stock. We’ll announce when it’s back.<br>Sign up on BOOTH to get an email when it’s restocked.</span></p>
+        <div class="buy-btns restock"><a class="btn buy" href="https://pandakinema.booth.pm/items/8795134" target="_blank" rel="noopener"><span lang="ja">入荷お知らせを受け取る(BOOTH)</span><span lang="en">Get restock alerts on BOOTH</span> <span aria-hidden="true">↗</span></a><a class="btn xshare" href="https://x.com/intent/post?text=%E3%80%8E%E3%83%93%E3%83%93%E3%83%AB%E3%81%AE%E5%A1%94%E3%80%8F%E3%83%93%E3%83%93%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%98%E3%82%83%E3%81%AA%E3%81%84&amp;url=https%3A%2F%2Fpandakinema.com%2Fgames%2Fbibilu%2F&amp;hashtags=%E3%83%91%E3%83%B3%E3%83%80%E3%82%AD%E3%83%8D%E3%83%9E%2C%E3%83%93%E3%83%93%E3%83%AB%E3%81%AE%E5%A1%94" target="_blank" rel="noopener"><img src="../../img/site/icon_x_mark.svg?v=1f13369f" alt="" width="14" height="14"><span lang="ja">Xでシェア</span><span lang="en">Share on X</span></a></div>
       </div>
     </div>
     </div>
@@ -839,7 +843,6 @@
   </section>
   <dialog class="lb" aria-label="写真"><img alt=""><button class="lb-x" type="button" aria-label="閉じる">×</button></dialog>
 
-  <a class="fab buy" href="https://pandakinema.booth.pm/items/8795134" target="_blank" rel="noopener"><img src="../../img/package/bibilu_pkg_sm.webp?v=5ef215fd" alt="" width="44" height="67"><span lang="ja">BOOTHで購入</span><span lang="en">Buy on BOOTH</span> <span aria-hidden="true">↗</span></a>
 </main>
 
 <!-- 5. クレジット -->
