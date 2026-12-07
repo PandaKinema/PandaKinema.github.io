@@ -4,6 +4,7 @@ title_ja: イカタコ
 title_en: IKATAKO
 logo: logo/logo_ikatako.png
 logo_alt: イカタコ IKATAKO
+logo_alt_en: IKATAKO   # 英語版のロゴの読み(空なら title_en)
 players_ja: 1〜6人
 players_en: 1–6
 time_ja: 5〜15分

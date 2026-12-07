@@ -44,6 +44,9 @@
   .lang{display:flex;flex:none;margin-left:auto;border:1.5px solid #f3f2ee;border-radius:2px}
   .lang button{height:26px;padding:0 9px;border:0;background:none;color:#9aa3a9;font:700 16px var(--cond);cursor:pointer}
   .lang button[aria-pressed="true"]{background:#f3f2ee;color:#000}
+  /* 説明書は日本語版・英語版でURLが別:JA/EN はもう一方のページへのリンク(見た目はボタンと同じ) */
+  .lang a{display:flex;align-items:center;height:26px;padding:0 9px;color:#9aa3a9;font:700 16px var(--cond);text-decoration:none}
+  .lang a[aria-current="page"]{background:#f3f2ee;color:#000}
   /* スマホ:ロゴとJA/ENだけ。カテゴリは右のメニュー(≡)から(サイトのほかのページと同じ) */
   .navtg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
   .menu-btn{display:none}
@@ -65,7 +68,7 @@
     .site-header .site-nav a{height:auto;padding:12px max(16px,4vw);border-top:1px solid rgba(255,255,255,.08)}
     .site-nav a:first-child{border-top:0}
     .lang{order:2}
-    .lang button{height:22px;padding:0 7px;font-size:13px}
+    .lang button,.lang a{height:22px;padding:0 7px;font-size:13px}
   }
 
   /* ===== レイヤー(作品ページと同じ最大幅、外は下地) ===== */
@@ -259,6 +262,9 @@
   .log time{font:700 18px/1.5 var(--cond);letter-spacing:.04em;font-variant-numeric:tabular-nums}
   .log .chg{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:4px;background:var(--hl);color:#fff;font-size:12px;font-weight:800;vertical-align:2px}
   .legend{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+  /* クレジット(奥付にあたるところ。meta.yml の credits_ja / credits_en) */
+  .credits{margin:0;padding-top:14px;border-top:1.5px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink-soft)}
+  .credits+.credits{padding-top:0;border-top:0}
   .legend .chg{display:inline-block;padding:0 7px;border-radius:4px;background:var(--hl);color:#fff;font-size:11.5px;font-weight:800}
 
   /* 作品ページへ */

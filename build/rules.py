@@ -6,7 +6,14 @@
 #   build/rules/common.css, shell.html … 全作品共通の見た目と枠
 # 画像は {{img:parts/bc_7.webp}} のように img/ からの道のりで書く。
 #
-#   python build/rules.py                 → games/<key>/rules/index.html と rules/index.html(一覧)
+#
+# 日本語版と英語版は別のURL(元の原稿は日英を並べた1つのまま):
+#   games/<key>/rules/     … 日本語版(class="ja" だけ残す。URLは昔から変えない:印刷した説明書のQRが指している)
+#   games/<key>/rules/en/  … 英語版(class="en" だけ残す)
+#   原稿で日本語だけ・英語だけにしたいところは、class="ja" / class="en" を付けた要素に入れる(片方の版にだけ出る)
+#   図の読み上げ用の説明は aria-label="日本語" aria-label-en="English" のように書く(alt-en / title-en も同じ)
+#
+#   python build/rules.py                 → games/<key>/rules/index.html, games/<key>/rules/en/index.html, rules/index.html(一覧)
 #   python build/rules.py --preview DIR   → 確認用(画像ごと DIR に書き出す)
 import hashlib, html as H, os, re, shutil, sys
 import yaml
@@ -32,6 +39,10 @@ NOBREAK = ['遊び方', '捨て札', '手札', '山札', '場札', 'ダミー山
 WARN_ICON = ('<svg viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.2 21 18.8H1z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
              '<path d="M11 6.6v6.2" stroke="var(--head)" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="15.6" r="1.4" fill="var(--head)"/></svg>')
 MARKS = {'rule': ('ルール変更', 'Rule change'), 'errata': ('訂正', 'Correction')}
+GENERATED = '<!-- このページは build/rules.py が content/rules/%s/ から自動で作ります。直接編集しないでください -->'
+CLS = re.compile(r'\bclass="([^"]*)"')
+ATTR_EN = re.compile(r'\s(aria-label|alt|title)-en="([^"]*)"')
+JA_ATTR = re.compile(r'\s(aria-label|alt|title)="([^"]*[぀-ヿ㐀-鿿][^"]*)"')
 
 
 def load(path):
@@ -99,9 +110,72 @@ def phrase_all(src, nobreak):
     return ''.join(out)
 
 
+# ---------- 日本語版・英語版に分ける ----------
+def strip_lang(src, drop):
+    """<body> から後ろで、class に drop(ja / en)を含む要素を中身ごと取り除く"""
+    start = src.index('<body')
+    out, pos = [src[:start]], start
+    for m in TAG.finditer(src, start):
+        if m.start() < pos or m.group(1):
+            continue
+        c = CLS.search(m.group(0))
+        if not c or drop not in c.group(1).split():
+            continue
+        name = m.group(2).lower()
+        end = m.end() if (m.group(3) or name in VOID) else close_of(src, name, m.end())[1]
+        out.append(src[pos:m.start()])
+        pos = end
+    out.append(src[pos:])
+    return ''.join(out)
+
+
+def swap_attrs(src, lang):
+    """aria-label-en / alt-en / title-en:英語版ではその値に差し替え、日本語版では消すだけ"""
+    def tag(m):
+        t = m.group(0)
+        if '-en="' not in t:
+            return t
+        pairs = ATTR_EN.findall(t)
+        t = ATTR_EN.sub('', t)
+        if lang == 'en':
+            for a, v in pairs:
+                t = re.sub(r'(\s%s=")[^"]*(")' % a, lambda mm, v=v: mm.group(1) + v + mm.group(2), t, count=1)
+        return t
+    return re.sub(r'<[a-zA-Z][^<>]*>', tag, src)
+
+
+def localize(p, lang, key, info):
+    """日英を並べたページ p から、その言語だけのページを作る(頭の部分の文言・URL・言語の切り替えも)"""
+    ja, en = info['url_ja'], info['url_en']
+    head = {
+        'ja': dict(head_title='%s 遊び方説明書(WEB版) | パンダキネマ' % info['title_ja'],
+                   head_desc='%sの遊び方説明書(WEB版)。%s。英語版もあります。' % (info['title_ja'], info['toc_ja']),
+                   og_desc='%sの遊び方説明書(WEB版)。英語版もあります。' % info['title_ja'],
+                   page_url=ja, og_locale='ja_JP', og_locale_alt='en_US',
+                   href_ja='./', href_en='en/', cur_ja=' aria-current="page"', cur_en=''),
+        'en': dict(head_title='%s Rulebook (Web edition) | Panda Kinema' % info['title_en'],
+                   head_desc='The rulebook (Web edition) for %s: %s. Also available in Japanese.' % (info['title_en'], info['toc_en']),
+                   og_desc='The rulebook (Web edition) for %s. Also available in Japanese.' % info['title_en'],
+                   page_url=en, og_locale='en_US', og_locale_alt='ja_JP',
+                   href_ja='../', href_en='./', cur_ja='', cur_en=' aria-current="page"'),
+    }[lang]
+    for k in ('head_title', 'head_desc', 'og_desc'):
+        head[k] = H.escape(head[k])
+    head.update(lang=lang, url_ja=ja, url_en=en)
+    for k, v in head.items():
+        p = p.replace('{{%s}}' % k, v)
+    p = strip_lang(p, 'en' if lang == 'ja' else 'ja')
+    p = swap_attrs(p, lang)
+    if lang == 'en':   # 英語版に日本語の読み上げ説明が残っていたら知らせる(aria-label-en などを足す)
+        body = re.sub(r'<(script|style)\b.*?</\1>', '', p[p.index('<body'):], flags=re.S)
+        for a, v in sorted(set(JA_ATTR.findall(body))):
+            print('  英語版に日本語の %s が残っています(%s-en を足してください): %s  [%s]' % (a, a, v[:40], key))
+    return p
+
+
 # ---------- 目次 ----------
 def make_toc(body):
-    items, plain = [], []
+    items, plain, plain_en = [], [], []
     secs = list(re.finditer(r'<section\b[^>]*\bid="([^"]+)"[^>]*>', body))
     for i, m in enumerate(secs):
         end = secs[i + 1].start() if i + 1 < len(secs) else len(body)
@@ -109,18 +183,21 @@ def make_toc(body):
         t = re.search(r'data-toc="([^"]*)"', m.group(0))
         if t:
             ja, _, en = t.group(1).partition('|')
-            label = '<span class="ja">%s</span><span class="en">%s</span>' % (ja, en or ja)
+            en = en or ja
+            label = '<span class="ja">%s</span><span class="en">%s</span>' % (ja, en)
         else:
             h = re.search(r'<h2\b[^>]*>(.*?)</h2>', chunk, re.S) or re.search(r'class="warn-t"[^>]*>(.*?)</p>', chunk, re.S)
             label = re.sub(r'<svg.*?</svg>', '', h.group(1), flags=re.S).strip()
             ja = re.sub(r'<[^>]+>', '', re.search(r'<span class="ja">(.*?)</span>', label).group(1)) if 'class="ja"' in label else re.sub(r'<[^>]+>', '', label)
+            en = re.sub(r'<[^>]+>', '', re.search(r'<span class="en">(.*?)</span>', label).group(1)) if 'class="en"' in label else ja
         plain.append(ja)
+        plain_en.append(H.unescape(en))
         sub = ''
         steps = re.findall(r'<li class="step[^"]*" id="([^"]+)"[^>]*>.*?<span class="snum"[^>]*><b>([^<]+)</b>', chunk, re.S)
         if steps:
-            sub = '\n          <div class="sub" aria-label="手順">' + ''.join('<a href="#%s">%s</a>' % s for s in steps) + '</div>'
+            sub = '\n          <div class="sub" aria-label="手順" aria-label-en="Steps">' + ''.join('<a href="#%s">%s</a>' % s for s in steps) + '</div>'
         items.append('        <li><a href="#%s">%s</a>%s</li>' % (m.group(1), label, sub))
-    return items, plain
+    return items, plain, plain_en
 
 
 # ---------- 更新履歴(作品ページの編集画面の rules_history。なければ meta.yml の history) ----------
@@ -196,7 +273,7 @@ def build_page(key):
     common = read(os.path.join(TPL, 'common.css'))
     page_yml = load(os.path.join(ROOT, 'content', 'pages', key + '.yml')) if os.path.isfile(os.path.join(ROOT, 'content', 'pages', key + '.yml')) else {}
 
-    toc_items, toc_plain = make_toc(body)
+    toc_items, toc_plain, toc_plain_en = make_toc(body)
     toc_items.append('        <li><a href="#history"><span class="ja">更新履歴</span><span class="en">Updates</span></a></li>')
     hist = history_of(key, meta)
 
@@ -207,9 +284,9 @@ def build_page(key):
         toc_items.insert(0, '        <li><a href="#video"><span class="ja">動画で見る</span><span class="en">Video</span></a></li>')
         video = ('      <section class="panel" id="video" aria-labelledby="h-video">\n'
                  '        <h2 id="h-video"><span class="ja">動画で見る</span><span class="en">Watch the Video</span></h2>\n'
-                 '        <div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s 遊び方動画" '
+                 '        <div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s 遊び方動画" title-en="%s how-to-play video" '
                  'allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy" style="position:absolute;inset:0;width:100%%;height:100%%;border:0"></iframe></div>\n'
-                 '      </section>\n') % (H.escape(yt), H.escape(meta['title_ja']))
+                 '      </section>\n') % (H.escape(yt), H.escape(meta['title_ja']), H.escape(meta['title_en']))
 
     th = dict(meta['theme'])
     try:   # 帯があれば、本文の上下に帯ぶんの余白(18px + 帯 + 18px)
@@ -226,14 +303,22 @@ def build_page(key):
     og = page_yml.get('ogp_image') or ''
     og = (SITE_URL + 'img/' + og.split('img/', 1)[-1]) if og else ''
 
+    # クレジット(奥付にあたる、更新履歴の下):meta.yml の credits_ja / credits_en(片方だけなら、その言語の版にだけ出る)
+    credits = ''
+    for lg in ('ja', 'en'):
+        c = meta.get('credits_' + lg) or []
+        for line in ([c] if isinstance(c, str) else c):
+            credits += '        <p class="credits %s">%s</p>\n' % (lg, H.escape(str(line)))
     rep = {
         'common_css': common, 'theme': theme, 'extra_css': extra, 'fonts': fonts,
-        'toc': '\n'.join(toc_items), 'toc_text': '、'.join(['内容物'] + [t for t in toc_plain if t != '内容物'][:6] + ['更新履歴']),
-        'body': body, 'video': video, 'history': history_html(hist),
+        'toc': '\n'.join(toc_items),
+        'body': body, 'video': video, 'history': history_html(hist), 'credits': credits,
         'updated': max((h['date'] for h in hist), default=''),
         'logo': '{{img:%s}}' % meta['logo'],
+        'logo_alt_en': H.escape(str(meta.get('logo_alt_en') or meta['title_en'])),
         'series': series_band(meta),
-        'og_image': og, 'page_url': SITE_URL + 'games/%s/rules/' % key,
+        'og_image': og,
+        'generated_note': GENERATED % key,
     }
     for k in ('title_ja', 'title_en', 'logo_alt', 'players_ja', 'players_en', 'time_ja', 'time_en', 'age_ja', 'age_en',
               'printed_ja', 'printed_en', 'catch_ja', 'catch_en', 'story_ja', 'story_en', 'booth'):
@@ -249,7 +334,11 @@ def build_page(key):
         p = re.sub(r'<meta property="og:image"[^>]*>\n', '', p)
     p = phrase_all(p, NOBREAK + (meta.get('nobreak') or []))
     p = p.replace('{{wbr}}', '<wbr>')   # 本文で折り返してよい位置を手で指定するとき
-    return meta, hist, p
+    info = dict(title_ja=meta['title_ja'], title_en=meta['title_en'],
+                url_ja=SITE_URL + 'games/%s/rules/' % key, url_en=SITE_URL + 'games/%s/rules/en/' % key,
+                toc_ja='、'.join(H.unescape(t) for t in ['内容物'] + [t for t in toc_plain if t != '内容物'][:6] + ['更新履歴']),
+                toc_en=', '.join(['Contents'] + [t for t in toc_plain_en if t != 'Contents'][:6] + ['Update History']))
+    return meta, hist, {lang: localize(p, lang, key, info) for lang in ('ja', 'en')}
 
 
 def finish(p, root, game_page, rules_index, img_prefix, used, preview=False):
@@ -272,10 +361,10 @@ def index_page(items, root, link, img_prefix, used, preview=False):
         face = ('<img src="{{img:%s}}" alt="%s" loading="lazy">' % (front, H.escape(meta['title_ja']))) if front else '<span class="noimg">%s</span>' % H.escape(meta['title_ja'])
         upd = max((h['date'] for h in hist), default='')
         fix = any(h['mark'] == 'errata' for h in hist)
-        cards.append(
-            '      <li><a class="rb" href="%s">\n        <span class="face">%s</span>\n'
-            '        <span class="meta"><span class="nm">%s</span><span class="up"><span class="ja">最終更新 %s</span><span class="en">Updated %s</span></span>%s</span>\n      </a></li>' % (
-                link(key), face, H.escape(meta['title_ja']), upd, upd,
+        cards.append(   # 行き先は表示中の言語の版(英語表示なら data-href-en。切り替えは下の script)
+            '      <li><a class="rb" href="%s" data-href-en="%s">\n        <span class="face">%s</span>\n'
+            '        <span class="meta"><span class="nm"><span class="ja">%s</span><span class="en">%s</span></span><span class="up"><span class="ja">最終更新 %s</span><span class="en">Updated %s</span></span>%s</span>\n      </a></li>' % (
+                link(key), re.sub(r'(index\.html)?$', r'en/\1', link(key), count=1), face, H.escape(meta['title_ja']), H.escape(meta['title_en']), upd, upd,
                 '<span class="fix"><span class="ja">説明書の訂正あり</span><span class="en">Includes corrections</span></span>' if fix else ''))
     site = load(os.path.join(ROOT, 'content', 'site.yml'))
     og = str(site.get('ogp_image') or '')
@@ -307,22 +396,25 @@ def main():
         preview = os.path.abspath(args[1])
     items = []
     for key in keys():
-        meta, hist, page = build_page(key)
+        meta, hist, pages = build_page(key)
         items.append((key, meta, hist))
-        used = set()
-        if preview:
-            out = finish(page, SITE_URL, SITE_URL + 'games/%s/' % key, '../index.html', '../img/', used, preview=True)
-            out = out.replace('</body>', PREVIEW_BACK + '\n</body>', 1)
-            dst = os.path.join(preview, key, 'index.html')
-        else:
-            out = finish(page, '../../../', '../', '../../../rules/', '../../../img/', used)
-            dst = os.path.join(ROOT, 'games', key, 'rules', 'index.html')
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        open(dst, 'w', encoding='utf-8').write(out)
-        if preview:
-            for u in used:
-                t = os.path.join(preview, 'img', u); os.makedirs(os.path.dirname(t), exist_ok=True); shutil.copyfile(img_file(u), t)
-        print('games/%s/rules/ 画像%d' % (key, len(used)))
+        for lang, page in pages.items():
+            used = set()
+            up = '' if lang == 'ja' else '../'   # 英語版は1階層深い(en/)
+            sub = '' if lang == 'ja' else 'en/'
+            if preview:
+                out = finish(page, SITE_URL, SITE_URL + 'games/%s/' % key, up + '../index.html', up + '../img/', used, preview=True)
+                out = out.replace('</body>', PREVIEW_BACK.replace('../index.html', up + '../index.html') + '\n</body>', 1)
+                dst = os.path.join(preview, key, sub, 'index.html')
+            else:
+                out = finish(page, up + '../../../', up + '../', up + '../../../rules/', up + '../../../img/', used)
+                dst = os.path.join(ROOT, 'games', key, 'rules', sub, 'index.html')
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            open(dst, 'w', encoding='utf-8').write(out)
+            if preview:
+                for u in used:
+                    t = os.path.join(preview, 'img', u); os.makedirs(os.path.dirname(t), exist_ok=True); shutil.copyfile(img_file(u), t)
+            print('games/%s/rules/%s 画像%d' % (key, sub, len(used)))
     used = set()
     if preview:
         out = index_page(items, SITE_URL, lambda k: '%s/index.html' % k, 'img/', used, preview=True)

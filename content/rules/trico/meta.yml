@@ -4,6 +4,8 @@ title_ja: TRICO!
 title_en: TRICO!
 logo: logo/trico_logo_purple.png
 logo_alt: TRICO!(トリコ)
+logo_alt_en: TRICO!   # 英語版のロゴの読み(空なら title_en)
+credits_en: "English translation support: Nathan\u00a0Trimmer (@kidsplinter)"   # 英語版だけに出るクレジット(更新履歴の下)
 players_ja: 2〜3人
 players_en: 2–3
 time_ja: 10〜15分

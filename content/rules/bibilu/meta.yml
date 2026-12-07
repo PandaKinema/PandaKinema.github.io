@@ -4,6 +4,7 @@ title_ja: ビビルの塔
 title_en: The Tower of BIBILU
 logo: logo/b_logo_navy.png
 logo_alt: ビビルの塔 THE TOWER OF BIBILU
+logo_alt_en: THE TOWER OF BIBILU   # 英語版のロゴの読み(空なら title_en)
 players_ja: 2〜4人
 players_en: 2–4
 time_ja: 10〜15分

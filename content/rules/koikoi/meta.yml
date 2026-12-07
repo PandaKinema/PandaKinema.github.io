@@ -6,6 +6,7 @@ series: MINI THEATRE SERIES 01
 series_logo: site/mini_theatre_logo_01.png   # タイトルの上の黒い帯に入れるシリーズのロゴ(白・番号入り)
 logo: logo/koikoilogo.png
 logo_alt: こいこいのぼり 真打 KOIKOINOBORI SHINUCHI
+logo_alt_en: KOIKOINOBORI SHINUCHI   # 英語版のロゴの読み(空なら title_en)
 players_ja: 2人
 players_en: "2"
 time_ja: 5〜10分

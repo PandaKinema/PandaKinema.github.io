@@ -132,6 +132,11 @@
   function setLang(l){
     root.setAttribute('data-lang',l); root.lang=l;
     [].forEach.call(document.querySelectorAll('.lang button'),function(b){ b.setAttribute('aria-pressed',String(b.dataset.l===l)) });
+    /* 説明書は日本語版・英語版でURLが別:カードの行き先を表示中の言語の版に */
+    [].forEach.call(document.querySelectorAll('a[data-href-en]'),function(a){
+      if(!a.dataset.hrefJa) a.dataset.hrefJa=a.getAttribute('href');
+      a.setAttribute('href',l==='en'?a.dataset.hrefEn:a.dataset.hrefJa);
+    });
     try{ localStorage.setItem('pk-lang',l) }catch(e){}
   }
   var q=(location.search.match(/[?&]lang=(ja|en)/)||[])[1], saved=null; try{ saved=localStorage.getItem('pk-lang') }catch(e){}   /* ?lang=en でも開ける */

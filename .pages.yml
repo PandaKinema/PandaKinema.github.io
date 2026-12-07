@@ -200,8 +200,8 @@ content:
             fields:
               - { name: text_ja, label: 説明, type: rich-text, description: "太字(B)にしたところが赤字(強調)" }
               - { name: text_en, label: 説明(英語), type: text, hidden: true }
-          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)のページ" }
-          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら日本語と同じ", hidden: true }
+          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
+          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
           - name: rules_history
             label: 遊び方説明書(WEB版)の更新履歴
             type: object
@@ -351,8 +351,8 @@ content:
             fields:
               - { name: text_ja, label: 説明, type: rich-text, description: "太字(B)にしたところが赤字(強調)" }
               - { name: text_en, label: 説明(英語), type: text, hidden: true }
-          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)のページ" }
-          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら日本語と同じ", hidden: true }
+          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
+          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
           - name: rules_history
             label: 遊び方説明書(WEB版)の更新履歴
             type: object
@@ -502,8 +502,8 @@ content:
             fields:
               - { name: text_ja, label: 説明, type: rich-text, description: "太字(B)にしたところが赤字(強調)" }
               - { name: text_en, label: 説明(英語), type: text, hidden: true }
-          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)のページ" }
-          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら日本語と同じ", hidden: true }
+          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
+          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
           - name: rules_history
             label: 遊び方説明書(WEB版)の更新履歴
             type: object
@@ -653,8 +653,8 @@ content:
             fields:
               - { name: text_ja, label: 説明, type: rich-text, description: "太字(B)にしたところが赤字(強調)" }
               - { name: text_en, label: 説明(英語), type: text, hidden: true }
-          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)のページ" }
-          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら日本語と同じ", hidden: true }
+          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
+          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
           - name: rules_history
             label: 遊び方説明書(WEB版)の更新履歴
             type: object
@@ -804,8 +804,8 @@ content:
             fields:
               - { name: text_ja, label: 説明, type: rich-text, description: "太字(B)にしたところが赤字(強調)" }
               - { name: text_en, label: 説明(英語), type: text, hidden: true }
-          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)のページ" }
-          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら日本語と同じ", hidden: true }
+          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
+          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
           - name: rules_history
             label: 遊び方説明書(WEB版)の更新履歴
             type: object
@@ -955,8 +955,8 @@ content:
             fields:
               - { name: text_ja, label: 説明, type: rich-text, description: "太字(B)にしたところが赤字(強調)" }
               - { name: text_en, label: 説明(英語), type: text, hidden: true }
-          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)のページ" }
-          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら日本語と同じ", hidden: true }
+          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
+          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
           - name: rules_history
             label: 遊び方説明書(WEB版)の更新履歴
             type: object

@@ -350,8 +350,10 @@ def apply(key):
     _tags = [x for x in re.split(r'[\s,、#]+', str((t or {}).get('hashtag') or '')) if x] or [re.sub(r'[^\w]', '', _nm)]
     _text = '『%s』%s' % (_nm, str(d.get('catch_ja') or '').strip())
     g['share_url'] = 'https://x.com/intent/post?' + _up.urlencode({'text': _text, 'url': 'https://pandakinema.com/games/%s/' % key, 'hashtags': ','.join(['パンダキネマ'] + _tags)})
-    g['manual_ja'] = d.get('manual_ja') or ('rules/' if os.path.isfile(os.path.join(ROOT, 'content', 'rules', key, 'body.html')) else '#')   # 空なら遊び方説明書(WEB版)
-    g['manual_en'] = d.get('manual_en') or g['manual_ja']
+    has_rules = os.path.isfile(os.path.join(ROOT, 'content', 'rules', key, 'body.html'))
+    g['manual_ja'] = d.get('manual_ja') or ('rules/' if has_rules else '#')   # 空なら遊び方説明書(WEB版)
+    # 英語:空なら英語版の遊び方説明書(rules/en/)。日本語のURLだけ自分で入れたときは、それと同じ
+    g['manual_en'] = d.get('manual_en') or (g['manual_ja'] if d.get('manual_ja') or not has_rules else 'rules/en/')
     g['site'] = site
     g['games'] = games
     g['tools'] = load('content/tools.yml') or []

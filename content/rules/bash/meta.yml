@@ -6,6 +6,7 @@ series: MINI THEATRE SERIES 02
 series_logo: site/mini_theatre_logo_02.png   # タイトルの上の黒い帯に入れるシリーズのロゴ(白・番号入り)
 logo: logo/bashlogo_4C.png
 logo_alt: BASH&SMASH! バッシュ&スマッシュ
+logo_alt_en: BASH&SMASH!   # 英語版のロゴの読み(空なら title_en)
 players_ja: 2人
 players_en: "2"
 time_ja: 5〜10分
