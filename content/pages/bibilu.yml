@@ -36,15 +36,14 @@ summary_ja: |-
 
   同じ数字を出したプレイヤーが複数いた場合は**バッティング**となり、そのプレイヤーだけが塔を建てます。
 
-  塔は高いほど高得点を狙えますが、**6枚になると天罰によって崩れてしまいます**。
+  塔は高いほど高得点を狙えますが、**6枚になると天罰が発生し、天罰マークの数だけ下から崩れてしまいます**。
 
   手札がなくなったら塔の得点を計算し、最も得点の高かったプレイヤーがラウンドの勝者です。最初に**2回**ラウンド勝利をしたプレイヤーがこのゲームの勝者となります。
 summary_en: In The Tower of Bibilu, **players reveal number cards at the same
   time and build tall towers to score points.** The players who played the
   **highest and second-highest** numbers stack their cards in front of them to
   build their towers. If several players played the same number, it is a
-  **clash**, and only those players build. Taller towers score more, but **at 6
-  cards, divine punishment makes them crumble.** When hands run out, towers are
+  **clash**, and only those players build. Taller towers can score more, but **when a tower reaches six cards, divine punishment strikes and cards crumble from the bottom by the number of punishment marks.** When hands run out, towers are
   scored and the highest score wins the round. The first player to win **2**
   rounds wins the game.
 characters:
@@ -117,6 +116,10 @@ credits:
     name_ja: 2026年10月
     name_en: October 2026
 rules_history:
+  - date: 2026-12-07
+    mark: errata
+    text_ja: "「どんなゲーム?」の概要文を、手順の説明に合わせて「6枚になると天罰が発生し、天罰マークの数だけ下から崩れてしまいます」に訂正しました(ルールは変わっていません)。"
+    text_en: "Corrected the “Game Overview” to match the steps: when a tower reaches six cards, divine punishment strikes and cards crumble from the bottom by the number of punishment marks. The rules themselves have not changed."
   - date: 2026-11-01
     text_ja: WEB版を公開しました。
     text_en: Web edition published.
