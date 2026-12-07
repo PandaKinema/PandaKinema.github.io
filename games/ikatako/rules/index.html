@@ -1,16 +1,24 @@
 <!doctype html>
-<html lang="ja">
+<!-- このページは build/rules.py が content/rules/ikatako/ から自動で作ります。直接編集しないでください -->
+<html lang="ja" data-lang="ja">
 <head>
 <meta charset="utf-8">
+<script>/* 以前の ?lang=ja / ?lang=en 付きのリンクは、その言語のページへ */(function(m){ if(m&&m[1]!=="ja") location.replace((m[1]==="en"?"en/":"./")+location.hash) })(location.search.match(/[?&]lang=(ja|en)(?:&|$)/))</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b2228">
 <title>イカタコ 遊び方説明書(WEB版) | パンダキネマ</title>
-<meta name="description" content="イカタコの遊び方説明書(WEB版)。内容物、イカタコとは?、対戦ルール、協力ルール、ソロルール、更新履歴。日本語と英語を切り替えられます。">
+<meta name="description" content="イカタコの遊び方説明書(WEB版)。内容物、イカタコとは?、対戦ルール、協力ルール、ソロルール、更新履歴。英語版もあります。">
+<link rel="canonical" href="https://pandakinema.com/games/ikatako/rules/">
+<link rel="alternate" hreflang="ja" href="https://pandakinema.com/games/ikatako/rules/">
+<link rel="alternate" hreflang="en" href="https://pandakinema.com/games/ikatako/rules/en/">
+<link rel="alternate" hreflang="x-default" href="https://pandakinema.com/games/ikatako/rules/en/">
 <meta property="og:title" content="イカタコ 遊び方説明書(WEB版) | パンダキネマ">
 <meta property="og:site_name" content="パンダキネマ">
 <meta property="og:type" content="website">
-<meta property="og:description" content="イカタコの遊び方説明書(WEB版)。日本語と英語を切り替えられます。">
+<meta property="og:description" content="イカタコの遊び方説明書(WEB版)。英語版もあります。">
 <meta property="og:url" content="https://pandakinema.com/games/ikatako/rules/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://pandakinema.com/img/share/ogp_ikatako_ticket.png">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Googleアナリティクス(アクセス解析) -->
@@ -67,6 +75,9 @@
   .lang{display:flex;flex:none;margin-left:auto;border:1.5px solid #f3f2ee;border-radius:2px}
   .lang button{height:26px;padding:0 9px;border:0;background:none;color:#9aa3a9;font:700 16px var(--cond);cursor:pointer}
   .lang button[aria-pressed="true"]{background:#f3f2ee;color:#000}
+  /* 説明書は日本語版・英語版でURLが別:JA/EN はもう一方のページへのリンク(見た目はボタンと同じ) */
+  .lang a{display:flex;align-items:center;height:26px;padding:0 9px;color:#9aa3a9;font:700 16px var(--cond);text-decoration:none}
+  .lang a[aria-current="page"]{background:#f3f2ee;color:#000}
   /* スマホ:ロゴとJA/ENだけ。カテゴリは右のメニュー(≡)から(サイトのほかのページと同じ) */
   .navtg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
   .menu-btn{display:none}
@@ -88,7 +99,7 @@
     .site-header .site-nav a{height:auto;padding:12px max(16px,4vw);border-top:1px solid rgba(255,255,255,.08)}
     .site-nav a:first-child{border-top:0}
     .lang{order:2}
-    .lang button{height:22px;padding:0 7px;font-size:13px}
+    .lang button,.lang a{height:22px;padding:0 7px;font-size:13px}
   }
 
   /* ===== レイヤー(作品ページと同じ最大幅、外は下地) ===== */
@@ -282,6 +293,9 @@
   .log time{font:700 18px/1.5 var(--cond);letter-spacing:.04em;font-variant-numeric:tabular-nums}
   .log .chg{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:4px;background:var(--hl);color:#fff;font-size:12px;font-weight:800;vertical-align:2px}
   .legend{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+  /* クレジット(奥付にあたるところ。meta.yml の credits_ja / credits_en) */
+  .credits{margin:0;padding-top:14px;border-top:1.5px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink-soft)}
+  .credits+.credits{padding-top:0;border-top:0}
   .legend .chg{display:inline-block;padding:0 7px;border-radius:4px;background:var(--hl);color:#fff;font-size:11.5px;font-weight:800}
 
   /* 作品ページへ */
@@ -451,7 +465,8 @@
     <a class="brand" href="../../../" aria-label="PANDA KINEMA トップへ"><img src="../../../img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA" width="240" height="240"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
     <nav class="site-nav" aria-label="サイト"><a href="../../../#news">NEWS</a><a href="../../../#board">BOARD GAME</a><a href="../../../#movie">MOVIE</a><a href="../../../#tools">PLAY&amp;TOOLS</a><a href="../../../#about">ABOUT</a></nav>
-    <div class="lang" role="group" aria-label="言語 / Language"><button type="button" id="lang-ja" data-l="ja" aria-pressed="true">JA</button><button type="button" id="lang-en" data-l="en" aria-pressed="false">EN</button></div>
+    <!-- 言語:日本語版と英語版は別のURL。押すと、いま読んでいる章の位置のままもう一方へ -->
+    <nav class="lang" aria-label="言語 / Language"><a href="./" hreflang="ja" lang="ja" data-l="ja" aria-current="page">JA</a><a href="en/" hreflang="en" lang="en" data-l="en">EN</a></nav>
     <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
   </div>
 </header>
@@ -462,18 +477,18 @@
     <div class="inner gut">
       <div class="title-block">
         <h1 class="h1"><img src="../../../img/logo/logo_ikatako.png?v=02d95a4c" alt="イカタコ IKATAKO"></h1>
-        <p class="doc-name"><span class="ja"><span class="bx">遊び方説明書(WEB版)</span></span><span class="en">Rulebook (Web edition)</span></p>
+        <p class="doc-name"><span class="ja"><span class="bx">遊び方説明書(WEB版)</span></span></p>
         <dl class="spec">
-          <div><dt><span class="ja"><span class="bx">人数</span></span><span class="en">Players</span></dt><dd><span class="ja"><span class="bx">1〜6人</span></span><span class="en">1–6</span></dd></div>
-          <div><dt><span class="ja"><span class="bx">時間</span></span><span class="en">Time</span></dt><dd><span class="ja"><span class="bx">5〜15分</span></span><span class="en">5–15 min</span></dd></div>
-          <div><dt><span class="ja"><span class="bx">年齢</span></span><span class="en">Age</span></dt><dd><span class="ja"><span class="bx">8歳から</span></span><span class="en">8+</span></dd></div>
+          <div><dt><span class="ja"><span class="bx">人数</span></span></dt><dd><span class="ja"><span class="bx">1〜6人</span></span></dd></div>
+          <div><dt><span class="ja"><span class="bx">時間</span></span></dt><dd><span class="ja"><span class="bx">5〜15分</span></span></dd></div>
+          <div><dt><span class="ja"><span class="bx">年齢</span></span></dt><dd><span class="ja"><span class="bx">8歳から</span></span></dd></div>
         </dl>
-        <p class="cover-meta"><a href="#history"><span class="ja"><span class="bx">最終更新 2026.11.01</span></span><span class="en">Last updated 2026.11.01</span></a><span><span class="ja"><span class="bx">2025年11月発行の<wbr>説明書に<wbr>対応</span></span><span class="en">Matches the printed rulebook (November 2025)</span></span></p>
+        <p class="cover-meta"><a href="#history"><span class="ja"><span class="bx">最終更新 2026.11.01</span></span></a><span><span class="ja"><span class="bx">2025年11月発行の<wbr>説明書に<wbr>対応</span></span></span></p>
       </div>
       <div class="story">
-        <p class="catch"><span class="ja"><span class="bx">反射神経で<wbr>生還せよ</span></span><span class="en">Survive on your reflexes</span></p>
+        <p class="catch"><span class="ja"><span class="bx">反射神経で<wbr>生還せよ</span></span></p>
         <p class="ja"><span class="bx">めくられた<wbr>カードに<wbr>正しく<wbr>反応し、<wbr>できるだけ<wbr>多くの<wbr>得点を<wbr>集めて<wbr>生還を<wbr>目指す潜水系リアクションゲーム!謎に<wbr>包まれた<wbr>「イカタコ海溝」。<wbr>小型潜水艇<wbr>「トリトーン号」で<wbr>深海へ<wbr>挑むあなたを<wbr>待ちうけているのは、<wbr>巨大な<wbr>イカと<wbr>タコ!しかし、<wbr>この<wbr>潜水艇には<wbr>ジェスチャーコントロール機能が<wbr>搭載されています!対応する<wbr>いずれかの<wbr>手を<wbr>あげれば<wbr>危機を<wbr>回避する<wbr>ことができるのです。<wbr>様々な<wbr>困難に<wbr>対処し、<wbr>深海からの<wbr>生還を<wbr>目指しましょう!</span></p>
-        <p class="en">React correctly to each card, collect as many points as you can, and make it back alive in this deep-sea reaction game! In the mysterious “Ikatako Trench,” what awaits you aboard the small submarine “Tritone” is a giant squid and octopus! But this sub has gesture controls! Raise the matching hand and you can escape the danger. Overcome every trouble and make it back from the deep!</p>
+        
       </div>
     </div>
   </div>
@@ -484,14 +499,14 @@
     <nav class="toc" aria-label="目次">
       <p>Contents</p>
       <ol>
-        <li><a href="#contents"><span class="ja">内容物</span><span class="en">Contents</span></a></li>
-        <li><a href="#overview"><span class="ja">イカタコとは?</span><span class="en">What Is IKATAKO?</span></a></li>
-        <li><a href="#versus"><span class="ja">対戦ルール</span><span class="en">Versus Rules</span></a>
+        <li><a href="#contents"><span class="ja">内容物</span></a></li>
+        <li><a href="#overview"><span class="ja">イカタコとは?</span></a></li>
+        <li><a href="#versus"><span class="ja">対戦ルール</span></a>
           <div class="sub" aria-label="手順"><a href="#vs1">1</a><a href="#vs2">2</a><a href="#vs3">3</a></div></li>
-        <li><a href="#coop"><span class="ja">協力ルール</span><span class="en">Co-op Rules</span></a>
+        <li><a href="#coop"><span class="ja">協力ルール</span></a>
           <div class="sub" aria-label="手順"><a href="#coop1">1</a><a href="#coop2">2</a></div></li>
-        <li><a href="#solo"><span class="ja">ソロルール</span><span class="en">Solo Rules</span></a></li>
-        <li><a href="#history"><span class="ja">更新履歴</span><span class="en">Updates</span></a></li>
+        <li><a href="#solo"><span class="ja">ソロルール</span></a></li>
+        <li><a href="#history"><span class="ja">更新履歴</span></a></li>
       </ol>
     </nav>
 
@@ -501,107 +516,107 @@
 
       <!-- 内容物 -->
       <section class="panel" id="contents" aria-labelledby="h-contents">
-        <h2 id="h-contents"><span class="ja"><span class="bx">内容物</span></span><span class="en">Contents</span></h2>
+        <h2 id="h-contents"><span class="ja"><span class="bx">内容物</span></span></h2>
         <div class="crow">
-          <p class="clbl"><span class="ja"><span class="bx">ノーマルカード14枚</span></span><span class="en">Normal cards: 14</span><small><span class="ja"><span class="bx">(2、<wbr>3×4枚)(4、<wbr>5×3枚)</span></span><span class="en">(2 and 3 ×4 each)(4 and 5 ×3 each)</span><span class="errata"><span class="ja"><span class="bx">※印刷した<wbr>説明書では<wbr>「(3、<wbr>4×3枚)」に<wbr>なっていますが、<wbr>正しくは<wbr>「(4、<wbr>5×3枚)」です。</span></span><span class="en">The printed rulebook says “(3 and 4 ×3 each)”; the correct count is (4 and 5 ×3 each).</span></span></small></p>
+          <p class="clbl"><span class="ja"><span class="bx">ノーマルカード14枚</span></span><small><span class="ja"><span class="bx">(2、<wbr>3×4枚)(4、<wbr>5×3枚)</span></span><span class="errata"><span class="ja"><span class="bx">※印刷した<wbr>説明書では<wbr>「(3、<wbr>4×3枚)」に<wbr>なっていますが、<wbr>正しくは<wbr>「(4、<wbr>5×3枚)」です。</span></span></span></small></p>
           <div class="cards" style="--cols:4;--cols-sm:4;max-width:300px" role="img" aria-label="2、3、4、5のノーマルカード">
             <img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""><img src="../../../img/parts/ic_3.webp?v=b1002084" alt=""><img src="../../../img/parts/ic_4.webp?v=43d656d5" alt=""><img src="../../../img/parts/ic_5.webp?v=5be5fcdc" alt="">
           </div>
         </div>
         <div class="crow two">
           <div class="cbox">
-            <p class="clbl"><span class="ja"><span class="bx">特殊カード4枚</span></span><span class="en">Special cards: 4</span><small><span class="ja"><span class="bx">(うずしお6、<wbr>9×各1枚)(サルベージ×2枚)</span></span><span class="en">(Uzushio 6 and 9 ×1 each)(Salvage ×2)</span></small></p>
+            <p class="clbl"><span class="ja"><span class="bx">特殊カード4枚</span></span><small><span class="ja"><span class="bx">(うずしお6、<wbr>9×各1枚)(サルベージ×2枚)</span></span></small></p>
             <div class="capcards" role="img" aria-label="うずしお6、うずしお9、サルベージ1">
               <figure><img src="../../../img/parts/ic_6u.webp?v=3512306d" alt=""></figure><figure><img src="../../../img/parts/ic_9u.webp?v=b336318a" alt=""></figure><figure><img src="../../../img/parts/ic_1s.webp?v=f3afa4a7" alt=""></figure>
             </div>
           </div>
           <div class="cbox">
-            <p class="clbl"><span class="ja"><span class="bx">危険カード9枚</span></span><span class="en">Danger cards: 9</span><small><span class="ja"><span class="bx">(タコ、<wbr>イカ×各4枚)(イカタコ×1枚)</span></span><span class="en">(Octopus and Squid ×4 each)(Ikatako ×1)</span></small></p>
+            <p class="clbl"><span class="ja"><span class="bx">危険カード9枚</span></span><small><span class="ja"><span class="bx">(タコ、<wbr>イカ×各4枚)(イカタコ×1枚)</span></span></small></p>
             <div class="capcards">
-              <figure><img src="../../../img/parts/ic_8.webp?v=604edc8b" alt=""><figcaption><span class="ja"><span class="bx">タコ<br>(8)</span></span><span class="en">Octopus<br>(8)</span></figcaption></figure>
-              <figure><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt=""><figcaption><span class="ja"><span class="bx">イカ<br>(10)</span></span><span class="en">Squid<br>(10)</span></figcaption></figure>
-              <figure><img src="../../../img/parts/ic_18.webp?v=40575bc4" alt=""><figcaption><span class="ja"><span class="bx">イカタコ<br>(18)</span></span><span class="en">Ikatako<br>(18)</span></figcaption></figure>
+              <figure><img src="../../../img/parts/ic_8.webp?v=604edc8b" alt=""><figcaption><span class="ja"><span class="bx">タコ<br>(8)</span></span></figcaption></figure>
+              <figure><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt=""><figcaption><span class="ja"><span class="bx">イカ<br>(10)</span></span></figcaption></figure>
+              <figure><img src="../../../img/parts/ic_18.webp?v=40575bc4" alt=""><figcaption><span class="ja"><span class="bx">イカタコ<br>(18)</span></span></figcaption></figure>
             </div>
           </div>
         </div>
         <div class="crow two">
           <div class="cbox">
-            <p class="clbl"><span class="ja"><span class="bx">トラブルカード3枚</span></span><span class="en">Trouble cards: 3</span><small><span class="ja"><span class="bx">(3種×各1枚)</span></span><span class="en">(3 kinds ×1 each)</span></small></p>
+            <p class="clbl"><span class="ja"><span class="bx">トラブルカード3枚</span></span><small><span class="ja"><span class="bx">(3種×各1枚)</span></span></small></p>
             <div class="capcards" role="img" aria-label="リピート、ミラー、ナンバーのトラブルカード">
               <figure><img src="../../../img/parts/ic_rep.webp?v=e72b3332" alt=""></figure><figure><img src="../../../img/parts/ic_mir.webp?v=85921807" alt=""></figure><figure><img src="../../../img/parts/ic_num.webp?v=f78e4f5b" alt=""></figure>
             </div>
           </div>
           <div class="cbox">
-            <p class="clbl"><span class="ja"><span class="bx">遊び方説明書:1枚</span></span><span class="en">Rulebook: 1</span></p>
+            <p class="clbl"><span class="ja"><span class="bx">遊び方説明書:1枚</span></span></p>
           </div>
         </div>
         <div class="crow">
-          <p class="clbl"><span class="ja"><span class="bx">サマリー2枚</span></span><span class="en">Summary cards: 2</span><small><span class="ja"><span class="bx">(協力・対戦ルール用、<wbr>ソロルール用×各1枚)</span></span><span class="en">(one for the Co-op/Versus rules, one for the Solo rules)</span></small></p>
+          <p class="clbl"><span class="ja"><span class="bx">サマリー2枚</span></span><small><span class="ja"><span class="bx">(協力・対戦ルール用、<wbr>ソロルール用×各1枚)</span></span></small></p>
           <div class="capcards sums">
-            <figure><img src="../../../img/parts/i_sum1.webp?v=96eb8b60" alt=""><figcaption><span class="ja"><span class="bx">表</span></span><span class="en">Front</span></figcaption></figure>
-            <figure><img src="../../../img/parts/i_sum2.webp?v=5397a803" alt=""><figcaption><span class="ja"><span class="bx">裏</span></span><span class="en">Back</span></figcaption></figure>
-            <figure><img src="../../../img/parts/i_sum3.webp?v=d3c027b0" alt=""><figcaption><span class="ja"><span class="bx">表</span></span><span class="en">Front</span></figcaption></figure>
-            <figure><img src="../../../img/parts/i_sum4.webp?v=3edd3fbe" alt=""><figcaption><span class="ja"><span class="bx">裏</span></span><span class="en">Back</span></figcaption></figure>
+            <figure><img src="../../../img/parts/i_sum1.webp?v=96eb8b60" alt=""><figcaption><span class="ja"><span class="bx">表</span></span></figcaption></figure>
+            <figure><img src="../../../img/parts/i_sum2.webp?v=5397a803" alt=""><figcaption><span class="ja"><span class="bx">裏</span></span></figcaption></figure>
+            <figure><img src="../../../img/parts/i_sum3.webp?v=d3c027b0" alt=""><figcaption><span class="ja"><span class="bx">表</span></span></figcaption></figure>
+            <figure><img src="../../../img/parts/i_sum4.webp?v=3edd3fbe" alt=""><figcaption><span class="ja"><span class="bx">裏</span></span></figcaption></figure>
           </div>
         </div>
       </section>
 
       <!-- イカタコとは? -->
       <section class="panel" id="overview" aria-labelledby="h-overview">
-        <h2 id="h-overview"><span class="ja"><span class="bx">イカタコとは?</span></span><span class="en">What Is IKATAKO?</span></h2>
+        <h2 id="h-overview"><span class="ja"><span class="bx">イカタコとは?</span></span></h2>
         <div class="prose">
           <p class="ja"><span class="bx">イカタコとは<wbr>山札から<wbr>カードを<wbr>めくり、<wbr>対応する<wbr>リアクションを<wbr>していく<wbr>ゲームです。<wbr>得点を<wbr>奪い合う<em><wbr>「対戦ルール」</em>、<wbr>力を<wbr>合わせて<wbr>クリアを<wbr>目指す<em><wbr>「協力ルール」</em>、<wbr>ひとりで<wbr>じっくり挑む<em><wbr>「ソロルール」</em>の<wbr>3つの<wbr>遊び方が<wbr>あります。<wbr>ちなみに<wbr>危険カードの<wbr>数字は<wbr>それぞれの<wbr>足の<wbr>本数を<wbr>表しています。</span></p>
-          <p class="en">IKATAKO is a game where you flip cards from the deck and react to each one. There are 3 ways to play: compete for points in the <em>“Versus rules,”</em> work together to clear the game in the <em>“Co-op rules,”</em> or take your time alone with the <em>“Solo rules.”</em> By the way, the number on each danger card is the number of legs that creature has.</p>
+          
 
-          <h4><span class="ja"><span class="bx">危険カードの<wbr>見方</span></span><span class="en">Reading Danger Cards</span></h4>
+          <h4><span class="ja"><span class="bx">危険カードの<wbr>見方</span></span></h4>
           <p class="ja"><span class="bx">危険カードは<wbr>上の<wbr>方に<wbr>ある<wbr>ライトが<wbr>あげる<wbr>腕と<wbr>対応しています。<em><wbr>タコは<wbr>左手、<wbr>イカは<wbr>右手、<wbr>イカタコは<wbr>両手です。</em></span></p>
-          <p class="en">The lights at the top of a danger card show which arm to raise. <em>Octopus is the left hand, squid is the right hand, and Ikatako is both hands.</em></p>
+          
           <div class="viz" role="img" aria-label="タコ(8)は左のライト、イカ(10)は右のライト、イカタコ(18)は両方のライトが光っている">
-            <div class="grp"><span class="card lamp l"><img src="../../../img/parts/ic_8.webp?v=604edc8b" alt=""><i></i></span><span class="lbl"><span class="ja"><span class="bx">タコ</span></span><span class="en">Octopus</span></span></div>
-            <div class="grp"><span class="card lamp r"><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt=""><i></i></span><span class="lbl"><span class="ja"><span class="bx">イカ</span></span><span class="en">Squid</span></span></div>
-            <div class="grp"><span class="card lamp l r"><img src="../../../img/parts/ic_18.webp?v=40575bc4" alt=""><i></i><b></b></span><span class="lbl"><span class="ja"><span class="bx">イカタコ</span></span><span class="en">Ikatako</span></span></div>
+            <div class="grp"><span class="card lamp l"><img src="../../../img/parts/ic_8.webp?v=604edc8b" alt=""><i></i></span><span class="lbl"><span class="ja"><span class="bx">タコ</span></span></span></div>
+            <div class="grp"><span class="card lamp r"><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt=""><i></i></span><span class="lbl"><span class="ja"><span class="bx">イカ</span></span></span></div>
+            <div class="grp"><span class="card lamp l r"><img src="../../../img/parts/ic_18.webp?v=40575bc4" alt=""><i></i><b></b></span><span class="lbl"><span class="ja"><span class="bx">イカタコ</span></span></span></div>
           </div>
 
-          <h4><span class="ja"><span class="bx">減点処理</span></span><span class="en">Penalties</span></h4>
+          <h4><span class="ja"><span class="bx">減点処理</span></span></h4>
           <p class="ja"><span class="bx">減点に<wbr>なった<wbr>得点は<em><wbr>上下逆さまに<wbr>します。</em><wbr>この<wbr>状態の<wbr>カードは<wbr>得点計算時に<wbr>合計に<wbr>含めず<wbr>減点と<wbr>して<wbr>扱います。</span></p>
-          <p class="en">A point card that becomes a penalty is <em>turned upside down.</em> When scoring, cards in this state are not added to your total; they count as penalties instead.</p>
+          
           <div class="viz" role="img" aria-label="得点の2を上下逆さまにすると減点になる">
-            <div class="grp"><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span><span class="lbl"><span class="ja"><span class="bx">得点</span></span><span class="en">Points</span></span></div>
+            <div class="grp"><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span><span class="lbl"><span class="ja"><span class="bx">得点</span></span></span></div>
             <span class="arrow" aria-hidden="true"></span>
-            <div class="grp"><span class="card flip"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span><span class="lbl" style="color:var(--hl)"><span class="ja"><span class="bx">減点</span></span><span class="en">Penalty</span></span></div>
+            <div class="grp"><span class="card flip"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span><span class="lbl" style="color:var(--hl)"><span class="ja"><span class="bx">減点</span></span></span></div>
           </div>
         </div>
       </section>
 
       <!-- 対戦ルール -->
       <section class="panel" id="versus" aria-labelledby="h-versus">
-        <div class="mhead"><h2 id="h-versus"><span class="ja"><span class="bx">対戦ルール</span></span><span class="en">Versus Rules</span></h2><p class="mode"><span class="ja"><span class="bx">3〜5人(推奨)/10〜15分</span></span><span class="en">3–5 players (recommended) / 10–15 min</span></p></div>
+        <div class="mhead"><h2 id="h-versus"><span class="ja"><span class="bx">対戦ルール</span></span></h2><p class="mode"><span class="ja"><span class="bx">3〜5人(推奨)/10〜15分</span></span></p></div>
         <div class="prose">
           <p class="ja"><span class="bx">めくった<wbr>カードの<wbr>数字を<wbr>最も<wbr>早く<wbr>叫んだ<wbr>人が<wbr>獲得できる<wbr>争奪戦!ただし<wbr>「イカ」や<wbr>「タコ」が<wbr>出たら<wbr>名前を<wbr>叫んでいずれかの<wbr>手を<wbr>あげなければいけない!さらには<wbr>トラブルも<wbr>発生し・・・? 混乱必至の<wbr>リアクションゲーム!</span></p>
-          <p class="en">Whoever shouts the number on the flipped card first gets it! But if a squid or an octopus shows up, you must shout its name and raise one of your hands! And then trouble breaks out…? A reaction game where chaos is guaranteed!</p>
+          
         </div>
         <ol class="flow">
 
           <li class="step" id="vs1">
-            <div class="step-head"><span class="snum" aria-hidden="true"><b>1</b></span><h3><span class="ja"><span class="bx">ゲームの<wbr>準備</span></span><span class="en">Game Setup</span></h3></div>
+            <div class="step-head"><span class="snum" aria-hidden="true"><b>1</b></span><h3><span class="ja"><span class="bx">ゲームの<wbr>準備</span></span></h3></div>
             <p class="ja"><span class="bx"><em>最初に<wbr>カードを<wbr>2枚抜きます。<wbr>この<wbr>カードは<wbr>この<wbr>ゲーム中<wbr>使用しません。</em><wbr>それ以外の<wbr>全ての<wbr>カードを<wbr>よく<wbr>混ぜて、<wbr>ドーナツ状に<wbr>並べます。<wbr>これを<em><wbr>山札</em>とし、<wbr>ドーナツの<wbr>穴の<wbr>部分を<em><wbr>場</em>と<wbr>呼びます。<wbr>「最近<wbr>美味しい<wbr>魚を<wbr>食べた<wbr>人」など、<wbr>適当な<wbr>方法で<wbr>スタートプレイヤーを<wbr>決めたら<wbr>ゲームを<wbr>開始してください。</span></p>
-            <p class="en"><em>First, remove 2 cards. These cards are not used for the rest of the game.</em> Shuffle all the other cards well and lay them out in a donut shape. This is the <em>deck</em>, and the hole in the middle of the donut is called the <em>field</em>. Choose a start player in any way you like, such as “whoever ate a tasty fish most recently,” and start the game.</p>
+            
             <div class="viz" role="img" aria-label="カードをドーナツ状に並べて山札にし、真ん中の穴を場にする">
               <div class="grp">
-                <span class="lbl"><span class="ja"><span class="bx">【山札】</span></span><span class="en">[Deck]</span></span>
+                <span class="lbl"><span class="ja"><span class="bx">【山札】</span></span></span>
                 <div class="ring" aria-hidden="true">
                   <img style="--a:0deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:22.5deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:45deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:67.5deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:90deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:112.5deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:135deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:157.5deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:180deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:202.5deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:225deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:247.5deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:270deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:292.5deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:315deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""><img style="--a:337.5deg" src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt="">
-                  <span class="mid field"><span class="ja"><span class="bx">【場】</span></span><span class="en">[Field]</span></span>
+                  <span class="mid field"><span class="ja"><span class="bx">【場】</span></span></span>
                 </div>
               </div>
             </div>
           </li>
 
           <li class="step" id="vs2">
-            <div class="step-head"><span class="snum" aria-hidden="true"><b>2</b></span><h3><span class="ja"><span class="bx">ゲームの<wbr>流れ</span></span><span class="en">How to Play</span></h3></div>
+            <div class="step-head"><span class="snum" aria-hidden="true"><b>2</b></span><h3><span class="ja"><span class="bx">ゲームの<wbr>流れ</span></span></h3></div>
             <div class="item"><span class="cn" aria-hidden="true">1</span><div class="item-b">
               <p class="ja"><span class="bx">手番の<wbr>プレイヤーは<wbr>山札から<wbr>1枚カードを<wbr>めくり、<wbr>場に<wbr>公開します。<wbr>場に<wbr>出た<wbr>カードに<wbr>応じた<wbr>リアクションを<wbr>全員で<wbr>行います。</span></p>
-              <p class="en">The active player flips 1 card from the deck and reveals it in the field. Everyone reacts according to the card in the field.</p>
+              
             </div></div>
             <div class="viz" role="img" aria-label="山札からめくった3が場に出て、全員が「3!」とさけぶ">
               <div class="ring" aria-hidden="true">
@@ -612,86 +627,82 @@
             </div>
 
             <figure class="fig">
-              <figcaption class="fig-t"><span class="ja"><span class="bx">カードの<wbr>種類に<wbr>よる<wbr>リアクション</span></span><span class="en">Reactions by Card Type</span></figcaption>
+              <figcaption class="fig-t"><span class="ja"><span class="bx">カードの<wbr>種類に<wbr>よる<wbr>リアクション</span></span></figcaption>
               <div class="rxs">
                 <div class="rxb">
-                  <p class="pill"><span class="ja"><span class="bx">ノーマルカードの<wbr>時</span></span><span class="en">Normal Cards</span></p>
+                  <p class="pill"><span class="ja"><span class="bx">ノーマルカードの<wbr>時</span></span></p>
                   <div class="rxr"><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt="2のノーマルカード"></span>
-                    <p><span class="ja"><span class="bx">数字を<wbr>さけぶ。<br>「2!」など</span></span><span class="en">Shout the number.<br>For example, “2!”</span></p></div>
+                    <p><span class="ja"><span class="bx">数字を<wbr>さけぶ。<br>「2!」など</span></span></p></div>
                 </div>
                 <div class="rxb">
-                  <p class="pill"><span class="ja"><span class="bx">特殊カードの<wbr>時</span></span><span class="en">Special Cards</span></p>
+                  <p class="pill"><span class="ja"><span class="bx">特殊カードの<wbr>時</span></span></p>
                   <div class="rxr"><span class="row"><span class="card"><img src="../../../img/parts/ic_6u.webp?v=3512306d" alt="うずしお6"></span><span class="card"><img src="../../../img/parts/ic_9u.webp?v=b336318a" alt="うずしお9"></span><span class="card"><img src="../../../img/parts/ic_1s.webp?v=f3afa4a7" alt="サルベージ1"></span></span>
-                    <p><span class="ja"><span class="bx">名前を<wbr>さけぶ。<br>「うずしお!」<wbr>「サルベージ!」</span></span><span class="en">Shout its name.<br>“Uzushio!” “Salvage!”</span></p></div>
+                    <p><span class="ja"><span class="bx">名前を<wbr>さけぶ。<br>「うずしお!」<wbr>「サルベージ!」</span></span></p></div>
                 </div>
                 <div class="rxb danger">
-                  <p class="pill"><span class="ja"><span class="bx">危険カードの<wbr>時</span></span><span class="en">Danger Cards</span></p>
-                  <p><span class="ja"><span class="bx">危険カードが<wbr>出た<wbr>時、<wbr>全員で<wbr>以下の<wbr>リアクションを<wbr>行います。</span></span><span class="en">When a danger card comes up, everyone does the following reaction.</span></p>
+                  <p class="pill"><span class="ja"><span class="bx">危険カードの<wbr>時</span></span></p>
+                  <p><span class="ja"><span class="bx">危険カードが<wbr>出た<wbr>時、<wbr>全員で<wbr>以下の<wbr>リアクションを<wbr>行います。</span></span></p>
                   <div class="rxg">
-                    <div class="rxr"><span class="card"><img src="../../../img/parts/ic_8.webp?v=604edc8b" alt="タコ(8)"></span><p><span class="ja"><span class="bx"><b>タコ(8):</b><br>左手を<wbr>あげて<em><wbr>「タコ!」</em>と<wbr>さけぶ。</span></span><span class="en"><b>Octopus (8):</b><br>Raise your left hand and shout <em>“Octopus!”</em></span></p></div>
-                    <div class="rxr"><span class="card"><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt="イカ(10)"></span><p><span class="ja"><span class="bx"><b>イカ(10):</b><br>右手を<wbr>あげて<em><wbr>「イカ!」</em>と<wbr>さけぶ。</span></span><span class="en"><b>Squid (10):</b><br>Raise your right hand and shout <em>“Squid!”</em></span></p></div>
-                    <div class="rxr"><span class="card"><img src="../../../img/parts/ic_18.webp?v=40575bc4" alt="イカタコ(18)"></span><p><span class="ja"><span class="bx"><b>イカタコ(18):</b><br>両手を<wbr>あげて<em><wbr>「イカタコ!」</em>と<wbr>さけぶ。<small class="errata"><wbr>※印刷した<wbr>説明書では<wbr>「左手」に<wbr>なっていますが、<wbr>正しくは<wbr>「両手」です。</small></span></span><span class="en"><b>Ikatako (18):</b><br>Raise both hands and shout <em>“Ikatako!”</em><small class="errata">The printed rulebook says “left hand” here; the correct rule is both hands.</small></span></p></div>
-                    <div class="rxr shout"><span class="burst red wide"><span class="ja"><span class="bx">タコ!</span></span><span class="en">Octopus!</span></span></div>
+                    <div class="rxr"><span class="card"><img src="../../../img/parts/ic_8.webp?v=604edc8b" alt="タコ(8)"></span><p><span class="ja"><span class="bx"><b>タコ(8):</b><br>左手を<wbr>あげて<em><wbr>「タコ!」</em>と<wbr>さけぶ。</span></span></p></div>
+                    <div class="rxr"><span class="card"><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt="イカ(10)"></span><p><span class="ja"><span class="bx"><b>イカ(10):</b><br>右手を<wbr>あげて<em><wbr>「イカ!」</em>と<wbr>さけぶ。</span></span></p></div>
+                    <div class="rxr"><span class="card"><img src="../../../img/parts/ic_18.webp?v=40575bc4" alt="イカタコ(18)"></span><p><span class="ja"><span class="bx"><b>イカタコ(18):</b><br>両手を<wbr>あげて<em><wbr>「イカタコ!」</em>と<wbr>さけぶ。<small class="errata"><wbr>※印刷した<wbr>説明書では<wbr>「左手」に<wbr>なっていますが、<wbr>正しくは<wbr>「両手」です。</small></span></span></p></div>
+                    <div class="rxr shout"><span class="burst red wide"><span class="ja"><span class="bx">タコ!</span></span></span></div>
                   </div>
-                  <p class="rnote"><span class="ja"><span class="bx">※トラブルカードが<wbr>場に<wbr>ある<wbr>時、<wbr>リアクションが<wbr>変化します。<wbr>ただし<wbr>「イカタコ」は<wbr>トラブルカードが<wbr>場に<wbr>あっても<wbr>常に<wbr>両手で<wbr>「イカタコ!」と<wbr>さけびます。</span></span><span class="en">When a trouble card is in the field, the reactions change. However, for “Ikatako,” always raise both hands and shout “Ikatako!”, even when a trouble card is in the field.</span></p>
+                  <p class="rnote"><span class="ja"><span class="bx">※トラブルカードが<wbr>場に<wbr>ある<wbr>時、<wbr>リアクションが<wbr>変化します。<wbr>ただし<wbr>「イカタコ」は<wbr>トラブルカードが<wbr>場に<wbr>あっても<wbr>常に<wbr>両手で<wbr>「イカタコ!」と<wbr>さけびます。</span></span></p>
                 </div>
                 <div class="rxb trouble">
-                  <p class="pill"><span class="ja"><span class="bx">トラブルカードの<wbr>時</span></span><span class="en">Trouble Cards</span></p>
+                  <p class="pill"><span class="ja"><span class="bx">トラブルカードの<wbr>時</span></span></p>
                   <div class="rxr top"><span class="row"><span class="card"><img src="../../../img/parts/ic_rep.webp?v=e72b3332" alt="リピート"></span><span class="card"><img src="../../../img/parts/ic_mir.webp?v=85921807" alt="ミラー"></span><span class="card"><img src="../../../img/parts/ic_num.webp?v=f78e4f5b" alt="ナンバー"></span></span>
-                    <p><span class="ja"><span class="bx">この<wbr>カードは<em><wbr>一度<wbr>出たら<wbr>場に<wbr>留まる<wbr>カードです。</em><wbr>誰も<wbr>獲得する<wbr>ことができず、<wbr>リアクションも<wbr>行いません。<wbr>さらに、<wbr>この<wbr>カードが<wbr>場に<wbr>ある<wbr>時<em>危険カードの<wbr>リアクションが<wbr>変化します。<wbr>(トラブルに<wbr>よる<wbr>潜水艇の<wbr>異常)</em></span></span><span class="en">Once this card comes up, <em>it stays in the field.</em> No one can take it, and no one reacts to it. On top of that, while it is in the field, <em>the reactions to danger cards change. (The trouble makes the submarine malfunction.)</em></span></p></div>
+                    <p><span class="ja"><span class="bx">この<wbr>カードは<em><wbr>一度<wbr>出たら<wbr>場に<wbr>留まる<wbr>カードです。</em><wbr>誰も<wbr>獲得する<wbr>ことができず、<wbr>リアクションも<wbr>行いません。<wbr>さらに、<wbr>この<wbr>カードが<wbr>場に<wbr>ある<wbr>時<em>危険カードの<wbr>リアクションが<wbr>変化します。<wbr>(トラブルに<wbr>よる<wbr>潜水艇の<wbr>異常)</em></span></span></p></div>
                   <ul class="tl ja">
                     <li><span class="bx"><em>リピート</em>:くり返してさけぶ<wbr>(例:イカイカ!タコタコ!と<wbr>言って<wbr>対応する<wbr>手を<wbr>あげる)</span></li>
                     <li><span class="bx"><em>ミラー</em>:イカと<wbr>タコを<wbr>逆に<wbr>(例:タコが<wbr>出たら<wbr>右手を<wbr>あげて<wbr>イカ!)</span></li>
                     <li><span class="bx"><em>ナンバー</em>:イカや<wbr>タコでも<wbr>数字を<wbr>さけぶ<wbr>(例:イカ→10!タコ→8!と<wbr>言って<wbr>対応する<wbr>手を<wbr>あげる)</span></li>
                   </ul>
-                  <ul class="tl en">
-                    <li><em>Repeat</em>: shout it twice (e.g., say “Squid squid!” or “Octopus octopus!” and raise the matching hand)</li>
-                    <li><em>Mirror</em>: swap squid and octopus (e.g., if an octopus comes up, raise your right hand and shout “Squid!”)</li>
-                    <li><em>Number</em>: shout the number even for squid and octopus (e.g., say “Squid → 10!” or “Octopus → 8!” and raise the matching hand)</li>
-                  </ul>
-                  <p><span class="ja"><span class="bx"><em>※トラブルカードは<wbr>場に<wbr>残り続け、<wbr>2枚目・3枚目が<wbr>出たら<wbr>ルールは<wbr>重ねがけに<wbr>なります。</em><br>例)リピートと<wbr>ミラーと<wbr>ナンバーが<wbr>場に<wbr>ある<wbr>時イカが<wbr>出たら<wbr>左手を<wbr>あげて<wbr>「8!8!」</span></span><span class="en"><em>Trouble cards stay in the field, and when a 2nd or 3rd one comes up, their rules stack.</em><br>Example: with Repeat, Mirror, and Number all in the field, if a squid comes up, raise your left hand and shout “8! 8!”</span></p>
+                  
+                  <p><span class="ja"><span class="bx"><em>※トラブルカードは<wbr>場に<wbr>残り続け、<wbr>2枚目・3枚目が<wbr>出たら<wbr>ルールは<wbr>重ねがけに<wbr>なります。</em><br>例)リピートと<wbr>ミラーと<wbr>ナンバーが<wbr>場に<wbr>ある<wbr>時イカが<wbr>出たら<wbr>左手を<wbr>あげて<wbr>「8!8!」</span></span></p>
                 </div>
               </div>
             </figure>
 
             <div class="item"><span class="cn" aria-hidden="true">2</span><div class="item-b">
               <p class="ja"><span class="bx">一番リアクションが<wbr>早かった<wbr>人は<wbr>得点と<wbr>して<wbr>カードを<wbr>獲得し、<wbr>手元に<wbr>並べます。<wbr>また、<wbr>特殊カードは<wbr>得点に<wbr>配置した<wbr>タイミングで<wbr>効果を<wbr>発動する<wbr>ことができます。<br>※誰が<wbr>早かったか<wbr>判断が<wbr>難しい<wbr>場合はじゃんけんなど<wbr>適当な<wbr>方法で<wbr>決めましょう。</span></p>
-              <p class="en">The player who reacted fastest takes the card as points and lines it up in front of them. Special cards can use their effect at the moment they are placed among your points.<br>If it is hard to tell who was fastest, decide in any way you like, such as rock-paper-scissors.</p>
+              
             </div></div>
             <div class="box sp">
               <div class="rxr"><span class="row"><span class="card"><img src="../../../img/parts/ic_6u.webp?v=3512306d" alt="うずしお6"></span><span class="card"><img src="../../../img/parts/ic_9u.webp?v=b336318a" alt="うずしお9"></span></span>
-                <p><span class="ja"><span class="bx"><b>うずしお(6、<wbr>9):</b><br>減点または<wbr>この<wbr>カードを<wbr>減点と<wbr>して<wbr>押し付ける。</span></span><span class="en"><b>Uzushio (6, 9):</b><br>Push a penalty, or this card as a penalty, onto another player.</span></p></div>
+                <p><span class="ja"><span class="bx"><b>うずしお(6、<wbr>9):</b><br>減点または<wbr>この<wbr>カードを<wbr>減点と<wbr>して<wbr>押し付ける。</span></span></p></div>
               <div class="rxr"><span class="card"><img src="../../../img/parts/ic_1s.webp?v=f3afa4a7" alt="サルベージ1"></span>
-                <p><span class="ja"><span class="bx"><b>サルベージ(1):</b><br>自分の<wbr>任意の<wbr>減点1枚を<wbr>得点に<wbr>戻すことができる。</span></span><span class="en"><b>Salvage (1):</b><br>You may turn any 1 of your penalties back into points.</span></p></div>
+                <p><span class="ja"><span class="bx"><b>サルベージ(1):</b><br>自分の<wbr>任意の<wbr>減点1枚を<wbr>得点に<wbr>戻すことができる。</span></span></p></div>
             </div>
             <div class="item"><span class="cn" aria-hidden="true">3</span><div class="item-b">
               <p class="ja"><span class="bx">間違えた、<wbr>反応できなかった<wbr>人は<wbr>自分の<wbr>得点の<wbr>うち任意の<wbr>1枚を<em><wbr>減点(上下逆さま)</em>に<wbr>します。</span></p>
-              <p class="en">Anyone who got it wrong or could not react turns any 1 of their point cards into a <em>penalty (upside down).</em></p>
+              
             </div></div>
             <div class="item"><span class="cn" aria-hidden="true">4</span><div class="item-b">
               <p class="ja"><span class="bx">ここまでの<wbr>流れを、<wbr>山札が<wbr>なくなるまで<wbr>時計回りに<wbr>繰り返し行います。</span></p>
-              <p class="en">Repeat these steps clockwise until the deck runs out.</p>
+              
             </div></div>
             <div class="box miss">
-              <p class="pill"><span class="ja"><span class="bx">全員ミスの<wbr>時</span></span><span class="en">When Everyone Misses</span></p>
-              <p><span class="ja"><span class="bx">全員が<wbr>ミスした<wbr>時など、<wbr>場に<wbr>出た<wbr>カードを<wbr>獲得できる<wbr>人が<wbr>いなかった<wbr>場合は、<wbr>場に<wbr>出た<wbr>カードは<em><wbr>捨て札</em>と<wbr>なりゲームから<wbr>除外します。</span></span><span class="en">If no one can take the card in the field, for example because everyone missed, the card in the field becomes a <em>discard</em> and is removed from the game.</span></p>
+              <p class="pill"><span class="ja"><span class="bx">全員ミスの<wbr>時</span></span></p>
+              <p><span class="ja"><span class="bx">全員が<wbr>ミスした<wbr>時など、<wbr>場に<wbr>出た<wbr>カードを<wbr>獲得できる<wbr>人が<wbr>いなかった<wbr>場合は、<wbr>場に<wbr>出た<wbr>カードは<em><wbr>捨て札</em>と<wbr>なりゲームから<wbr>除外します。</span></span></p>
             </div>
           </li>
 
           <li class="step" id="vs3">
-            <div class="step-head"><span class="snum" aria-hidden="true"><b>3</b></span><h3><span class="ja"><span class="bx">ゲームの<wbr>終了</span></span><span class="en">End of the Game</span></h3></div>
+            <div class="step-head"><span class="snum" aria-hidden="true"><b>3</b></span><h3><span class="ja"><span class="bx">ゲームの<wbr>終了</span></span></h3></div>
             <p class="ja"><span class="bx"><em>山札が<wbr>なくなったら<wbr>ゲームは<wbr>終了です。</em><wbr>得点カードの<wbr>数字の<wbr>合計から、<wbr>減点の<wbr>合計を<wbr>引いた<wbr>ものが<em><wbr>最終得点</em>です。<wbr>最終得点が<em><wbr>0点以下</em>だった<wbr>場合<em>は<wbr>沈没と<wbr>なります。</em><wbr>生還した<wbr>中で<em><wbr>最も<wbr>得点の<wbr>高い<wbr>人が<wbr>勝利</em>と<wbr>なります。</span></p>
-            <p class="en"><em>When the deck runs out, the game ends.</em> Your <em>final score</em> is the total of your point cards minus the total of your penalties. If your final score is <em>0 or less, you sink.</em> Among the players who make it back, <em>the one with the highest score wins.</em></p>
+            
             <div class="viz" role="img" aria-label="得点の6、2、4、8と、減点の3。6+2+4+8(得点)-3(減点)=17点">
               <div class="grp">
                 <div class="row">
                   <span class="card"><img src="../../../img/parts/ic_6u.webp?v=3512306d" alt=""><span class="cap"></span></span>
                   <span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""><span class="cap"></span></span>
-                  <span class="card flip"><img src="../../../img/parts/ic_3.webp?v=b1002084" alt=""><span class="cap hl"><span class="ja"><span class="bx">減点</span></span><span class="en">Penalty</span></span></span>
+                  <span class="card flip"><img src="../../../img/parts/ic_3.webp?v=b1002084" alt=""><span class="cap hl"><span class="ja"><span class="bx">減点</span></span></span></span>
                   <span class="card"><img src="../../../img/parts/ic_4.webp?v=43d656d5" alt=""><span class="cap"></span></span>
                   <span class="card"><img src="../../../img/parts/ic_8.webp?v=604edc8b" alt=""><span class="cap"></span></span>
                 </div>
-                <p class="calc"><span class="ja"><span class="bx">6+2+4+8(得点)-3(減点)=<em>17点!</em></span></span><span class="en">6+2+4+8 (points) − 3 (penalty) = <em>17 points!</em></span></p>
+                <p class="calc"><span class="ja"><span class="bx">6+2+4+8(得点)-3(減点)=<em>17点!</em></span></span></p>
               </div>
             </div>
           </li>
@@ -700,28 +711,28 @@
 
       <!-- 協力ルール -->
       <section class="panel" id="coop" aria-labelledby="h-coop">
-        <div class="mhead"><h2 id="h-coop"><span class="ja"><span class="bx">協力ルール</span></span><span class="en">Co-op Rules</span></h2><p class="mode"><span class="ja"><span class="bx">2〜6人(推奨)/10〜15分</span></span><span class="en">2–6 players (recommended) / 10–15 min</span></p></div>
+        <div class="mhead"><h2 id="h-coop"><span class="ja"><span class="bx">協力ルール</span></span></h2><p class="mode"><span class="ja"><span class="bx">2〜6人(推奨)/10〜15分</span></span></p></div>
         <div class="prose">
           <p class="ja"><span class="bx">めくった<wbr>カードの<wbr>数字を<wbr>どんどん<wbr>足していく<wbr>協力ゲーム。<wbr>イカや<wbr>タコに<wbr>対処しながら、<wbr>3回ミスを<wbr>するまでに<wbr>山札を<wbr>すべてめくりきることができるか!? 力を<wbr>合わせて<wbr>深海から<wbr>生還しよう!</span></p>
-          <p class="en">A co-op game where you keep adding up the numbers on the cards you flip. Can you get through the whole deck while dealing with squids and octopuses, before you make 3 misses!? Work together and make it back from the deep!</p>
+          
         </div>
         <ol class="flow">
 
           <li class="step" id="coop1">
-            <div class="step-head"><span class="snum" aria-hidden="true"><b>1</b></span><h3><span class="ja"><span class="bx">ゲームの<wbr>準備</span></span><span class="en">Game Setup</span></h3></div>
+            <div class="step-head"><span class="snum" aria-hidden="true"><b>1</b></span><h3><span class="ja"><span class="bx">ゲームの<wbr>準備</span></span></h3></div>
             <div class="viz" role="img" aria-label="リピート、ミラー、ナンバーのトラブルカードは使わない">
               <div class="row"><span class="card dim"><img src="../../../img/parts/ic_rep.webp?v=e72b3332" alt=""></span><span class="card dim"><img src="../../../img/parts/ic_mir.webp?v=85921807" alt=""></span><span class="card dim"><img src="../../../img/parts/ic_num.webp?v=f78e4f5b" alt=""></span></div>
-              <p class="rnote center"><span class="ja"><span class="bx">この<wbr>ルールでは<wbr>トラブルカード3枚は<wbr>使用しません。</span></span><span class="en">The 3 trouble cards are not used in these rules.</span></p>
+              <p class="rnote center"><span class="ja"><span class="bx">この<wbr>ルールでは<wbr>トラブルカード3枚は<wbr>使用しません。</span></span></p>
             </div>
             <p class="ja"><span class="bx">トラブル以外の<wbr>全ての<wbr>カードを<wbr>よく<wbr>混ぜ、<wbr>裏向きの<wbr>ひとつの<wbr>山札に<wbr>します。<wbr>この<wbr>山札は<wbr>全員の<wbr>手の<wbr>届く<wbr>位置に<wbr>置いてください。<wbr>適当な<wbr>方法で<wbr>スタートプレイヤーを<wbr>決めたら、<wbr>ゲームを<wbr>開始してください。</span></p>
-            <p class="en">Shuffle all the cards except the trouble cards and stack them face down into one deck. Put the deck where everyone can reach it. Choose a start player in any way you like, and start the game.</p>
+            
           </li>
 
           <li class="step" id="coop2">
-            <div class="step-head"><span class="snum" aria-hidden="true"><b>2</b></span><h3><span class="ja"><span class="bx">ゲームの<wbr>流れ</span></span><span class="en">How to Play</span></h3></div>
+            <div class="step-head"><span class="snum" aria-hidden="true"><b>2</b></span><h3><span class="ja"><span class="bx">ゲームの<wbr>流れ</span></span></h3></div>
             <div class="item"><span class="cn" aria-hidden="true">1</span><div class="item-b">
               <p class="ja"><span class="bx">手番の<wbr>人は<wbr>山札から<wbr>1枚カードを<wbr>めくり、<wbr>出た<wbr>カードの<wbr>数字を<wbr>宣言します。<wbr>ただし、<wbr>危険カードや<wbr>特殊カードの<wbr>場合は<wbr>処理が<wbr>変わります。</span></p>
-              <p class="en">The active player flips 1 card from the deck and declares its number. Danger cards and special cards are handled differently.</p>
+              
             </div></div>
             <div class="viz" role="img" aria-label="山札から2をめくって「2!」と宣言する">
               <span class="card deckc"><img src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""></span>
@@ -731,59 +742,59 @@
             </div>
 
             <div class="rxb danger">
-              <p class="pill"><span class="ja"><span class="bx">危険カードの<wbr>時</span></span><span class="en">Danger Cards</span></p>
-              <p><span class="ja"><span class="bx">以下の<wbr>アクションを<wbr>行ってから<wbr>数字を<wbr>宣言します。</span></span><span class="en">Do the following action, then declare the number.</span></p>
+              <p class="pill"><span class="ja"><span class="bx">危険カードの<wbr>時</span></span></p>
+              <p><span class="ja"><span class="bx">以下の<wbr>アクションを<wbr>行ってから<wbr>数字を<wbr>宣言します。</span></span></p>
               <div class="rxg">
-                <div class="rxr"><span class="card"><img src="../../../img/parts/ic_8.webp?v=604edc8b" alt="タコ(8)"></span><p><span class="ja"><span class="bx"><b>タコ(8):</b><br>左手を<wbr>あげて<em><wbr>「タコ!」</em>と<wbr>さけぶ。</span></span><span class="en"><b>Octopus (8):</b><br>Raise your left hand and shout <em>“Octopus!”</em></span></p></div>
-                <div class="rxr"><span class="card"><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt="イカ(10)"></span><p><span class="ja"><span class="bx"><b>イカ(10):</b><br>右手を<wbr>あげて<em><wbr>「イカ!」</em>と<wbr>さけぶ。</span></span><span class="en"><b>Squid (10):</b><br>Raise your right hand and shout <em>“Squid!”</em></span></p></div>
-                <div class="rxr"><span class="card"><img src="../../../img/parts/ic_18.webp?v=40575bc4" alt="イカタコ(18)"></span><p><span class="ja"><span class="bx"><b>イカタコ(18):</b><br>両手を<wbr>あげて<em><wbr>「イカタコ!」</em>と<wbr>さけぶ。</span></span><span class="en"><b>Ikatako (18):</b><br>Raise both hands and shout <em>“Ikatako!”</em></span></p></div>
-                <div class="rxr shout"><span class="burst red wide"><span class="ja"><span class="bx">イカ10!</span></span><span class="en">Squid 10!</span></span></div>
+                <div class="rxr"><span class="card"><img src="../../../img/parts/ic_8.webp?v=604edc8b" alt="タコ(8)"></span><p><span class="ja"><span class="bx"><b>タコ(8):</b><br>左手を<wbr>あげて<em><wbr>「タコ!」</em>と<wbr>さけぶ。</span></span></p></div>
+                <div class="rxr"><span class="card"><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt="イカ(10)"></span><p><span class="ja"><span class="bx"><b>イカ(10):</b><br>右手を<wbr>あげて<em><wbr>「イカ!」</em>と<wbr>さけぶ。</span></span></p></div>
+                <div class="rxr"><span class="card"><img src="../../../img/parts/ic_18.webp?v=40575bc4" alt="イカタコ(18)"></span><p><span class="ja"><span class="bx"><b>イカタコ(18):</b><br>両手を<wbr>あげて<em><wbr>「イカタコ!」</em>と<wbr>さけぶ。</span></span></p></div>
+                <div class="rxr shout"><span class="burst red wide"><span class="ja"><span class="bx">イカ10!</span></span></span></div>
               </div>
             </div>
             <div class="rxb">
-              <p class="pill"><span class="ja"><span class="bx">特殊カードの<wbr>時</span></span><span class="en">Special Cards</span></p>
+              <p class="pill"><span class="ja"><span class="bx">特殊カードの<wbr>時</span></span></p>
               <div class="rxr"><span class="row"><span class="card"><img src="../../../img/parts/ic_6u.webp?v=3512306d" alt="うずしお6"></span><span class="card"><img src="../../../img/parts/ic_9u.webp?v=b336318a" alt="うずしお9"></span><span class="card"><img src="../../../img/parts/ic_1s.webp?v=f3afa4a7" alt="サルベージ1"></span></span>
-                <p><span class="ja"><span class="bx">「うずしお!」<br>「サルベージ!」<br>と<wbr>名前を<wbr>さけんでから<wbr>数字を<wbr>宣言する。</span></span><span class="en">Shout its name,<br>“Uzushio!” or “Salvage!”,<br>then declare the number.</span></p></div>
-              <p><span class="ja"><span class="bx">その<wbr>あと、<wbr>それぞれ効果を<wbr>発動します。<br><em>うずしお(6、<wbr>9):次の<wbr>人から<wbr>プレイ順が<wbr>逆回りに<wbr>なる。</em><br><em>サルベージ(1):最も<wbr>古い<wbr>ミス山(後述)を<wbr>回収して、<wbr>山札の<wbr>一番下に<wbr>置く。</em></span></span><span class="en">Then each card’s effect takes place.<br><em>Uzushio (6, 9): the turn order reverses, starting with the next player.</em><br><em>Salvage (1): take back the oldest miss pile (see below) and put it at the bottom of the deck.</em></span></p>
+                <p><span class="ja"><span class="bx">「うずしお!」<br>「サルベージ!」<br>と<wbr>名前を<wbr>さけんでから<wbr>数字を<wbr>宣言する。</span></span></p></div>
+              <p><span class="ja"><span class="bx">その<wbr>あと、<wbr>それぞれ効果を<wbr>発動します。<br><em>うずしお(6、<wbr>9):次の<wbr>人から<wbr>プレイ順が<wbr>逆回りに<wbr>なる。</em><br><em>サルベージ(1):最も<wbr>古い<wbr>ミス山(後述)を<wbr>回収して、<wbr>山札の<wbr>一番下に<wbr>置く。</em></span></span></p>
             </div>
 
             <div class="item"><span class="cn" aria-hidden="true">2</span><div class="item-b">
               <p class="ja"><span class="bx">宣言が<wbr>あっていたら、<wbr>次の<wbr>人に<wbr>手番が<wbr>移ります。<wbr>山札から<wbr>カードを<wbr>めくり、<wbr>最初の<wbr>人と<wbr>同様に<wbr>数字を<wbr>宣言します。<wbr>この<wbr>とき、<em><wbr>前の<wbr>人が<wbr>宣言した<wbr>数字に<wbr>今出た<wbr>カードの<wbr>数字を<wbr>足さなければいけません。</em><wbr>これを<wbr>繰り返します。</span></p>
-              <p class="en">If the declaration was right, the turn passes to the next player. They flip a card from the deck and declare a number just like the first player. This time, <em>they must add the number on the new card to the number the previous player declared.</em> Keep repeating this.</p>
+              
             </div></div>
             <div class="viz split" style="--n:3" role="img" aria-label="めくったカードは重ねていき、数字を足して宣言する例">
               <div class="grp">
                 <div class="row mid-row"><span class="card deckc"><img src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""></span><span class="arrow" aria-hidden="true"></span><span class="stk"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""><img src="../../../img/parts/ic_5.webp?v=5be5fcdc" alt=""></span><span class="burst sm">7!</span></div>
-                <span class="lbl"><span class="ja"><span class="bx">めくった<wbr>カードは<wbr>重ねる</span></span><span class="en">Stack the flipped cards</span></span>
+                <span class="lbl"><span class="ja"><span class="bx">めくった<wbr>カードは<wbr>重ねる</span></span></span>
               </div>
               <div class="grp">
-                <span class="tag"><span class="ja"><span class="bx">例)2の<wbr>あとに<wbr>イカが<wbr>出た<wbr>時</span></span><span class="en">Ex.: a squid after a 2</span></span>
-                <div class="row mid-row"><span class="stk"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt=""></span><span class="say"><span class="ja"><span class="bx">右手を<wbr>あげて<b><wbr>イカ12!</b></span></span><span class="en">Raise your right hand: <b>“Squid 12!”</b></span></span></div>
+                <span class="tag"><span class="ja"><span class="bx">例)2の<wbr>あとに<wbr>イカが<wbr>出た<wbr>時</span></span></span>
+                <div class="row mid-row"><span class="stk"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt=""></span><span class="say"><span class="ja"><span class="bx">右手を<wbr>あげて<b><wbr>イカ12!</b></span></span></span></div>
               </div>
               <div class="grp">
-                <span class="tag"><span class="ja"><span class="bx">例)2の<wbr>あとにうずしお(6)が<wbr>出た<wbr>時</span></span><span class="en">Ex.: Uzushio (6) after a 2</span></span>
-                <div class="row mid-row"><span class="stk"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""><img src="../../../img/parts/ic_6u.webp?v=3512306d" alt=""></span><span class="say"><b><span class="ja"><span class="bx">うずしお8!</span></span><span class="en">“Uzushio 8!”</span></b></span></div>
-                <span class="lbl"><span class="ja"><span class="bx">この<wbr>あと<wbr>プレイ順が<wbr>逆回りに</span></span><span class="en">Then the turn order reverses</span></span>
+                <span class="tag"><span class="ja"><span class="bx">例)2の<wbr>あとにうずしお(6)が<wbr>出た<wbr>時</span></span></span>
+                <div class="row mid-row"><span class="stk"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""><img src="../../../img/parts/ic_6u.webp?v=3512306d" alt=""></span><span class="say"><b><span class="ja"><span class="bx">うずしお8!</span></span></b></span></div>
+                <span class="lbl"><span class="ja"><span class="bx">この<wbr>あと<wbr>プレイ順が<wbr>逆回りに</span></span></span>
               </div>
             </div>
             <div class="item"><span class="cn" aria-hidden="true">3</span><div class="item-b">
               <p class="ja"><span class="bx">計算を<wbr>間違えたり、<wbr>違う<wbr>アクションを<wbr>してしまった<wbr>場合は<em><wbr>ミス</em>と<wbr>なります。<wbr>これまでに<wbr>重ねた<wbr>カードを<wbr>1つの<wbr>山に<wbr>して<wbr>端に<wbr>避けて<wbr>おきます。<wbr>これを<em><wbr>ミス山</em>と<wbr>いいます。<wbr>ミス山が<wbr>3つに<wbr>なったら<wbr>潜水艇が<wbr>沈没し、<em><wbr>ゲームオーバー</em>と<wbr>なります。</span></p>
-              <p class="en">If someone adds wrong or does the wrong action, it is a <em>miss</em>. Gather all the cards stacked so far into one pile and set it aside. This is called a <em>miss pile</em>. When there are 3 miss piles, the submarine sinks and it is <em>game over</em>.</p>
+              
             </div></div>
             <div class="viz" role="img" aria-label="ミスしたら、重ねたカードをミス山にして端に避ける">
-              <span class="burst red wide"><span class="ja"><span class="bx">ミス!</span></span><span class="en">Miss!</span></span>
+              <span class="burst red wide"><span class="ja"><span class="bx">ミス!</span></span></span>
               <span class="stk faded"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt=""></span>
               <span class="arrow" aria-hidden="true"></span>
-              <div class="grp"><span class="tag hl"><span class="ja"><span class="bx">ミス山</span></span><span class="en">Miss pile</span></span><span class="stk messy"><img src="../../../img/parts/ic_3.webp?v=b1002084" alt=""><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt=""></span></div>
+              <div class="grp"><span class="tag hl"><span class="ja"><span class="bx">ミス山</span></span></span><span class="stk messy"><img src="../../../img/parts/ic_3.webp?v=b1002084" alt=""><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt=""></span></div>
             </div>
-            <p class="note"><span class="ja"><span class="bx">※ミス山は<wbr>サルベージの<wbr>効果で<wbr>回収できる。<small class="errata"><wbr>※印刷した<wbr>説明書では<wbr>「うずしお」に<wbr>なっていますが、<wbr>正しくは<wbr>「サルベージ」です。</small></span></span><span class="en">A miss pile can be taken back with the Salvage effect.<small class="errata">The printed rulebook says “Uzushio” here; the correct card is Salvage.</small></span></p>
+            <p class="note"><span class="ja"><span class="bx">※ミス山は<wbr>サルベージの<wbr>効果で<wbr>回収できる。<small class="errata"><wbr>※印刷した<wbr>説明書では<wbr>「うずしお」に<wbr>なっていますが、<wbr>正しくは<wbr>「サルベージ」です。</small></span></span></p>
             <div class="item"><span class="cn" aria-hidden="true">4</span><div class="item-b">
               <p class="ja"><span class="bx">ゲームオーバーに<wbr>ならずに、<wbr>山札を<wbr>全て<wbr>めくり切ったら<wbr>ゲームクリアです!この<wbr>時<em>最後に<wbr>宣言された<wbr>数字が<wbr>得点</em>と<wbr>なります。<wbr>できるだけ<wbr>多くの<wbr>得点を<wbr>獲得し、<wbr>深海から<wbr>生還しましょう!</span></p>
-              <p class="en">If you flip the whole deck without a game over, you clear the game! <em>The last number declared is your score.</em> Score as many points as you can and make it back from the deep!</p>
+              
             </div></div>
-            <div class="viz goal"><span class="burst red wide big"><span class="ja"><span class="bx">めざせ!<br>100点越え!</span></span><span class="en">Aim for<br>100+ points!</span></span></div>
+            <div class="viz goal"><span class="burst red wide big"><span class="ja"><span class="bx">めざせ!<br>100点越え!</span></span></span></div>
             <div class="box tip">
-              <p><span class="ja"><span class="bx">通常の<wbr>ルールが<wbr>簡単に<wbr>感じる<wbr>時は、<wbr>カードを<wbr>引いた<wbr>人以外が<wbr>「1、<wbr>2、<wbr>3...」と<wbr>3カウントすると<wbr>もっと<wbr>ハラハラした<wbr>ゲームを<wbr>楽しむことができます!</span></span><span class="en">If the normal rules feel too easy, have everyone except the player who drew the card count “1, 2, 3…” out loud for an even more thrilling game!</span></p>
+              <p><span class="ja"><span class="bx">通常の<wbr>ルールが<wbr>簡単に<wbr>感じる<wbr>時は、<wbr>カードを<wbr>引いた<wbr>人以外が<wbr>「1、<wbr>2、<wbr>3...」と<wbr>3カウントすると<wbr>もっと<wbr>ハラハラした<wbr>ゲームを<wbr>楽しむことができます!</span></span></p>
             </div>
           </li>
         </ol>
@@ -791,124 +802,124 @@
 
       <!-- ソロルール -->
       <section class="panel" id="solo" aria-labelledby="h-solo">
-        <div class="mhead"><h2 id="h-solo"><span class="ja"><span class="bx">ソロルール</span></span><span class="en">Solo Rules</span></h2><p class="mode"><span class="ja"><span class="bx">1人/5〜10分</span></span><span class="en">1 player / 5–10 min</span></p></div>
+        <div class="mhead"><h2 id="h-solo"><span class="ja"><span class="bx">ソロルール</span></span></h2><p class="mode"><span class="ja"><span class="bx">1人/5〜10分</span></span></p></div>
         <div class="prose">
           <p class="ja"><span class="bx">山札を<wbr>どんどんめくり、<wbr>カードの<wbr>配置順で<wbr>役を<wbr>作り、<wbr>得点を<wbr>稼げ!ただし、<wbr>危険カードや<wbr>トラブルカードを<wbr>引きすぎると<wbr>バーストしてしまう。<wbr>君は<wbr>どこまで<wbr>潜れるか。<wbr>運と<wbr>見極めが<wbr>重要な<wbr>チキンレースだ!</span></p>
-          <p class="en">Keep flipping the deck, make sets with the order you place your cards, and rack up points! But draw too many danger or trouble cards and you bust. How deep can you dive? A game of chicken where luck and judgment are everything!</p>
+          
         </div>
         <div class="flow">
 
           <div class="step" id="solo-flow">
-            <div class="step-head"><h3><span class="ja"><span class="bx">ゲームの<wbr>流れ</span></span><span class="en">How to Play</span></h3></div>
+            <div class="step-head"><h3><span class="ja"><span class="bx">ゲームの<wbr>流れ</span></span></h3></div>
             <div class="item"><span class="cn" aria-hidden="true">1</span><div class="item-b">
               <p class="ja"><span class="bx">全ての<wbr>カードを<wbr>よく<wbr>混ぜ、<wbr>裏向きの<wbr>ひとつの<wbr>山札に<wbr>します。</span></p>
-              <p class="en">Shuffle all the cards well and stack them face down into one deck.</p>
+              
             </div></div>
             <div class="item"><span class="cn" aria-hidden="true">2</span><div class="item-b">
               <p class="ja"><span class="bx">カードを<wbr>1枚引き、<wbr>得点と<wbr>して<wbr>配置します。<wbr>2枚目以降は、<wbr>すでに<wbr>ある<wbr>得点の<wbr>右か<wbr>左、<wbr>もしくは<em><wbr>差し込み(後述)</em>で<wbr>配置します。<em><wbr>トラブルカードが<wbr>出た<wbr>時は<wbr>得点とは<wbr>別に<wbr>置いてください。</em></span></p>
-              <p class="en">Draw 1 card and place it as points. From the 2nd card on, place it to the right or left of your existing points, or use a <em>slide-in (see below)</em>. <em>When a trouble card comes up, put it aside, separate from your points.</em></p>
+              
             </div></div>
             <div class="viz place" role="img" aria-label="引いたカードは得点の右か左に置く。得点の間に差し込むこともできる。トラブルカードは得点とは別に置く">
-              <div class="grp"><span class="lbl">&nbsp;</span><div class="row mid-row"><span class="card deckc"><img src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""></span><span class="arrow" aria-hidden="true"></span><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span></div><span class="lbl"><span class="ja"><span class="bx">1枚引く</span></span><span class="en">Draw 1</span></span></div>
+              <div class="grp"><span class="lbl">&nbsp;</span><div class="row mid-row"><span class="card deckc"><img src="../../../img/parts/ic_ura.webp?v=8ab0bfc4" alt=""></span><span class="arrow" aria-hidden="true"></span><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span></div><span class="lbl"><span class="ja"><span class="bx">1枚引く</span></span></span></div>
               <div class="grp pts">
                 <div class="row">
-                  <span class="slot"><span class="lbl hl"><span class="ja"><span class="bx">ここか</span></span><span class="en">Here</span></span><span class="card ghost"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span></span>
-                  <span class="slot"><span class="lbl"><span class="ja"><span class="bx">&lt;得点&gt;</span></span><span class="en">&lt;Points&gt;</span></span><span class="row"><span class="card"><img src="../../../img/parts/ic_3.webp?v=b1002084" alt=""></span><span class="card"><img src="../../../img/parts/ic_4.webp?v=43d656d5" alt=""></span></span></span>
-                  <span class="slot"><span class="lbl hl"><span class="ja"><span class="bx">ここ</span></span><span class="en">or here</span></span><span class="card ghost"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span></span>
+                  <span class="slot"><span class="lbl hl"><span class="ja"><span class="bx">ここか</span></span></span><span class="card ghost"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span></span>
+                  <span class="slot"><span class="lbl"><span class="ja"><span class="bx">&lt;得点&gt;</span></span></span><span class="row"><span class="card"><img src="../../../img/parts/ic_3.webp?v=b1002084" alt=""></span><span class="card"><img src="../../../img/parts/ic_4.webp?v=43d656d5" alt=""></span></span></span>
+                  <span class="slot"><span class="lbl hl"><span class="ja"><span class="bx">ここ</span></span></span><span class="card ghost"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span></span>
                 </div>
-                <span class="lbl hl caret"><span class="ja"><span class="bx">ここも<wbr>(差し込み)</span></span><span class="en">or here (slide-in)</span></span>
+                <span class="lbl hl caret"><span class="ja"><span class="bx">ここも<wbr>(差し込み)</span></span></span>
               </div>
-              <div class="grp aside"><span class="card"><img src="../../../img/parts/ic_rep.webp?v=e72b3332" alt=""></span><span class="lbl"><span class="ja"><span class="bx">トラブルカードは<br>得点とは<wbr>別に<wbr>置く</span></span><span class="en">Put trouble cards<br>aside from points</span></span></div>
+              <div class="grp aside"><span class="card"><img src="../../../img/parts/ic_rep.webp?v=e72b3332" alt=""></span><span class="lbl"><span class="ja"><span class="bx">トラブルカードは<br>得点とは<wbr>別に<wbr>置く</span></span></span></div>
             </div>
             <div class="item"><span class="cn" aria-hidden="true">3</span><div class="item-b">
               <p class="ja"><span class="bx">サルベージまたは<wbr>うずしおを<wbr>引いた<wbr>場合は<wbr>特殊<wbr>行動を<wbr>行います。</span></p>
-              <p class="en">If you draw Salvage or Uzushio, take its special action.</p>
+              
             </div></div>
             <div class="item"><span class="cn" aria-hidden="true">4</span><div class="item-b">
               <p class="ja"><span class="bx">どんどん<wbr>カードを<wbr>引いていき、<wbr>終了条件を<wbr>満たすか、<wbr>帰投を<wbr>選択したら<wbr>ゲームを<wbr>終了し、<wbr>最終得点を<wbr>計算します。<wbr>役が<wbr>成立していたら<wbr>ボーナス点を<wbr>得る<wbr>ことができます。</span></p>
-              <p class="en">Keep drawing cards. When an end condition is met, or when you choose to return, the game ends and you calculate your final score. If you have completed any sets, you earn bonus points.</p>
+              
             </div></div>
             <div class="viz ex" role="img" aria-label="得点の例:狭域と4枚の広域で役ボーナス30点、合計得点51点、帰投ボーナス2点、減点-11点で72点(探検家)">
               <div class="exrow">
                 <span class="card"><img src="../../../img/parts/ic_8.webp?v=604edc8b" alt=""></span>
-                <span class="brk"><span class="bl"><span class="ja"><span class="bx">狭域(+15)</span></span><span class="en">Kyōiki (+15)</span></span><span class="row"><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span></span></span>
-                <span class="brk"><span class="bl"><span class="ja"><span class="bx">広域4枚(+15)</span></span><span class="en">Kōiki, 4 cards (+15)</span></span><span class="row"><span class="card"><img src="../../../img/parts/ic_1s.webp?v=f3afa4a7" alt=""></span><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span><span class="card"><img src="../../../img/parts/ic_3.webp?v=b1002084" alt=""></span><span class="card"><img src="../../../img/parts/ic_4.webp?v=43d656d5" alt=""></span></span></span>
+                <span class="brk"><span class="bl"><span class="ja"><span class="bx">狭域(+15)</span></span></span><span class="row"><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span></span></span>
+                <span class="brk"><span class="bl"><span class="ja"><span class="bx">広域4枚(+15)</span></span></span><span class="row"><span class="card"><img src="../../../img/parts/ic_1s.webp?v=f3afa4a7" alt=""></span><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span><span class="card"><img src="../../../img/parts/ic_3.webp?v=b1002084" alt=""></span><span class="card"><img src="../../../img/parts/ic_4.webp?v=43d656d5" alt=""></span></span></span>
               </div>
               <div class="exrow">
-                <span class="brk minus"><span class="row"><span class="card flip"><img src="../../../img/parts/ic_5.webp?v=5be5fcdc" alt=""></span><span class="card flip"><img src="../../../img/parts/ic_6u.webp?v=3512306d" alt=""></span></span><span class="bl"><span class="ja"><span class="bx">減点</span></span><span class="en">Penalties</span></span></span>
+                <span class="brk minus"><span class="row"><span class="card flip"><img src="../../../img/parts/ic_5.webp?v=5be5fcdc" alt=""></span><span class="card flip"><img src="../../../img/parts/ic_6u.webp?v=3512306d" alt=""></span></span><span class="bl"><span class="ja"><span class="bx">減点</span></span></span></span>
                 <span class="card"><img src="../../../img/parts/ic_9u.webp?v=b336318a" alt=""></span><span class="card"><img src="../../../img/parts/ic_8.webp?v=604edc8b" alt=""></span><span class="card"><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt=""></span>
                 <div class="tally">
-                  <p><span class="ja"><span class="bx">合計得点:51点<br>役ボーナス:30点<br>帰投ボーナス:2点<br><em>減点:-11点</em></span></span><span class="en">Total points: 51<br>Set bonus: 30<br>Return bonus: 2<br><em>Penalties: −11</em></span></p>
-                  <span class="burst red wide"><span class="ja"><span class="bx">72点!<small>(探検家)</small></span></span><span class="en">72 pts!<small>(Explorer)</small></span></span>
+                  <p><span class="ja"><span class="bx">合計得点:51点<br>役ボーナス:30点<br>帰投ボーナス:2点<br><em>減点:-11点</em></span></span></p>
+                  <span class="burst red wide"><span class="ja"><span class="bx">72点!<small>(探検家)</small></span></span></span>
                 </div>
               </div>
             </div>
             <div class="item"><span class="cn" aria-hidden="true">5</span><div class="item-b">
               <p class="ja"><span class="bx">得点が<wbr>確定したら、<wbr>ソロルール用サマリーの<wbr>「最終得点評価」の<wbr>称号を<wbr>確認しましょう。<em><wbr>目指せ!深海の<wbr>覇者!!</em></span></p>
-              <p class="en">Once your score is final, check your title in the “Final Score Rating” on the solo summary card. <em>Become the Ruler of the Deep!!</em></p>
+              
             </div></div>
           </div>
 
           <div class="step" id="solo-actions">
-            <div class="step-head"><h3><span class="ja"><span class="bx">特殊<wbr>行動</span></span><span class="en">Special Actions</span></h3></div>
+            <div class="step-head"><h3><span class="ja"><span class="bx">特殊<wbr>行動</span></span></h3></div>
             <div class="box">
-              <h4><span class="ja"><span class="bx">差し込み</span></span><span class="en">Slide-in</span></h4>
-              <p><span class="ja"><span class="bx">得点の<wbr>両端に<wbr>配置する<wbr>かわりに、<em><wbr>得点の<wbr>間に<wbr>差し込むことができます。</em><wbr>この<wbr>行動を<wbr>行った<wbr>場合、<wbr>次の<wbr>ターンは<wbr>山札から<em><wbr>2枚</em>引かなければなりません。<br>ヒント:役を<wbr>狙う<wbr>ときに<wbr>有効です。</span></span><span class="en">Instead of placing a card at either end of your points, <em>you may slide it in between your points.</em> If you do, you must draw <em>2 cards</em> from the deck on your next turn.<br>Hint: useful when you are going for a set.</span></p>
+              <h4><span class="ja"><span class="bx">差し込み</span></span></h4>
+              <p><span class="ja"><span class="bx">得点の<wbr>両端に<wbr>配置する<wbr>かわりに、<em><wbr>得点の<wbr>間に<wbr>差し込むことができます。</em><wbr>この<wbr>行動を<wbr>行った<wbr>場合、<wbr>次の<wbr>ターンは<wbr>山札から<em><wbr>2枚</em>引かなければなりません。<br>ヒント:役を<wbr>狙う<wbr>ときに<wbr>有効です。</span></span></p>
             </div>
             <div class="box">
               <div class="rxr"><span class="card"><img src="../../../img/parts/ic_1s.webp?v=f3afa4a7" alt="サルベージ1"></span>
-                <div><h4><span class="ja"><span class="bx">サルベージ(1):</span></span><span class="en">Salvage (1):</span></h4>
-                <p><span class="ja"><span class="bx">この<wbr>カードを<wbr>配置した<wbr>あと、<wbr>山札の<wbr>上から<wbr>カードを<wbr>2枚めくる。<em><wbr>そのうち1枚を<wbr>得点と<wbr>して<wbr>配置し、<wbr>もう<wbr>1枚を<wbr>山札の<wbr>下に<wbr>戻します。</em></span></span><span class="en">After placing this card, flip the top 2 cards of the deck. <em>Place 1 of them as points, and put the other on the bottom of the deck.</em></span></p></div></div>
+                <div><h4><span class="ja"><span class="bx">サルベージ(1):</span></span></h4>
+                <p><span class="ja"><span class="bx">この<wbr>カードを<wbr>配置した<wbr>あと、<wbr>山札の<wbr>上から<wbr>カードを<wbr>2枚めくる。<em><wbr>そのうち1枚を<wbr>得点と<wbr>して<wbr>配置し、<wbr>もう<wbr>1枚を<wbr>山札の<wbr>下に<wbr>戻します。</em></span></span></p></div></div>
             </div>
             <div class="box">
               <div class="rxr"><span class="row"><span class="card"><img src="../../../img/parts/ic_6u.webp?v=3512306d" alt="うずしお6"></span><span class="card"><img src="../../../img/parts/ic_9u.webp?v=b336318a" alt="うずしお9"></span></span>
-                <div><h4><span class="ja"><span class="bx">うずしお(6、<wbr>9):</span></span><span class="en">Uzushio (6, 9):</span></h4>
-                <p><span class="ja"><span class="bx">この<wbr>カードを<wbr>配置した<wbr>時、<em><wbr>隣接する<wbr>得点カードを<wbr>上下逆さま</em>に<wbr>します。<wbr>得点は<wbr>減点に<wbr>なり、<wbr>減点は<wbr>得点に<wbr>なります。</span></span><span class="en">When you place this card, <em>turn the neighboring point cards upside down.</em> Points become penalties, and penalties become points.</span></p></div></div>
+                <div><h4><span class="ja"><span class="bx">うずしお(6、<wbr>9):</span></span></h4>
+                <p><span class="ja"><span class="bx">この<wbr>カードを<wbr>配置した<wbr>時、<em><wbr>隣接する<wbr>得点カードを<wbr>上下逆さま</em>に<wbr>します。<wbr>得点は<wbr>減点に<wbr>なり、<wbr>減点は<wbr>得点に<wbr>なります。</span></span></p></div></div>
             </div>
           </div>
 
           <div class="step" id="solo-end">
-            <div class="step-head"><h3><span class="ja"><span class="bx">終了条件</span></span><span class="en">End Conditions</span></h3></div>
+            <div class="step-head"><h3><span class="ja"><span class="bx">終了条件</span></span></h3></div>
             <div class="box end">
-              <h4><span class="ja"><span class="bx">帰投<wbr>(きとう)</span></span><span class="en">Return</span></h4>
-              <p><span class="ja"><span class="bx">いつでも<wbr>任意の<wbr>タイミングで<wbr>選択できます。<br>ボーナスと<wbr>して<em><wbr>2点を<wbr>合計得点に<wbr>加える<wbr>ことができます。</em></span></span><span class="en">You may choose this at any time.<br>As a bonus, <em>you may add 2 points to your total.</em></span></p>
+              <h4><span class="ja"><span class="bx">帰投<wbr>(きとう)</span></span></h4>
+              <p><span class="ja"><span class="bx">いつでも<wbr>任意の<wbr>タイミングで<wbr>選択できます。<br>ボーナスと<wbr>して<em><wbr>2点を<wbr>合計得点に<wbr>加える<wbr>ことができます。</em></span></span></p>
             </div>
             <div class="box end">
-              <h4><span class="ja"><span class="bx">打ち切り</span></span><span class="en">Cutoff</span></h4>
-              <p><span class="ja"><span class="bx"><em>トラブルカードが<wbr>2枚</em>に<wbr>なったら<wbr>潜水艇の<wbr>マシントラブルで<wbr>探索は<wbr>打ち切りと<wbr>なります。<wbr>この<wbr>あと<wbr>山札から<em><wbr>1枚</em>だけ<wbr>カードを<wbr>引いて<wbr>終了します。</span></span><span class="en">When you have <em>2 trouble cards</em>, the submarine breaks down and the dive is cut off. Draw just <em>1</em> more card from the deck, then the game ends.</span></p>
+              <h4><span class="ja"><span class="bx">打ち切り</span></span></h4>
+              <p><span class="ja"><span class="bx"><em>トラブルカードが<wbr>2枚</em>に<wbr>なったら<wbr>潜水艇の<wbr>マシントラブルで<wbr>探索は<wbr>打ち切りと<wbr>なります。<wbr>この<wbr>あと<wbr>山札から<em><wbr>1枚</em>だけ<wbr>カードを<wbr>引いて<wbr>終了します。</span></span></p>
             </div>
             <div class="box end">
-              <h4><span class="ja"><span class="bx">撤退(てったい)</span></span><span class="en">Retreat</span></h4>
-              <p><span class="ja"><span class="bx"><em>イカか<wbr>タコの<wbr>いずれかが<wbr>3枚</em>に<wbr>なったら、<wbr>潜水艇の<wbr>損傷が<wbr>限界に<wbr>達し<em>撤退</em>と<wbr>なります。<wbr>この<wbr>時、<wbr>得点に<wbr>ある<em><wbr>全ての<wbr>危険カードを<wbr>減点(上下逆さま)に<wbr>してください。</em><br>※イカタコは、<wbr>イカと<wbr>タコ両方と<wbr>して<wbr>扱います。</span></span><span class="en">When you have <em>3 squids or 3 octopuses</em>, the submarine’s damage reaches its limit and you must <em>retreat</em>. At that point, <em>turn every danger card among your points into a penalty (upside down).</em><br>Ikatako counts as both a squid and an octopus.</span></p>
+              <h4><span class="ja"><span class="bx">撤退(てったい)</span></span></h4>
+              <p><span class="ja"><span class="bx"><em>イカか<wbr>タコの<wbr>いずれかが<wbr>3枚</em>に<wbr>なったら、<wbr>潜水艇の<wbr>損傷が<wbr>限界に<wbr>達し<em>撤退</em>と<wbr>なります。<wbr>この<wbr>時、<wbr>得点に<wbr>ある<em><wbr>全ての<wbr>危険カードを<wbr>減点(上下逆さま)に<wbr>してください。</em><br>※イカタコは、<wbr>イカと<wbr>タコ両方と<wbr>して<wbr>扱います。</span></span></p>
             </div>
           </div>
 
           <div class="step" id="solo-bonus">
-            <div class="step-head"><h3><span class="ja"><span class="bx">役ボーナス</span></span><span class="en">Set Bonuses</span></h3></div>
+            <div class="step-head"><h3><span class="ja"><span class="bx">役ボーナス</span></span></h3></div>
             <div class="box">
-              <div class="bonus"><div><h4><span class="ja"><span class="bx">狭域(きょういき):15点</span></span><span class="en">Kyōiki (Narrow): 15 points</span></h4><p><span class="ja"><span class="bx">得点に<wbr>同じ<wbr>数字が<wbr>3枚並ぶ。</span></span><span class="en">Three of the same number in a row among your points.</span></p></div>
+              <div class="bonus"><div><h4><span class="ja"><span class="bx">狭域(きょういき):15点</span></span></h4><p><span class="ja"><span class="bx">得点に<wbr>同じ<wbr>数字が<wbr>3枚並ぶ。</span></span></p></div>
                 <span class="row"><span class="card"><img src="../../../img/parts/ic_3.webp?v=b1002084" alt=""></span><span class="card"><img src="../../../img/parts/ic_3.webp?v=b1002084" alt=""></span><span class="card"><img src="../../../img/parts/ic_3.webp?v=b1002084" alt=""></span></span></div>
             </div>
             <div class="box">
-              <div class="bonus"><div><h4><span class="ja"><span class="bx">広域(こういき):10点〜</span></span><span class="en">Kōiki (Wide): 10+ points</span></h4><p><span class="ja"><span class="bx">3枚以上の<wbr>連番が<wbr>並ぶ。<br>1枚増える<wbr>ごとに<wbr>5点加点。</span></span><span class="en">Three or more consecutive numbers in a row.<br>Each extra card adds 5 points.</span></p></div>
+              <div class="bonus"><div><h4><span class="ja"><span class="bx">広域(こういき):10点〜</span></span></h4><p><span class="ja"><span class="bx">3枚以上の<wbr>連番が<wbr>並ぶ。<br>1枚増える<wbr>ごとに<wbr>5点加点。</span></span></p></div>
                 <span class="row"><span class="card"><img src="../../../img/parts/ic_2.webp?v=5ad00699" alt=""></span><span class="card"><img src="../../../img/parts/ic_3.webp?v=b1002084" alt=""></span><span class="card"><img src="../../../img/parts/ic_4.webp?v=43d656d5" alt=""></span><span class="card plus"><img src="../../../img/parts/ic_5.webp?v=5be5fcdc" alt=""><span class="pl">+5</span></span></span></div>
             </div>
             <div class="box">
-              <div class="bonus"><div><h4><span class="ja"><span class="bx">テンタクルズ:20点</span></span><span class="en">Tentacles: 20 points</span></h4><p><span class="ja"><span class="bx">イカや<wbr>タコ、<wbr>イカタコを<wbr>あわせて<wbr>4枚獲得。<em><wbr>※撤退時は<wbr>無効。</em></span></span><span class="en">Collect 4 squids, octopuses, and Ikatako in any combination. <em>Does not count if you retreat.</em></span></p></div>
+              <div class="bonus"><div><h4><span class="ja"><span class="bx">テンタクルズ:20点</span></span></h4><p><span class="ja"><span class="bx">イカや<wbr>タコ、<wbr>イカタコを<wbr>あわせて<wbr>4枚獲得。<em><wbr>※撤退時は<wbr>無効。</em></span></span></p></div>
                 <span class="row"><span class="card"><img src="../../../img/parts/ic_8.webp?v=604edc8b" alt=""></span><span class="card"><img src="../../../img/parts/ic_8.webp?v=604edc8b" alt=""></span><span class="card"><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt=""></span><span class="card"><img src="../../../img/parts/ic_10.webp?v=1b34223c" alt=""></span></span></div>
             </div>
-            <p class="rnote"><span class="ja"><span class="bx">※減点に<wbr>なった<wbr>カードは<wbr>役の<wbr>成立に<wbr>使う<wbr>ことは<wbr>できません。<wbr>また、<wbr>複数の<wbr>役に<wbr>同じ<wbr>カードを<wbr>使うこともできません。</span></span><span class="en">Cards turned into penalties cannot be used to complete a set. The same card also cannot be used for more than one set.</span></p>
+            <p class="rnote"><span class="ja"><span class="bx">※減点に<wbr>なった<wbr>カードは<wbr>役の<wbr>成立に<wbr>使う<wbr>ことは<wbr>できません。<wbr>また、<wbr>複数の<wbr>役に<wbr>同じ<wbr>カードを<wbr>使うこともできません。</span></span></p>
           </div>
 
           <div class="step" id="solo-rating">
-            <div class="step-head"><h3><span class="ja"><span class="bx">最終得点評価</span></span><span class="en">Final Score Rating</span></h3></div>
-            <p class="note"><span class="ja"><span class="bx">ソロルール用サマリー(裏)より</span></span><span class="en">From the back of the solo summary card</span></p>
+            <div class="step-head"><h3><span class="ja"><span class="bx">最終得点評価</span></span></h3></div>
+            <p class="note"><span class="ja"><span class="bx">ソロルール用サマリー(裏)より</span></span></p>
             <dl class="rating">
-              <div><dt><span class="ja"><span class="bx">0点以下<wbr>:沈没</span></span><span class="en">0 or less: Sunk</span></dt><dd><span class="ja"><span class="bx">集めた<wbr>記録もろとも、<wbr>潜水艇は<wbr>海底へと<wbr>沈んだ。<wbr>波は<wbr>静かに、<wbr>ただ<wbr>それを<wbr>飲み込んでいくのだった。</span></span><span class="en">The submarine sank to the seabed, records and all. The waves quietly swallowed it up.</span></dd></div>
-              <div><dt><span class="ja"><span class="bx">30点:漂流者</span></span><span class="en">30: Drifter</span></dt><dd><span class="ja"><span class="bx">あても<wbr>なく<wbr>漂いながら、<wbr>かろうじて<wbr>帰還した。<wbr>手に<wbr>した<wbr>記録は<wbr>わずかだが、<wbr>生きて<wbr>戻れただけで<wbr>十分だ。</span></span><span class="en">Drifting aimlessly, you barely made it home. You brought back few records, but surviving is enough.</span></dd></div>
-              <div><dt><span class="ja"><span class="bx">60点:探検家</span></span><span class="en">60: Explorer</span></dt><dd><span class="ja"><span class="bx">少し<wbr>ずつ手応えを<wbr>掴みはじめたようだ。<wbr>次の<wbr>潜航では、<wbr>さらに<wbr>深くまで<wbr>辿り着けるだろう。</span></span><span class="en">You are starting to get the hang of it. On your next dive, you should reach even deeper.</span></dd></div>
-              <div><dt><span class="ja"><span class="bx">90点:キャプテン</span></span><span class="en">90: Captain</span></dt><dd><span class="ja"><span class="bx">数多の<wbr>困難を<wbr>乗り越え、<wbr>君は<wbr>記録を<wbr>塗り<wbr>替えた。<wbr>その<wbr>航跡は、<wbr>未来の<wbr>探査艇たちを<wbr>導くだろう。</span></span><span class="en">You overcame countless hardships and broke the record. Your wake will guide the explorer subs of the future.</span></dd></div>
-              <div><dt><span class="ja"><span class="bx">150点:深海の<wbr>覇者</span></span><span class="en">150: Ruler of the Deep</span></dt><dd><span class="ja"><span class="bx">君は<wbr>「イカタコ海溝」の<wbr>すべてを<wbr>解き<wbr>明かした。<wbr>君の<wbr>名は、<wbr>未来永劫伝説と<wbr>して<wbr>語り継がれる。</span></span><span class="en">You uncovered every secret of the Ikatako Trench. Your name will be passed down as a legend forever.</span></dd></div>
+              <div><dt><span class="ja"><span class="bx">0点以下<wbr>:沈没</span></span></dt><dd><span class="ja"><span class="bx">集めた<wbr>記録もろとも、<wbr>潜水艇は<wbr>海底へと<wbr>沈んだ。<wbr>波は<wbr>静かに、<wbr>ただ<wbr>それを<wbr>飲み込んでいくのだった。</span></span></dd></div>
+              <div><dt><span class="ja"><span class="bx">30点:漂流者</span></span></dt><dd><span class="ja"><span class="bx">あても<wbr>なく<wbr>漂いながら、<wbr>かろうじて<wbr>帰還した。<wbr>手に<wbr>した<wbr>記録は<wbr>わずかだが、<wbr>生きて<wbr>戻れただけで<wbr>十分だ。</span></span></dd></div>
+              <div><dt><span class="ja"><span class="bx">60点:探検家</span></span></dt><dd><span class="ja"><span class="bx">少し<wbr>ずつ手応えを<wbr>掴みはじめたようだ。<wbr>次の<wbr>潜航では、<wbr>さらに<wbr>深くまで<wbr>辿り着けるだろう。</span></span></dd></div>
+              <div><dt><span class="ja"><span class="bx">90点:キャプテン</span></span></dt><dd><span class="ja"><span class="bx">数多の<wbr>困難を<wbr>乗り越え、<wbr>君は<wbr>記録を<wbr>塗り<wbr>替えた。<wbr>その<wbr>航跡は、<wbr>未来の<wbr>探査艇たちを<wbr>導くだろう。</span></span></dd></div>
+              <div><dt><span class="ja"><span class="bx">150点:深海の<wbr>覇者</span></span></dt><dd><span class="ja"><span class="bx">君は<wbr>「イカタコ海溝」の<wbr>すべてを<wbr>解き<wbr>明かした。<wbr>君の<wbr>名は、<wbr>未来永劫伝説と<wbr>して<wbr>語り継がれる。</span></span></dd></div>
             </dl>
           </div>
         </div>
@@ -917,39 +928,31 @@
 
       <!-- 更新履歴 -->
       <section class="panel" id="history" aria-labelledby="h-history">
-        <h2 id="h-history"><span class="ja"><span class="bx">更新履歴</span></span><span class="en">Update History</span></h2>
+        <h2 id="h-history"><span class="ja"><span class="bx">更新履歴</span></span></h2>
         <ol class="log">
-          <li><time datetime="2026-11-01">2026.11.01</time><span><span class="chg"><span class="ja"><span class="bx">訂正</span></span><span class="en">Correction</span></span><span class="ja"><span class="bx">説明書の<wbr>誤りを<wbr>訂正しました<wbr>(内容物:ノーマルカードは<wbr>「4、<wbr>5×3枚」<wbr>/対戦ルール:<wbr>「イカタコ(18)」は<wbr>両手/協力ルール:ミス山は<wbr>サルベージの<wbr>効果で<wbr>回収できる)。</span></span><span class="en">Corrected errors in the printed rulebook (Contents: normal cards are 4 and 5 ×3 each / Versus rules: raise both hands for Ikatako (18) / Co-op rules: a miss pile can be taken back with Salvage).</span></span></li>
-          <li><time datetime="2026-11-01">2026.11.01</time><span><span class="ja"><span class="bx">WEB版を<wbr>公開しました。</span></span><span class="en">Web edition published.</span></span></li>
+          <li><time datetime="2026-11-01">2026.11.01</time><span><span class="chg"><span class="ja"><span class="bx">訂正</span></span></span><span class="ja"><span class="bx">説明書の<wbr>誤りを<wbr>訂正しました<wbr>(内容物:ノーマルカードは<wbr>「4、<wbr>5×3枚」<wbr>/対戦ルール:<wbr>「イカタコ(18)」は<wbr>両手/協力ルール:ミス山は<wbr>サルベージの<wbr>効果で<wbr>回収できる)。</span></span></span></li>
+          <li><time datetime="2026-11-01">2026.11.01</time><span><span class="ja"><span class="bx">WEB版を<wbr>公開しました。</span></span></span></li>
         </ol>
-        <p class="legend"><span class="ja"><span class="bx">ルールが<wbr>変わった<wbr>更新には <span class="chg">ルール変更</span>、<wbr>印刷した<wbr>説明書の<wbr>誤りを<wbr>直した<wbr>更新には <span class="chg">訂正</span> の<wbr>印を<wbr>付けます。</span></span><span class="en">Updates that change the rules are marked <span class="chg">Rule change</span>, and fixes to errors in the printed rulebook are marked <span class="chg">Correction</span>.</span></p>
+        <p class="legend"><span class="ja"><span class="bx">ルールが<wbr>変わった<wbr>更新には <span class="chg">ルール変更</span>、<wbr>印刷した<wbr>説明書の<wbr>誤りを<wbr>直した<wbr>更新には <span class="chg">訂正</span> の<wbr>印を<wbr>付けます。</span></span></p>
       </section>
 
       <div class="back">
-        <a class="btn" href="../"><span class="ja"><span class="bx">イカタコの<wbr>作品ページへ</span></span><span class="en">Back to IKATAKO</span></a>
-        <a class="btn ghost" href="https://pandakinema.booth.pm/items/7555957" target="_blank" rel="noopener"><span class="ja"><span class="bx">BOOTHで<wbr>購入</span></span><span class="en">Buy on BOOTH</span> <span aria-hidden="true">↗</span></a>
-        <a class="btn ghost" href="../../../rules/"><span class="ja"><span class="bx">遊び方説明書の<wbr>一覧へ</span></span><span class="en">All rulebooks</span></a>
+        <a class="btn" href="../"><span class="ja"><span class="bx">イカタコの<wbr>作品ページへ</span></span></a>
+        <a class="btn ghost" href="https://pandakinema.booth.pm/items/7555957" target="_blank" rel="noopener"><span class="ja"><span class="bx">BOOTHで<wbr>購入</span></span> <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="../../../rules/"><span class="ja"><span class="bx">遊び方説明書の<wbr>一覧へ</span></span></a>
       </div>
     </main>
   </div>
   </div>
 </div>
 
-<footer class="site-footer gut"><span>©2015-2026 Panda Kinema<small class="ga-note"><span class="ja"><span class="bx">この<wbr>サイトは<wbr>アクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener"><wbr>Googleアナリティクス</a>を<wbr>使用しています</span></span><span class="en">This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a></span></small></span><a href="#top" id="totop">BACK TO TOP ↑</a></footer>
+<footer class="site-footer gut"><span>©2015-2026 Panda Kinema<small class="ga-note"><span class="ja"><span class="bx">この<wbr>サイトは<wbr>アクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener"><wbr>Googleアナリティクス</a>を<wbr>使用しています</span></span></small></span><a href="#top" id="totop">BACK TO TOP ↑</a></footer>
 
 <script>
 (function(){
-  var root=document.documentElement;
-  /* 言語:ボタンで切り替え、選んだほうを覚えておく(サイトのほかのページと共通) */
-  function setLang(l){
-    root.setAttribute('data-lang',l); root.lang=l;
-    [].forEach.call(document.querySelectorAll('.lang button'),function(b){ b.setAttribute('aria-pressed',String(b.dataset.l===l)) });
-    try{ localStorage.setItem('pk-lang',l) }catch(e){}
-  }
-  var q=(location.search.match(/[?&]lang=(ja|en)/)||[])[1], saved=null; try{ saved=localStorage.getItem('pk-lang') }catch(e){}   /* ?lang=en でも開ける */
-  setLang(q||(saved==='en'?'en':'ja'));
+  /* 言語:このページの言語を、サイトのほかのページと共通の設定として覚えておく */
+  try{ localStorage.setItem('pk-lang','ja') }catch(e){}
   [].forEach.call(document.querySelectorAll('.site-nav a'),function(a){ a.addEventListener('click',function(){ document.getElementById('navtg').checked=false }) });
-  [].forEach.call(document.querySelectorAll('.lang button'),function(b){ b.addEventListener('click',function(){ setLang(b.dataset.l) }) });
 
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('totop').addEventListener('click',function(e){ e.preventDefault(); scrollTo({top:0,behavior:reduce?'auto':'smooth'}) });
@@ -958,6 +961,21 @@
   var links=[].slice.call(document.querySelectorAll('.toc ol>li>a'));
   var list=document.querySelector('.toc ol');
   var secs=links.map(function(a){ return document.querySelector(a.getAttribute('href')) });
+
+  /* JA/EN:今読んでいる章(表紙ならページの先頭)を、もう一方の言語のページでも開く。章の id は日本語版・英語版で同じ */
+  function reading(){
+    var y=innerHeight*.3, cur=-1;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<=y) cur=i });
+    if(cur>=0 && innerHeight+scrollY>=document.documentElement.scrollHeight-4) cur=secs.length-1;
+    return cur<0 ? '' : links[cur].getAttribute('href');
+  }
+  [].forEach.call(document.querySelectorAll('.lang a'),function(a){
+    if(a.getAttribute('aria-current')) return;
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button) return;
+      e.preventDefault(); location.href=a.getAttribute('href')+reading();
+    });
+  });
   var last=-1;
   function mark(){
     var y=innerHeight*.3, cur=0;

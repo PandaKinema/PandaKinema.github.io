@@ -1,16 +1,24 @@
 <!doctype html>
-<html lang="ja">
+<!-- このページは build/rules.py が content/rules/bash/ から自動で作ります。直接編集しないでください -->
+<html lang="ja" data-lang="ja">
 <head>
 <meta charset="utf-8">
+<script>/* 以前の ?lang=ja / ?lang=en 付きのリンクは、その言語のページへ */(function(m){ if(m&&m[1]!=="ja") location.replace((m[1]==="en"?"en/":"./")+location.hash) })(location.search.match(/[?&]lang=(ja|en)(?:&|$)/))</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b2228">
-<title>BASH&SMASH! 遊び方説明書(WEB版) | パンダキネマ</title>
-<meta name="description" content="BASH&SMASH!の遊び方説明書(WEB版)。内容物、どんなゲーム?、STORY、ゲームの準備、ゲームの進め方、ラウンド、ゲームの終了、注意、更新履歴。日本語と英語を切り替えられます。">
-<meta property="og:title" content="BASH&SMASH! 遊び方説明書(WEB版) | パンダキネマ">
+<title>BASH&amp;SMASH! 遊び方説明書(WEB版) | パンダキネマ</title>
+<meta name="description" content="BASH&amp;SMASH!の遊び方説明書(WEB版)。内容物、どんなゲーム?、STORY、ゲームの準備、ゲームの進め方、ラウンド、ゲームの終了、注意、更新履歴。英語版もあります。">
+<link rel="canonical" href="https://pandakinema.com/games/bash/rules/">
+<link rel="alternate" hreflang="ja" href="https://pandakinema.com/games/bash/rules/">
+<link rel="alternate" hreflang="en" href="https://pandakinema.com/games/bash/rules/en/">
+<link rel="alternate" hreflang="x-default" href="https://pandakinema.com/games/bash/rules/en/">
+<meta property="og:title" content="BASH&amp;SMASH! 遊び方説明書(WEB版) | パンダキネマ">
 <meta property="og:site_name" content="パンダキネマ">
 <meta property="og:type" content="website">
-<meta property="og:description" content="BASH&SMASH!の遊び方説明書(WEB版)。日本語と英語を切り替えられます。">
+<meta property="og:description" content="BASH&amp;SMASH!の遊び方説明書(WEB版)。英語版もあります。">
 <meta property="og:url" content="https://pandakinema.com/games/bash/rules/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://pandakinema.com/img/share/ogp_bash_ticket.png">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Googleアナリティクス(アクセス解析) -->
@@ -67,6 +75,9 @@
   .lang{display:flex;flex:none;margin-left:auto;border:1.5px solid #f3f2ee;border-radius:2px}
   .lang button{height:26px;padding:0 9px;border:0;background:none;color:#9aa3a9;font:700 16px var(--cond);cursor:pointer}
   .lang button[aria-pressed="true"]{background:#f3f2ee;color:#000}
+  /* 説明書は日本語版・英語版でURLが別:JA/EN はもう一方のページへのリンク(見た目はボタンと同じ) */
+  .lang a{display:flex;align-items:center;height:26px;padding:0 9px;color:#9aa3a9;font:700 16px var(--cond);text-decoration:none}
+  .lang a[aria-current="page"]{background:#f3f2ee;color:#000}
   /* スマホ:ロゴとJA/ENだけ。カテゴリは右のメニュー(≡)から(サイトのほかのページと同じ) */
   .navtg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
   .menu-btn{display:none}
@@ -88,7 +99,7 @@
     .site-header .site-nav a{height:auto;padding:12px max(16px,4vw);border-top:1px solid rgba(255,255,255,.08)}
     .site-nav a:first-child{border-top:0}
     .lang{order:2}
-    .lang button{height:22px;padding:0 7px;font-size:13px}
+    .lang button,.lang a{height:22px;padding:0 7px;font-size:13px}
   }
 
   /* ===== レイヤー(作品ページと同じ最大幅、外は下地) ===== */
@@ -282,6 +293,9 @@
   .log time{font:700 18px/1.5 var(--cond);letter-spacing:.04em;font-variant-numeric:tabular-nums}
   .log .chg{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:4px;background:var(--hl);color:#fff;font-size:12px;font-weight:800;vertical-align:2px}
   .legend{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+  /* クレジット(奥付にあたるところ。meta.yml の credits_ja / credits_en) */
+  .credits{margin:0;padding-top:14px;border-top:1.5px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink-soft)}
+  .credits+.credits{padding-top:0;border-top:0}
   .legend .chg{display:inline-block;padding:0 7px;border-radius:4px;background:var(--hl);color:#fff;font-size:11.5px;font-weight:800}
 
   /* 作品ページへ */
@@ -448,7 +462,8 @@
     <a class="brand" href="../../../" aria-label="PANDA KINEMA トップへ"><img src="../../../img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA" width="240" height="240"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
     <nav class="site-nav" aria-label="サイト"><a href="../../../#news">NEWS</a><a href="../../../#board">BOARD GAME</a><a href="../../../#movie">MOVIE</a><a href="../../../#tools">PLAY&amp;TOOLS</a><a href="../../../#about">ABOUT</a></nav>
-    <div class="lang" role="group" aria-label="言語 / Language"><button type="button" id="lang-ja" data-l="ja" aria-pressed="true">JA</button><button type="button" id="lang-en" data-l="en" aria-pressed="false">EN</button></div>
+    <!-- 言語:日本語版と英語版は別のURL。押すと、いま読んでいる章の位置のままもう一方へ -->
+    <nav class="lang" aria-label="言語 / Language"><a href="./" hreflang="ja" lang="ja" data-l="ja" aria-current="page">JA</a><a href="en/" hreflang="en" lang="en" data-l="en">EN</a></nav>
     <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
   </div>
 </header>
@@ -460,18 +475,18 @@
       <div class="title-block">
         <p class="series"><img src="../../../img/site/mini_theatre_logo_02.png?v=bc721aad" alt="MINI THEATRE SERIES 02"></p>
         <h1 class="h1"><img src="../../../img/logo/bashlogo_4C.png?v=05a46cc7" alt="BASH&SMASH! バッシュ&スマッシュ"></h1>
-        <p class="doc-name"><span class="ja"><span class="bx">遊び方説明書(WEB版)</span></span><span class="en">Rulebook (Web edition)</span></p>
+        <p class="doc-name"><span class="ja"><span class="bx">遊び方説明書(WEB版)</span></span></p>
         <dl class="spec">
-          <div><dt><span class="ja"><span class="bx">人数</span></span><span class="en">Players</span></dt><dd><span class="ja"><span class="bx">2人</span></span><span class="en">2</span></dd></div>
-          <div><dt><span class="ja"><span class="bx">時間</span></span><span class="en">Time</span></dt><dd><span class="ja"><span class="bx">5〜10分</span></span><span class="en">5–10 min</span></dd></div>
-          <div><dt><span class="ja"><span class="bx">年齢</span></span><span class="en">Age</span></dt><dd><span class="ja"><span class="bx">6歳から</span></span><span class="en">6+</span></dd></div>
+          <div><dt><span class="ja"><span class="bx">人数</span></span></dt><dd><span class="ja"><span class="bx">2人</span></span></dd></div>
+          <div><dt><span class="ja"><span class="bx">時間</span></span></dt><dd><span class="ja"><span class="bx">5〜10分</span></span></dd></div>
+          <div><dt><span class="ja"><span class="bx">年齢</span></span></dt><dd><span class="ja"><span class="bx">6歳から</span></span></dd></div>
         </dl>
-        <p class="cover-meta"><a href="#history"><span class="ja"><span class="bx">最終更新 2026.11.01</span></span><span class="en">Last updated 2026.11.01</span></a><span><span class="ja"><span class="bx">2026年5月発行の<wbr>説明書に<wbr>対応</span></span><span class="en">Matches the printed rulebook (May 2026)</span></span></p>
+        <p class="cover-meta"><a href="#history"><span class="ja"><span class="bx">最終更新 2026.11.01</span></span></a><span><span class="ja"><span class="bx">2026年5月発行の<wbr>説明書に<wbr>対応</span></span></span></p>
       </div>
       <div class="story">
-        <p class="catch"><span class="ja"><span class="bx">読みきれ。<wbr>叩き込め!</span></span><span class="en">Read them. Strike hard!</span></p>
+        <p class="catch"><span class="ja"><span class="bx">読みきれ。<wbr>叩き込め!</span></span></p>
         <p class="ja"><span class="bx">やる<wbr>ことは<wbr>ただ<wbr>1つ。<wbr>手札から<wbr>1枚出すだけ。<wbr>相手より<wbr>大きい<wbr>数字を<wbr>出せば<wbr>得点ゲット!しかし、<wbr>相手の<wbr>カードが<wbr>裏向きだった<wbr>場合は<wbr>「パリィ」が<wbr>発動し、<wbr>得点を<wbr>奪われてしまう。<wbr>さらに、<wbr>カードの<wbr>合計が<wbr>10に<wbr>なると<wbr>「ラッシュ」<wbr>突入!ラッシュ中は<wbr>ルールが<wbr>反転し、<wbr>小さい<wbr>数字が<wbr>勝利する。<wbr>攻めるか<wbr>受けるか。<wbr>この<wbr>一手を<wbr>見切り、<wbr>勝つのは<wbr>どっちだ!?</span></p>
-        <p class="en">There’s only one thing to do: play one card from your hand. Play a bigger number than your opponent to score! But if their card is face down, a “Parry” triggers and they steal the points. And when the cards add up to 10, it’s a “Rush”! During a Rush the rule flips and the smaller number wins. Attack or defend? Read this one move. Who will win!?</p>
+        
       </div>
     </div>
   </div>
@@ -482,15 +497,15 @@
     <nav class="toc" aria-label="目次">
       <p>Contents</p>
       <ol>
-        <li><a href="#contents"><span class="ja">内容物</span><span class="en">Contents</span></a></li>
-        <li><a href="#overview"><span class="ja">どんなゲーム?</span><span class="en">Game Overview</span></a></li>
+        <li><a href="#contents"><span class="ja">内容物</span></a></li>
+        <li><a href="#overview"><span class="ja">どんなゲーム?</span></a></li>
         <li><a href="#story">STORY</a></li>
-        <li><a href="#setup"><span class="ja">ゲームの準備</span><span class="en">Game Setup</span></a></li>
-        <li><a href="#flow"><span class="ja">ゲームの進め方</span><span class="en">How to Play</span></a>
+        <li><a href="#setup"><span class="ja">ゲームの準備</span></a></li>
+        <li><a href="#flow"><span class="ja">ゲームの進め方</span></a>
           <div class="sub" aria-label="手順"><a href="#step1">1</a><a href="#step2">2</a><a href="#step3">3</a><a href="#step4">4</a></div></li>
-        <li><a href="#end"><span class="ja">ラウンド、ゲームの終了</span><span class="en">End of the Round and Game</span></a></li>
-        <li><a href="#warnings"><span class="ja">注意</span><span class="en">Warnings</span></a></li>
-        <li><a href="#history"><span class="ja">更新履歴</span><span class="en">Updates</span></a></li>
+        <li><a href="#end"><span class="ja">ラウンド、ゲームの終了</span></a></li>
+        <li><a href="#warnings"><span class="ja">注意</span></a></li>
+        <li><a href="#history"><span class="ja">更新履歴</span></a></li>
       </ol>
     </nav>
 
@@ -500,26 +515,26 @@
 
       <!-- 内容物 -->
       <section class="panel" id="contents" aria-labelledby="h-contents">
-        <h2 id="h-contents"><span class="ja"><span class="bx">内容物</span></span><span class="en">Contents</span></h2>
+        <h2 id="h-contents"><span class="ja"><span class="bx">内容物</span></span></h2>
         <div class="crow">
-          <p class="clbl"><span class="ja"><span class="bx">数字カード:2セット(1〜10が<wbr>1枚ずつ)</span></span><span class="en">Number Cards: 2 sets (one each of 1–10)</span></p>
+          <p class="clbl"><span class="ja"><span class="bx">数字カード:2セット(1〜10が<wbr>1枚ずつ)</span></span></p>
           <div class="cards" role="img" aria-label="赤と青の、1から10までの数字カード">
             <img src="../../../img/parts/bc2_r1.webp?v=247c22f8" alt=""><img src="../../../img/parts/bc2_r2.webp?v=80bdbe95" alt=""><img src="../../../img/parts/bc2_r3.webp?v=44c7c08f" alt=""><img src="../../../img/parts/bc2_r4.webp?v=dce394e8" alt=""><img src="../../../img/parts/bc2_r5.webp?v=0be22b27" alt=""><img src="../../../img/parts/bc2_r6.webp?v=b1d67d4c" alt=""><img src="../../../img/parts/bc2_r7.webp?v=f6d5607d" alt=""><img src="../../../img/parts/bc2_r8.webp?v=9ac48b29" alt=""><img src="../../../img/parts/bc2_r9.webp?v=f586f35a" alt=""><img src="../../../img/parts/bc2_r10.webp?v=77fcf86b" alt="">
             <img src="../../../img/parts/bc2_b1.webp?v=9b8b0654" alt=""><img src="../../../img/parts/bc2_b2.webp?v=26cf7e71" alt=""><img src="../../../img/parts/bc2_b3.webp?v=9a8e37de" alt=""><img src="../../../img/parts/bc2_b4.webp?v=201d114a" alt=""><img src="../../../img/parts/bc2_b5.webp?v=eea3a3f3" alt=""><img src="../../../img/parts/bc2_b6.webp?v=62c6c94c" alt=""><img src="../../../img/parts/bc2_b7.webp?v=dbcb74b6" alt=""><img src="../../../img/parts/bc2_b8.webp?v=7140c502" alt=""><img src="../../../img/parts/bc2_b9.webp?v=50927bf6" alt=""><img src="../../../img/parts/bc2_b10.webp?v=57a1d1c6" alt="">
           </div>
         </div>
         <div class="crow">
-          <p class="clbl"><span class="ja"><span class="bx">プレイヤーカード:2枚</span></span><span class="en">Player Cards: 2</span></p>
+          <p class="clbl"><span class="ja"><span class="bx">プレイヤーカード:2枚</span></span></p>
           <div class="pcards" role="img" aria-label="バッシュとリンリンのプレイヤーカード"><img src="../../../img/chara/s_pbash.webp?v=09d88de2" alt=""><img src="../../../img/chara/s_plin.webp?v=c30cb83e" alt=""></div>
         </div>
         <div class="crow two">
           <div class="cbox">
-            <p class="clbl"><span class="ja"><span class="bx">星トークン:2個</span></span><span class="en">Star Tokens: 2</span></p>
+            <p class="clbl"><span class="ja"><span class="bx">星トークン:2個</span></span></p>
             <div class="things" role="img" aria-label="星トークン2個"><img class="tok" src="../../../img/parts/s_token.svg?v=39410af9" alt=""><img class="tok" src="../../../img/parts/s_token.svg?v=39410af9" alt=""></div>
-            <p class="note"><span class="ja"><span class="bx">※頒布時期に<wbr>よって<wbr>トークンの<wbr>形状が<wbr>多少異なる<wbr>場合が<wbr>あります。<wbr>ご了承ください。</span></span><span class="en">The token shape may vary slightly depending on when the game was distributed.</span></p>
+            <p class="note"><span class="ja"><span class="bx">※頒布時期に<wbr>よって<wbr>トークンの<wbr>形状が<wbr>多少異なる<wbr>場合が<wbr>あります。<wbr>ご了承ください。</span></span></p>
           </div>
           <div class="cbox">
-            <p class="clbl"><span class="ja"><span class="bx">遊び方説明書:1枚</span></span><span class="en">Rulebook: 1</span></p>
+            <p class="clbl"><span class="ja"><span class="bx">遊び方説明書:1枚</span></span></p>
             <div class="sheet-icon one" aria-hidden="true"><span>JA</span></div>
           </div>
         </div>
@@ -527,18 +542,18 @@
 
       <!-- どんなゲーム?(説明書の表面の「1.」「2.」) -->
       <section class="panel" id="overview" aria-labelledby="h-overview">
-        <h2 id="h-overview"><span class="ja"><span class="bx">どんな<wbr>ゲーム?</span></span><span class="en">Game Overview</span></h2>
+        <h2 id="h-overview"><span class="ja"><span class="bx">どんな<wbr>ゲーム?</span></span></h2>
         <div class="quick">
           <div class="qitem">
-            <h4><span class="ja"><span class="bx">1.同時に<wbr>カードを<wbr>出し合う!</span></span><span class="en">1. Play Cards at the Same Time!</span></h4>
+            <h4><span class="ja"><span class="bx">1.同時に<wbr>カードを<wbr>出し合う!</span></span></h4>
             <p class="ja"><span class="bx">数の<wbr>大きい<wbr>方が<wbr>ヒットになる!勝った<wbr>数字が<wbr>得点。</span></p>
-<p class="en">The bigger number is a hit! The winning number is your score.</p>
+
             <div class="viz" role="img" aria-label="赤の3と青の5を出し合い、大きい青の5がヒット"><div class="duel"><span class="side"><span class="card"><img src="../../../img/parts/bc2_r3.webp?v=44c7c08f" alt=""></span></span><b class="vs" aria-hidden="true">VS</b><span class="side"><b class="flag">HIT!</b><span class="card"><img src="../../../img/parts/bc2_b5.webp?v=eea3a3f3" alt=""></span></span></div></div>
           </div>
           <div class="qitem">
-            <h4><span class="ja"><span class="bx">2.裏向きで<wbr>出すと<wbr>パリィ!</span></span><span class="en">2. Play Face Down to Parry!</span></h4>
+            <h4><span class="ja"><span class="bx">2.裏向きで<wbr>出すと<wbr>パリィ!</span></span></h4>
             <p class="ja"><span class="bx">相手の<wbr>出した<wbr>数字に<wbr>関係なく<wbr>得点を<wbr>奪うことができる!</span></p>
-<p class="en">You steal the points no matter what number your opponent played!</p>
+
             <div class="viz" role="img" aria-label="赤が裏向きで出してパリィ。青の4に関係なく得点を奪う"><div class="duel"><span class="side"><b class="flag parry">Parry!</b><span class="card"><img src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""></span></span><b class="vs" aria-hidden="true">VS</b><span class="side"><span class="card"><img src="../../../img/parts/bc2_b4.webp?v=201d114a" alt=""></span></span></div></div>
           </div>
         </div>
@@ -549,35 +564,31 @@
         <h2 id="h-story">STORY</h2>
         <div class="prose">
           <p class="ja"><span class="bx">大都市、<wbr>グリッドシティでは<wbr>至る<wbr>ところで<wbr>バトルが<wbr>行われていた。<wbr>全ての<wbr>バトルは<wbr>ショーと<wbr>して<wbr>配信され、<wbr>勝者は<wbr>ポイントを<wbr>手に<wbr>する。<wbr>この<wbr>街で<wbr>頂点に<wbr>立てば<wbr>願いが<wbr>叶うと<wbr>いう<wbr>噂を<wbr>信じて<wbr>ファイターたちは<wbr>戦い続ける。</span></p>
-<p class="en">In the metropolis of Grid City, battles broke out everywhere. Every battle was streamed as a show, and the winner earned points. Believing the rumor that whoever reaches the top of this city gets their wish, the fighters keep on battling.</p>
+
         </div>
         <div class="charas">
           <figure class="chara">
             <img src="../../../img/chara/s_bash_stand.webp?v=867c4196" alt="バッシュ" width="496" height="820">
-            <figcaption><b><span class="ja"><span class="bx">バッシュ</span></span><span class="en">Bash</span></b><p class="ja"><span class="bx">行方<wbr>不明に<wbr>なった<wbr>兄“スマッシュ”を<wbr>追って<wbr>グリッドシティに<wbr>たどり着いた<wbr>少年。<wbr>まっすぐな<wbr>性格で<wbr>曲がったことが<wbr>大嫌い。</span></p>
-<p class="en">A boy who came to Grid City chasing his missing brother, “Smash.” Honest and straightforward, he hates anything crooked.</p></figcaption>
+            <figcaption><b><span class="ja"><span class="bx">バッシュ</span></span></b><p class="ja"><span class="bx">行方<wbr>不明に<wbr>なった<wbr>兄“スマッシュ”を<wbr>追って<wbr>グリッドシティに<wbr>たどり着いた<wbr>少年。<wbr>まっすぐな<wbr>性格で<wbr>曲がったことが<wbr>大嫌い。</span></p>
+</figcaption>
           </figure>
           <figure class="chara">
             <img src="../../../img/chara/s_linlin_stand.webp?v=a9737ca7" alt="リンリン" width="520" height="786">
-            <figcaption><b><span class="ja"><span class="bx">リンリン</span></span><span class="en">Linlin</span></b><p class="ja"><span class="bx">グリッドシティの<wbr>チャイナタウン育ちの<wbr>少女。<wbr>足技を<wbr>使いこなす<wbr>スピードファイター。<wbr>勝気な<wbr>性格で<wbr>卑怯者が<wbr>嫌い。</span></p>
-<p class="en">A girl raised in Grid City’s Chinatown. A speed fighter who masters kicks. Strong-willed, she hates cowards.</p></figcaption>
+            <figcaption><b><span class="ja"><span class="bx">リンリン</span></span></b><p class="ja"><span class="bx">グリッドシティの<wbr>チャイナタウン育ちの<wbr>少女。<wbr>足技を<wbr>使いこなす<wbr>スピードファイター。<wbr>勝気な<wbr>性格で<wbr>卑怯者が<wbr>嫌い。</span></p>
+</figcaption>
           </figure>
         </div>
       </section>
 
       <!-- 準備 -->
       <section class="panel" id="setup" aria-labelledby="h-setup">
-        <h2 id="h-setup"><span class="ja"><span class="bx">ゲームの<wbr>準備</span></span><span class="en">Game Setup</span></h2>
+        <h2 id="h-setup"><span class="ja"><span class="bx">ゲームの<wbr>準備</span></span></h2>
         <ol class="sq ja">
           <li><span class="bx">任意の<wbr>プレイヤーカードを<wbr>選びます。<em><wbr>(性能差は<wbr>ありません)</em></span></li>
           <li><span class="bx">キャラクターに<wbr>対応する<wbr>色の<wbr>数字カードの<wbr>セットを<wbr>受け取り、<wbr>手札と<wbr>して<wbr>持ちます。<wbr>星トークンも<wbr>1つずつ<wbr>持ちます。</span></li>
           <li><span class="bx">お互いの<wbr>準備が<wbr>できたら<wbr>勝負を<wbr>始めましょう!</span></li>
         </ol>
-        <ol class="sq en">
-          <li>Choose any player card. <em>(They all have the same abilities.)</em></li>
-          <li>Take the set of number cards in your character’s color and hold it as your hand. Each player also takes one star token.</li>
-          <li>When you are both ready, let the fight begin!</li>
-        </ol>
+        
         <div class="viz setup">
           <div class="srow" role="img" aria-label="リンリン:星トークン1個、青の数字カード10枚の手札、プレイヤーカード"><span class="sgrp"><img class="tok" src="../../../img/parts/s_token.svg?v=39410af9" alt=""><span class="nsq" aria-hidden="true">2</span><span class="hand"><img style="--i:0" src="../../../img/parts/bc2_bback.webp?v=9c223f4d" alt=""><img style="--i:1" src="../../../img/parts/bc2_bback.webp?v=9c223f4d" alt=""><img style="--i:2" src="../../../img/parts/bc2_bback.webp?v=9c223f4d" alt=""><img style="--i:3" src="../../../img/parts/bc2_bback.webp?v=9c223f4d" alt=""><img style="--i:4" src="../../../img/parts/bc2_bback.webp?v=9c223f4d" alt=""><img style="--i:5" src="../../../img/parts/bc2_bback.webp?v=9c223f4d" alt=""><img style="--i:6" src="../../../img/parts/bc2_bback.webp?v=9c223f4d" alt=""><img style="--i:7" src="../../../img/parts/bc2_bback.webp?v=9c223f4d" alt=""><img style="--i:8" src="../../../img/parts/bc2_bback.webp?v=9c223f4d" alt=""><img style="--i:9" src="../../../img/parts/bc2_bback.webp?v=9c223f4d" alt=""></span></span><span class="sgrp"><img class="pcard" src="../../../img/chara/s_plin.webp?v=c30cb83e" alt=""><span class="nsq" aria-hidden="true">1</span></span></div>
           <div class="srow" role="img" aria-label="バッシュ:星トークン1個、赤の数字カード10枚の手札、プレイヤーカード"><span class="sgrp"><img class="tok" src="../../../img/parts/s_token.svg?v=39410af9" alt=""><span class="nsq" aria-hidden="true">2</span><span class="hand"><img style="--i:0" src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""><img style="--i:1" src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""><img style="--i:2" src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""><img style="--i:3" src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""><img style="--i:4" src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""><img style="--i:5" src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""><img style="--i:6" src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""><img style="--i:7" src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""><img style="--i:8" src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""><img style="--i:9" src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""></span></span><span class="sgrp"><img class="pcard" src="../../../img/chara/s_pbash.webp?v=09d88de2" alt=""><span class="nsq" aria-hidden="true">1</span></span></div>
@@ -586,101 +597,97 @@
 
       <!-- ゲームの進め方 -->
       <section class="panel" id="flow" aria-labelledby="h-flow">
-        <h2 id="h-flow"><span class="ja"><span class="bx">ゲームの<wbr>進め方</span></span><span class="en">How to Play</span></h2>
+        <h2 id="h-flow"><span class="ja"><span class="bx">ゲームの<wbr>進め方</span></span></h2>
         <div class="prose">
           <p class="ja"><span class="bx">プレイヤーは<wbr>手札から<wbr>カードを<wbr>同時に<wbr>出して<wbr>バトルを<wbr>行います。<wbr>ヒットまたは<wbr>パリィで<wbr>得点を<wbr>獲得し、<wbr>これを<wbr>1ターンとします。<em><wbr>手札が<wbr>なくなるまでを<wbr>1ラウンド(最大10ターン)</em>とし、<wbr>2ラウンド先取した<wbr>プレイヤーが<wbr>勝利します。</span></p>
-<p class="en">Players battle by playing cards from their hands at the same time. You score with a Hit or a Parry, and this is one turn. <em>A round lasts until your hands run out (up to 10 turns)</em>, and the first player to win 2 rounds wins.</p>
+
         </div>
         <ol class="flow">
 
           <li class="step" id="step1">
-            <div class="step-head"><span class="snum" aria-hidden="true"><b>1</b></span><h3><span class="ja"><span class="bx">手札から<wbr>カードを<wbr>出す</span></span><span class="en">Play a Card from Your Hand</span></h3></div>
+            <div class="step-head"><span class="snum" aria-hidden="true"><b>1</b></span><h3><span class="ja"><span class="bx">手札から<wbr>カードを<wbr>出す</span></span></h3></div>
             <p class="ja"><span class="bx">お互いに<wbr>手札から<wbr>カードを<wbr>1枚選び、<wbr>「せーの!」で<wbr>同時に<wbr>出します。<em><wbr>ヒット(攻め)は<wbr>表向き</em>、<em class="b"><wbr>パリィ(受け)は<wbr>裏向き</em>で<wbr>出します。<wbr>パリィは<wbr>1ラウンドに<wbr>2回まで<wbr>使用でき、<wbr>連続して<wbr>使う<wbr>ことは<wbr>できません。<wbr>使用したら、<wbr>プレイヤーカードに<wbr>星トークンを<wbr>1つ<wbr>置いてください。</span></p>
-<p class="en">Each player chooses one card from their hand, and you both play it at the same time on “Ready… go!” <em>Play a Hit (attack) face up</em>, and <em class="b">a Parry (defend) face down.</em> You can Parry up to twice per round, but not twice in a row. After you Parry, place a star token on your player card.</p>
+
             <div class="duo">
-              <div class="cbx red" role="img" aria-label="ヒット(攻め)のときは表向き"><span class="card"><img src="../../../img/parts/bc2_r6.webp?v=b1d67d4c" alt=""></span><p><span class="ja"><span class="bx">ヒット(攻め)の<wbr>ときは<wbr>表向き</span></span><span class="en">Hit (attack): play face up</span></p></div>
+              <div class="cbx red" role="img" aria-label="ヒット(攻め)のときは表向き"><span class="card"><img src="../../../img/parts/bc2_r6.webp?v=b1d67d4c" alt=""></span><p><span class="ja"><span class="bx">ヒット(攻め)の<wbr>ときは<wbr>表向き</span></span></p></div>
               <div class="cbx blue" role="img" aria-label="パリィ(受け)のときは裏向き。プレイヤーカードのParry1に星トークンを置く">
-                <span class="card"><img src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""></span><p><span class="ja"><span class="bx">パリィ(受け)の<wbr>ときは<wbr>裏向き</span></span><span class="en">Parry (defend): play face down</span></p>
-                <div class="pnote"><span class="pcard-wrap"><img class="pcard" src="../../../img/chara/s_pbash.webp?v=09d88de2" alt=""><img class="tok on-p1" src="../../../img/parts/s_token.svg?v=39410af9" alt=""></span><p><span class="ja"><span class="bx">Parry1に<wbr>星トークンを<wbr>置く<wbr>(2回目は<wbr>Parry2に<wbr>移動)</span></span><span class="en">Place a star token on Parry&nbsp;1 (move it to Parry&nbsp;2 the second time)</span></p></div>
+                <span class="card"><img src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""></span><p><span class="ja"><span class="bx">パリィ(受け)の<wbr>ときは<wbr>裏向き</span></span></p>
+                <div class="pnote"><span class="pcard-wrap"><img class="pcard" src="../../../img/chara/s_pbash.webp?v=09d88de2" alt=""><img class="tok on-p1" src="../../../img/parts/s_token.svg?v=39410af9" alt=""></span><p><span class="ja"><span class="bx">Parry1に<wbr>星トークンを<wbr>置く<wbr>(2回目は<wbr>Parry2に<wbr>移動)</span></span></p></div>
               </div>
             </div>
           </li>
 
           <li class="step" id="step2">
-            <div class="step-head"><span class="snum" aria-hidden="true"><b>2</b></span><h3><span class="ja"><span class="bx">勝敗判定</span></span><span class="en">Decide the Winner</span></h3></div>
+            <div class="step-head"><span class="snum" aria-hidden="true"><b>2</b></span><h3><span class="ja"><span class="bx">勝敗判定</span></span></h3></div>
             <p class="ja"><span class="bx">お互いに<wbr>カードを<wbr>出したら、<wbr>以下の<wbr>表の<wbr>とおりに<wbr>判定します。</span></p>
-<p class="en">Once both cards are out, decide the result using the table below.</p>
+
             <div class="judge">
               <div class="tbl-wrap">
                 <table class="jtable">
-                  <thead><tr><td class="corner" aria-hidden="true"></td><th scope="col" class="h-hit"><span class="ja"><span class="bx">ヒット(攻め)</span></span><span class="en">Hit (attack)</span></th><th scope="col" class="h-parry"><span class="ja"><span class="bx">パリィ(受け)</span></span><span class="en">Parry (defend)</span></th></tr></thead>
+                  <thead><tr><td class="corner" aria-hidden="true"></td><th scope="col" class="h-hit"><span class="ja"><span class="bx">ヒット(攻め)</span></span></th><th scope="col" class="h-parry"><span class="ja"><span class="bx">パリィ(受け)</span></span></th></tr></thead>
                   <tbody>
-                    <tr><th scope="row" class="h-hit"><span class="ja"><span class="bx">ヒット(攻め)</span></span><span class="en">Hit (attack)</span></th><td><span class="ja"><span class="bx">数字の<wbr>大きい<wbr>方が<wbr>ヒット成功!</span></span><span class="en">The bigger number’s Hit succeeds!</span></td><td><span class="ja"><span class="bx">パリィが<wbr>成功!</span></span><span class="en">The Parry succeeds!</span></td></tr>
-                    <tr><th scope="row" class="h-parry"><span class="ja"><span class="bx">パリィ(受け)</span></span><span class="en">Parry (defend)</span></th><td><span class="ja"><span class="bx">パリィが<wbr>成功!</span></span><span class="en">The Parry succeeds!</span></td><td><span class="ja"><span class="bx">打ち消しと<wbr>なる。<wbr>(捨て札)</span></span><span class="en">They cancel out. (Discard)</span></td></tr>
+                    <tr><th scope="row" class="h-hit"><span class="ja"><span class="bx">ヒット(攻め)</span></span></th><td><span class="ja"><span class="bx">数字の<wbr>大きい<wbr>方が<wbr>ヒット成功!</span></span></td><td><span class="ja"><span class="bx">パリィが<wbr>成功!</span></span></td></tr>
+                    <tr><th scope="row" class="h-parry"><span class="ja"><span class="bx">パリィ(受け)</span></span></th><td><span class="ja"><span class="bx">パリィが<wbr>成功!</span></span></td><td><span class="ja"><span class="bx">打ち消しと<wbr>なる。<wbr>(捨て札)</span></span></td></tr>
                   </tbody>
                 </table>
               </div>
               <div class="same">
                 <div class="viz" role="img" aria-label="青の3と赤の3。同じ数字のヒットどうし"><div class="duel"><span class="side"><span class="card"><img src="../../../img/parts/bc2_b3.webp?v=9a8e37de" alt=""></span></span><b class="vs" aria-hidden="true">VS</b><span class="side"><span class="card"><img src="../../../img/parts/bc2_r3.webp?v=44c7c08f" alt=""></span></span></div></div>
-                <p><em><span class="ja"><span class="bx">※お互いに<wbr>ヒットで<wbr>同値の<wbr>数字だった<wbr>時も<wbr>打ち消しと<wbr>なります。</span></span><span class="en">If both players Hit with the same number, they also cancel out.</span></em></p>
+                <p><em><span class="ja"><span class="bx">※お互いに<wbr>ヒットで<wbr>同値の<wbr>数字だった<wbr>時も<wbr>打ち消しと<wbr>なります。</span></span></em></p>
               </div>
             </div>
           </li>
 
           <li class="step" id="step3">
-            <div class="step-head"><span class="snum" aria-hidden="true"><b>3</b></span><h3><span class="ja"><span class="bx">得点の<wbr>獲得</span></span><span class="en">Score Points</span></h3></div>
+            <div class="step-head"><span class="snum" aria-hidden="true"><b>3</b></span><h3><span class="ja"><span class="bx">得点の<wbr>獲得</span></span></h3></div>
             <p class="ja"><span class="bx">ヒットまたは<wbr>パリィを<wbr>成功させた<wbr>プレイヤーは、<wbr>カードを<wbr>得点と<wbr>して<wbr>獲得します。<wbr>それぞれ決まった<wbr>重ね方で<wbr>手元に<wbr>置きます。</span></p>
-<p class="en">The player whose Hit or Parry succeeds takes the cards as points. Place them in front of you, stacked as shown below.</p>
+
             <div class="duo">
-              <div class="cbx red" role="img" aria-label="ヒットが成功したとき:勝った赤の6を、青の2の上にして重ねる"><span class="stk" style="--n:1"><img src="../../../img/parts/bc2_r6.webp?v=b1d67d4c" alt=""><img style="--i:1" src="../../../img/parts/bc2_b2.webp?v=26cf7e71" alt=""></span><p><span class="ja"><span class="bx">ヒットが<wbr>成功した<wbr>とき:<br>勝った<wbr>数字を<wbr>上に<wbr>して<wbr>重ねる。</span></span><span class="en">When a Hit succeeds:<br>stack them with the winning number on top.</span></p></div>
-              <div class="cbx blue" role="img" aria-label="パリィが成功したとき:受けた青の6を、裏向きのカードの上にして重ねる"><span class="stk" style="--n:1"><img src="../../../img/parts/bc2_b6.webp?v=62c6c94c" alt=""><img style="--i:1" src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""></span><p><span class="ja"><span class="bx">パリィが<wbr>成功した<wbr>とき:<br>受けた<wbr>数字を<wbr>上に<wbr>して<wbr>重ねる。</span></span><span class="en">When a Parry succeeds:<br>stack them with the number you received on top.</span></p></div>
+              <div class="cbx red" role="img" aria-label="ヒットが成功したとき:勝った赤の6を、青の2の上にして重ねる"><span class="stk" style="--n:1"><img src="../../../img/parts/bc2_r6.webp?v=b1d67d4c" alt=""><img style="--i:1" src="../../../img/parts/bc2_b2.webp?v=26cf7e71" alt=""></span><p><span class="ja"><span class="bx">ヒットが<wbr>成功した<wbr>とき:<br>勝った<wbr>数字を<wbr>上に<wbr>して<wbr>重ねる。</span></span></p></div>
+              <div class="cbx blue" role="img" aria-label="パリィが成功したとき:受けた青の6を、裏向きのカードの上にして重ねる"><span class="stk" style="--n:1"><img src="../../../img/parts/bc2_b6.webp?v=62c6c94c" alt=""><img style="--i:1" src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""></span><p><span class="ja"><span class="bx">パリィが<wbr>成功した<wbr>とき:<br>受けた<wbr>数字を<wbr>上に<wbr>して<wbr>重ねる。</span></span></p></div>
             </div>
             <p class="ja"><span class="bx">この<wbr>時、<em><wbr>上に<wbr>ある<wbr>数字が<wbr>得点と<wbr>なり、<wbr>2ターン目以降の<wbr>得点は<wbr>隣に<wbr>並べていきます。</em><wbr>打ち消しの<wbr>場合は<wbr>全て<wbr>捨て札に<wbr>なり得点は<wbr>発生しません。</span></p>
-<p class="en"><em>The number on top is your score, and from the second turn on, line up your points side by side.</em> If the cards cancel out, they are all discarded and no one scores.</p>
+
           </li>
 
           <li class="step" id="step4">
-            <div class="step-head"><span class="snum" aria-hidden="true"><b>4</b></span><h3><span class="ja"><span class="bx">ラッシュの<wbr>発生</span></span><span class="en">A Rush Begins</span></h3></div>
+            <div class="step-head"><span class="snum" aria-hidden="true"><b>4</b></span><h3><span class="ja"><span class="bx">ラッシュの<wbr>発生</span></span></h3></div>
             <p class="ja"><span class="bx">お互いが<wbr>ヒット(攻め)で<wbr>出した<em><wbr>カードの<wbr>合計が<wbr>10に<wbr>なった<wbr>とき、<wbr>ラッシュが<wbr>発生します。</em><wbr>お互いの<wbr>プレイヤーは<wbr>ターンを<wbr>継続したまま、<wbr>追加で<wbr>カードを<wbr>出します。<wbr>ラッシュ中は<wbr>ルールが<wbr>反転し、<wbr>小さい<wbr>数字が<wbr>ヒット成功となります!また、<wbr>合計が<wbr>10に<wbr>なる<wbr>限り、<wbr>ラッシュは<wbr>継続します。</span></p>
-<p class="en">When both players Hit and <em>the two cards add up to 10, a Rush begins.</em> Both players continue the turn and play another card. During a Rush the rule flips, and the smaller number’s Hit succeeds! The Rush keeps going as long as the total is 10.</p>
+
             <div class="cbx red rush" role="img" aria-label="赤の6と青の4で合計10、ラッシュ発生。もう1枚出して赤の1と青の2、小さい1の赤プレイヤーがヒット成功">
-              <div class="rgrp"><div class="duel"><span class="side"><span class="card"><img src="../../../img/parts/bc2_r6.webp?v=b1d67d4c" alt=""></span></span><b class="vs" aria-hidden="true">VS</b><span class="side"><span class="card"><img src="../../../img/parts/bc2_b4.webp?v=201d114a" alt=""></span></span></div><p><span class="ja"><span class="bx">出した<wbr>カードが<wbr>6と<wbr>4で<br>合計10。<wbr>ラッシュ発生!</span></span><span class="en">The cards are 6 and 4:<br>a total of 10. Rush!</span></p></div>
-              <div class="more"><span><span class="ja"><span class="bx">もう<wbr>1枚出す</span></span><span class="en">Play one more card</span></span><b class="bigarrow" aria-hidden="true"></b></div>
-              <div class="rgrp"><div class="duel"><span class="side"><span class="card"><img src="../../../img/parts/bc2_r1.webp?v=247c22f8" alt=""></span></span><b class="vs" aria-hidden="true">VS</b><span class="side"><span class="card"><img src="../../../img/parts/bc2_b2.webp?v=26cf7e71" alt=""></span></span></div><p><span class="ja"><span class="bx">1の<wbr>方が<wbr>小さいので<br>赤プレイヤーが<wbr>ヒット成功!</span></span><span class="en">1 is smaller, so the<br>red player’s Hit succeeds!</span></p></div>
+              <div class="rgrp"><div class="duel"><span class="side"><span class="card"><img src="../../../img/parts/bc2_r6.webp?v=b1d67d4c" alt=""></span></span><b class="vs" aria-hidden="true">VS</b><span class="side"><span class="card"><img src="../../../img/parts/bc2_b4.webp?v=201d114a" alt=""></span></span></div><p><span class="ja"><span class="bx">出した<wbr>カードが<wbr>6と<wbr>4で<br>合計10。<wbr>ラッシュ発生!</span></span></p></div>
+              <div class="more"><span><span class="ja"><span class="bx">もう<wbr>1枚出す</span></span></span><b class="bigarrow" aria-hidden="true"></b></div>
+              <div class="rgrp"><div class="duel"><span class="side"><span class="card"><img src="../../../img/parts/bc2_r1.webp?v=247c22f8" alt=""></span></span><b class="vs" aria-hidden="true">VS</b><span class="side"><span class="card"><img src="../../../img/parts/bc2_b2.webp?v=26cf7e71" alt=""></span></span></div><p><span class="ja"><span class="bx">1の<wbr>方が<wbr>小さいので<br>赤プレイヤーが<wbr>ヒット成功!</span></span></p></div>
             </div>
             <div class="rscore">
               <div class="prose"><p class="ja"><span class="bx">ラッシュ時の<wbr>得点は、<em><wbr>最後に<wbr>勝った<wbr>数字×カードの<wbr>枚数</em>と<wbr>なります。<wbr>最後に<wbr>勝った<wbr>数字を<wbr>いちばん上に<wbr>して、<wbr>その<wbr>ターンに<wbr>出した<wbr>カードを<wbr>重ねます。</span></p>
-<p class="en">In a Rush, your score is <em>the last winning number × the number of cards.</em> Put the last winning number on top and stack the cards played that turn under it.</p></div>
-              <div class="cbx blue ex" role="img" aria-label="赤の1をいちばん上に、青の2、赤の6、青の4を重ねる。1×4枚で4点"><span class="stk" style="--n:3"><img src="../../../img/parts/bc2_r1.webp?v=247c22f8" alt=""><img style="--i:1" src="../../../img/parts/bc2_b2.webp?v=26cf7e71" alt=""><img style="--i:2" src="../../../img/parts/bc2_r6.webp?v=b1d67d4c" alt=""><img style="--i:3" src="../../../img/parts/bc2_b4.webp?v=201d114a" alt=""></span><p><span class="ja"><span class="bx">例:<br>1×4枚で<br>4点</span></span><span class="en">Example:<br>1 × 4 cards<br>= 4 points</span></p></div>
+</div>
+              <div class="cbx blue ex" role="img" aria-label="赤の1をいちばん上に、青の2、赤の6、青の4を重ねる。1×4枚で4点"><span class="stk" style="--n:3"><img src="../../../img/parts/bc2_r1.webp?v=247c22f8" alt=""><img style="--i:1" src="../../../img/parts/bc2_b2.webp?v=26cf7e71" alt=""><img style="--i:2" src="../../../img/parts/bc2_r6.webp?v=b1d67d4c" alt=""><img style="--i:3" src="../../../img/parts/bc2_b4.webp?v=201d114a" alt=""></span><p><span class="ja"><span class="bx">例:<br>1×4枚で<br>4点</span></span></p></div>
             </div>
             <ul class="notes ja">
               <li><span class="bx"><em>※5と<wbr>5は<wbr>同値ですが、<wbr>合計が<wbr>10に<wbr>なる<wbr>ためラッシュが<wbr>優先され、<wbr>打ち消しには<wbr>なりません。</em></span></li>
               <li><span class="bx"><em>※ラッシュ中は<wbr>パリィは<wbr>使用できません。</em></span></li>
               <li><span class="bx"><em>※ラッシュ中に<wbr>打ち消しに<wbr>なった<wbr>場合、<wbr>それまでに<wbr>出した<wbr>カードは<wbr>全て<wbr>捨て札に<wbr>なります。</em></span></li>
             </ul>
-            <ul class="notes en">
-              <li><em>5 and 5 are the same number, but they add up to 10, so the Rush takes priority and they do not cancel out.</em></li>
-              <li><em>You cannot Parry during a Rush.</em></li>
-              <li><em>If the cards cancel out during a Rush, all cards played up to that point are discarded.</em></li>
-            </ul>
+            
           </li>
         </ol>
       </section>
 
       <!-- ラウンド、ゲームの終了 -->
       <section class="panel" id="end" aria-labelledby="h-end">
-        <h2 id="h-end"><span class="ja"><span class="bx">ラウンド、<wbr>ゲームの<wbr>終了</span></span><span class="en">End of the Round and Game</span></h2>
+        <h2 id="h-end"><span class="ja"><span class="bx">ラウンド、<wbr>ゲームの<wbr>終了</span></span></h2>
         <div class="prose">
           <p class="ja"><span class="bx">手札が<wbr>なくなったら、<wbr>その<wbr>ラウンドは<wbr>終了です。<wbr>それぞれが<wbr>獲得した<wbr>得点を<wbr>合計し、<wbr>得点の<wbr>高い<wbr>プレイヤーが<wbr>ラウンドの<wbr>勝者と<wbr>なります。</span></p>
-<p class="en">When your hands run out, the round ends. Each player adds up the points they took, and the player with the higher score wins the round.</p>
+
         </div>
         <div class="cbx red total" role="img" aria-label="得点の例:6、9、5、1×4で合計24点">
           <div class="stks"><span class="stk" style="--n:1"><img src="../../../img/parts/bc2_r6.webp?v=b1d67d4c" alt=""><img style="--i:1" src="../../../img/parts/bc2_b2.webp?v=26cf7e71" alt=""></span><span class="stk" style="--n:1"><img src="../../../img/parts/bc2_r9.webp?v=f586f35a" alt=""><img style="--i:1" src="../../../img/parts/bc2_b3.webp?v=9a8e37de" alt=""></span><span class="stk" style="--n:1"><img src="../../../img/parts/bc2_b5.webp?v=eea3a3f3" alt=""><img style="--i:1" src="../../../img/parts/bc2_rback.webp?v=b1730b59" alt=""></span><span class="stk" style="--n:3"><img src="../../../img/parts/bc2_r1.webp?v=247c22f8" alt=""><img style="--i:1" src="../../../img/parts/bc2_b3.webp?v=9a8e37de" alt=""><img style="--i:2" src="../../../img/parts/bc2_r2.webp?v=80bdbe95" alt=""><img style="--i:3" src="../../../img/parts/bc2_b8.webp?v=7140c502" alt=""></span></div>
-          <p><span class="ja"><span class="bx">(得点の<wbr>例)<br><b class="sum">6+9+5+(1×4)=24</b></span></span><span class="en">(Example score)<br><b class="sum">6+9+5+(1×4)=24</b></span></p>
+          <p><span class="ja"><span class="bx">(得点の<wbr>例)<br><b class="sum">6+9+5+(1×4)=24</b></span></span></p>
         </div>
         <div class="prose">
           <p class="ja"><span class="bx">勝者が<wbr>決まったら、<wbr>再度<wbr>「ゲームの<wbr>準備」を<wbr>行い、<wbr>次の<wbr>ラウンドを<wbr>開始します。<em><wbr>先に<wbr>2ラウンド先取した<wbr>プレイヤーが<wbr>ゲームの<wbr>勝者です。</em><wbr>勝利した<wbr>プレイヤーは<wbr>プレイヤーカードを<wbr>裏返し、<wbr>勝利セリフを<wbr>相手に<wbr>見せつけましょう!</span></p>
-<p class="en">Once the round has a winner, do “Game Setup” again and start the next round. <em>The first player to win 2 rounds wins the game.</em> The winner flips their player card over and shows off their victory line to the opponent!</p>
+
         </div>
         <div class="viz win" role="img" aria-label="プレイヤーカードの裏の勝利セリフ「やったぜ!つぎのあいてはだれだ?」と YOU WIN!">
           <img class="wcard" src="../../../img/parts/sc_wbash.webp?v=510d84e3" alt="">
@@ -691,51 +698,41 @@
       <!-- 注意 -->
       <section class="panel" id="warnings" aria-labelledby="h-warn" data-toc="注意|Warnings">
         <div class="warn">
-          <p class="warn-t" id="h-warn" role="heading" aria-level="2"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.2 21 18.8H1z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 6.6v6.2" stroke="var(--head)" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="15.6" r="1.4" fill="var(--head)"/></svg><span class="ja"><span class="bx">注意(必ず<wbr>お読みください)</span></span><span class="en">WARNINGS</span></p>
+          <p class="warn-t" id="h-warn" role="heading" aria-level="2"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.2 21 18.8H1z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 6.6v6.2" stroke="var(--head)" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="15.6" r="1.4" fill="var(--head)"/></svg><span class="ja"><span class="bx">注意(必ず<wbr>お読みください)</span></span></p>
           <ul class="ja">
             <li><span class="bx">小部品が<wbr>あります。<wbr>誤飲・窒息の<wbr>危険が<wbr>ありますので、<wbr>3才未満の<wbr>お子様には<wbr>絶対に<wbr>与えないでください。</span></li>
           </ul>
-          <ul class="en">
-            <li><b>WARNING: CHOKING HAZARD — Small parts. Not for children under 3 years.</b></li>
-          </ul>
+          
         </div>
       </section>
 
 
       <!-- 更新履歴 -->
       <section class="panel" id="history" aria-labelledby="h-history">
-        <h2 id="h-history"><span class="ja"><span class="bx">更新履歴</span></span><span class="en">Update History</span></h2>
+        <h2 id="h-history"><span class="ja"><span class="bx">更新履歴</span></span></h2>
         <ol class="log">
-          <li><time datetime="2026-11-01">2026.11.01</time><span><span class="ja"><span class="bx">WEB版を<wbr>公開しました。</span></span><span class="en">Web edition published.</span></span></li>
+          <li><time datetime="2026-11-01">2026.11.01</time><span><span class="ja"><span class="bx">WEB版を<wbr>公開しました。</span></span></span></li>
         </ol>
-        <p class="legend"><span class="ja"><span class="bx">ルールが<wbr>変わった<wbr>更新には <span class="chg">ルール変更</span>、<wbr>印刷した<wbr>説明書の<wbr>誤りを<wbr>直した<wbr>更新には <span class="chg">訂正</span> の<wbr>印を<wbr>付けます。</span></span><span class="en">Updates that change the rules are marked <span class="chg">Rule change</span>, and fixes to errors in the printed rulebook are marked <span class="chg">Correction</span>.</span></p>
+        <p class="legend"><span class="ja"><span class="bx">ルールが<wbr>変わった<wbr>更新には <span class="chg">ルール変更</span>、<wbr>印刷した<wbr>説明書の<wbr>誤りを<wbr>直した<wbr>更新には <span class="chg">訂正</span> の<wbr>印を<wbr>付けます。</span></span></p>
       </section>
 
       <div class="back">
-        <a class="btn" href="../"><span class="ja"><span class="bx">BASH&amp;SMASH!の<wbr>作品ページへ</span></span><span class="en">Back to BASH&SMASH!</span></a>
-        <a class="btn ghost" href="https://pandakinema.booth.pm/items/8425512" target="_blank" rel="noopener"><span class="ja"><span class="bx">BOOTHで<wbr>購入</span></span><span class="en">Buy on BOOTH</span> <span aria-hidden="true">↗</span></a>
-        <a class="btn ghost" href="../../../rules/"><span class="ja"><span class="bx">遊び方説明書の<wbr>一覧へ</span></span><span class="en">All rulebooks</span></a>
+        <a class="btn" href="../"><span class="ja"><span class="bx">BASH&amp;SMASH!の<wbr>作品ページへ</span></span></a>
+        <a class="btn ghost" href="https://pandakinema.booth.pm/items/8425512" target="_blank" rel="noopener"><span class="ja"><span class="bx">BOOTHで<wbr>購入</span></span> <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="../../../rules/"><span class="ja"><span class="bx">遊び方説明書の<wbr>一覧へ</span></span></a>
       </div>
     </main>
   </div>
   </div>
 </div>
 
-<footer class="site-footer gut"><span>©2015-2026 Panda Kinema<small class="ga-note"><span class="ja"><span class="bx">この<wbr>サイトは<wbr>アクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener"><wbr>Googleアナリティクス</a>を<wbr>使用しています</span></span><span class="en">This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a></span></small></span><a href="#top" id="totop">BACK TO TOP ↑</a></footer>
+<footer class="site-footer gut"><span>©2015-2026 Panda Kinema<small class="ga-note"><span class="ja"><span class="bx">この<wbr>サイトは<wbr>アクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener"><wbr>Googleアナリティクス</a>を<wbr>使用しています</span></span></small></span><a href="#top" id="totop">BACK TO TOP ↑</a></footer>
 
 <script>
 (function(){
-  var root=document.documentElement;
-  /* 言語:ボタンで切り替え、選んだほうを覚えておく(サイトのほかのページと共通) */
-  function setLang(l){
-    root.setAttribute('data-lang',l); root.lang=l;
-    [].forEach.call(document.querySelectorAll('.lang button'),function(b){ b.setAttribute('aria-pressed',String(b.dataset.l===l)) });
-    try{ localStorage.setItem('pk-lang',l) }catch(e){}
-  }
-  var q=(location.search.match(/[?&]lang=(ja|en)/)||[])[1], saved=null; try{ saved=localStorage.getItem('pk-lang') }catch(e){}   /* ?lang=en でも開ける */
-  setLang(q||(saved==='en'?'en':'ja'));
+  /* 言語:このページの言語を、サイトのほかのページと共通の設定として覚えておく */
+  try{ localStorage.setItem('pk-lang','ja') }catch(e){}
   [].forEach.call(document.querySelectorAll('.site-nav a'),function(a){ a.addEventListener('click',function(){ document.getElementById('navtg').checked=false }) });
-  [].forEach.call(document.querySelectorAll('.lang button'),function(b){ b.addEventListener('click',function(){ setLang(b.dataset.l) }) });
 
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('totop').addEventListener('click',function(e){ e.preventDefault(); scrollTo({top:0,behavior:reduce?'auto':'smooth'}) });
@@ -744,6 +741,21 @@
   var links=[].slice.call(document.querySelectorAll('.toc ol>li>a'));
   var list=document.querySelector('.toc ol');
   var secs=links.map(function(a){ return document.querySelector(a.getAttribute('href')) });
+
+  /* JA/EN:今読んでいる章(表紙ならページの先頭)を、もう一方の言語のページでも開く。章の id は日本語版・英語版で同じ */
+  function reading(){
+    var y=innerHeight*.3, cur=-1;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<=y) cur=i });
+    if(cur>=0 && innerHeight+scrollY>=document.documentElement.scrollHeight-4) cur=secs.length-1;
+    return cur<0 ? '' : links[cur].getAttribute('href');
+  }
+  [].forEach.call(document.querySelectorAll('.lang a'),function(a){
+    if(a.getAttribute('aria-current')) return;
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button) return;
+      e.preventDefault(); location.href=a.getAttribute('href')+reading();
+    });
+  });
   var last=-1;
   function mark(){
     var y=innerHeight*.3, cur=0;

@@ -1,0 +1,797 @@
+<!doctype html>
+<!-- このページは build/rules.py が content/rules/trico/ から自動で作ります。直接編集しないでください -->
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* 以前の ?lang=ja / ?lang=en 付きのリンクは、その言語のページへ */(function(m){ if(m&&m[1]!=="en") location.replace((m[1]==="en"?"./":"../")+location.hash) })(location.search.match(/[?&]lang=(ja|en)(?:&|$)/))</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2228">
+<title>TRICO! Rulebook (Web edition) | Panda Kinema</title>
+<meta name="description" content="The rulebook (Web edition) for TRICO!: Contents, Object of the Game, Game Setup, The Appeal, Nico!, Trico!, End of Round &amp; Game, Update History. Also available in Japanese.">
+<link rel="canonical" href="https://pandakinema.com/games/trico/rules/en/">
+<link rel="alternate" hreflang="ja" href="https://pandakinema.com/games/trico/rules/">
+<link rel="alternate" hreflang="en" href="https://pandakinema.com/games/trico/rules/en/">
+<link rel="alternate" hreflang="x-default" href="https://pandakinema.com/games/trico/rules/en/">
+<meta property="og:title" content="TRICO! Rulebook (Web edition) | Panda Kinema">
+<meta property="og:site_name" content="パンダキネマ">
+<meta property="og:type" content="website">
+<meta property="og:description" content="The rulebook (Web edition) for TRICO!. Also available in Japanese.">
+<meta property="og:url" content="https://pandakinema.com/games/trico/rules/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:image" content="https://pandakinema.com/img/share/ogp_trico_ticket.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Googleアナリティクス(アクセス解析) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZJKV3T71PZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-ZJKV3T71PZ");</script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&amp;display=swap">
+<style>
+  /* ===== パンダキネマ 遊び方説明書(WEB版) 共通 =====
+     作品ごとに変えるのは :root の色・書体・アイコンだけ(build.py が meta.yml から差し込む)。
+     紙の説明書と同じ組み:上は表紙(ロゴと物語)、本文に章ごとの白い座布団。強調は赤。
+     背景・帯は作品ページと同じ:表紙=作品ページのSTORYの欄、本文=「どんなゲーム?」の欄、帯は本文の内側(上下)に */
+  :root{
+    --site:#1b2228;        /* サイトの下地 */
+    --bar:#000000;         /* ヘッダー */
+    --paper:#ffffff;       /* 白い座布団 */
+    --red:#d4242b;         /* 説明書の赤字(強調の基本) */
+    --soft:color-mix(in srgb,var(--ink) 10%,transparent);    /* 図の下地(作品ページの --soft で上書き) */
+    --line:color-mix(in srgb,var(--ink) 20%,transparent);
+    --ink-soft:color-mix(in srgb,var(--ink) 72%,transparent);
+    --on-body-soft:color-mix(in srgb,var(--on-body) 14%,transparent);
+    --on-body-line:color-mix(in srgb,var(--on-body) 38%,transparent);
+    --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+    --cond:"DIN Condensed","Avenir Next Condensed","Arial Narrow","Helvetica Neue",var(--sans);
+    --bar-h:56px;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h) + 64px + env(safe-area-inset-top,0px))}
+  @media (min-width:900px){ html{scroll-padding-top:calc(var(--bar-h) + 24px + env(safe-area-inset-top,0px))} }
+  body{margin:0;background:var(--site);color:var(--ink);font-family:var(--sans);font-size:16px;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";overflow-x:clip}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bar)}
+  a{color:inherit}
+  img{display:block;max-width:100%;height:auto}
+  :focus-visible{outline:2px solid var(--hl);outline-offset:3px}
+  html:not([data-lang="en"]) .en{display:none!important}
+  html[data-lang="en"] .ja{display:none!important}
+  /* 改行:日本語は文節の切れ目(<wbr>)でだけ折り返す。英語は行末をそろえすぎない */
+  .bx{word-break:keep-all;overflow-wrap:anywhere}
+  p,li,dt,dd,h2,h3,figcaption,.lbl{line-break:strict;text-wrap:pretty}
+  .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+  /* ===== ヘッダー(サイト共通) ===== */
+  .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar)}
+  .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:var(--bar-h)}
+  .brand img{height:30px;width:auto}
+  .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);min-width:0;overflow-x:auto;scrollbar-width:none;color:#f3f2ee;font:700 clamp(14px,1.6vw,19px) var(--cond);text-transform:uppercase}
+  .site-nav::-webkit-scrollbar{display:none}
+  .site-nav a{display:flex;align-items:center;height:28px;white-space:nowrap;text-decoration:none;opacity:.9}
+  .site-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+  .lang{display:flex;flex:none;margin-left:auto;border:1.5px solid #f3f2ee;border-radius:2px}
+  .lang button{height:26px;padding:0 9px;border:0;background:none;color:#9aa3a9;font:700 16px var(--cond);cursor:pointer}
+  .lang button[aria-pressed="true"]{background:#f3f2ee;color:#000}
+  /* 説明書は日本語版・英語版でURLが別:JA/EN はもう一方のページへのリンク(見た目はボタンと同じ) */
+  .lang a{display:flex;align-items:center;height:26px;padding:0 9px;color:#9aa3a9;font:700 16px var(--cond);text-decoration:none}
+  .lang a[aria-current="page"]{background:#f3f2ee;color:#000}
+  /* スマホ:ロゴとJA/ENだけ。カテゴリは右のメニュー(≡)から(サイトのほかのページと同じ) */
+  .navtg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .menu-btn{display:none}
+  @media (max-width:650px){
+    :root{--bar-h:52px}
+    .site-header .bar{position:relative;gap:10px}
+    .brand img{height:26px}
+    .menu-btn{display:grid;place-items:center;order:3;flex:none;width:36px;height:36px;margin-right:-6px;cursor:pointer}
+    .menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:20px;height:2px;border-radius:1px;background:#f3f2ee;transition:transform .25s ease,background .2s ease}
+    .menu-btn i{position:relative}
+    .menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0}
+    .menu-btn i::before{top:-6px}.menu-btn i::after{top:6px}
+    .navtg:checked~.menu-btn i{background:transparent}
+    .navtg:checked~.menu-btn i::before{transform:translateY(6px) rotate(45deg)}
+    .navtg:checked~.menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
+    .navtg:focus-visible~.menu-btn{outline:2px solid #fff;outline-offset:2px}
+    .site-header .site-nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;gap:0;overflow:visible;padding:6px 0 14px;background:rgba(0,0,0,.94);font-size:17px;box-shadow:0 14px 24px rgba(0,0,0,.35)}
+    .navtg:checked~.site-nav.site-nav{display:flex}
+    .site-header .site-nav a{height:auto;padding:12px max(16px,4vw);border-top:1px solid rgba(255,255,255,.08)}
+    .site-nav a:first-child{border-top:0}
+    .lang{order:2}
+    .lang button,.lang a{height:22px;padding:0 7px;font-size:13px}
+  }
+
+  /* ===== レイヤー(作品ページと同じ最大幅、外は下地) ===== */
+  .sheet{max-width:1100px;margin-inline:auto;background:var(--body)}
+
+  /* ===== 表紙(説明書の1面の上と同じ:左にロゴ、右に物語) ===== */
+  .cover{background:var(--cover) var(--cover-tex,none) center top/var(--cover-tex-size,auto);color:var(--on-cover)}
+  .cover .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:28px 44px;max-width:1000px;margin-inline:auto;padding-block:44px 40px}
+  .title-block{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+  /* シリーズ(ミニシアター):タイトルの上に黒い帯(角は丸めない)。白いシリーズのロゴを中に */
+  .series{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:6px 12px 5px;background:#0a0c0c;color:#fff;font:700 15px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase}
+  .series:not(:has(img))::before{content:"";width:16px;height:12px;border-radius:2px;background:#fff;-webkit-mask:var(--film-icon) center/contain no-repeat;mask:var(--film-icon) center/contain no-repeat}
+  .series:has(img){padding:7px 11px}   /* 帯はロゴより少し大きいくらい */
+  .series img{width:auto;height:17px}
+  @media (max-width:560px){ .series img{height:15px} }
+  .h1{margin:0;width:min(var(--logo-w,400px),100%)}
+  .h1 img{margin-inline:auto}
+  .doc-name{margin:0;padding:.38em 1.2em .42em;border-radius:999px;background:var(--on-cover);color:var(--cover);font-size:clamp(16px,2.2vw,19px);font-weight:800;letter-spacing:.04em}
+  .spec{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0;font-size:15px;font-weight:800}
+  .spec div{display:flex;align-items:baseline;gap:6px}
+  .spec dt{font-size:11px;opacity:.72}
+  .spec dd{margin:0}
+  .cover-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:12.5px;font-weight:700;opacity:.75}
+  .cover-meta a{text-underline-offset:3px}
+  .story{display:flex;flex-direction:column;gap:10px;padding-left:40px;border-left:2px solid color-mix(in srgb,var(--on-cover) 22%,transparent)}
+  .catch{margin:0;font-size:clamp(24px,3.4vw,32px);font-weight:900;line-height:1.25;text-wrap:balance}
+  .story p{margin:0}
+  .story p:not(.catch){font-size:15px;font-weight:700;line-height:1.85}
+  @media (max-width:760px){
+    .cover .inner{grid-template-columns:minmax(0,1fr);padding-block:36px 32px}
+    .story{align-items:center;padding:22px 0 0;border-left:0;border-top:2px solid color-mix(in srgb,var(--on-cover) 22%,transparent);text-align:center}
+  }
+  /* 表紙と本文の境目(作品ごとの帯。なければまっすぐ) */
+  .edge{display:none}
+
+  /* ===== 本文:メインカラーの地(説明書と同じ模様)、左に目次、右に章ごとの白い座布団 ===== */
+  .body{position:relative;background:var(--body) var(--tex,none) center top/var(--tex-size,auto)}
+  /* 帯:作品ページと同じく、色の境目には置かず本文の内側(上下18px)に */
+  .body::before,.body::after{content:"";position:absolute;left:0;right:0;height:var(--band-h,0px);background:var(--band-c,var(--cover));pointer-events:none;
+    -webkit-mask:var(--band,none) repeat-x 0 0/auto var(--band-h,0px);mask:var(--band,none) repeat-x 0 0/auto var(--band-h,0px)}
+  .body::before{top:18px}
+  .body::after{bottom:18px}
+  .layout{display:grid;grid-template-columns:190px minmax(0,720px);justify-content:center;gap:44px;padding-block:calc(44px + var(--band-space,0px)) calc(64px + var(--band-space,0px))}
+  .toc{position:sticky;top:calc(var(--bar-h) + 24px + env(safe-area-inset-top,0px));align-self:start;color:var(--on-body)}
+  .toc p{margin:0 0 10px 12px;font:700 13px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+  .toc ol{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+  .toc a{display:block;padding:7px 12px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;opacity:.82;transition:background .2s,opacity .2s}
+  .toc a:hover{opacity:1;background:var(--on-body-soft)}
+  .toc a.on{opacity:1;background:var(--on-body);color:var(--body)}
+  .toc .sub{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px 10px}
+  .toc .sub a{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;padding:0;border-radius:50%;border:1.5px solid var(--on-body-line);font:var(--num-weight,400) 14px/1 var(--num);font-variant-numeric:lining-nums tabular-nums}
+
+  @media (max-width:899px){
+    .layout{grid-template-columns:minmax(0,1fr);gap:0;padding-block:var(--band-space,0px) calc(48px + var(--band-space,0px))}
+    /* スマホ:横にスライドする目次。並びは画面の端まで続き、端で切れる(余白の内側では切らない) */
+    .toc{--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));
+      z-index:20;top:calc(var(--bar-h) + env(safe-area-inset-top,0px));margin-inline:calc(-1 * var(--gl)) calc(-1 * var(--gr));padding:10px 0;background:var(--body);border-bottom:1px solid var(--on-body-soft)}
+    .toc p,.toc .sub{display:none}
+    .toc ol{flex-direction:row;gap:6px;padding-inline:var(--gl) 0;overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:var(--gl) var(--gr);scrollbar-width:none}
+    .toc ol::after{content:"";flex:none;width:calc(var(--gr) - 6px)}   /* 最後の項目のあとにも同じ余白 */
+    .toc li{flex:none}
+    .toc ol::-webkit-scrollbar{display:none}
+    .toc a{white-space:nowrap;border:1.5px solid var(--on-body-line);padding:6px 13px;font-size:13px}
+    .toc a.on{border-color:var(--on-body)}
+    .content{padding-top:24px}
+  }
+
+  /* ===== 章=白い座布団。見出しはサイト共通の角丸(左の目次と同じ形)。作品が変わっても色だけ差し替え ===== */
+  .content{display:flex;flex-direction:column;gap:24px;min-width:0}
+  .panel{display:flex;flex-direction:column;gap:18px;min-width:0;padding:26px 28px 28px;border-radius:18px;background:var(--paper)}
+  @media (max-width:560px){ .panel{padding:20px 18px 22px;border-radius:14px} }
+  h2{align-self:flex-start;margin:0;padding:.42em 1.15em .46em;border-radius:999px;background:var(--head);color:var(--on-head);font-size:clamp(17px,2.2vw,19px);font-weight:800;line-height:1.25;letter-spacing:.03em}
+  /* 章の中の小見出し(説明書の「ニコ忘れ」「特殊カードの時」など) */
+  h4{margin:4px 0 0;font-size:16.5px;font-weight:900;line-height:1.4}
+  h4::before{content:"";display:inline-block;width:6px;height:1em;margin-right:8px;border-radius:2px;background:var(--head);vertical-align:-.12em}
+  .content p{margin:0}
+  /* 行間:本文 1.85/図の中の短い文 1.6 */
+  .prose p,.step>p,.prose li,.step li{line-height:1.85}
+  .prose{display:flex;flex-direction:column;gap:12px}
+  .prose ul,.prose ol,.step ul,.step ol{display:flex;flex-direction:column;gap:4px;margin:0;padding-left:1.4em}
+  em{font-style:normal;font-weight:800;color:var(--hl)}
+
+  /* 動画の枠(長尺の遊び方動画が入る場所) */
+  .screen{position:relative;display:grid;place-items:center;aspect-ratio:16/9;max-width:100%;border-radius:8px;background:#000;color:#f3f2ee;overflow:hidden}
+  .screen .soon{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+  .screen .play{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px solid rgba(243,242,238,.45)}
+  .screen .play::before{content:"";margin-left:5px;border-left:17px solid rgba(243,242,238,.45);border-block:11px solid transparent}
+  .screen .soon b{font:700 18px/1 var(--cond);letter-spacing:.18em}
+  .screen .soon span{font-size:13px;opacity:.7}
+  .note{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+
+  /* 内容物:ラベル(・○○:○枚)と並べた実物 */
+  .crow{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .crow.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .cbox{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .clbl{display:flex;flex-wrap:wrap;font-size:15px;font-weight:800;line-height:1.5}   /* 「・」だけが1行目に残らないように */
+  .clbl::before{content:"・";flex:none}
+  .clbl>span{flex:1 1 0;min-width:0}
+  .clbl small{flex:0 0 100%;margin-top:2px;padding-left:1em;font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .cards{display:grid;grid-template-columns:repeat(var(--cols,10),minmax(0,1fr));gap:6px}
+  .cards img{width:100%;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .things{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+  .things img{width:var(--tw,46px)}
+  .sheet-icon{display:flex;gap:6px}
+  .sheet-icon span{display:grid;place-items:center;width:40px;height:54px;border-radius:3px;background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.25);font:700 14px var(--cond);letter-spacing:.06em}
+  .sheet-icon span:last-child{background:var(--head);color:var(--on-head)}
+  @media (min-width:900px){ .cards{gap:8px} }
+  @media (max-width:560px){ .cards{grid-template-columns:repeat(var(--cols-sm,5),minmax(0,1fr));gap:8px} .crow.two{grid-template-columns:minmax(0,1fr)} }
+
+  /* 人数ごとの表など(説明書の小さな表) */
+  .ptable{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:10px;max-width:calc(var(--cols,2) * 230px);padding:10px;border-radius:14px;background:var(--soft)}
+  .ptable>div{overflow:hidden;border:2px solid var(--head);border-radius:10px;background:var(--paper);text-align:center}
+  .ptable b{display:block;padding:6px;background:var(--head);color:var(--on-head);font-size:15px}
+  .ptable p{padding:10px 8px 12px;font-size:15px;font-weight:800;line-height:1.5}
+  /* 説明書の赤い帯(※注意書き) */
+  .rnote{align-self:flex-start;padding:7px 14px;border-radius:6px;background:var(--hl);color:#fff;font-size:13.5px;font-weight:800;line-height:1.6}
+  .rnote a{text-decoration:none}
+  .rnote a:hover{text-decoration:underline}
+  /* 印刷した説明書の誤りの訂正(その場所に小さく添える。更新履歴には「訂正」の印) */
+  .errata{display:block;margin-top:4px;color:var(--hl);font-size:12px;font-weight:800;line-height:1.5;font-style:normal}
+  /* 枠で囲んだ補足(説明書の「ニコ忘れ」のような囲み) */
+  .box{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:12px;background:var(--soft)}
+  .box p{line-height:1.8}
+
+  /* ===== ゲームの流れ(1つの座布団の中に手順を並べる) ===== */
+  .flow{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+  .step{display:flex;flex-direction:column;gap:14px;padding-block:24px}
+  .step:first-child{padding-top:4px}
+  .step:last-child{padding-bottom:0}
+  .step + .step{border-top:2px dashed var(--line)}
+  .step-head{display:flex;align-items:center;gap:12px}
+  .snum{position:relative;flex:none;width:44px;height:46px;background:var(--head);-webkit-mask:var(--step-icon) center/contain no-repeat;mask:var(--step-icon) center/contain no-repeat}
+  /* 番号:アイコンの真ん中(作品ごとに --num-y で上下を合わせる) */
+  .snum b{position:absolute;left:0;right:0;top:var(--num-y,50%);translate:0 -50%;color:var(--on-head);font:var(--num-weight,400) 25px/1 var(--num);font-variant-numeric:lining-nums;text-align:center}
+  h3{margin:0;font-size:19px;font-weight:900;line-height:1.35;text-wrap:balance}
+
+  /* ===== 図(説明書の図をカードの画像で組み直したもの) ===== */
+  .viz{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:18px 22px;padding:22px 14px 18px;border-radius:12px;background:var(--soft);overflow-x:auto}
+  .grp{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .grp>.lbl,.lbl{font-size:12.5px;font-weight:800;line-height:1.45;text-align:center}
+  .row{display:flex;gap:8px;align-items:flex-start}
+  .card{position:relative;display:block;flex:none;width:var(--cw,52px)}
+  @media (min-width:900px){ .step .card,.panel .viz .card{--cw:60px} }
+  .card img{width:100%;border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.22)}
+  .card.sel img{outline:3px solid var(--hl);outline-offset:2px}
+  .card.dim img{opacity:.35}
+  .arrow{align-self:center;flex:none;width:0;height:0;border-left:13px solid var(--head);border-block:9px solid transparent;opacity:.85}
+  @media (max-width:560px){ .viz.stack-sm{flex-direction:column;align-items:center} .viz.stack-sm>.arrow{transform:rotate(90deg)} }
+  /* 2つ以上を見くらべる図:点線で区切る */
+  .viz.split{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));align-items:start;gap:0;padding-inline:0}
+  .viz.split>.grp{padding-inline:12px}
+  .viz.split>.grp+.grp{border-left:2px dashed var(--line)}
+  @media (max-width:620px){ .viz.split{grid-template-columns:minmax(0,1fr);gap:18px} .viz.split>.grp+.grp{padding-top:18px;border-left:0;border-top:2px dashed var(--line)} }
+  .tag{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--head);color:var(--on-head);font-size:12px;font-weight:800;white-space:nowrap}
+  .tag.hl{background:var(--hl);color:#fff}
+  .callout{max-width:170px;font-size:12.5px;font-weight:800;line-height:1.6}
+  .callout em{display:block;font-size:15px}
+  .pile{position:relative;width:96px;height:96px}
+  .pile .card{position:absolute;left:24px;top:10px}
+  .deck{position:relative;width:calc(var(--cw,52px) + 12px);height:calc(var(--cw,52px) * 1.4 + 12px)}
+  .deck .card{position:absolute}
+  .deck .card:nth-child(1){left:0;top:0}
+  .deck .card:nth-child(2){left:6px;top:6px}
+  .deck .card:nth-child(3){left:12px;top:12px}
+  .loop{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--head);color:var(--on-head);font-size:13px;font-weight:800}
+  .loop::before{content:"↻";font-size:18px;line-height:1}
+  /* 説明書の図の枠(見出し付き) */
+  .fig{margin:0;overflow:hidden;border:2px solid var(--head);border-radius:12px;background:var(--paper)}
+  .fig-t{padding:6px 12px;background:var(--head);color:var(--on-head);font-size:13.5px;font-weight:800;text-align:center}
+  .fig .viz{border-radius:0}
+  .fig-txt{max-width:280px;font-size:14px;font-weight:700;line-height:1.6}
+
+  /* よくある質問 */
+  .qa{display:flex;flex-direction:column;gap:14px;margin:0}
+  .qa dt{font-weight:900;line-height:1.6}
+  .qa dd{margin:4px 0 0;padding-left:1.6em;line-height:1.8}
+  .qa dt::before,.qa dd::before{display:inline-block;width:1.6em;margin-left:-1.6em;font-weight:900}
+  .qa dt{padding-left:1.6em}
+  .qa dt::before{content:"Q.";color:var(--hl)}
+  .qa dd::before{content:"A."}
+
+  /* 注意(説明書の注意枠) */
+  .warn{overflow:hidden;border:2px solid var(--head);border-radius:12px;background:var(--warn-bg,var(--soft))}
+  .warn-t{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:8px 12px;background:var(--head);color:var(--on-head);font-size:16px;font-weight:900}
+  .warn-t svg{flex:none;width:22px;height:20px}
+  .warn ul{display:flex;flex-direction:column;gap:6px;margin:0;padding:14px 18px 16px 34px;font-size:13.5px;font-weight:700;line-height:1.6}
+
+  /* 更新履歴 */
+  .log{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border-top:1.5px solid var(--line)}
+  .log li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 4px;border-bottom:1.5px solid var(--line);font-size:15px;line-height:1.7}
+  .log time{font:700 18px/1.5 var(--cond);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .log .chg{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:4px;background:var(--hl);color:#fff;font-size:12px;font-weight:800;vertical-align:2px}
+  .legend{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+  /* クレジット(奥付にあたるところ。meta.yml の credits_ja / credits_en) */
+  .credits{margin:0;padding-top:14px;border-top:1.5px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink-soft)}
+  .credits+.credits{padding-top:0;border-top:0}
+  .legend .chg{display:inline-block;padding:0 7px;border-radius:4px;background:var(--hl);color:#fff;font-size:11.5px;font-weight:800}
+
+  /* 作品ページへ */
+  .back{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding-top:12px}
+  .btn{display:inline-flex;align-items:center;gap:.5em;padding:13px 26px;border-radius:999px;background:var(--on-body);color:var(--body);font-size:14px;font-weight:800;letter-spacing:.04em;text-decoration:none;transition:translate .15s}
+  .btn:hover{translate:0 -2px}
+  .btn.ghost{background:none;color:var(--on-body);box-shadow:inset 0 0 0 2px var(--on-body)}
+
+  .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));background:var(--bar);color:#9aa3a9;font-size:12px}
+  .site-footer a{color:#f3f2ee;font:700 15px var(--cond);text-decoration:none}
+  .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
+  .site-footer .ga-note a{font:inherit;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}
+  @media (max-width:650px){ .site-footer{flex-direction:column;gap:8px;text-align:center} }
+
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .btn,.toc a{transition:none} }
+
+  /* ===== TRICO! ===== */
+  :root{
+    --main:#664498;
+    --accent:#fdd000;
+    --ink:#664498;
+    --hl:#d4242b;
+    --head:#664498;
+    --on-head:#ffffff;
+    --cover:#fdd000;
+    --on-cover:#664498;
+    --body:#664498;
+    --on-body:#fdd000;
+    --tex:url(../../../../img/page/t_tex_c.png?v=38936893);
+    --tex-size:92px 160px;
+    --band:none;
+    --band-h:0px;
+    --step-icon:url(../../../../img/page/dia.png?v=c734a84b);
+    --num:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",var(--sans);
+    --num-weight:800;
+    --num-y:42%;
+    --logo-w:360px;
+    --soft:#e8e3f0;
+    --band-space:0px;
+    --film-icon:url(../../../../img/page/mt_film.svg?v=0b9bc3ee);
+  }
+  /* TRICO! だけで使う見た目:説明書と同じ紫の太字、ひし形の番号、勝利条件(サマリーと同じ黄色の帯)、カードの WIN */
+  b{font-weight:800}
+  .content a b{text-decoration:underline;text-underline-offset:3px}
+
+
+  /* 番号:説明書の宝石(ひし形)。横長なので少し大きめに */
+  .snum{width:52px;height:40px}
+  .snum b{font-size:19px}
+  /* 手順に見出しがない(説明書どおり)ので、番号の横に本文を置く。番号は本文の高さの真ん中に */
+  .tc-head{align-items:center;gap:14px}
+  .tc-txt{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+  .tc-txt p{font-size:15.5px;line-height:1.85}
+  .step{gap:16px}
+
+  /* カード:画像の角丸(白い縁)に合わせる */
+  .card img,.cards img{border-radius:4.2%/3%}
+  /* 小見出し(2人用ルール・終了):サマリーと同じ黄色の帯 */
+  .prose h3.tc-band{align-self:flex-start;margin-top:6px;padding:.32em 1.1em .36em;border-radius:999px;background:var(--accent);color:var(--main);font-size:17px;font-weight:800;line-height:1.3}
+  .prose h3.tc-band:first-child{margin-top:0}
+  /* 手順1:左右のカードの上端を揃える */
+  .viz.tc-top{align-items:flex-start}
+  .viz.tc-top>.arrow{align-self:flex-start;margin-top:calc(var(--cw,52px) * .7 - 9px)}
+  @media (min-width:900px){ .viz.tc-top>.arrow{margin-top:33px} }
+
+  /* 内容物:説明書と同じく、カード30枚を6列に。右に小物 */
+  .tc-contents{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:24px 28px;align-items:start}
+  .tc-grid{--cols:6;--cols-sm:6;gap:5px}
+  .tc-items{display:flex;flex-direction:column;gap:14px;padding-top:34px}
+  .tc-item{display:flex;align-items:center;gap:14px;min-width:0}
+  .tc-pic{flex:none;display:flex;justify-content:center;width:84px}
+  .tc-item .clbl{flex:1;min-width:0}
+  .tc-one{width:52px;border-radius:4.2%/3%;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .tc-one.tc-lh{width:76px;border-radius:3%/4.2%}
+  /* リードプレイヤーマーカーは横向きが正しい向き。図ではカードと同じ高さに */
+  .card.tc-lh{width:calc(var(--cw,52px) * 1.957)}
+  .card.tc-lh img{border-radius:3%/4.2%}
+  .tc-man{width:84px;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .tc-marks{display:flex;gap:4px}
+  .tc-marks img{width:34px}
+  .tc-pic .tc-marks img{width:26px}
+  @media (max-width:760px){
+    .tc-contents{grid-template-columns:minmax(0,1fr)}
+    .tc-grid{max-width:340px}
+    .tc-items{padding-top:0}
+    .tc-pic{width:96px}
+    .tc-pic .tc-marks img{width:28px}
+  }
+  @media (max-width:560px){ .tc-head{gap:10px} .snum{width:46px;height:36px} .snum b{font-size:17px} .tc-txt{padding-top:5px} }
+
+  /* アピールの勝利条件:サマリーと同じ黄色の帯。カードは帯からはみ出すくらい大きく、傾けて */
+  .tc-cond{display:flex;flex-direction:column;gap:16px;padding:6px 0 2px;color:var(--main);font-family:var(--num)}
+  .tc-cond-t{align-self:center;margin:0 0 2px;padding:.28em 1.5em .32em;border-radius:999px;background:var(--accent);font-size:clamp(20px,2.6vw,25px);font-weight:800;line-height:1.25;letter-spacing:.04em;text-align:center}
+  .tc-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);align-items:center;gap:0 clamp(10px,1.8vw,18px);min-height:56px;padding:0 clamp(16px,2.6vw,28px);border-radius:999px;background:var(--accent);font-size:clamp(16px,1.9vw,19px);font-weight:800;line-height:1.3}
+  .tc-c b{font-size:1.3em;letter-spacing:.02em}
+  .tc-r{text-align:center}
+  .tc-r.sm{font-size:.86em}
+  .tc-r em{color:var(--hl)}
+  .chips{display:flex;gap:5px;margin-block:-9px}
+  .chips i{display:block;width:30px;height:40px;border:3px solid #fff;border-radius:6px;box-shadow:0 0 0 2.5px var(--main);rotate:15deg}
+  .chips i.p{background:#7a5ba6}
+  .chips i.y{background:#fbc900}
+  .chips i.r{background:#e8323c}
+  .tc-to{width:30px;height:28px;background:var(--hl);clip-path:polygon(0 30%,52% 30%,52% 0,100% 50%,52% 100%,52% 70%,0 70%)}
+  .tc-note{margin:0;color:var(--hl);font-size:14px;font-weight:800;line-height:1.6;text-align:center}
+  html[data-lang="en"] .tc-c{font-size:.92em}
+  @media (min-width:561px){ html[data-lang="en"] .tc-row{grid-template-columns:minmax(0,1.3fr) auto auto minmax(0,1fr)} }
+  @media (max-width:560px){
+    .tc-cond{gap:12px}
+    .tc-row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"c chips" "r r";gap:10px 10px;padding:12px 16px 10px;border-radius:22px;font-size:16px}
+    .tc-c{grid-area:c}.chips{grid-area:chips;justify-self:end;margin-block:-4px 0}.chips i{width:24px;height:32px;border-width:2.5px;border-radius:5px;box-shadow:0 0 0 2px var(--main)}
+    .tc-to{display:none}
+    .tc-r{grid-area:r;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.55)}
+    .tc-r::before{content:"";flex:none;width:22px;height:20px;background:var(--hl);clip-path:polygon(0 30%,52% 30%,52% 0,100% 50%,52% 100%,52% 70%,0 70%)}
+    .tc-r.sm{font-size:.9em}
+    .tc-note{font-size:13px;text-align:left}
+  }
+
+  /* 場のカードの WIN:赤い札をカードの上に */
+  .tc-win-row{padding-top:16px}
+  .tc-win{position:absolute;left:50%;top:0;z-index:3;translate:-50% -62%;padding:4px 10px 5px;border:2px solid #fff;border-radius:999px;background:var(--hl);color:#fff;font:800 13px/1 var(--num);letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.28)}
+  .fig-txt{text-align:left}
+
+  /* ニコ・トリコのキャラ */
+  .tc-call{gap:6px}
+  .tc-chara{width:84px}
+  .tc-pair{width:min(260px,100%)}
+
+  /* よくある質問:説明書と同じく質問は赤 */
+  .qa dt{color:var(--hl)}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="bar gut">
+    <a class="brand" href="../../../../" aria-label="PANDA KINEMA home"><img src="../../../../img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA" width="240" height="240"></a>
+    <input class="navtg" type="checkbox" id="navtg" aria-label="Open menu">
+    <nav class="site-nav" aria-label="Site"><a href="../../../../#news">NEWS</a><a href="../../../../#board">BOARD GAME</a><a href="../../../../#movie">MOVIE</a><a href="../../../../#tools">PLAY&amp;TOOLS</a><a href="../../../../#about">ABOUT</a></nav>
+    <!-- 言語:日本語版と英語版は別のURL。押すと、いま読んでいる章の位置のままもう一方へ -->
+    <nav class="lang" aria-label="Language"><a href="../" hreflang="ja" lang="ja" data-l="ja">JA</a><a href="./" hreflang="en" lang="en" data-l="en" aria-current="page">EN</a></nav>
+    <label class="menu-btn" for="navtg" aria-label="Menu"><i></i></label>
+  </div>
+</header>
+
+<div class="sheet">
+  <!-- 表紙(説明書の1面の上と同じ) -->
+  <div class="cover">
+    <div class="inner gut">
+      <div class="title-block">
+        <h1 class="h1"><img src="../../../../img/logo/trico_logo_purple.png?v=5670a940" alt="TRICO!"></h1>
+        <p class="doc-name"><span class="en">Rulebook (Web edition)</span></p>
+        <dl class="spec">
+          <div><dt><span class="en">Players</span></dt><dd><span class="en">2–3</span></dd></div>
+          <div><dt><span class="en">Time</span></dt><dd><span class="en">10–15 min</span></dd></div>
+          <div><dt><span class="en">Age</span></dt><dd><span class="en">6+</span></dd></div>
+        </dl>
+        <p class="cover-meta"><a href="#history"><span class="en">Last updated 2026.11.01</span></a><span><span class="en">Matches the printed rulebook (November 2025)</span></span></p>
+      </div>
+      <div class="story">
+        <p class="catch"><span class="en">To Win Her Heart</span></p>
+        
+        <p class="en">Somewhere lives a colorful bird called Trico. Three males are courting the beautiful female, Nico, trying to win her heart. But Nico’s taste changes with the color of the gems each one brings. If Nico accepts gems of all three colors, proudly declare “Trico!”</p>
+      </div>
+    </div>
+  </div>
+  <div class="edge" aria-hidden="true"></div>
+
+  <div class="body">
+  <div class="layout gut">
+    <nav class="toc" aria-label="Contents">
+      <p>Contents</p>
+      <ol>
+        <li><a href="#contents"><span class="en">Contents</span></a></li>
+        <li><a href="#overview"><span class="en">Object of the Game</span></a></li>
+        <li><a href="#setup"><span class="en">Game Setup</span></a></li>
+        <li><a href="#flow"><span class="en">The Appeal</span></a>
+          <div class="sub" aria-label="Steps"><a href="#step1">1</a><a href="#step2">2</a><a href="#step3">3</a><a href="#step4">4</a><a href="#step5">5</a></div></li>
+        <li><a href="#nico"><span class="en">Nico!</span></a></li>
+        <li><a href="#trico"><span class="en">Trico!</span></a></li>
+        <li><a href="#end"><span class="en">End of Round &amp; Game</span></a></li>
+        <li><a href="#two"><span class="en">2-Player Rules</span></a>
+          <div class="sub" aria-label="Steps"><a href="#two1">1</a><a href="#two2">2</a><a href="#two3">3</a><a href="#two4">4</a></div></li>
+        <li><a href="#qa"><span class="en">FAQ</span></a></li>
+        <li><a href="#history"><span class="en">Updates</span></a></li>
+      </ol>
+    </nav>
+
+    <main class="content">
+
+      <!-- 動画(作品の meta.yml に youtube があるときだけ) -->
+
+      <!-- 内容物 -->
+      <section class="panel" id="contents" aria-labelledby="h-contents">
+        <h2 id="h-contents"><span class="en">Contents</span></h2>
+        <div class="tc-contents">
+          <div class="crow">
+            <p class="clbl"><span class="en">Game cards: 30 (10 of each color)</span></p>
+            <div class="cards tc-grid" role="img" aria-label="Yellow, purple, and red cards: 3, 6, 9, 12, 15, 18, 21, 24, 27, and 30">
+              <img src="../../../../img/parts/tcr_y3.webp?v=ecfd919a" alt=""><img src="../../../../img/parts/tcr_y6.webp?v=664a919d" alt=""><img src="../../../../img/parts/tcr_y9.webp?v=ba2f0100" alt=""><img src="../../../../img/parts/tcr_y12.webp?v=e090c5c6" alt=""><img src="../../../../img/parts/tcr_y15.webp?v=21458fd3" alt=""><img src="../../../../img/parts/tcr_y18.webp?v=8652d0fa" alt="">
+              <img src="../../../../img/parts/tcr_y21.webp?v=5380b8f4" alt=""><img src="../../../../img/parts/tcr_y24.webp?v=89e3915a" alt=""><img src="../../../../img/parts/tcr_y27.webp?v=a730e587" alt=""><img src="../../../../img/parts/tcr_y30.webp?v=c5874a7a" alt=""><img src="../../../../img/parts/tcr_p3.webp?v=0de77eb9" alt=""><img src="../../../../img/parts/tcr_p6.webp?v=61caba49" alt="">
+              <img src="../../../../img/parts/tcr_p9.webp?v=4ba0a00c" alt=""><img src="../../../../img/parts/tcr_p12.webp?v=4b717c55" alt=""><img src="../../../../img/parts/tcr_p15.webp?v=1db33e30" alt=""><img src="../../../../img/parts/tcr_p18.webp?v=c95cd7f2" alt=""><img src="../../../../img/parts/tcr_p21.webp?v=c1bfc590" alt=""><img src="../../../../img/parts/tcr_p24.webp?v=8bfd167e" alt="">
+              <img src="../../../../img/parts/tcr_p27.webp?v=84101de6" alt=""><img src="../../../../img/parts/tcr_p30.webp?v=45ee2d77" alt=""><img src="../../../../img/parts/tcr_r3.webp?v=882f0553" alt=""><img src="../../../../img/parts/tcr_r6.webp?v=d6b03955" alt=""><img src="../../../../img/parts/tcr_r9.webp?v=aa05e6f9" alt=""><img src="../../../../img/parts/tcr_r12.webp?v=d2f8ea0f" alt="">
+              <img src="../../../../img/parts/tcr_r15.webp?v=a36c45bf" alt=""><img src="../../../../img/parts/tcr_r18.webp?v=27855d46" alt=""><img src="../../../../img/parts/tcr_r21.webp?v=c45572cb" alt=""><img src="../../../../img/parts/tcr_r24.webp?v=17868bf1" alt=""><img src="../../../../img/parts/tcr_r27.webp?v=dd9935b2" alt=""><img src="../../../../img/parts/tcr_r30.webp?v=bca3a468" alt="">
+            </div>
+          </div>
+          <div class="tc-items">
+            <div class="tc-item"><span class="tc-pic"><img class="tc-one tc-lh" src="../../../../img/parts/tcr_lead.webp?v=389b5e34" alt=""></span><p class="clbl"><span class="en">Lead player marker: 1</span></p></div>
+            <div class="tc-item"><span class="tc-pic"><img class="tc-one" src="../../../../img/parts/tcr_sum.webp?v=31b5f47c" alt=""></span><p class="clbl"><span class="en">Summary card: 1</span></p></div>
+            <div class="tc-item"><span class="tc-pic"><img class="tc-man" src="../../../../img/parts/tc_manual_sm.webp?v=191b726d" alt=""></span><p class="clbl"><span class="en">Rulebook: 1</span></p></div>
+            <div class="tc-item"><span class="tc-pic"><span class="tc-marks" aria-hidden="true"><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span></span><p class="clbl"><span class="en">Trico markers: 3</span></p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ゲームの目的 -->
+      <section class="panel" id="overview" aria-labelledby="h-overview">
+        <h2 id="h-overview"><span class="en">Object of the Game</span></h2>
+        <div class="prose">
+          
+          <p class="en">Players play cards from their hands in an <em>“Appeal,”</em> where the number of colors on the table decides the winner. The winner takes any one of the 3 cards on the table. Repeat this, and when your scoring cards include all 3 colors, declare <em>“Trico!”</em> to win the round. The first player to win 2 rounds wins the game.</p>
+        </div>
+      </section>
+
+      <!-- ゲームの準備 -->
+      <section class="panel" id="setup" aria-labelledby="h-setup">
+        <h2 id="h-setup"><span class="en">Game Setup</span></h2>
+        <div class="prose">
+          <p class="rnote"><a href="#two"><span class="en">These are the rules for 3 players. For 2 players, see “2-Player Rules” below.</span></a></p>
+          
+          <p class="en">Shuffle the cards well and deal them all out. Each player gets a hand of 10 cards.<br>Choose a <em>lead player</em> in any way you like. That player takes the lead player marker and places it in front of them. <em>The winner of each round takes a Trico marker.</em> To start, place the markers where everyone can reach them.</p>
+          <div class="viz" role="img" aria-label="Deal 10 cards to each of the 3 players. The lead player takes the lead player marker. Place the Trico markers where everyone can reach them">
+            <div class="grp"><span class="tag"><span class="en">Lead player</span></span><div class="row" style="align-items:center"><div class="deck"><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span></div><span class="card tc-lh"><img src="../../../../img/parts/tcr_lead.webp?v=389b5e34" alt=""></span></div><span class="lbl"><span class="en">10 cards</span></span></div>
+            <div class="grp"><span class="tag"><span class="en">Player</span></span><div class="deck"><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span></div><span class="lbl"><span class="en">10 cards</span></span></div>
+            <div class="grp"><span class="tag"><span class="en">Player</span></span><div class="deck"><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span></div><span class="lbl"><span class="en">10 cards</span></span></div>
+            <div class="grp"><span class="tag hl"><span class="en">Trico markers</span></span><span class="tc-marks" aria-hidden="true"><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- アピールの流れ -->
+      <section class="panel" id="flow" aria-labelledby="h-flow">
+        <h2 id="h-flow"><span class="en">The Appeal</span></h2>
+        <div class="prose">
+          
+          <p class="en">Each player plays a card, and the number of colors among the cards on the table decides the winner. This is called an <em>“Appeal.”</em> Appeals repeat until someone declares <em>“Trico!”</em> or a hand runs out. This whole sequence is called a <em>“round.”</em></p>
+        </div>
+        <ol class="flow">
+
+          <li class="step" id="step1">
+            <div class="step-head tc-head"><span class="snum" aria-hidden="true"><b>1</b></span>
+              <div class="tc-txt"><p class="en">The lead player plays one card from their hand face up.</p></div></div>
+            <div class="viz tc-top" role="img" aria-label="The lead player plays red 21 face up">
+              <div class="grp"><span class="card tc-lh"><img src="../../../../img/parts/tcr_lead.webp?v=389b5e34" alt=""></span><span class="lbl"><span class="en">Lead player</span></span></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="grp"><span class="card"><img src="../../../../img/parts/tcr_r21.webp?v=c45572cb" alt=""></span><span class="lbl"><span class="en">Face up</span></span></div>
+            </div>
+          </li>
+
+          <li class="step" id="step2">
+            <div class="step-head tc-head"><span class="snum" aria-hidden="true"><b>2</b></span>
+              <div class="tc-txt"><p class="en">Going clockwise from the lead player, the other two players each play one card face down from their hands, then reveal them at the same time. The number of colors now on the table decides the winner.</p></div></div>
+            <div class="viz stack-sm" role="img" aria-label="The 2 face-down cards are revealed at the same time: red 21, purple 30, and yellow 12 are on the table">
+              <div class="grp"><div class="row"><span class="card"><img src="../../../../img/parts/tcr_r21.webp?v=c45572cb" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span></div><span class="lbl"><span class="en">Face down</span></span></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="grp"><div class="row"><span class="card"><img src="../../../../img/parts/tcr_r21.webp?v=c45572cb" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_p30.webp?v=45ee2d77" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_y12.webp?v=e090c5c6" alt=""></span></div><span class="lbl"><span class="en">Reveal together</span></span></div>
+            </div>
+          </li>
+
+          <li class="step" id="step3">
+            <div class="step-head tc-head"><span class="snum" aria-hidden="true"><b>3</b></span>
+              <div class="tc-txt"><p class="en">Determine the winner of the Appeal using the winning conditions.<br><em>If more than one card wins, the Appeal is void and all the cards go to the discard pile.</em></p></div></div>
+            <div class="tc-cond" role="group" aria-labelledby="tc-cond-t">
+              <p class="tc-cond-t" id="tc-cond-t"><span class="en">How to Win an Appeal</span></p>
+              <div class="tc-row"><span class="tc-c"><span class="en">• <b>1 color</b> on the table</span></span><span class="chips" role="img" aria-label="Purple, purple, purple"><i class="p"></i><i class="p"></i><i class="p"></i></span><span class="tc-to" aria-hidden="true"></span><span class="tc-r"><span class="en">Highest number</span></span></div>
+              <div class="tc-row"><span class="tc-c"><span class="en">• <b>2 colors</b> on the table</span></span><span class="chips" role="img" aria-label="Purple, purple, yellow"><i class="p"></i><i class="p"></i><i class="y"></i></span><span class="tc-to" aria-hidden="true"></span><span class="tc-r sm"><span class="en"><em>Lowest</em> number<br>of the matching color</span></span></div>
+              <div class="tc-row"><span class="tc-c"><span class="en">• <b>3 colors</b> on the table</span></span><span class="chips" role="img" aria-label="Purple, yellow, red"><i class="p"></i><i class="y"></i><i class="r"></i></span><span class="tc-to" aria-hidden="true"></span><span class="tc-r"><span class="en">Highest number</span></span></div>
+              <p class="tc-note"><span class="en">If more than one card wins, the Appeal is void and all the cards are discarded.</span></p>
+            </div>
+            <div class="viz" role="img" aria-label="3 colors on the table, so the highest card, purple 30, wins">
+              <div class="grp"><div class="row tc-win-row"><span class="card"><img src="../../../../img/parts/tcr_r21.webp?v=c45572cb" alt=""></span><span class="card sel"><b class="tc-win">WIN</b><img src="../../../../img/parts/tcr_p30.webp?v=45ee2d77" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_y12.webp?v=e090c5c6" alt=""></span></div><span class="lbl"><span class="en">Table</span></span></div>
+            </div>
+            <figure class="fig">
+              <figcaption class="fig-t"><span class="en">Appeal Examples</span></figcaption>
+              <div class="viz split">
+                <div class="grp"><div class="row" style="align-items:center"><span class="card"><img src="../../../../img/parts/tcr_p3.webp?v=0de77eb9" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_p24.webp?v=8bfd167e" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_r27.webp?v=dd9935b2" alt=""></span><span class="arrow" aria-hidden="true"></span><span class="card sel"><img src="../../../../img/parts/tcr_p3.webp?v=0de77eb9" alt=""></span></div>
+                  <p class="fig-txt"><span class="en"><em>2 colors</em> on the table, so the <em>lowest</em> purple card, <em>3, wins!</em></span></p></div>
+                <div class="grp"><div class="row" style="align-items:center"><span class="card"><img src="../../../../img/parts/tcr_y24.webp?v=89e3915a" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_p30.webp?v=45ee2d77" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_r30.webp?v=bca3a468" alt=""></span></div>
+                  <p class="fig-txt"><span class="en"><em>3 colors</em> on the table, but purple and red are both 30. <em>They tie, so this Appeal is void.</em></span></p></div>
+              </div>
+            </figure>
+          </li>
+
+          <li class="step" id="step4">
+            <div class="step-head tc-head"><span class="snum" aria-hidden="true"><b>4</b></span>
+              <div class="tc-txt"><p class="en">The winner of the Appeal takes any one of the 3 cards on the table and places it face up in front of them. <b>(Do not add it to your hand.)</b><br>Also, <em>if the lead player wins the Appeal, they may take one more card.</em></p></div></div>
+            <div class="viz stack-sm" role="img" aria-label="The winner of the Appeal takes any one of the 3 cards on the table and places it face up in front of them">
+              <div class="grp"><div class="row"><span class="card"><img src="../../../../img/parts/tcr_r21.webp?v=c45572cb" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_p30.webp?v=45ee2d77" alt=""></span><span class="card sel"><img src="../../../../img/parts/tcr_y12.webp?v=e090c5c6" alt=""></span></div><span class="lbl"><span class="en">Table</span></span></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="grp"><div class="row"><span class="card"><img src="../../../../img/parts/tcr_y12.webp?v=e090c5c6" alt=""></span></div><span class="lbl"><span class="en">Face up in front of you</span></span></div>
+            </div>
+          </li>
+
+          <li class="step" id="step5">
+            <div class="step-head tc-head"><span class="snum" aria-hidden="true"><b>5</b></span>
+              <div class="tc-txt"><p class="en">Stack the cards left on the table face down as the discard pile.<br>The winner of the Appeal becomes the next lead player and takes the lead player marker. (Repeat from ❶.)</p></div></div>
+            <div class="viz" role="img" aria-label="The cards left on the table go to the discard pile. The winner of the Appeal takes the lead player marker. Repeat from ❶">
+              <div class="grp"><span class="tag hl"><span class="en">Discard pile</span></span><div class="deck" aria-hidden="true"><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span></div></div>
+              <div class="grp"><span class="tag"><span class="en">Appeal winner</span></span><span class="card tc-lh"><img src="../../../../img/parts/tcr_lead.webp?v=389b5e34" alt=""></span><span class="lbl"><span class="en">Lead player marker</span></span></div>
+              <div class="grp" style="align-self:center"><span class="loop"><span class="en">Repeat from ❶</span></span></div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ニコ! -->
+      <section class="panel" id="nico" aria-labelledby="h-nico">
+        <h2 id="h-nico"><span class="en">Nico!</span></h2>
+        <div class="prose">
+          
+          <p class="en">When the cards you have taken show 2 colors, declare <em>“Nico!”</em></p>
+          <div class="viz" role="img" aria-label="When the cards you have taken show 2 colors, purple and yellow, declare “Nico!”">
+            <div class="grp"><div class="row"><span class="card"><img src="../../../../img/parts/tcr_p24.webp?v=8bfd167e" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_y6.webp?v=664a919d" alt=""></span></div><span class="lbl"><span class="en">2 colors</span></span></div>
+            <span class="arrow" aria-hidden="true"></span>
+            <div class="grp tc-call"><img class="tc-chara" src="../../../../img/chara/t_nico.webp?v=c1b4542c" alt=""><span class="tag hl"><span class="en">“Nico!”</span></span></div>
+          </div>
+          <div class="box">
+            <h4><span class="en">Forgetting to Call Nico</span></h4>
+            
+            <p class="en">A player who reaches Nico <b>must declare it before playing a card in the next Appeal.</b> If someone points out that they forgot, <em>as a penalty they discard the last card they took.</em><br>The other players then <b>shuffle the discard pile and each add the top card to their hand.</b></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- トリコ! -->
+      <section class="panel" id="trico" aria-labelledby="h-trico">
+        <h2 id="h-trico"><span class="en">Trico!</span></h2>
+        <div class="prose">
+          
+          <p class="en">When the cards you have taken show all 3 colors, declare <em>“Trico!”</em><br>The player who declares it wins the round and <b>takes 1 Trico marker.</b><br>Also, <em>if the 3 cards that make your Trico all show the same number, you take 2 Trico markers and win the game.</em></p>
+          <div class="viz split" role="img" aria-label="With 3 colors, declare “Trico!” and take 1 Trico marker. If all 3 cards have the same number, take 2 Trico markers">
+            <div class="grp"><span class="tag hl"><span class="en">“Trico!”</span></span><div class="row"><span class="card"><img src="../../../../img/parts/tcr_p24.webp?v=8bfd167e" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_y6.webp?v=664a919d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_r15.webp?v=a36c45bf" alt=""></span></div><span class="tc-marks" aria-label="1 Trico marker"><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span></div>
+            <div class="grp"><span class="tag hl"><span class="en">All the same number</span></span><div class="row"><span class="card"><img src="../../../../img/parts/tcr_p12.webp?v=4b717c55" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_y12.webp?v=e090c5c6" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_r12.webp?v=d2f8ea0f" alt=""></span></div><span class="tc-marks" aria-label="2 Trico markers"><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span></div>
+          </div>
+          <div class="box">
+            <h4><span class="en">If No One Gets a Trico</span></h4>
+            
+            <p class="en">If someone’s hand runs out before anyone declares Trico, <em>the current lead player wins the round and takes 1 Trico marker.</em></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ラウンドの終了・ゲームの終了 -->
+      <section class="panel" id="end" aria-labelledby="h-end" data-toc="ラウンド・ゲームの終了|End of Round &amp; Game">
+        <h2 id="h-end"><span class="en">End of the Round and Game</span></h2>
+        <div class="prose">
+          <h3 class="tc-band"><span class="en">End of the Round</span></h3>
+          
+          <p class="en"><em>The round ends when someone takes a Trico marker.</em> Gather all the cards and play the next round, starting again from <a href="#setup"><b>“Game Setup.”</b></a> <em>The winner of the previous round becomes the lead player for the next round.</em></p>
+          <h3 class="tc-band"><span class="en">End of the Game</span></h3>
+          
+          <p class="en">The game ends when someone has 2 Trico markers. That player has won Nico’s heart and the game.</p>
+          <div class="viz" role="img" aria-label="Whoever has 2 Trico markers wins the game">
+            <div class="grp"><span class="tc-marks" aria-hidden="true"><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span><span class="lbl"><span class="en">2 Trico markers</span></span></div>
+            <span class="arrow" aria-hidden="true"></span>
+            <img class="tc-pair" src="../../../../img/chara/t_pair.webp?v=ba0fb92e" alt="">
+          </div>
+        </div>
+      </section>
+
+      <!-- 2人用ルール -->
+      <section class="panel" id="two" aria-labelledby="h-two">
+        <h2 id="h-two"><span class="en">2-Player Rules</span></h2>
+        <div class="prose">
+          
+          <p class="en">When playing TRICO with 2 players, the rules change slightly. The 10 leftover cards act as a <b>virtual player</b>, which <b>always takes the role of lead player.</b> If the virtual player wins, the Appeal is void and the cards are discarded. The two players must outwit each other while keeping the virtual player from winning.</p>
+          <h3 class="tc-band"><span class="en">Game Setup</span></h3>
+          
+          <p class="en">Shuffle the cards well and deal 10 cards to each player.<br>Stack the 10 remaining cards as a deck. This deck is the <em>virtual player</em>.<br><em>The lead player marker is not used in the 2-player rules. The virtual player is always the lead player.</em> The winner of each round takes a Trico marker. To start, place the markers where everyone can reach them.</p>
+          <h3 class="tc-band"><span class="en">The Appeal</span></h3>
+        </div>
+        <ol class="flow">
+          <li class="step" id="two1">
+            <div class="step-head tc-head"><span class="snum" aria-hidden="true"><b>1</b></span>
+              <div class="tc-txt"><p class="en">Reveal the top card of the virtual player’s deck face up.</p></div></div>
+            <div class="viz" role="img" aria-label="The top card of the virtual player’s deck, yellow 18, is revealed face up">
+              <div class="grp"><span class="tag"><span class="en">Virtual player (deck)</span></span><div class="deck" aria-hidden="true"><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span></div></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <div class="grp"><span class="card"><img src="../../../../img/parts/tcr_y18.webp?v=8652d0fa" alt=""></span><span class="lbl"><span class="en">Face up</span></span></div>
+            </div>
+          </li>
+          <li class="step" id="two2">
+            <div class="step-head tc-head"><span class="snum" aria-hidden="true"><b>2</b></span>
+              <div class="tc-txt"><p class="en">The two players each play one card face down from their hands, then reveal them at the same time. The number of colors now on the table decides the winner.</p></div></div>
+            <div class="viz" role="img" aria-label="Yellow 18, 27, and 15 make 1 color on the table, so the highest, 27, wins">
+              <div class="grp"><div class="row tc-win-row"><span class="card"><img src="../../../../img/parts/tcr_y18.webp?v=8652d0fa" alt=""></span><span class="card sel"><b class="tc-win">WIN</b><img src="../../../../img/parts/tcr_y27.webp?v=a730e587" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_y15.webp?v=21458fd3" alt=""></span></div><span class="lbl"><span class="en">Table</span></span></div>
+            </div>
+          </li>
+          <li class="step" id="two3">
+            <div class="step-head tc-head"><span class="snum" aria-hidden="true"><b>3</b></span>
+              <div class="tc-txt"><p class="en">Determine the winner of the Appeal using the winning conditions. The winner takes any one of the 3 cards on the table and places it face up in front of them. <b>(Do not add it to your hand.)</b><br>Also, <em>if the virtual player wins, the Appeal is void and all the cards go to the discard pile.</em></p></div></div>
+          </li>
+          <li class="step" id="two4">
+            <div class="step-head tc-head"><span class="snum" aria-hidden="true"><b>4</b></span>
+              <div class="tc-txt"><p class="en">Stack the cards left on the table face down as the discard pile.<br><b>Repeat from ❶. Everything up to the end of the round and the game works the same as in the 3-player rules.</b></p></div></div>
+          </li>
+        </ol>
+        <div class="box">
+          <h4><span class="en">If No One Gets a Trico in a 2-Player Game</span></h4>
+          
+          <p class="en">In the 2-player rules, if someone’s hand runs out before anyone declares Trico, <em>the player who took a card most recently wins the round and takes 1 Trico marker.</em></p>
+        </div>
+      </section>
+
+      <!-- よくある質問 -->
+      <section class="panel" id="qa" aria-labelledby="h-qa">
+        <h2 id="h-qa"><span class="en">FAQ</span></h2>
+        <dl class="qa">
+          <div><dt><span class="en">Why are the cards multiples of 3?</span></dt>
+            <dd><span class="en">This game is themed on the tricolor (three colors), so the numbers are based on 3. In practice, the strengths are the same as 1 to 10.</span></dd></div>
+          <div><dt><span class="en">Everyone has won one round, and the Trico markers have run out. What should we do?</span></dt>
+            <dd><span class="en">Play one more round. The winner of that round wins the game.</span></dd></div>
+          <div><dt><span class="en">I won an Appeal, but none of the cards on the table were a color I wanted. Do I still have to take one?</span></dt>
+            <dd><span class="en">Yes, take a card anyway. More numbers also raise your chances of a same-number Trico, so it isn’t all bad.</span></dd></div>
+          <div><dt><span class="en">Can we talk during play, like “I’m playing red next! What about you?”</span></dt>
+            <dd><span class="en">Yes! As long as you don’t say exact numbers, it’s within the rules. Talking adds bluffing, which might make the game many times more fun.</span></dd></div>
+        </dl>
+      </section>
+
+
+      <!-- 更新履歴 -->
+      <section class="panel" id="history" aria-labelledby="h-history">
+        <h2 id="h-history"><span class="en">Update History</span></h2>
+        <ol class="log">
+          <li><time datetime="2026-11-01">2026.11.01</time><span><span class="en">Web edition published.</span></span></li>
+        </ol>
+        <p class="legend"><span class="en">Updates that change the rules are marked <span class="chg">Rule change</span>, and fixes to errors in the printed rulebook are marked <span class="chg">Correction</span>.</span></p>
+        <p class="credits en">English translation support: Nathan Trimmer (@kidsplinter)</p>
+      </section>
+
+      <div class="back">
+        <a class="btn" href="../../"><span class="en">Back to TRICO!</span></a>
+        <a class="btn ghost" href="https://pandakinema.booth.pm/items/7555824" target="_blank" rel="noopener"><span class="en">Buy on BOOTH</span> <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="../../../../rules/"><span class="en">All rulebooks</span></a>
+      </div>
+    </main>
+  </div>
+  </div>
+</div>
+
+<footer class="site-footer gut"><span>©2015-2026 Panda Kinema<small class="ga-note"><span class="en">This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a></span></small></span><a href="#top" id="totop">BACK TO TOP ↑</a></footer>
+
+<script>
+(function(){
+  /* 言語:このページの言語を、サイトのほかのページと共通の設定として覚えておく */
+  try{ localStorage.setItem('pk-lang','en') }catch(e){}
+  [].forEach.call(document.querySelectorAll('.site-nav a'),function(a){ a.addEventListener('click',function(){ document.getElementById('navtg').checked=false }) });
+
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('totop').addEventListener('click',function(e){ e.preventDefault(); scrollTo({top:0,behavior:reduce?'auto':'smooth'}) });
+
+  /* 目次:今読んでいるところを示す(スマホでは、読んでいる章が変わったときだけ横に送る) */
+  var links=[].slice.call(document.querySelectorAll('.toc ol>li>a'));
+  var list=document.querySelector('.toc ol');
+  var secs=links.map(function(a){ return document.querySelector(a.getAttribute('href')) });
+
+  /* JA/EN:今読んでいる章(表紙ならページの先頭)を、もう一方の言語のページでも開く。章の id は日本語版・英語版で同じ */
+  function reading(){
+    var y=innerHeight*.3, cur=-1;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<=y) cur=i });
+    if(cur>=0 && innerHeight+scrollY>=document.documentElement.scrollHeight-4) cur=secs.length-1;
+    return cur<0 ? '' : links[cur].getAttribute('href');
+  }
+  [].forEach.call(document.querySelectorAll('.lang a'),function(a){
+    if(a.getAttribute('aria-current')) return;
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button) return;
+      e.preventDefault(); location.href=a.getAttribute('href')+reading();
+    });
+  });
+  var last=-1;
+  function mark(){
+    var y=innerHeight*.3, cur=0;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<=y) cur=i });
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) cur=secs.length-1;   /* いちばん下まで来たら最後の項目 */
+    links.forEach(function(a,i){ a.classList.toggle('on',i===cur) });
+    if(cur===last) return; last=cur;
+    var a=links[cur];
+    if(list.scrollWidth>list.clientWidth){
+      var l=a.getBoundingClientRect().left-list.getBoundingClientRect().left+list.scrollLeft-(list.clientWidth-a.offsetWidth)/2;
+      list.scrollTo({left:Math.max(0,l),behavior:reduce?'auto':'smooth'});
+    }
+  }
+  var t=0; addEventListener('scroll',function(){ if(!t) t=requestAnimationFrame(function(){ t=0; mark() }) },{passive:true});
+  addEventListener('resize',function(){ last=-1; mark() }); mark();
+})();
+</script>
+</body>
+</html>
