@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b2228">
 <title>KOIKOINOBORI SHINUCHI How to Play (Web edition) | Panda Kinema</title>
-<meta name="description" content="How to play KOIKOINOBORI SHINUCHI (Web edition): Contents, Game Overview, Game Setup, How to Play, Moving the Token, End of the Round and Game, Q&amp;A, Update History. Also available in Japanese.">
+<meta name="description" content="How to play KOIKOINOBORI SHINUCHI (Web edition): Components, Game Overview, Game Setup, How to Play, Moving the Token, End of the Round and Game, Q&amp;A, Update History. Also available in Japanese.">
 <link rel="canonical" href="https://pandakinema.com/games/koikoi/rules/en/">
 <link rel="alternate" hreflang="ja" href="https://pandakinema.com/games/koikoi/rules/">
 <link rel="alternate" hreflang="en" href="https://pandakinema.com/games/koikoi/rules/en/">
@@ -314,6 +314,8 @@
   .lineup-sec .dotline{height:4px;margin-top:50px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
 
   .pkf-box{background:var(--bar)}
+  /* 広い画面:ヘッダー・CONTENTS・フッターの中身を、本文の紙(幅1100px)の左右にそろえる。背景は画面いっぱいのまま */
+  .site-header .bar.gut,.lineup-sec.gut,.pkf-box.gut,.site-footer.gut{padding-left:max(16px,env(safe-area-inset-left,0px),calc(50% - 550px));padding-right:max(16px,env(safe-area-inset-right,0px),calc(50% - 550px))}
   .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));background:var(--bar);color:#9aa3a9;font-size:12px}
   .site-footer a{color:#f3f2ee;font:700 15px var(--cond);text-decoration:none}
   .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
@@ -502,7 +504,7 @@
     <nav class="toc" aria-label="Contents">
       <p>Contents</p>
       <ol>
-        <li><a href="#contents"><span class="en">Contents</span></a></li>
+        <li><a href="#contents"><span class="en">Components</span></a></li>
         <li><a href="#overview"><span class="en">Game Overview</span></a></li>
         <li><a href="#setup"><span class="en">Game Setup</span></a></li>
         <li><a href="#flow"><span class="en">How to Play</span></a>
@@ -520,7 +522,7 @@
 
       <!-- 内容物 -->
       <section class="panel" id="contents" aria-labelledby="h-contents">
-        <h2 id="h-contents"><span class="en">Contents</span></h2>
+        <h2 id="h-contents"><span class="en">Components</span></h2>
         <div class="crow">
           <p class="clbl"><span class="en">Carp Streamer Cards: 25<small>(In each color: one 5, two 3s and three 1s. Black only has two 5s.)</small></span></p>
           <div class="things kcards" role="img" aria-label="Blue, green, red, and black carp streamer cards"><img src="/img/parts/kc_b5.webp?v=176f9345" alt=""><img src="/img/parts/kc_g5.webp?v=5ba299e7" alt=""><img src="/img/parts/kc_r5.webp?v=ea676835" alt=""><img src="/img/parts/kc_k5.webp?v=da2c0a63" alt=""></div>

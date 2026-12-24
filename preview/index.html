@@ -668,9 +668,11 @@
   document.addEventListener("keydown",function(e){ if(e.key==="Escape") nmClose() });
   /* NEWS:隠れているお知らせがあるときの「ほか◯件 ▾」 */
   (function(){ var ul=document.getElementById("newslist"), b=document.getElementById("newsmore"); if(!ul||!b) return;
+    function fit(){ var li=ul.children; ul.style.maxHeight=li.length>3?(li[2].offsetTop+li[2].offsetHeight-li[0].offsetTop)+"px":""; st() }   /* ちょうど3件ぶんの高さ(行の高さは、画面の幅やタイトルの長さで変わる) */
     function st(){ b.hidden=ul.scrollHeight<=ul.clientHeight+2; b.classList.toggle("end",ul.scrollTop+ul.clientHeight>=ul.scrollHeight-2) }
     b.addEventListener("click",function(){ ul.scrollTo({top:b.classList.contains("end")?0:ul.scrollTop+ul.clientHeight,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}) });
-    ul.addEventListener("scroll",st,{passive:true}); addEventListener("resize",st); st() })();
+    ul.addEventListener("scroll",st,{passive:true}); addEventListener("resize",fit); $$('input[name="lang"]').forEach(function(i){ i.addEventListener("change",function(){ setTimeout(fit,0) }) });
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); fit() })();
   /* 列の ◀ ● ▶ */
   $$(".pager").forEach(function(pg){ var row=document.getElementById(pg.getAttribute("data-for")), pd=$(".pd",pg), prev=$(".prev",pg), next=$(".next",pg), items=[].slice.call(row.children), at=0;
     function go(k){ k=Math.max(0,Math.min(items.length-1,k)); row.scrollTo({left:items[k].offsetLeft,behavior:"smooth"}) }

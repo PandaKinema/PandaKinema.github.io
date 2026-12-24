@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b2228">
 <title>Mokochaka How to Play (Web edition) | Panda Kinema</title>
-<meta name="description" content="How to play Mokochaka (Web edition): Contents, What Is Mokochaka?, Card Names, Easy Rules, 1. Game Setup, 2. Turn Procedure, 3. How to Call, Update History. Also available in Japanese.">
+<meta name="description" content="How to play Mokochaka (Web edition): Components, What Is Mokochaka?, Card Names, Easy Rules, 1. Game Setup, 2. Turn Procedure, 3. How to Call, Update History. Also available in Japanese.">
 <link rel="canonical" href="https://pandakinema.com/games/moko/rules/en/">
 <link rel="alternate" hreflang="ja" href="https://pandakinema.com/games/moko/rules/">
 <link rel="alternate" hreflang="en" href="https://pandakinema.com/games/moko/rules/en/">
@@ -314,6 +314,8 @@
   .lineup-sec .dotline{height:4px;margin-top:50px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
 
   .pkf-box{background:var(--bar)}
+  /* 広い画面:ヘッダー・CONTENTS・フッターの中身を、本文の紙(幅1100px)の左右にそろえる。背景は画面いっぱいのまま */
+  .site-header .bar.gut,.lineup-sec.gut,.pkf-box.gut,.site-footer.gut{padding-left:max(16px,env(safe-area-inset-left,0px),calc(50% - 550px));padding-right:max(16px,env(safe-area-inset-right,0px),calc(50% - 550px))}
   .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));background:var(--bar);color:#9aa3a9;font-size:12px}
   .site-footer a{color:#f3f2ee;font:700 15px var(--cond);text-decoration:none}
   .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
@@ -493,7 +495,7 @@
     <nav class="toc" aria-label="Contents">
       <p>Contents</p>
       <ol>
-        <li><a href="#contents"><span class="en">Contents</span></a></li>
+        <li><a href="#contents"><span class="en">Components</span></a></li>
         <li><a href="#overview"><span class="en">What Is Mokochaka?</span></a></li>
         <li><a href="#cards"><span class="en">Card Names</span></a></li>
         <li><a href="#easy"><span class="en">Easy Rules</span></a></li>
@@ -515,7 +517,7 @@
 
       <!-- 内容物 -->
       <section class="panel" id="contents" aria-labelledby="h-contents">
-        <h2 id="h-contents"><span class="en">Contents</span></h2>
+        <h2 id="h-contents"><span class="en">Components</span></h2>
         <div class="crow">
           <p class="clbl"><span class="en">Cards: 32<small>(Moko 10, Paka 10, Pome 6, Gabu 6)</small></span></p>
           <div class="cards" style="--cols:12;--cols-sm:6" role="img" aria-label="Moko, Paka, Pome, and Gabu cards"><img src="/img/parts/mc_m1.webp?v=3b059d4b" alt=""><img src="/img/parts/mc_m2.webp?v=16b56ce4" alt=""><img src="/img/parts/mc_m3.webp?v=cbe36c13" alt=""><img src="/img/parts/mc_m4.webp?v=92f45f8e" alt=""><img src="/img/parts/mc_p1.webp?v=c727d89c" alt=""><img src="/img/parts/mc_p2.webp?v=99f60a12" alt=""><img src="/img/parts/mc_p3.webp?v=76b8ce61" alt=""><img src="/img/parts/mc_o1.webp?v=c87dbe38" alt=""><img src="/img/parts/mc_o2.webp?v=4e86d656" alt=""><img src="/img/parts/mc_o3.webp?v=a006c9e3" alt=""><img src="/img/parts/mc_g1.webp?v=2e6d5046" alt=""><img src="/img/parts/mc_g2.webp?v=545dc536" alt=""></div>
