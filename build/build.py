@@ -200,8 +200,9 @@ def events_html():
         out.append('        <li data-d="%s">%s</li>' % (d.isoformat(), box))
     return ('  <section class="news event" id="event" aria-labelledby="event-title">\n    <h2 class="cond" id="event-title"><span class="cap">EVENT</span><small class="jl" lang="ja">出展情報</small></h2>\n'
             '    <ul id="eventlist">\n%s\n    </ul>\n  </section>\n') % '\n'.join(out)
-def genre(g):
-    return L('ジャンル:', 'Genre: ') + T(g.get('genre_ja'), g.get('genre_en'))
+def genre(g):   # 日本語は「・」のあとでだけ折り返す(「バッティン/グ」のように語の途中で切れていた)
+    ja = '<wbr>'.join(e(x) for x in re.findall(r'[^・]+・?', str(g.get('genre_ja') or '').strip()))
+    return '<span lang="ja" class="kw">ジャンル:<wbr>%s</span><span lang="en">Genre: %s</span>' % (ja, e(str(g.get('genre_en') or g.get('genre_ja') or '').strip()))   # 箱がせまいカードでは「ジャンル:」のあとでも折り返せるように
 
 def yt_id(v):   # YouTube のURLでもIDでもOK
     v = str(v or '').strip()
@@ -299,7 +300,7 @@ def card(x, tool=False):
         shot = x.get('image') or x.get('thumb')
         art = ('<img class="o-pkg wide" src="img/%s" alt="" loading="lazy">' % img(shot)) if shot else '<span class="o-art">%s</span>' % tool_art(x, 'b')
         lg = dict(x, logo=x.get('title_image') or '', logo_color=x.get('logo_color') or 'original')
-        info = '<p class="o-intro">%s</p>' % T(x.get('intro_ja'), x.get('intro_en')) if x.get('intro_ja') else ''
+        info = '<p class="o-intro">%s</p>' % TW(x.get('intro_ja'), x.get('intro_en')) if x.get('intro_ja') else ''
         bt = tool_btn(x)
     else:
         w, h = size(x['pkg'])

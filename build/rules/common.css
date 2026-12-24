@@ -94,7 +94,8 @@
   .spec dt{font-size:11px;opacity:.72}
   .spec dd{margin:0}
   .cover-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:12.5px;font-weight:700;opacity:.75}
-  .cover-meta a{text-underline-offset:3px}
+  .cover-meta a{position:relative;text-underline-offset:3px}
+  .cover-meta a::after{content:"";position:absolute;inset:-12px 0}   /* 「最終更新」:押せる範囲を上下に広げる(文字だけだと高さ19px) */
   .story{display:flex;flex-direction:column;gap:10px;padding-left:40px;border-left:2px solid color-mix(in srgb,var(--on-cover) 22%,transparent)}
   .catch{margin:0;font-size:clamp(24px,3.4vw,32px);font-weight:900;line-height:1.25;text-wrap:balance}
   .story p{margin:0}
@@ -268,6 +269,7 @@
   @media (max-width:560px){ .log li{grid-template-columns:minmax(0,1fr);gap:0} }   /* スマホ:日付の下に文を置く(横に並べると文の列が1行11字ほどになり、短い文でも何行にもなっていた) */
   .log .chg{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:4px;background:var(--hl);color:#fff;font-size:12px;font-weight:800;vertical-align:2px}
   .legend{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+  .legend .nw{white-space:nowrap}   /* 印と、すぐあとの「、」を離さない(Safari で「、」が行の頭に来ていた) */
   /* クレジット(奥付にあたるところ。meta.yml の credits_ja / credits_en) */
   .credits{margin:0;padding-top:14px;border-top:1.5px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink-soft)}
   .credits+.credits{padding-top:0;border-top:0}

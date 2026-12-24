@@ -70,6 +70,12 @@ FOOTER_CSS = '''<style>
   /* いちばん下の行(© ・ アクセス解析の注記 ・ BACK TO TOP)。置き場所と余白は各ページの .site-footer のまま、文字の見た目と押せる大きさだけ、ここで全ページそろえる。
      この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
   .site-footer{color:#cdd2d4;font-size:12px}
+  /* ヘッダーの小さい押しどころ(ロゴ 26×28px、JA/EN 高さ22px):見た目はそのまま、押せる範囲だけ広げる。全ページ共通(2026-12-24) */
+  .site-header .home,.site-header .brand,.site-header .lang>*{position:relative}
+  .site-header .home::after,.site-header .brand::after{content:"";position:absolute;inset:-10px -8px}
+  .site-header .lang>*::after{content:"";position:absolute;inset:-12px 0}
+  /* 日本語の禁則をきびしめに:行の頭に「ー」や小さい「ッ」「ャ」が来ないようにする(Safari は指定がないと来る)。全ページ共通 */
+  body{line-break:strict}
   .site-footer>a{display:inline-flex;align-items:center;font-family:var(--cond);font-size:14px;font-weight:400;letter-spacing:.08em;color:inherit;text-decoration:none}
   @media (max-width:650px){
     .site-footer{flex-direction:column;gap:2px;text-align:center;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}

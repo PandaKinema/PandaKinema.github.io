@@ -1906,6 +1906,7 @@ TEMPLATE = r'''<!doctype html>
     .buy-logo{width:min(300px,100%);margin:0 auto 16px}
     .buy-box .spec{justify-content:center}
     .contents{margin:10px 0 0;font-size:13px;opacity:.8;text-wrap:balance}
+    .bx{word-break:keep-all;overflow-wrap:anywhere}   /* 日本語:文節の切れ目(<wbr>)でだけ折り返す。phrase_ja が入れる。Safari でも効く */
     .contents .it{display:inline-block}   /* 内容物は「、」のあとでだけ折り返す(語の途中で切らない。行の頭に「ー」が来たり、「1枚」だけ残ったりしていた) */
     .price{margin:12px 0 0;font-size:22px;font-weight:800}
     .price small{margin-left:.5em;font-size:12px;font-weight:400;opacity:.7}
@@ -2178,7 +2179,7 @@ TEMPLATE = r'''<!doctype html>
       <div class="story reveal">
         <p class="en" aria-hidden="true">STORY</p>
         <h2 id="intro-title">{{catch}}</h2>
-        <p>{{intro}}</p>
+        <p class="story-t">{{intro}}</p>
       </div>
       <figure class="chara-fig reveal-chara">
         {{chara_html}}
@@ -2441,6 +2442,34 @@ def keep_items(s):   # 内容物の行。日本語を「、」ごとのかたま
     return '{{L:%s|%s}}' % (ja, m.group(2))
 
 
+def phrase_ja(s, key):
+    """日本語の文を、文節の切れ目でだけ折り返すようにする(<wbr> を入れて、.bx の keep-all で語の途中では折り返さない)。
+    それまでは CSS の word-break:auto-phrase に任せていたが、Safari(iPhone)は対応しておらず、まんなか揃えの文が
+    語の途中で切れたり、行の頭に「ー」「ッ」が来たり、最後の行に1〜2文字だけ残ったりしていた(2026-12-24)。
+    対象:物語(.story-t)、概要(.summary)、手順の文(.step-lead)、キャラクターの紹介(.chara-note)、ミニシアターの説明(.sr-lead / .sr-pt)。
+    道具と「途中で折り返さない言葉」は、遊びかた説明書(build/rules.py と content/rules/<作品>/meta.yml の nobreak)と同じものを使う"""
+    import rules
+    mp = os.path.join(ROOT, 'content', 'rules', key, 'meta.yml')
+    nb = list(rules.NOBREAK) + list((rules.load(mp).get('nobreak') if os.path.isfile(mp) else None) or [])
+    def ja_parts(inner):
+        out, pos = [], 0
+        for m in re.finditer(r'<span lang="ja">', inner):
+            if m.start() < pos:
+                continue
+            a = m.end(); b, _ = rules.close_of(inner, 'span', a)
+            out.append(inner[pos:a]); out.append(rules.phrase(inner[a:b], nb)); pos = b
+        if not out:   # 言語の切り替えがない、日本語だけの文
+            return inner if '<span lang="en">' in inner else rules.phrase(inner, nb)
+        out.append(inner[pos:]); return ''.join(out)
+    res, pos = [], 0
+    for m in re.finditer(r'<(p|span)\b[^>]*\bclass="(?:[^"]* )?(?:story-t|summary|step-lead|chara-note|sr-lead|sr-pt)(?: [^"]*)?"[^>]*>', s):
+        if m.start() < pos:
+            continue
+        a = m.end(); b, _ = rules.close_of(s, m.group(1), a)
+        res.append(s[pos:a]); res.append(ja_parts(s[a:b])); pos = b
+    res.append(s[pos:]); return ''.join(res)
+
+
 def rich_L(s):   # {{L:日本語|英語}} の両方を rich に
     s = str(s or '')
     m = re.fullmatch(r'\{\{L:(.*?)\|(.*)\}\}', s, flags=re.S)
@@ -2630,6 +2659,7 @@ def render(key):
     for _ in range(3):
         s = re.sub(r'\{\{(?!img:)(\w+)\}\}', lambda m: str(v[m.group(1)]), s)
     s = re.sub(r'\{\{L:(.*?)\|(.*?)\}\}', r'<span lang="ja">\1</span><span lang="en">\2</span>', s)
+    s = phrase_ja(s, key)
     s = re.sub(r'\{\{img:([\w.\-/]+)\}\}', lambda m: uri(m.group(1)), s)
     s = re.sub(r'\.\./\.\./img/([\w.\-/]+\.(?:png|webp|jpg|jpeg|gif|svg|mp4))', lambda m: '../../img/' + media.path(m.group(1)), s)   # 名前だけで書いた画像をフォルダの中の場所に
     assert '{{' not in s, re.findall(r'\{\{[^}]*\}\}', s)[:5]

@@ -50,7 +50,7 @@
   .rxg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .rxr.shout{justify-content:center}
   .tl{display:flex;flex-direction:column;gap:4px;margin:0;padding-left:1.2em;font-size:14px;line-height:1.7}
-  @media (max-width:560px){ .rxg{grid-template-columns:minmax(0,1fr)} .rxr.top{flex-direction:column} }
+  @media (max-width:560px){ .rxg{grid-template-columns:minmax(0,1fr)} .rxr.top{flex-direction:column} .rxr.col-sm{flex-direction:column;align-items:flex-start;gap:8px} }   /* col-sm:カードが3枚ならぶ行は、スマホでは文をカードの下に(横だと文の列が細すぎて「サルベージ/!」と切れていた) */
   /* 囲み */
   .box.sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   @media (max-width:620px){ .box.sp{grid-template-columns:minmax(0,1fr)} }

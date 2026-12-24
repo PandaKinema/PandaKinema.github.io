@@ -37,7 +37,7 @@ except ImportError:
 JA = re.compile(r'[぀-ヿ㐀-鿿]')
 TAG = re.compile(r'<(/?)([a-zA-Z0-9]+)\b[^>]*?(/?)>')
 VOID = {'br', 'img', 'wbr', 'meta', 'link', 'input', 'hr', 'source'}
-NOBREAK = ['遊び方', '遊びかた', '捨て札', '手札', '山札', '場札', 'ダミー山札', 'ダミープレイヤー', '天罰マーク', '順位処理', '数字カード', 'トゥーパ トークン',
+NOBREAK = ['こいこいのぼり', 'こいのぼり', '鯉のぼり', 'ややこしく', '遊び方', '遊びかた', '捨て札', '手札', '山札', '場札', 'ダミー山札', 'ダミープレイヤー', '天罰マーク', '順位処理', '数字カード', 'トゥーパ トークン',
            '遊びかた説明書', 'ラウンド勝利マーカー', 'リードプレイヤー', 'トリコマーカー', 'リードプレイヤーマーカー', '仮想プレイヤー']
 WARN_ICON = ('<svg viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.2 21 18.8H1z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
              '<path d="M11 6.6v6.2" stroke="var(--head)" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="15.6" r="1.4" fill="var(--head)"/></svg>')
