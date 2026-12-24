@@ -311,21 +311,6 @@
 
   /* CONTENTS:ほかのボードゲーム → ツール(作品ページのいちばん下と同じ見た目。黒い帯の上に、トップと同じカードを少し小さめで) */
   .lineup-sec{padding-top:34px;background:var(--bar);color:#f3f2ee}
-  .lineup-h{margin:0 0 14px;font:700 clamp(26px,3vw,36px)/1 var(--cond);letter-spacing:.01em;text-transform:uppercase}
-  .bg-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
-  .bg-row::-webkit-scrollbar{display:none}
-  .bg-row li{flex:none}
-  .bg-card{position:relative;display:block;height:230px;aspect-ratio:560/790;border-radius:10px;overflow:hidden;text-decoration:none;transition:translate .2s ease}
-  .bg-card:hover{translate:0 -4px}
-  .bg-card>img{width:100%;height:100%;object-fit:cover}
-  .bg-tool{display:flex;flex-direction:column}
-  .bg-tool .bt-shot{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-  .bt-tupa{position:relative;display:block;width:52%;aspect-ratio:1164/1562;margin:16% auto 4%}
-  .bt-tupa .tb{position:absolute;left:0;bottom:0;width:100%}
-  .bt-tupa .to{position:absolute;left:50%;top:0;width:30.4%;translate:-50% 0;filter:drop-shadow(0 0 6px rgba(27,185,238,.7))}
-  .bt-name{display:flex;align-items:center;justify-content:center;flex:1;padding:8px 10px;font-size:13px;font-weight:900;line-height:1.35;text-align:center}
-  .bt-title{width:100%;height:auto}
-  .bg-new{position:absolute;left:50%;top:8px;translate:-50% 0;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;background:#e8343d;color:#fff;font:700 16px/1 var(--cond);letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
   .lineup-sec .dotline{height:4px;margin-top:50px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
 
   .pkf-box{background:var(--bar)}
@@ -738,17 +723,38 @@
 </div>
 
 <!-- CONTENTS:ほかのボードゲーム → ツール(作品ページのいちばん下と同じ) -->
-<section class="lineup-sec gut" id="lineup" aria-labelledby="lineup-title">
-  <p class="lineup-h" id="lineup-title" role="heading" aria-level="2">CONTENTS</p>
-  <ul class="bg-row">
-    <li><a class="bg-card" href="../../../../games/bibilu/"><img src="/img/card/bibilu_bdg.webp?v=9047fbdd" alt="The Tower of BIBILU" loading="lazy"></a></li>
-    <li><a class="bg-card" href="../../../../games/trico/"><img src="/img/card/trico_bdg.png?v=f8773036" alt="TRICO!" loading="lazy"></a></li>
-    <li><a class="bg-card" href="../../../../games/ikatako/"><img src="/img/card/ikatako_bdg.webp?v=c4865976" alt="IKATAKO" loading="lazy"></a></li>
-    <li><a class="bg-card" href="../../../../games/moko/"><img src="/img/card/mocochaka_bdg.png?v=5a20c323" alt="Mokochaka" loading="lazy"></a></li>
-    <li><a class="bg-card" href="../../../../games/bash/"><img src="/img/card/bash_bdg.webp?v=9af5638b" alt="BASH&amp;SMASH!" loading="lazy"></a></li>
-    <li><a class="bg-card bg-tool" href="/preview/bibilu-moji/" target="_blank" rel="noopener" style="background:#163f53;color:#ffffff"><span class="bt-tupa"><img class="tb" src="/img/chara/b_tupa_body.webp?v=f35a06f0" alt=""><img class="to" src="/img/chara/b_tupa_orb.webp?v=3f820354" alt=""></span><span class="bt-name"><img class="bt-title" src="/img/logo/moji_title.png?v=ea6476ce" alt="Bibilu Script Generator" loading="lazy"></span></a></li>
-    <li><a class="bg-card" href="https://pandakinema.com/card-mock-maker/" target="_blank" rel="noopener"><img src="/img/tools/tool_cmm_front.webp?v=8705d2b4" alt="Card Mock Maker" loading="lazy"></a></li>
-  </ul>
+<section class="lineup-sec gut" id="lineup" aria-labelledby="contents-title">
+<style>
+  /* CONTENTS:カードの列(build/parts.py)。横に送れる。スマホでは少し小さく */
+  .pkc-h{margin:0 0 14px;font-family:var(--cond);font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1;letter-spacing:.01em;text-transform:uppercase;text-align:left;color:#f3f2ee}
+  .pkc-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
+  .pkc-row::-webkit-scrollbar{display:none}
+  .pkc-row li{flex:none;margin:0;padding:0}
+  .pkc-card{position:relative;display:block;height:230px;aspect-ratio:560/790;border-radius:10px;overflow:hidden;text-decoration:none;transition:translate .2s ease}
+  .pkc-card:hover{translate:0 -4px}
+  .pkc-card>img{display:block;width:100%;height:100%;object-fit:cover}
+  .pkc-tool{display:flex;flex-direction:column}
+  .pkc-tool .pkc-shot{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+  .pkc-tupa{position:relative;display:block;width:52%;aspect-ratio:1164/1562;margin:16% auto 4%}
+  .pkc-tupa .tb{position:absolute;left:0;bottom:0;width:100%}
+  .pkc-tupa .to{position:absolute;left:50%;top:0;width:30.4%;translate:-50% 0;filter:drop-shadow(0 0 6px rgba(27,185,238,.7))}
+  .pkc-name{display:flex;align-items:center;justify-content:center;flex:1;padding:8px 10px;font-size:13px;font-weight:900;line-height:1.35;text-align:center}
+  .pkc-name img{display:block;width:100%;height:auto}
+  .pkc-new{position:absolute;left:50%;top:8px;translate:-50% 0;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;background:#e8343d;color:#fff;font:700 16px/1 var(--cond);letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  @media (max-width:650px){
+    .pkc-card{height:180px}
+  }
+</style>
+<p class="pkc-h" id="contents-title" role="heading" aria-level="2">CONTENTS</p>
+<ul class="pkc-row" aria-labelledby="contents-title">
+    <li><a class="pkc-card" href="../../../../games/bibilu/"><img src="/img/card/bibilu_bdg.webp" alt="The Tower of BIBILU" loading="lazy"></a></li>
+    <li><a class="pkc-card" href="../../../../games/trico/"><img src="/img/card/trico_bdg.png" alt="TRICO!" loading="lazy"></a></li>
+    <li><a class="pkc-card" href="../../../../games/ikatako/"><img src="/img/card/ikatako_bdg.webp" alt="IKATAKO" loading="lazy"></a></li>
+    <li><a class="pkc-card" href="../../../../games/moko/"><img src="/img/card/mocochaka_bdg.png" alt="Mokochaka" loading="lazy"></a></li>
+    <li><a class="pkc-card" href="../../../../games/bash/"><img src="/img/card/bash_bdg.webp" alt="BASH&amp;SMASH!" loading="lazy"></a></li>
+    <li><a class="pkc-card pkc-tool" href="/preview/bibilu-moji/" target="_blank" rel="noopener" style="background:#163f53;color:#ffffff"><span class="pkc-tupa"><img class="tb" src="/img/chara/b_tupa_body.webp" alt=""><img class="to" src="/img/chara/b_tupa_orb.webp" alt=""></span><span class="pkc-name"><img src="/img/logo/moji_title.png" alt="Bibilu Script Generator" loading="lazy"></span></a></li>
+    <li><a class="pkc-card" href="https://pandakinema.com/card-mock-maker/" target="_blank" rel="noopener"><img src="/img/tools/tool_cmm_front.webp" alt="Card Mock Maker" loading="lazy"></a></li>
+</ul>
   <div class="dotline" aria-hidden="true"></div>
 </section>
 
