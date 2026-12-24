@@ -25,6 +25,7 @@ CONTENTS を置かないのは、ページ自体が作品の並びになって�
 リンク先はすべて今あるもの(トップの各欄、遊びかた説明書の一覧、BOOTH、メール)。フッターのためだけのページは作らない。
 お知らせ・出展情報・パンダキネマについては、中身が増えたら独立したページを考える(それまではトップの欄へ)。
 文言やならびを変えるときは、下の GROUPS を直す。見た目は FOOTER_CSS。
+いちばん下の行(©・注記・BACK TO TOP)は各ページのテンプレートにあるが、文字の見た目と押せる大きさは FOOTER_CSS の末尾でそろえている。
 """
 import datetime
 import html as H
@@ -65,6 +66,14 @@ FOOTER_CSS = '''<style>
   @media (max-width:650px){
     .pkf{gap:22px 16px;max-width:none;padding:28px 0 26px}
     .pkf a{padding:7px 0}
+  }
+  /* いちばん下の行(© ・ アクセス解析の注記 ・ BACK TO TOP)。置き場所と余白は各ページの .site-footer のまま、文字の見た目と押せる大きさだけ、ここで全ページそろえる。
+     この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
+  .site-footer{color:#cdd2d4;font-size:12px}
+  .site-footer>a{display:inline-flex;align-items:center;font-family:var(--cond);font-size:14px;font-weight:400;letter-spacing:.08em;color:inherit;text-decoration:none}
+  @media (max-width:650px){
+    .site-footer{flex-direction:column;gap:2px;text-align:center;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+    .site-footer>a{min-height:44px;padding:0 20px}   /* 指で押せる高さにする。文字だけだと高さ10pxほどで、すぐ上の注記のリンクとの間も10pxしかなかった */
   }
 </style>
 '''

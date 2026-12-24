@@ -1518,6 +1518,10 @@ TEMPLATE = r'''<!doctype html>
     .spec div{display:flex;align-items:baseline;gap:7px}
     .spec dt{font-size:12px;opacity:.75}
     .spec dd{margin:0;font-size:17px;font-weight:800}
+    /* スマホ:3つが「2つと1つ」に割れないように、項目の間だけ詰める(文字の大きさはそのまま。2026-12-24)。
+       下の白い箱は幅がせまいので420px以下で、メインビジュアルの下は375pxなら元の間隔で入るので374px以下でだけ */
+    @media (max-width:420px){ .buy-box .spec{column-gap:16px;margin-inline:-10px} }
+    @media (max-width:374px){ .spec,.buy-box .spec{column-gap:14px} }
 
     /* ===== 1. メインビジュアル(パッケージの絵をそのまま大きく) ===== */
     .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:clamp(600px,calc(100vh - 56px),1200px);min-height:clamp(600px,calc(100svh - 56px),1200px);overflow:hidden}
@@ -1601,7 +1605,7 @@ TEMPLATE = r'''<!doctype html>
     .vplay{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.94);color:#111;font-size:24px;padding-left:4px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:scale .2s ease}
     .vposter:not([disabled]):hover .vplay{scale:1.08}
     .vposter[disabled] .vplay{opacity:.5}
-    .vmeta{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.66);color:#fff;font-size:13px;font-weight:800}
+    .vmeta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 動画の種類(遊び方動画/PV)。画面には出さない:同じ名前が下の切り替えボタンにある(2026-12-24)。読み上げ用に文字だけ残す */
     /* 準備中の動画: ポスターを暗くして、真ん中に「準備中」 */
     .vsoon{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:.5em 1.25em .55em calc(1.25em + .24em);border:2px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:clamp(15px,2.2vw,26px);font-weight:800;letter-spacing:.24em;line-height:1;white-space:nowrap}
     .vslide.soon .vposter img,.js .cinema.on .vslide.soon .vposter img{filter:brightness(.4) saturate(.85)}
@@ -1901,7 +1905,8 @@ TEMPLATE = r'''<!doctype html>
     .buy-box>div{text-align:center}
     .buy-logo{width:min(300px,100%);margin:0 auto 16px}
     .buy-box .spec{justify-content:center}
-    .contents{margin:10px 0 0;font-size:13px;opacity:.8}
+    .contents{margin:10px 0 0;font-size:13px;opacity:.8;text-wrap:balance}
+    .contents .it{display:inline-block}   /* 内容物は「、」のあとでだけ折り返す(語の途中で切らない。行の頭に「ー」が来たり、「1枚」だけ残ったりしていた) */
     .price{margin:12px 0 0;font-size:22px;font-weight:800}
     .price small{margin-left:.5em;font-size:12px;font-weight:400;opacity:.7}
     .soldout{margin:14px 0 0;font-size:13.5px;line-height:1.75;text-wrap:balance}   /* 売り切れのお知らせ(価格の代わり) */
@@ -2070,7 +2075,6 @@ TEMPLATE = r'''<!doctype html>
       .gnav{top:calc(min(56vh,420px) / 2);width:38px;height:38px}
       .gnav.prev{left:6px}.gnav.next{right:6px}
       .vplay{width:56px;height:56px;font-size:19px}
-      .vmeta{right:10px;top:10px;font-size:12px;padding:5px 11px}
       .cinema{padding:62px 0 62px}
       .band{padding:50px 0 54px}
       .band.tex{padding:66px 0 70px}
@@ -2429,6 +2433,14 @@ def rich(t):
     t = re.sub(r'\*\*(.+?)\*\*|__(.+?)__|\[\[(.+?)\]\]', lambda m: '<em>%s</em>' % (m.group(1) or m.group(2) or m.group(3)), t, flags=re.S)
     t = re.sub(r'\x00(\d+)\x01', lambda m: chr(int(m.group(1))), t)
     return re.sub(r'\n+', '<br>', t)
+def keep_items(s):   # 内容物の行。日本語を「、」ごとのかたまりにして、かたまりの途中では折り返さないようにする
+    m = re.fullmatch(r'\{\{L:(.*?)\|(.*)\}\}', s, flags=re.S)
+    if not m or not m.group(1):
+        return s
+    ja = ''.join('<span class="it">%s</span>' % x for x in re.findall(r'[^、]+、?', m.group(1)))
+    return '{{L:%s|%s}}' % (ja, m.group(2))
+
+
 def rich_L(s):   # {{L:日本語|英語}} の両方を rich に
     s = str(s or '')
     m = re.fullmatch(r'\{\{L:(.*?)\|(.*)\}\}', s, flags=re.S)
@@ -2465,6 +2477,8 @@ def link_card(x):   # リンク(note の記事など):ページのOGPからタ�
     url = str(x['url']).strip()
     info = ogp.get(url, OGP_CACHE) or {}
     title = str(x.get('title') or info.get('title') or url)
+    if not x.get('title') and 'note.com/' in url:   # note の題は「記事の題｜書いた人」。カードがせまく、名前の途中で折り返していたので、記事の題だけにする
+        title = re.sub(r'\s*[｜|][^｜|]*$', '', title) or title
     pic = imgname(x['image']) if x.get('image') else ''
     if pic:
         src = '../../img/' + pic
@@ -2592,7 +2606,7 @@ def render(key):
         gallery_html='\n'.join(['          <figure class="gslide"><button class="gitem" type="button" aria-label="%sを大きく見る"><img src="{{img:%s}}" alt="%s" loading="lazy"></button><figcaption>{{L:%s|%s}}</figcaption></figure>' % (e(t), f, e(t), e(t), e(te)) for f, t, te, c in g.get('gallery', [])]
                                 + ['          <figure class="gslide"><div class="gph">{{L:%s(準備中)|%s (coming soon)}}</div></figure>' % (e(t), e(te)) for t, te in g.get('gallery_todo', [])]),
         gdots_html=''.join('<button type="button" aria-label="%d枚目"%s></button>' % (i + 1, ' aria-current="true"' if i == 0 else '') for i in range(len(g.get('gallery', [])) + len(g.get('gallery_todo', [])))),
-        pkg=g['pkg'], pkg_w=g['pkg_size'][0], pkg_h=g['pkg_size'][1], contents=br(e(g['contents'])),
+        pkg=g['pkg'], pkg_w=g['pkg_size'][0], pkg_h=g['pkg_size'][1], contents=keep_items(br(e(g['contents']))),
         price_html=soldout_note(*g.get('restock', (None, None))) if g.get('soldout') else ('<p class="price">%s<small>{{L:BOOTH価格|on BOOTH}}</small></p>' % e(g['price'])) if g['price'] else '',
         buy_label=L('入荷お知らせを受け取る(BOOTH)', 'Get restock alerts on BOOTH') if g.get('soldout') else L('BOOTHで購入', 'Buy on BOOTH'),
         buy_cls=' restock' if g.get('soldout') else '',

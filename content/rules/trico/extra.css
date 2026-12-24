@@ -7,8 +7,8 @@
   .snum{width:52px;height:40px}
   .snum b{font-size:19px}
   /* 手順に見出しがない(説明書どおり)ので、番号の横に本文を置く。番号は本文の高さの真ん中に */
-  .tc-head{align-items:center;gap:14px}
-  .tc-txt{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+  .tc-head{align-items:flex-start;gap:14px}   /* 番号は文の1行目に置く(まんなかだと、文が5〜7行になるスマホで読みはじめの行から離れる。2026-12-24) */
+  .tc-txt{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;padding-top:6px}   /* 上の余白:番号の高さ(40px)と1行目(約29px)のまんなかを合わせる */
   .tc-txt p{font-size:15.5px;line-height:1.85}
   .step{gap:16px}
 
@@ -46,7 +46,7 @@
     .tc-pic{width:96px}
     .tc-pic .tc-marks img{width:28px}
   }
-  @media (max-width:560px){ .tc-head{gap:10px} .snum{width:46px;height:36px} .snum b{font-size:17px} .tc-txt{padding-top:5px} }
+  @media (max-width:560px){ .tc-head{gap:10px} .snum{width:46px;height:36px} .snum b{font-size:17px} .tc-txt{padding-top:4px} }
 
   /* アピールの勝利条件:サマリーと同じ黄色の帯。カードは帯からはみ出すくらい大きく、傾けて */
   .tc-cond{display:flex;flex-direction:column;gap:16px;padding:6px 0 2px;color:var(--main);font-family:var(--num)}
