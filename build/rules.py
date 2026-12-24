@@ -17,6 +17,8 @@
 #   python build/rules.py --preview DIR   → 確認用(画像ごと DIR に書き出す)
 import hashlib, html as H, os, re, shutil, sys
 import yaml
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import media   # 画像の置き場(名前だけで書いた画像も見つける)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = 'https://pandakinema.com/'
@@ -319,6 +321,7 @@ def build_page(key):
         'series': series_band(meta),
         'og_image': og,
         'generated_note': GENERATED % key,
+        'lineup': lineup_html(key),
     }
     for k in ('title_ja', 'title_en', 'logo_alt', 'players_ja', 'players_en', 'time_ja', 'time_en', 'age_ja', 'age_en',
               'printed_ja', 'printed_en', 'catch_ja', 'catch_en', 'story_ja', 'story_en', 'booth'):
@@ -339,6 +342,57 @@ def build_page(key):
                 toc_ja='、'.join(H.unescape(t) for t in ['内容物'] + [t for t in toc_plain if t != '内容物'][:6] + ['更新履歴']),
                 toc_en=', '.join(['Contents'] + [t for t in toc_plain_en if t != 'Contents'][:6] + ['Update History']))
     return meta, hist, {lang: localize(p, lang, key, info) for lang in ('ja', 'en')}
+
+
+def lineup_html(key):
+    """いちばん下の CONTENTS:ほかのボードゲーム → ツール。作品ページのいちばん下と同じ並び・同じカード(build/game_pages.py の game_card / tool_card)"""
+    e = H.escape
+    games = load(os.path.join(ROOT, 'content', 'games.yml')) or []
+    tools = load(os.path.join(ROOT, 'content', 'tools.yml')) or []
+    def href(u):   # サイトの中のページは、このページから見た場所に。外のURL(http〜)は別タブで
+        u = str(u or '').strip()
+        if u.startswith('http'):
+            return '%s" target="_blank" rel="noopener' % e(u)
+        return '{{root}}' + e(u.lstrip('/'))
+    def pic(v):
+        return '{{img:%s}}' % media.path(v)
+    def title_en(k, default):   # 英語の作品名は、その作品の説明書(meta.yml)から
+        m = os.path.join(SRC, k, 'meta.yml')
+        return str((load(m) if os.path.isfile(m) else {}).get('title_en') or default)
+    def lum(c):
+        c = str(c).lstrip('#'); f = lambda v: v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4
+        r, g, b = (f(int(c[i:i + 2], 16) / 255) for i in (0, 2, 4))
+        return .2126 * r + .7152 * g + .0722 * b
+    def contrast(a, b):
+        la, lb = lum(a), lum(b)
+        return (max(la, lb) + .05) / (min(la, lb) + .05)
+    new = '<span class="bg-new">NEW</span>'
+    out = []
+    for g in games:
+        if g['key'] == key or not g.get('front'):
+            continue
+        out.append('    <li><a class="bg-card" href="%s"><img src="%s" alt="%s" alt-en="%s" loading="lazy">%s</a></li>' % (
+            href(g.get('page') or '#board'), pic(g['front']), e(g['name']), e(title_en(g['key'], g['name'])), new if g.get('new') else ''))
+    for t in tools:
+        ja, en = str(t['name']), str(t.get('name_en') or t['name'])
+        if t.get('front'):
+            out.append('    <li><a class="bg-card" href="%s"><img src="%s" alt="%s" alt-en="%s" loading="lazy">%s</a></li>' % (
+                href(t['url']), pic(t['front']), e(ja), e(en), new if t.get('new') else ''))
+            continue
+        c = {'main': t.get('main') or '#163f53', 'accent': t.get('accent') or '#ffffff', 'white': '#ffffff', 'black': '#000000'}
+        sel = str(t.get('bg') or 'main')
+        cbg = c.get(sel, c['main'])
+        cfg = c['accent'] if sel == 'main' else (c['main'] if sel == 'accent' else max((c['main'], c['accent']), key=lambda x: contrast(x, cbg)))
+        art = ''
+        if t.get('thumb') or t.get('image'):
+            art = '<img class="bt-shot" src="%s" alt="" loading="lazy">' % pic(t.get('thumb') or t.get('image'))
+        elif t['key'] == 'moji':   # トゥーパ(体と玉)
+            art = '<span class="bt-tupa"><img class="tb" src="%s" alt=""><img class="to" src="%s" alt=""></span>' % (pic('b_tupa_body.webp'), pic('b_tupa_orb.webp'))
+        name = ('<img class="bt-title" src="%s" alt="%s" alt-en="%s" loading="lazy">' % (pic(t['title_image']), e(ja), e(en))) if t.get('title_image') \
+            else '<span class="ja">%s</span><span class="en">%s</span>' % (e(ja), e(en))
+        out.append('    <li><a class="bg-card bg-tool" href="%s" style="background:%s;color:%s">%s<span class="bt-name">%s</span>%s</a></li>' % (
+            href(t['url']), e(cbg), e(cfg), art, name, new if t.get('new') else ''))
+    return '\n'.join(out)
 
 
 def shop_url():   # ナビの SHOP:サークルのBOOTH(content/site.yml の booth)

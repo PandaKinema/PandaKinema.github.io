@@ -1043,6 +1043,7 @@ content:
     fields:
       - { name: key, label: key(英小文字), type: string, required: true, description: "バナーの順番で使う名前" }
       - { name: name, label: ツール名, type: string, required: true }
+      - { name: name_en, label: ツール名(英語), type: string, description: "英語版の遊び方説明書のいちばん下(CONTENTS)で使う名前。空なら日本語をそのまま表示", hidden: true }
       - { name: url, label: ツールのURL, type: string, required: true }
       - { name: new, label: 新作マークを付ける, type: boolean, description: "オンにすると、カードの上の中央に「新作」が出ます" }
       - { name: front, label: 閉じたカードの画像, type: image, options: { path: img/card }, description: "ボードゲームと同じ 840×1185。空なら一覧の絵とタイトルで作ります" }

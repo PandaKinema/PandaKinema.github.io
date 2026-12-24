@@ -306,7 +306,8 @@
     .a-logo{display:block;width:min(360px,80%)}
     .a-copy{display:block;width:min(200px,46%);margin-top:30px;opacity:.9}
     .a-copy+.a-text{margin-top:12px}   /* 一言はロゴより文章に寄せる */   /* カタカナロゴに添える「Play, Now Showing.」 */
-    .a-text{margin:20px 0 22px;font-size:15px;line-height:2;color:var(--soft);max-width:34em}
+    .a-text{margin:20px 0 22px;font-size:15px;line-height:2;color:var(--soft);max-width:40em}
+    .kw{word-break:keep-all;overflow-wrap:anywhere}   /* 日本語:文節の切れ目(<wbr>)でだけ折り返す */
     .socials{display:flex;flex-wrap:wrap;gap:10px}
     .soc{display:grid;place-items:center;min-width:42px;height:42px;padding:0 11px;border-radius:9px;background:#fff;color:#16181a;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.02em;transition:translate .15s ease}
     .soc.x{background:#000;color:#fff;box-shadow:inset 0 0 0 1.5px #555;font-family:var(--latin,Helvetica,Arial,sans-serif);font-size:18px;font-weight:800}
@@ -334,7 +335,9 @@
     .ava:has(img){border:1px solid var(--line);overflow:hidden}   /* 写真・アイコンのときは細いグレーの線 */
     .ava i{width:34px;height:34px;background:var(--text);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
     .member b{display:block;font-size:22px}
-    .who-n{display:flex;align-items:center;gap:10px;margin:0}
+    .who-n{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:0}
+    .who-n b{white-space:nowrap}   /* 名前は途中で折り返さない(入りきらないときは、Xのアカウントが次の行へ) */
+    .who-n .mx-link{margin-left:0}
     .who-n .soc.mx{height:26px;min-width:26px;padding:0 7px;font-size:13px;border-radius:6px}
     .a-bio{margin:16px 0 0;font-size:13.5px;line-height:1.8;color:var(--soft);text-box:trim-both cap alphabetic}
     .about .a-card{padding-block:26px}
@@ -469,7 +472,7 @@
   <div class="bar">
     <a class="home" href="#top"><img src="img/{{header_logo}}" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
-    <nav class="nav cond" aria-label="サイト"><a href="#news"><span class="cap">NEWS</span></a><a href="#board"><span class="cap">BOARD GAME</span></a><a href="#movie"><span class="cap">MOVIE</span></a><a href="#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="rules/"><span class="cap">RULES</span></a><a href="#about"><span class="cap">ABOUT</span></a><a class="shop" href="{{booth}}" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
+    <nav class="nav cond" aria-label="サイト"><a href="#news"><span class="cap">NEWS</span></a><a href="#board"><span class="cap">BOARD GAME</span></a><a href="#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="#movie"><span class="cap">MOVIE</span></a><a href="rules/"><span class="cap">RULES</span></a><a href="#about"><span class="cap">ABOUT</span></a><a class="shop" href="{{booth}}" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang cond" role="group" aria-label="言語 / Language"><label for="lang-ja"><span class="cap">JA</span></label><label for="lang-en"><span class="cap">EN</span></label></div>
     <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
   </div>
@@ -499,14 +502,6 @@
     <div class="pager js-only" data-for="boardrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pd"></div><button class="tri next" type="button" aria-label="次へ"></button></div>
   </section>
 
-  <section class="sec" id="movie" aria-labelledby="movie-title">
-    <div class="sec-h"><h2 class="cond" id="movie-title">MOVIE</h2><label class="shuf js-only"{{shuf_hidden}}><input type="checkbox" id="shuffle"><i aria-hidden="true"></i>{{L:シャッフル再生|Shuffle play}}</label></div>
-    <ul class="vrow" id="vrow">
-{{vids}}
-    </ul>
-    <div class="pager js-only" data-for="vrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pd"></div><button class="tri next" type="button" aria-label="次へ"></button></div>
-  </section>
-
   <section class="sec" id="tools" aria-labelledby="tools-title">
     <div class="sec-h"><h2 class="cond" id="tools-title">PLAY&amp;TOOLS</h2></div>
     <input class="sr" type="radio" name="tools" id="tools-x" aria-label="とじる">
@@ -514,6 +509,14 @@
 {{tools}}
     </ul>
     <div class="pager js-only" data-for="toolrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pd"></div><button class="tri next" type="button" aria-label="次へ"></button></div>
+  </section>
+
+  <section class="sec" id="movie" aria-labelledby="movie-title">
+    <div class="sec-h"><h2 class="cond" id="movie-title">MOVIE</h2><label class="shuf js-only"{{shuf_hidden}}><input type="checkbox" id="shuffle"><i aria-hidden="true"></i>{{L:シャッフル再生|Shuffle play}}</label></div>
+    <ul class="vrow" id="vrow">
+{{vids}}
+    </ul>
+    <div class="pager js-only" data-for="vrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pd"></div><button class="tri next" type="button" aria-label="次へ"></button></div>
   </section>
 
   <div class="dotline" aria-hidden="true"></div>

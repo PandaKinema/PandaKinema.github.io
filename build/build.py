@@ -28,6 +28,25 @@ def T(ja, en):   # 編集画面で入れた文。改行をそのまま反映す�
     ja = br(ja); en = br(en) or ja
     return '<span lang="ja">%s</span><span lang="en">%s</span>' % (ja, en)
 
+try:   # 日本語の折り返し位置(BudouX)。入っていなければ、ふつうの折り返し
+    import budoux as _budoux
+    _BX = _budoux.load_default_japanese_parser()
+except ImportError:
+    _BX = None
+KEEP = ('作品として',)   # 途中で折り返さない言葉
+def TW(ja, en):
+    """T と同じ(改行はそのまま反映)。日本語は文節の切れ目でだけ折り返す:スマホで言葉の途中で改行しない"""
+    def w(line):
+        if not _BX:
+            return e(line)
+        out = '<wbr>'.join(e(c) for c in _BX.parse(line))
+        for k in KEEP:
+            out = re.sub('(?:<wbr>)?'.join(map(re.escape, k)), k, out)
+        return out
+    j = '<br>'.join(w(l) for l in str(ja or '').strip().replace('\r\n', '\n').split('\n'))
+    en = e(str(en or '')).strip().replace('\r\n', '\n').replace('\n', '<br>')
+    return '<span lang="ja" class="kw">%s</span><span lang="en">%s</span>' % (j, en or j)
+
 def img(v):
     """画像の欄の値(img/trico/foo.png、foo.png など)を img からの場所に(フォルダが違っても名前で見つける)"""
     return media.path(v)
@@ -336,7 +355,7 @@ def render():
     v = dict(shuf_hidden='' if sum(1 for x in VIDEOS if x.get('youtube')) > 1 else ' hidden', catw='%.2f' % catw, total=total, radios=radios, bars=bars, cyc=cyc, pick=pick, slides='\n'.join(slides), slide=slide, news=news, cards='\n'.join(cards), vids=vids, tools=tools,
              site_title=e(SITE.get('site_title') or 'パンダキネマ'), event=events_html(),
              booth=e(SITE['booth']), x=e(SITE['x']), gm=e(SITE['gamemarket']), mail=e(SITE['mail']), note=e(SITE['note']), member_x=e(SITE['member_x']),
-             about=T(SITE.get('about_ja'), SITE.get('about_en')), ogp=ogp, modals=modals,
+             about=TW(SITE.get('about_ja'), SITE.get('about_en')), ogp=ogp, modals=modals,
              site_description=e(''.join(l.strip() for l in str(SITE.get('about_ja') or '').split('\n')) or 'パンダキネマ:世界観から遊びまでを1つの作品として制作する創作サークル。'),
              header_logo=img(SITE.get('header_logo') or 'brand.png'), member_handle=e('@' + (re.search(r'(?:x|twitter)\.com/([\w]+)', str(SITE.get('member_x') or '')) or re.search(r'(.*)', 'panda_kinema')).group(1)), about_copy=('<img class="a-copy" src="img/%s" alt="%s" loading="lazy">' % (img(SITE['brand_copy_image']), e(str(SITE.get('brand_copy_ja') or '')))) if SITE.get('brand_copy_image') else '', about_logo=img(SITE.get('about_logo') or 'logo_pk_kana.png'), icon=img(SITE.get('icon') or 'pk_icon.png'),
              member_label=e(SITE.get('member_label') or 'MEMBER'), member_name=T(SITE.get('member_name_ja') or 'ゐするぎ', SITE.get('member_name_en') or 'Isurugi'),
