@@ -755,8 +755,8 @@
 <!-- 共通フッターの案内(中身は build/parts.py。全ページ同じ) -->
 <div class="pkf-box gut">
 <style>
-  /* 共通フッターの案内(build/parts.py)。PCは4列、スマホは2列 */
-  .pkf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 24px;max-width:860px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
+  /* 共通フッターの案内(build/parts.py)。2列(ご利用案内 / パンダキネマ)。PCは左寄せ、スマホは横いっぱいを半分ずつ */
+  .pkf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;max-width:480px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
   .pkf-h{margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
   .pkf ul{margin:0;padding:0;list-style:none}
   .pkf li{margin:0;padding:0}
@@ -764,16 +764,14 @@
   .pkf a:hover{text-decoration:underline;text-underline-offset:4px}
   .pkf i{margin-left:.35em;font-style:normal;font-size:.85em;opacity:.65}
   @media (max-width:650px){
-    .pkf{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding:28px 0 26px}
+    .pkf{gap:22px 16px;max-width:none;padding:28px 0 26px}
     .pkf a{padding:7px 0}
   }
 </style>
 
 <nav class="pkf" aria-label="Footer">
-  <div class="pkf-g"><p class="pkf-h"><span class="en">Works</span></p><ul><li><a href="../../../../#board"><span class="en">Board Games</span></a></li><li><a href="../../../../#tools"><span class="en">Play &amp; Tools</span></a></li><li><a href="../../../../#movie"><span class="en">Movies</span></a></li></ul></div>
   <div class="pkf-g"><p class="pkf-h"><span class="en">Support</span></p><ul><li><a href="../../../../rules/"><span class="en">How to Play</span></a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="en">Shop (BOOTH)</span><i aria-hidden="true">↗</i></a></li><li><a href="mailto:pandak11415@gmail.com"><span class="en">Contact</span></a></li></ul></div>
   <div class="pkf-g"><p class="pkf-h"><span class="en">Panda Kinema</span></p><ul><li><a href="../../../../#about"><span class="en">About</span></a></li><li><a href="../../../../#news"><span class="en">News</span></a></li><li><a href="../../../../#event"><span class="en">Events</span></a></li></ul></div>
-  <div class="pkf-g"><p class="pkf-h"><span class="en">Links</span></p><ul><li><a href="https://x.com/Pk_bdg" target="_blank" rel="noopener"><span class="en">X</span><i aria-hidden="true">↗</i></a></li><li><a href="https://note.com/pandakinema" target="_blank" rel="noopener"><span class="en">note</span><i aria-hidden="true">↗</i></a></li><li><a href="https://gamemarket.jp/booth/6184" target="_blank" rel="noopener"><span class="en">Game Market</span><i aria-hidden="true">↗</i></a></li></ul></div>
 </nav>
 </div>
 <footer class="site-footer gut"><span>©2015-2026 Panda Kinema<small class="ga-note"><span class="en">This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a></span></small></span><a href="#top" id="totop">BACK TO TOP ↑</a></footer>

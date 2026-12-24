@@ -876,8 +876,8 @@
 <!-- 共通フッターの案内(中身は build/parts.py。全ページ同じ) -->
 <div class="wrap"><div class="dotline" aria-hidden="true"></div>
 <style>
-  /* 共通フッターの案内(build/parts.py)。PCは4列、スマホは2列 */
-  .pkf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 24px;max-width:860px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
+  /* 共通フッターの案内(build/parts.py)。2列(ご利用案内 / パンダキネマ)。PCは左寄せ、スマホは横いっぱいを半分ずつ */
+  .pkf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;max-width:480px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
   .pkf-h{margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
   .pkf ul{margin:0;padding:0;list-style:none}
   .pkf li{margin:0;padding:0}
@@ -885,16 +885,14 @@
   .pkf a:hover{text-decoration:underline;text-underline-offset:4px}
   .pkf i{margin-left:.35em;font-style:normal;font-size:.85em;opacity:.65}
   @media (max-width:650px){
-    .pkf{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding:28px 0 26px}
+    .pkf{gap:22px 16px;max-width:none;padding:28px 0 26px}
     .pkf a{padding:7px 0}
   }
 </style>
 
 <nav class="pkf" aria-label="フッターの案内">
-  <div class="pkf-g"><p class="pkf-h"><span lang="ja">作品</span><span lang="en">Works</span></p><ul><li><a href="../../#board"><span lang="ja">ボードゲーム</span><span lang="en">Board Games</span></a></li><li><a href="../../#tools"><span lang="ja">ツール</span><span lang="en">Play &amp; Tools</span></a></li><li><a href="../../#movie"><span lang="ja">動画</span><span lang="en">Movies</span></a></li></ul></div>
-  <div class="pkf-g"><p class="pkf-h"><span lang="ja">サポート</span><span lang="en">Support</span></p><ul><li><a href="../../rules/"><span lang="ja">遊びかた説明書</span><span lang="en">How to Play</span></a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span lang="ja">公式通販(BOOTH)</span><span lang="en">Shop (BOOTH)</span><i aria-hidden="true">↗</i></a></li><li><a href="mailto:pandak11415@gmail.com"><span lang="ja">お問い合わせ</span><span lang="en">Contact</span></a></li></ul></div>
+  <div class="pkf-g"><p class="pkf-h"><span lang="ja">ご利用案内</span><span lang="en">Support</span></p><ul><li><a href="../../rules/"><span lang="ja">遊びかた説明書</span><span lang="en">How to Play</span></a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span lang="ja">公式通販(BOOTH)</span><span lang="en">Shop (BOOTH)</span><i aria-hidden="true">↗</i></a></li><li><a href="mailto:pandak11415@gmail.com"><span lang="ja">お問い合わせ</span><span lang="en">Contact</span></a></li></ul></div>
   <div class="pkf-g"><p class="pkf-h"><span lang="ja">パンダキネマ</span><span lang="en">Panda Kinema</span></p><ul><li><a href="../../#about"><span lang="ja">パンダキネマについて</span><span lang="en">About</span></a></li><li><a href="../../#news"><span lang="ja">お知らせ</span><span lang="en">News</span></a></li><li><a href="../../#event"><span lang="ja">出展情報</span><span lang="en">Events</span></a></li></ul></div>
-  <div class="pkf-g"><p class="pkf-h"><span lang="ja">リンク</span><span lang="en">Links</span></p><ul><li><a href="https://x.com/Pk_bdg" target="_blank" rel="noopener"><span lang="ja">X</span><span lang="en">X</span><i aria-hidden="true">↗</i></a></li><li><a href="https://note.com/pandakinema" target="_blank" rel="noopener"><span lang="ja">note</span><span lang="en">note</span><i aria-hidden="true">↗</i></a></li><li><a href="https://gamemarket.jp/booth/6184" target="_blank" rel="noopener"><span lang="ja">ゲームマーケット</span><span lang="en">Game Market</span><i aria-hidden="true">↗</i></a></li></ul></div>
 </nav>
 <footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note"><span lang="ja">このサイトはアクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</span><span lang="en">This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a></span></small></span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer></div>
 
