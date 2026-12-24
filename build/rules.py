@@ -19,6 +19,7 @@ import hashlib, html as H, os, re, shutil, sys
 import yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import media   # 画像の置き場(名前だけで書いた画像も見つける)
+import parts   # 共通パーツ(フッターの案内)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = 'https://pandakinema.com/'
@@ -329,6 +330,7 @@ def build_page(key):
         'og_image': og,
         'generated_note': GENERATED % key,
         'lineup': lineup_html(key),
+        'footer_nav': parts.footer_nav('{{root}}', 'class'),
     }
     for k in ('title_ja', 'title_en', 'logo_alt', 'players_ja', 'players_en', 'time_ja', 'time_en', 'age_ja', 'age_en',
               'printed_ja', 'printed_en', 'catch_ja', 'catch_en', 'story_ja', 'story_en', 'booth'):
@@ -434,7 +436,7 @@ def index_page(items, root, link, img_prefix, used, preview=False):
     site = load(os.path.join(ROOT, 'content', 'site.yml'))
     og = str(site.get('ogp_image') or '')
     og = (SITE_URL + 'img/' + og.split('img/', 1)[-1]) if og else ''
-    p = t.replace('{{cards}}', '\n'.join(cards)).replace('{{root}}', root).replace('{{og_image}}', og).replace('{{shop}}', shop_url())
+    p = t.replace('{{cards}}', '\n'.join(cards)).replace('{{footer_nav}}', parts.footer_nav('{{root}}', 'class')).replace('{{root}}', root).replace('{{og_image}}', og).replace('{{shop}}', shop_url())
     if not og:
         p = re.sub(r'<meta property="og:image"[^>]*>\n', '', p)
     p = phrase_all(p, NOBREAK)

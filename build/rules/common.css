@@ -299,6 +299,7 @@
   .bg-new{position:absolute;left:50%;top:8px;translate:-50% 0;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;background:#e8343d;color:#fff;font:700 16px/1 var(--cond);letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
   .lineup-sec .dotline{height:4px;margin-top:50px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
 
+  .pkf-box{background:var(--bar)}
   .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));background:var(--bar);color:#9aa3a9;font-size:12px}
   .site-footer a{color:#f3f2ee;font:700 15px var(--cond);text-decoration:none}
   .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}

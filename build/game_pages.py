@@ -54,6 +54,7 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import media
+import parts   # 共通パーツ(フッターの案内)
 WEB = TOP_IMG = media.IMG   # 画像はすべて img(作品ごとのフォルダ)
 MANUAL_JA = '#'   # 遊びかた説明書(日本語)のURLが決まったら差し替え
 MANUAL_EN = '#'   # 英語版のURL
@@ -1935,7 +1936,7 @@ TEMPLATE = r'''<!doctype html>
     .bt-title{width:100%;height:auto}
     .bg-new{position:absolute;left:50%;top:8px;translate:-50% 0;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;background:#e8343d;color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
     .bg-new{height:24px;padding:0 10px;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.08em}
-    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:56px;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 0/16px 4px repeat-x;font-size:12px;color:#cdd2d4}
+    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:0;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 0/16px 4px repeat-x;font-size:12px;color:#cdd2d4}
     .site-footer a{font-family:var(--cond);font-size:14px;letter-spacing:.08em}
     .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
     .site-footer .ga-note a{font:inherit;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -2254,7 +2255,10 @@ TEMPLATE = r'''<!doctype html>
   </div>
 </section>
 
-<div class="wrap"><footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note">{{L:このサイトはアクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています|This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a>}}</small></span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer></div>
+<!-- 共通フッターの案内(中身は build/parts.py。全ページ同じ) -->
+<div class="wrap"><div class="dotline" aria-hidden="true"></div>
+{{footer_nav}}
+<footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note">{{L:このサイトはアクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています|This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a>}}</small></span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer></div>
 
 <script>
 (function(){
@@ -2601,6 +2605,7 @@ def render(key):
             '<button type="button" role="tab" aria-selected="%s">%s</button>' % ('true' if k == 0 else 'false', lab) for k, (lab, _, _, _) in enumerate(groups))
     credits = '\n'.join('    <div style="--i:%d"><dt>%s</dt><dd>%s</dd></div>' % (i, e(a), e(b)) for i, (a, b) in enumerate(g['credits']))
     v = dict(
+        footer_nav=parts.footer_nav('../../', 'lang'),
         header_logo=imgname(g['site'].get('header_logo') or 'brand.png'),
         title=e(g['title']), description=e(g['description']), theme=g['theme'], booth=e(g['booth']), share_url=e(g.get('share_url') or ''), seats=SEATS,
         hero_cls=g['hero_cls'], hero_art=g['hero_art'], hero_visual=g['hero_visual'], hero_css=g['hero_css'], hero_style=g['hero_style'], h1_cls=g['h1_cls'],
