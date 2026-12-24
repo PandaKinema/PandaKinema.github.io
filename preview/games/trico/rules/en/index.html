@@ -303,6 +303,25 @@
   .btn:hover{translate:0 -2px}
   .btn.ghost{background:none;color:var(--on-body);box-shadow:inset 0 0 0 2px var(--on-body)}
 
+  /* CONTENTS:ほかのボードゲーム → ツール(作品ページのいちばん下と同じ見た目。黒い帯の上に、トップと同じカードを少し小さめで) */
+  .lineup-sec{padding-top:34px;background:var(--bar);color:#f3f2ee}
+  .lineup-h{margin:0 0 14px;font:700 clamp(26px,3vw,36px)/1 var(--cond);letter-spacing:.01em;text-transform:uppercase}
+  .bg-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
+  .bg-row::-webkit-scrollbar{display:none}
+  .bg-row li{flex:none}
+  .bg-card{position:relative;display:block;height:230px;aspect-ratio:560/790;border-radius:10px;overflow:hidden;text-decoration:none;transition:translate .2s ease}
+  .bg-card:hover{translate:0 -4px}
+  .bg-card>img{width:100%;height:100%;object-fit:cover}
+  .bg-tool{display:flex;flex-direction:column}
+  .bg-tool .bt-shot{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+  .bt-tupa{position:relative;display:block;width:52%;aspect-ratio:1164/1562;margin:16% auto 4%}
+  .bt-tupa .tb{position:absolute;left:0;bottom:0;width:100%}
+  .bt-tupa .to{position:absolute;left:50%;top:0;width:30.4%;translate:-50% 0;filter:drop-shadow(0 0 6px rgba(27,185,238,.7))}
+  .bt-name{display:flex;align-items:center;justify-content:center;flex:1;padding:8px 10px;font-size:13px;font-weight:900;line-height:1.35;text-align:center}
+  .bt-title{width:100%;height:auto}
+  .bg-new{position:absolute;left:50%;top:8px;translate:-50% 0;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;background:#e8343d;color:#fff;font:700 16px/1 var(--cond);letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .lineup-sec .dotline{height:4px;margin-top:50px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
+
   .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));background:var(--bar);color:#9aa3a9;font-size:12px}
   .site-footer a{color:#f3f2ee;font:700 15px var(--cond);text-decoration:none}
   .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
@@ -433,7 +452,7 @@
   <div class="bar gut">
     <a class="brand" href="../../../../" aria-label="PANDA KINEMA home"><img src="/img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA" width="240" height="240"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="Open menu">
-    <nav class="site-nav" aria-label="Site"><a href="../../../../#news">NEWS</a><a href="../../../../#board">BOARD GAME</a><a href="../../../../#movie">MOVIE</a><a href="../../../../#tools">PLAY&amp;TOOLS</a><a href="../../../../rules/">RULES</a><a href="../../../../#about">ABOUT</a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener">SHOP<i aria-hidden="true">↗</i></a></nav>
+    <nav class="site-nav" aria-label="Site"><a href="../../../../#news">NEWS</a><a href="../../../../#board">BOARD GAME</a><a href="../../../../#tools">PLAY&amp;TOOLS</a><a href="../../../../#movie">MOVIE</a><a href="../../../../rules/">RULES</a><a href="../../../../#about">ABOUT</a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener">SHOP<i aria-hidden="true">↗</i></a></nav>
     <!-- 言語:日本語版と英語版は別のURL。押すと、いま読んでいる章の位置のままもう一方へ -->
     <nav class="lang" aria-label="Language"><a href="../" hreflang="ja" lang="ja" data-l="ja">JA</a><a href="./" hreflang="en" lang="en" data-l="en" aria-current="page">EN</a></nav>
     <label class="menu-btn" for="navtg" aria-label="Menu"><i></i></label>
@@ -740,12 +759,27 @@
         <a class="btn" href="../../"><span class="en">Back to TRICO!</span></a>
         <a class="btn ghost" href="https://pandakinema.booth.pm/items/7555824" target="_blank" rel="noopener"><span class="en">Buy on BOOTH</span> <span aria-hidden="true">↗</span></a>
         <a class="btn ghost" href="../../../../rules/"><span class="en">All rulebooks</span></a>
-        <a class="btn ghost" href="../../../../#board"><span class="en">See our other games</span></a>
       </div>
     </main>
   </div>
   </div>
 </div>
+
+<!-- CONTENTS:ほかのボードゲーム → ツール(作品ページのいちばん下と同じ) -->
+<section class="lineup-sec gut" id="lineup" aria-labelledby="lineup-title">
+  <p class="lineup-h" id="lineup-title" role="heading" aria-level="2">CONTENTS</p>
+  <ul class="bg-row">
+    <li><a class="bg-card" href="../../../../games/bibilu/"><img src="/img/card/bibilu_bdg.webp?v=9047fbdd" alt="The Tower of BIBILU" loading="lazy"></a></li>
+    <li><a class="bg-card" href="../../../../games/ikatako/"><img src="/img/card/ikatako_bdg.webp?v=c4865976" alt="IKATAKO" loading="lazy"></a></li>
+    <li><a class="bg-card" href="../../../../games/moko/"><img src="/img/card/mocochaka_bdg.png?v=5a20c323" alt="Mokochaka" loading="lazy"></a></li>
+    <li><a class="bg-card" href="../../../../games/koikoi/"><img src="/img/card/koikoi_bdg.webp?v=7f82cfc8" alt="KOIKOINOBORI SHINUCHI" loading="lazy"></a></li>
+    <li><a class="bg-card" href="../../../../games/bash/"><img src="/img/card/bash_bdg.webp?v=9af5638b" alt="BASH&amp;SMASH!" loading="lazy"></a></li>
+    <li><a class="bg-card bg-tool" href="../../../../rules/" style="background:#5d6d78;color:#ffffff"><img class="bt-shot" src="/img/tools/tool_rules_icon.webp?v=279b7db8" alt="" loading="lazy"><span class="bt-name"><span class="en">Rulebooks (Web edition)</span></span></a></li>
+    <li><a class="bg-card bg-tool" href="https://pandakinema.com/bibilu-moji/" target="_blank" rel="noopener" style="background:#163f53;color:#ffffff"><span class="bt-tupa"><img class="tb" src="/img/chara/b_tupa_body.webp?v=f35a06f0" alt=""><img class="to" src="/img/chara/b_tupa_orb.webp?v=3f820354" alt=""></span><span class="bt-name"><img class="bt-title" src="/img/logo/moji_title.png?v=ea6476ce" alt="Bibilu Script Generator" loading="lazy"></span></a></li>
+    <li><a class="bg-card" href="https://pandakinema.com/card-mock-maker/" target="_blank" rel="noopener"><img src="/img/tools/tool_cmm_front.webp?v=8705d2b4" alt="Card Mock Maker" loading="lazy"></a></li>
+  </ul>
+  <div class="dotline" aria-hidden="true"></div>
+</section>
 
 <footer class="site-footer gut"><span>©2015-2026 Panda Kinema<small class="ga-note"><span class="en">This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a></span></small></span><a href="#top" id="totop">BACK TO TOP ↑</a></footer>
 
