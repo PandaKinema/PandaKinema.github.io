@@ -476,7 +476,7 @@
     /* スマホ:ロゴとJA/ENだけ。カテゴリは右のメニュー(≡)から */
     .navtg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
     .menu-btn{display:none}
-    @media (max-width:650px){
+    @media (max-width:800px){   /* メニューを三本線に畳む幅。項目を足したり名前を長くしたりしたら、800〜900pxで収まるか確かめる */
       .bar{position:relative;gap:10px;min-height:52px}
       .menu-btn{display:grid;place-items:center;order:3;flex:none;width:36px;height:36px;margin-right:-6px;cursor:pointer}
       .menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:20px;height:2px;border-radius:1px;background:#f3f2ee;transition:transform .25s ease,background .2s ease}
@@ -493,6 +493,8 @@
       .nav a:first-child{border-top:0}
       .lang{order:2}
       .lang label,.lang button{height:22px;padding:0 7px;font-size:13px}
+    }
+    @media (max-width:650px){
       .sp{display:inline}
       .b-brand .bb-lead{margin-top:-6px;font-size:12.5px;letter-spacing:.04em}
     }
@@ -504,7 +506,7 @@
   <div class="bar">
     <a class="home" href="#top"><img src="/img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
-    <nav class="nav cond" aria-label="サイト"><a href="#news"><span class="cap">NEWS</span></a><a href="#board"><span class="cap">BOARD GAME</span></a><a href="#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="#movie"><span class="cap">MOVIE</span></a><a href="rules/"><span class="cap">RULES</span></a><a href="#about"><span class="cap">ABOUT</span></a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
+    <nav class="nav cond" aria-label="サイト"><a href="#news"><span class="cap">NEWS</span></a><a href="#board"><span class="cap">BOARD GAME</span></a><a href="#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="#movie"><span class="cap">MOVIE</span></a><a href="rules/"><span class="cap">HOW TO PLAY</span></a><a href="#about"><span class="cap">ABOUT</span></a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang cond" role="group" aria-label="言語 / Language"><label for="lang-ja"><span class="cap">JA</span></label><label for="lang-en"><span class="cap">EN</span></label></div>
     <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
   </div>
@@ -536,7 +538,7 @@
   <section class="news event" id="event" aria-labelledby="event-title">
     <h2 class="cond" id="event-title">EVENT</h2>
     <ul id="eventlist">
-        <li data-d="2027-02-07"><span class="ev"><time datetime="2027-02-07">2027.02.07<small><span lang="ja">(日)</span><span lang="en"> Sun</span></small></time><span class="t"><span lang="ja">ボドゲサミット2027</span><span lang="en">Bodoge Summit 2027</span></span><span class="pl"><span><span lang="ja">台東区民会館(東京・浅草)</span><span lang="en">Taito Kumin Kaikan, Asakusa, Tokyo</span></span><span>9:30〜16:30</span></span></span></li>
+        <li data-d="2027-02-07"><span class="ev"><time datetime="2027-02-07">2027.02.07<small><span lang="ja">(日)</span><span lang="en"> Sun</span></small></time><span class="t"><span lang="ja">ボドゲサミット2027</span><span lang="en">Bodoge Summit 2027</span></span><span class="pl"><span><span lang="ja">台東区民会館(東京・浅草)</span><span lang="en">Taito Kumin Kaikan, Asakusa, Tokyo</span></span><span>9:30〜16:30</span><span class="bt"><span lang="ja">午後の部に出展</span><span lang="en">Afternoon session only</span></span></span></span></li>
         <li data-d="2027-02-20"><a href="https://sites.google.com/view/tegepa/" target="_blank" rel="noopener"><time datetime="2027-02-20">2027.02.20<small><span lang="ja">(土)</span><span lang="en"> Sat</span></small></time><span class="t"><span lang="ja">テーブルゲームパーク(テゲパ)</span><span lang="en">Table Game Park (Tegepa)</span></span><span class="pl"><span><span lang="ja">東京文具共和会館(東京・浅草橋)</span><span lang="en">Tokyo Bungu Kyowa Kaikan, Asakusabashi, Tokyo</span></span><span>11:00〜16:30</span></span></a></li>
         <li data-d="2027-03-14"><a href="https://www.comitia.co.jp/" target="_blank" rel="noopener"><time datetime="2027-03-14">2027.03.14<small><span lang="ja">(日)</span><span lang="en"> Sun</span></small></time><span class="t"><span lang="ja">COMITIA159</span><span lang="en">COMITIA159</span></span><span class="st"><span lang="ja">申込中</span><span lang="en">Applied</span></span><span class="pl"><span><span lang="ja">東京ビッグサイト 西1〜4ホール</span><span lang="en">Tokyo Big Sight, West Halls 1–4</span></span><span>11:00〜16:00</span></span></a></li>
         <li data-d="2027-04-10"><a href="https://boardgame-rakuichi.com/" target="_blank" rel="noopener"><time datetime="2027-04-10">2027.04.10<small><span lang="ja">(土)</span><span lang="en"> Sat</span></small></time><span class="t"><span lang="ja">第6回 名古屋ボードゲーム楽市</span><span lang="en">6th Nagoya Board Game Rakuichi</span></span><span class="pl"><span><span lang="ja">名古屋国際会議場 イベントホール</span><span lang="en">Nagoya Congress Center, Event Hall</span></span><span>11:00〜17:00</span></span></a></li>

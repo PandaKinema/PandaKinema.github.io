@@ -59,7 +59,7 @@
     /* スマホ:ロゴとJA/ENだけ。カテゴリは右のメニュー(≡)から */
     .navtg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
     .menu-btn{display:none}
-    @media (max-width:650px){
+    @media (max-width:800px){
       .site-header .bar{position:relative;gap:10px;min-height:52px}
       .menu-btn{display:grid;place-items:center;order:3;flex:none;width:36px;height:36px;margin-right:-6px;cursor:pointer}
       .menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:20px;height:2px;border-radius:1px;background:#f3f2ee;transition:transform .25s ease,background .2s ease}
@@ -755,7 +755,7 @@
   <div class="bar">
     <a class="brand" href="../../"><img src="/img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
-    <nav class="site-nav" aria-label="サイト"><a href="../../#news"><span class="cap">NEWS</span></a><a href="../../#board"><span class="cap">BOARD GAME</span></a><a href="../../#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="../../#movie"><span class="cap">MOVIE</span></a><a href="../../rules/"><span class="cap">RULES</span></a><a href="../../#about"><span class="cap">ABOUT</span></a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
+    <nav class="site-nav" aria-label="サイト"><a href="../../#news"><span class="cap">NEWS</span></a><a href="../../#board"><span class="cap">BOARD GAME</span></a><a href="../../#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="../../#movie"><span class="cap">MOVIE</span></a><a href="../../rules/"><span class="cap">HOW TO PLAY</span></a><a href="../../#about"><span class="cap">ABOUT</span></a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang" role="group" aria-label="言語 / Language" hidden><button type="button" data-l="ja" aria-pressed="true"><span class="cap">JA</span></button><button type="button" data-l="en" aria-pressed="false"><span class="cap">EN</span></button></div>
     <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
   </div>
