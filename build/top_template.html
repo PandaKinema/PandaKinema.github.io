@@ -41,10 +41,11 @@
     .jsc .js-only[hidden]{display:none !important}
     /* 英字(細長い書体)は、文字の上下の余白を削って大文字の高さで中央にそろえる */
     .cap,.sec-h h2,.news h2{display:block;line-height:1;text-box:trim-both cap alphabetic}
+    .sec-h h2,.news h2{display:flex;align-items:center;gap:10px}   /* 見出し:英字(.cap)と、横に添える日本語名(.jl)を、大文字の高さのまんなかでそろえる(2026-12-24 本人の指摘。ベースラインでそろえると日本語が下がって見える) */
     @supports not (text-box:trim-both cap alphabetic){ :root{--cond:"Avenir Next Condensed","DIN Condensed","Arial Narrow","Helvetica Neue",var(--sans)} }
     .cond{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.01em;font-stretch:condensed}
     /* 見出しに添える日本語名(2026-12-24 本人の発案)。フッターの項目と同じ言葉にする(NEWS=お知らせ、EVENT=出展情報)。英語表示では出ない。共通パーツの CONTENTS(build/parts.py の .pkc-h small)も同じ見た目 */
-    .cond .jl{margin-left:10px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--soft);text-transform:none;font-stretch:normal}
+    .cond .jl{font-family:var(--sans);font-size:12px;font-weight:700;line-height:1.2;letter-spacing:.08em;color:var(--soft);text-transform:none;font-stretch:normal}
 
     /* ヘッダー */
     /* ヘッダー:バナーの上に透けて重なる。下へ進むと半透明の板になる */
@@ -193,10 +194,13 @@
     .event[hidden]{display:none}
     .news.event ul{max-height:none;overflow:visible}
     .event li>*{display:flex;align-items:center;gap:12px;min-height:32px;font-size:14px;font-weight:700}
-    .event time small{margin-left:.35em;font-size:.86em;font-weight:700;color:var(--soft)}
+    /* 日付の横の曜日(NEWS・EVENT・お知らせの詳しい表示で共通)。数字と曜日は、それぞれの行のまんなかでそろえる(ベースラインでそろえると、括弧と漢字が数字より下がって見える) */
+    .news time,.nm-meta time{display:flex;align-items:center}
+    .news time small,.nm-meta time small{margin-left:.35em;font-size:.86em;font-weight:700;line-height:1;color:var(--soft)}
+    .news time small [lang="en"],.nm-meta time small [lang="en"]{display:inline-block;min-width:2.5em}   /* 英語の曜日は幅がまちまちなので、次の項目の位置がそろうように幅を持たせる */
     .event .t{flex:none;overflow:visible}
     .event .st{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1.5px solid var(--text);font-size:11.5px;line-height:1;white-space:nowrap}
-    .event .pl{display:flex;gap:.9em;min-width:0;color:var(--muted);font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden}
+    .event .pl{display:flex;align-items:baseline;gap:.9em;min-width:0;color:var(--muted);font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden}   /* baseline:英語表示で、会場(英字だけ)と時間(「〜」が和文の書体になる)の高さがずれるのを防ぐ */
     .event .pl span{overflow:hidden;text-overflow:ellipsis}
     .event .t .bt{margin-left:8px;font-size:12px;font-weight:700;color:var(--soft);white-space:nowrap}   /* 名前の右に添える短い言葉(午後の部、ブース番号など) */
     .event li a:hover .t{text-decoration:underline}
@@ -504,7 +508,7 @@
   </section>
 
   <section class="news" id="news" aria-labelledby="news-title" style="--catw:{{catw}}">
-    <h2 class="cond" id="news-title">NEWS<small class="jl" lang="ja">お知らせ</small></h2>
+    <h2 class="cond" id="news-title"><span class="cap">NEWS</span><small class="jl" lang="ja">お知らせ</small></h2>
     <ul id="newslist">
 {{news}}
     </ul>
@@ -512,7 +516,7 @@
 
 {{event}}
   <section class="sec" id="board" aria-labelledby="board-title">
-    <div class="sec-h"><h2 class="cond" id="board-title">BOARD GAME<small class="jl" lang="ja">ボードゲーム</small></h2></div>
+    <div class="sec-h"><h2 class="cond" id="board-title"><span class="cap">BOARD GAME</span><small class="jl" lang="ja">ボードゲーム</small></h2></div>
     <input class="sr" type="radio" name="board" id="board-x" aria-label="とじる">
     <ul class="row" id="boardrow">
 {{cards}}
@@ -522,7 +526,7 @@
   </section>
 
   <section class="sec" id="tools" aria-labelledby="tools-title">
-    <div class="sec-h"><h2 class="cond" id="tools-title">PLAY&amp;TOOLS<small class="jl" lang="ja">プレイ&amp;ツールズ</small></h2></div>
+    <div class="sec-h"><h2 class="cond" id="tools-title"><span class="cap">PLAY&amp;TOOLS</span><small class="jl" lang="ja">プレイ&amp;ツールズ</small></h2></div>
     <input class="sr" type="radio" name="tools" id="tools-x" aria-label="とじる">
     <ul class="row" id="toolrow">
 {{tools}}
@@ -531,7 +535,7 @@
   </section>
 
   <section class="sec" id="movie" aria-labelledby="movie-title">
-    <div class="sec-h"><h2 class="cond" id="movie-title">MOVIE<small class="jl" lang="ja">動画</small></h2></div>
+    <div class="sec-h"><h2 class="cond" id="movie-title"><span class="cap">MOVIE</span><small class="jl" lang="ja">動画</small></h2></div>
     <ul class="vrow" id="vrow">
 {{vids}}
     </ul>

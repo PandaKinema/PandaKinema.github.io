@@ -150,6 +150,16 @@ def lead(ja, en):
     return '<span lang="ja">%s</span><span lang="en">%s</span>' % (ja, en)
 
 WD_JA = '月火水木金土日'; WD_EN = ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')
+def date_wd(v):
+    """日付+曜日。NEWS と EVENT で同じ形にする(片方だけ曜日があると、並んだときにそろわない。2026-12-24)"""
+    import datetime
+    d = v
+    if not isinstance(d, datetime.date):
+        try:
+            d = datetime.date.fromisoformat(str(v or '').strip().replace('/', '-').replace('.', '-'))
+        except ValueError:
+            return e(date(v))
+    return '%s<small>%s</small>' % (d.strftime('%Y.%m.%d'), L('(%s)' % WD_JA[d.weekday()], ' ' + WD_EN[d.weekday()]))
 def news_more_html():
     """NEWS は3件まで見えて、4件目からは枠の中でスクロール。隠れている分があるときの印(押すと送る)"""
     rest = len(NEWS or []) - 3
@@ -188,7 +198,7 @@ def events_html():
         link = str(x.get('link') or '').strip()
         box = '<a href="%s"%s>%s</a>' % (e(link), ext(link), inner) if link else '<span class="ev">%s</span>' % inner
         out.append('        <li data-d="%s">%s</li>' % (d.isoformat(), box))
-    return ('  <section class="news event" id="event" aria-labelledby="event-title">\n    <h2 class="cond" id="event-title">EVENT<small class="jl" lang="ja">出展情報</small></h2>\n'
+    return ('  <section class="news event" id="event" aria-labelledby="event-title">\n    <h2 class="cond" id="event-title"><span class="cap">EVENT</span><small class="jl" lang="ja">出展情報</small></h2>\n'
             '    <ul id="eventlist">\n%s\n    </ul>\n  </section>\n') % '\n'.join(out)
 def genre(g):
     return L('ジャンル:', 'Genre: ') + T(g.get('genre_ja'), g.get('genre_en'))
@@ -338,11 +348,11 @@ def render():
     cats = [(str(x.get('cat_ja') or ''), str(CAT_EN.get(x.get('cat_ja')) or x.get('cat_en') or x.get('cat_ja') or '')) for x in NEWS]
     catw = max([len(j) for j, _ in cats] + [len(en) * .62 for _, en in cats] + [2])   # いちばん長いカテゴリの幅(文字数)
     news = '\n'.join('        <li><a href="#n%d" data-nm="n%d"><time>%s</time><span class="cat">%s</span><span class="t">%s</span></a></li>' % (
-        k + 1, k + 1, e(date(x['date'])), T(x.get('cat_ja'), CAT_EN.get(x.get('cat_ja')) or x.get('cat_en')), T(x.get('text_ja'), x.get('text_en'))) for k, x in enumerate(NEWS))
+        k + 1, k + 1, date_wd(x['date']), T(x.get('cat_ja'), CAT_EN.get(x.get('cat_ja')) or x.get('cat_en')), T(x.get('text_ja'), x.get('text_en'))) for k, x in enumerate(NEWS))
     modals = '\n'.join(
         '  <div class="nm" id="n%d" role="dialog" aria-modal="true" aria-labelledby="n%dt"><a class="nm-bg" href="#news" aria-label="とじる"></a><div class="nm-box">'
         '<p class="nm-meta"><span class="cat">%s</span><time>%s</time></p><h3 class="nm-t" id="n%dt">%s</h3>%s%s<a class="nm-x" href="#news" aria-label="とじる"></a></div></div>' % (
-            k + 1, k + 1, T(x.get('cat_ja'), CAT_EN.get(x.get('cat_ja')) or x.get('cat_en')), e(date(x['date'])), k + 1, T(x.get('text_ja'), x.get('text_en')),
+            k + 1, k + 1, T(x.get('cat_ja'), CAT_EN.get(x.get('cat_ja')) or x.get('cat_en')), date_wd(x['date']), k + 1, T(x.get('text_ja'), x.get('text_en')),
             '<div class="nm-body">%s</div>' % T(x.get('body_ja'), x.get('body_en')) if x.get('body_ja') else '',
             '<p class="nm-link"><a class="wb" href="%s"%s>%s%s</a></p>' % (e(x['link']), ext(x['link']), AR, L('リンクを開く', 'Open link')) if x.get('link') else '')
         for k, x in enumerate(NEWS))
