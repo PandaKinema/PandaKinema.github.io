@@ -285,6 +285,8 @@
   .lineup-sec .dotline{height:4px;margin-top:50px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
 
   .pkf-box{background:var(--bar)}
+  /* 広い画面:ヘッダー・CONTENTS・フッターの中身を、本文の紙(幅1100px)の左右にそろえる。背景は画面いっぱいのまま */
+  .site-header .bar.gut,.lineup-sec.gut,.pkf-box.gut,.site-footer.gut{padding-left:max(16px,env(safe-area-inset-left,0px),calc(50% - 550px));padding-right:max(16px,env(safe-area-inset-right,0px),calc(50% - 550px))}
   .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));background:var(--bar);color:#9aa3a9;font-size:12px}
   .site-footer a{color:#f3f2ee;font:700 15px var(--cond);text-decoration:none}
   .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}

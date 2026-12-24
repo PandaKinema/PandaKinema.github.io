@@ -349,7 +349,7 @@ def build_page(key):
     info = dict(title_ja=meta['title_ja'], title_en=meta['title_en'],
                 url_ja=SITE_URL + 'games/%s/rules/' % key, url_en=SITE_URL + 'games/%s/rules/en/' % key,
                 toc_ja='、'.join(H.unescape(t) for t in ['内容物'] + [t for t in toc_plain if t != '内容物'][:6] + ['更新履歴']),
-                toc_en=', '.join(['Contents'] + [t for t in toc_plain_en if t != 'Contents'][:6] + ['Update History']))
+                toc_en=', '.join(['Components'] + [t for t in toc_plain_en if t != 'Components'][:6] + ['Update History']))
     return meta, hist, {lang: localize(p, lang, key, info) for lang in ('ja', 'en')}
 
 
