@@ -2471,6 +2471,12 @@ def phrase_ja(s, key):
     res.append(s[pos:]); return ''.join(res)
 
 
+def phrase_title(t):
+    """関連コンテンツのカードの題:文節の切れ目でだけ折り返す(「デザイ/ナーズノート」のように語の途中で切れていた)"""
+    import rules
+    return rules.phrase(t, rules.NOBREAK)
+
+
 def rich_L(s):   # {{L:日本語|英語}} の両方を rich に
     s = str(s or '')
     m = re.fullmatch(r'\{\{L:(.*?)\|(.*)\}\}', s, flags=re.S)
@@ -2517,7 +2523,7 @@ def link_card(x):   # リンク(note の記事など):ページのOGPからタ�
         src = ('../../img/' + im) if im.startswith('links/') else im
     site = info.get('site') or re.sub(r'^www\.', '', url.split('/')[2] if '//' in url else url)
     return '      <li><a class="bg-card bg-link" href="%s" target="_blank" rel="noopener">%s<span class="bl-t"><b>%s</b><small>%s ↗</small></span></a></li>' % (
-        e(url), ('<img class="bl-img" src="%s" alt="" loading="lazy">' % e(src)) if src else '<span class="bl-img bl-none"></span>', e(title), e(site))
+        e(url), ('<img class="bl-img" src="%s" alt="" loading="lazy">' % e(src)) if src else '<span class="bl-img bl-none"></span>', phrase_title(e(title)), e(site))
 
 def card_colors(x):   # カードの(背景, 文字):「背景の色」がメインならアクセント、アクセントならメイン、白・黒なら読みやすい方
     c = {'main': x.get('main') or '#163f53', 'accent': x.get('accent') or '#ffffff', 'white': '#ffffff', 'black': '#000000'}

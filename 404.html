@@ -15,7 +15,7 @@
     :root{--bg:#1b2228;--text:#f3f2ee;--muted:#9aa3a9;--soft:#cdd2d4;--ink:#1b2228;
       --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;
       --cond:"DIN Condensed","Avenir Next Condensed","Arial Narrow","Helvetica Neue",var(--sans);
-      --side:max(16px,3vw)}
+      --side:max(16px,min(3vw,42px),calc((100vw - 1380px) / 2))}   /* トップと同じ:中身の幅は最大1380px(広い画面では中央に寄る) */
     *{box-sizing:border-box}
     html,body{margin:0;background:var(--bg);color:var(--text)}
     body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -24,7 +24,7 @@
 
     /* サイト共通のヘッダー(作品ページと同じ形) */
     .site-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:#000;transition:background .3s ease}
-    .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:56px;padding-inline:max(16px,3vw)}
+    .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:56px;padding-inline:var(--side)}
     .brand{flex:none;display:flex;align-items:center;height:28px}
     .brand img{height:30px;width:auto;display:block}
     .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);overflow-x:auto;scrollbar-width:none;color:#f3f2ee;font-family:var(--cond);font-size:clamp(14px,1.6vw,19px);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
