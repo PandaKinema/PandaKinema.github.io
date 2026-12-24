@@ -44,7 +44,7 @@
     .sec-h h2,.news h2{display:flex;align-items:center;gap:10px}   /* 見出し:英字(.cap)と、横に添える日本語名(.jl)を、大文字の高さのまんなかでそろえる(2026-12-24 本人の指摘。ベースラインでそろえると日本語が下がって見える) */
     @supports not (text-box:trim-both cap alphabetic){ :root{--cond:"Avenir Next Condensed","DIN Condensed","Arial Narrow","Helvetica Neue",var(--sans)} }
     .cond{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.01em;font-stretch:condensed}
-    /* 見出しに添える日本語名(2026-12-24 本人の発案)。フッターの項目と同じ言葉にする(NEWS=お知らせ、EVENT=出展情報)。英語表示では出ない。共通パーツの CONTENTS(build/parts.py の .pkc-h small)も同じ見た目 */
+    /* 見出しに添える日本語名(2026-12-24 本人の発案)。フッターの項目と同じ言葉にする(NEWS=新着情報、EVENT=出展情報。「お知らせ」は NEWS のカテゴリ名と重なるので、見出しとフッターを「新着情報」にした)。英語表示では出ない。共通パーツの CONTENTS(build/parts.py の .pkc-h small)も同じ見た目 */
     .cond .jl{font-family:var(--sans);font-size:12px;font-weight:700;line-height:1.2;letter-spacing:.08em;color:var(--soft);text-transform:none;font-stretch:normal}
 
     /* ヘッダー */
@@ -508,7 +508,7 @@
   </section>
 
   <section class="news" id="news" aria-labelledby="news-title" style="--catw:{{catw}}">
-    <h2 class="cond" id="news-title"><span class="cap">NEWS</span><small class="jl" lang="ja">お知らせ</small></h2>
+    <h2 class="cond" id="news-title"><span class="cap">NEWS</span><small class="jl" lang="ja">新着情報</small></h2>
     <ul id="newslist">
 {{news}}
     </ul>
