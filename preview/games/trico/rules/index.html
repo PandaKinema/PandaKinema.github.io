@@ -34,6 +34,7 @@
   :root{
     --site:#1b2228;        /* サイトの下地 */
     --bar:#000000;         /* ヘッダー */
+    --foot:#1b2228;        /* CONTENTS から下(フッター)。トップや作品ページと同じ色 */
     --paper:#ffffff;       /* 白い座布団 */
     --red:#d4242b;         /* 説明書の赤字(強調の基本) */
     --soft:color-mix(in srgb,var(--ink) 10%,transparent);    /* 図の下地(作品ページの --soft で上書き) */
@@ -293,6 +294,7 @@
   .log{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border-top:1.5px solid var(--line)}
   .log li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 4px;border-bottom:1.5px solid var(--line);font-size:15px;line-height:1.7}
   .log time{font:700 18px/1.5 var(--cond);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  @media (max-width:560px){ .log li{grid-template-columns:minmax(0,1fr);gap:0} }   /* スマホ:日付の下に文を置く(横に並べると文の列が1行11字ほどになり、短い文でも何行にもなっていた) */
   .log .chg{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:4px;background:var(--hl);color:#fff;font-size:12px;font-weight:800;vertical-align:2px}
   .legend{font-size:13px;line-height:1.6;color:var(--ink-soft)}
   /* クレジット(奥付にあたるところ。meta.yml の credits_ja / credits_en) */
@@ -313,14 +315,15 @@
   .btn.ghost{background:none;color:var(--on-body);box-shadow:inset 0 0 0 2px var(--on-body)}
 
   /* CONTENTS:ほかのボードゲーム → ツール(作品ページのいちばん下と同じ見た目。黒い帯の上に、トップと同じカードを少し小さめで) */
-  .lineup-sec{padding-top:34px;background:var(--bar);color:#f3f2ee}
-  .lineup-sec .dotline{height:4px;margin-top:50px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
+  .lineup-sec{padding-top:34px;background:var(--foot);color:#f3f2ee}
+  .lineup-sec .dotline,.pkf-box .dotline{height:4px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
+  .lineup-sec .dotline{margin-top:50px}
 
-  .pkf-box{background:var(--bar)}
+  .pkf-box{background:var(--foot)}
   /* 広い画面:ヘッダー・CONTENTS・フッターの中身を、本文の紙(幅1100px)の左右にそろえる。背景は画面いっぱいのまま */
   .site-header .bar.gut,.lineup-sec.gut,.pkf-box.gut,.site-footer.gut{padding-left:max(16px,env(safe-area-inset-left,0px),calc(50% - 550px));padding-right:max(16px,env(safe-area-inset-right,0px),calc(50% - 550px))}
-  .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));background:var(--bar);color:#9aa3a9;font-size:12px}
-  .site-footer a{color:#f3f2ee;font:700 15px var(--cond);text-decoration:none}
+  .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));background:var(--foot);color:#cdd2d4;font-size:12px}
+  .site-footer a{color:inherit;font:400 14px var(--cond);letter-spacing:.08em;text-decoration:none}
   .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
   .site-footer .ga-note a{font:inherit;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}
   @media (max-width:650px){ .site-footer{flex-direction:column;gap:8px;text-align:center} }
@@ -361,8 +364,8 @@
   .snum{width:52px;height:40px}
   .snum b{font-size:19px}
   /* 手順に見出しがない(説明書どおり)ので、番号の横に本文を置く。番号は本文の高さの真ん中に */
-  .tc-head{align-items:center;gap:14px}
-  .tc-txt{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+  .tc-head{align-items:flex-start;gap:14px}   /* 番号は文の1行目に置く(まんなかだと、文が5〜7行になるスマホで読みはじめの行から離れる。2026-12-24) */
+  .tc-txt{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;padding-top:6px}   /* 上の余白:番号の高さ(40px)と1行目(約29px)のまんなかを合わせる */
   .tc-txt p{font-size:15.5px;line-height:1.85}
   .step{gap:16px}
 
@@ -400,7 +403,7 @@
     .tc-pic{width:96px}
     .tc-pic .tc-marks img{width:28px}
   }
-  @media (max-width:560px){ .tc-head{gap:10px} .snum{width:46px;height:36px} .snum b{font-size:17px} .tc-txt{padding-top:5px} }
+  @media (max-width:560px){ .tc-head{gap:10px} .snum{width:46px;height:36px} .snum b{font-size:17px} .tc-txt{padding-top:4px} }
 
   /* アピールの勝利条件:サマリーと同じ黄色の帯。カードは帯からはみ出すくらい大きく、傾けて */
   .tc-cond{display:flex;flex-direction:column;gap:16px;padding:6px 0 2px;color:var(--main);font-family:var(--num)}
@@ -826,12 +829,21 @@
     .pkf{gap:22px 16px;max-width:none;padding:28px 0 26px}
     .pkf a{padding:7px 0}
   }
+  /* いちばん下の行(© ・ アクセス解析の注記 ・ BACK TO TOP)。置き場所と余白は各ページの .site-footer のまま、文字の見た目と押せる大きさだけ、ここで全ページそろえる。
+     この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
+  .site-footer{color:#cdd2d4;font-size:12px}
+  .site-footer>a{display:inline-flex;align-items:center;font-family:var(--cond);font-size:14px;font-weight:400;letter-spacing:.08em;color:inherit;text-decoration:none}
+  @media (max-width:650px){
+    .site-footer{flex-direction:column;gap:2px;text-align:center;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+    .site-footer>a{min-height:44px;padding:0 20px}   /* 指で押せる高さにする。文字だけだと高さ10pxほどで、すぐ上の注記のリンクとの間も10pxしかなかった */
+  }
 </style>
 
 <nav class="pkf" aria-label="フッターの案内">
   <div class="pkf-g"><p class="pkf-h"><span class="ja"><span class="bx">ご利用案内</span></span></p><ul><li><a href="../../../rules/"><span class="ja"><span class="bx">遊びかた説明書</span></span></a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="ja"><span class="bx">公式通販(BOOTH)</span></span><i aria-hidden="true">↗</i></a></li><li><a href="mailto:pandak11415@gmail.com"><span class="ja"><span class="bx">お問い合わせ</span></span></a></li></ul></div>
   <div class="pkf-g"><p class="pkf-h"><span class="ja"><span class="bx">パンダキネマ</span></span></p><ul><li><a href="../../../#about"><span class="ja"><span class="bx">パンダキネマに<wbr>ついて</span></span></a></li><li><a href="../../../#news"><span class="ja"><span class="bx">お知らせ</span></span></a></li><li><a href="../../../#event"><span class="ja"><span class="bx">出展情報</span></span></a></li></ul></div>
 </nav>
+  <div class="dotline" aria-hidden="true"></div>
 </div>
 <footer class="site-footer gut"><span>©2015-2026 Panda Kinema<small class="ga-note"><span class="ja"><span class="bx">この<wbr>サイトは<wbr>アクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener"><wbr>Googleアナリティクス</a>を<wbr>使用しています</span></span></small></span><a href="#top" id="totop">BACK TO TOP ↑</a></footer>
 

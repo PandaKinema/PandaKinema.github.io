@@ -109,6 +109,10 @@
     .spec div{display:flex;align-items:baseline;gap:7px}
     .spec dt{font-size:12px;opacity:.75}
     .spec dd{margin:0;font-size:17px;font-weight:800}
+    /* スマホ:3つが「2つと1つ」に割れないように、項目の間だけ詰める(文字の大きさはそのまま。2026-12-24)。
+       下の白い箱は幅がせまいので420px以下で、メインビジュアルの下は375pxなら元の間隔で入るので374px以下でだけ */
+    @media (max-width:420px){ .buy-box .spec{column-gap:16px;margin-inline:-10px} }
+    @media (max-width:374px){ .spec,.buy-box .spec{column-gap:14px} }
 
     /* ===== 1. メインビジュアル(パッケージの絵をそのまま大きく) ===== */
     .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:clamp(600px,calc(100vh - 56px),1200px);min-height:clamp(600px,calc(100svh - 56px),1200px);overflow:hidden}
@@ -268,7 +272,7 @@
     .vplay{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.94);color:#111;font-size:24px;padding-left:4px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:scale .2s ease}
     .vposter:not([disabled]):hover .vplay{scale:1.08}
     .vposter[disabled] .vplay{opacity:.5}
-    .vmeta{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.66);color:#fff;font-size:13px;font-weight:800}
+    .vmeta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 動画の種類(遊び方動画/PV)。画面には出さない:同じ名前が下の切り替えボタンにある(2026-12-24)。読み上げ用に文字だけ残す */
     /* 準備中の動画: ポスターを暗くして、真ん中に「準備中」 */
     .vsoon{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:.5em 1.25em .55em calc(1.25em + .24em);border:2px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:clamp(15px,2.2vw,26px);font-weight:800;letter-spacing:.24em;line-height:1;white-space:nowrap}
     .vslide.soon .vposter img,.js .cinema.on .vslide.soon .vposter img{filter:brightness(.4) saturate(.85)}
@@ -568,7 +572,8 @@
     .buy-box>div{text-align:center}
     .buy-logo{width:min(300px,100%);margin:0 auto 16px}
     .buy-box .spec{justify-content:center}
-    .contents{margin:10px 0 0;font-size:13px;opacity:.8}
+    .contents{margin:10px 0 0;font-size:13px;opacity:.8;text-wrap:balance}
+    .contents .it{display:inline-block}   /* 内容物は「、」のあとでだけ折り返す(語の途中で切らない。行の頭に「ー」が来たり、「1枚」だけ残ったりしていた) */
     .price{margin:12px 0 0;font-size:22px;font-weight:800}
     .price small{margin-left:.5em;font-size:12px;font-weight:400;opacity:.7}
     .soldout{margin:14px 0 0;font-size:13.5px;line-height:1.75;text-wrap:balance}   /* 売り切れのお知らせ(価格の代わり) */
@@ -737,7 +742,6 @@
       .gnav{top:calc(min(56vh,420px) / 2);width:38px;height:38px}
       .gnav.prev{left:6px}.gnav.next{right:6px}
       .vplay{width:56px;height:56px;font-size:19px}
-      .vmeta{right:10px;top:10px;font-size:12px;padding:5px 11px}
       .cinema{padding:62px 0 62px}
       .band{padding:50px 0 54px}
       .band.tex{padding:66px 0 70px}
@@ -896,7 +900,7 @@
             <div><dt><span lang="ja">時間</span><span lang="en">Time</span></dt><dd><span lang="ja">5〜10分</span><span lang="en">5–10 min</span></dd></div>
             <div><dt><span lang="ja">年齢</span><span lang="en">Age</span></dt><dd><span lang="ja">6歳から</span><span lang="en">6+</span></dd></div>
         </dl>
-        <p class="contents"><span lang="ja">こいのぼりカード25枚、そらカード2枚、サマリー1枚、遊びかた説明書1枚、おさかなトークン1個</span><span lang="en">25 carp-streamer cards, 2 sky cards, summary card, rulebook, fish token</span></p>
+        <p class="contents"><span lang="ja"><span class="it">こいのぼりカード25枚、</span><span class="it">そらカード2枚、</span><span class="it">サマリー1枚、</span><span class="it">遊びかた説明書1枚、</span><span class="it">おさかなトークン1個</span></span><span lang="en">25 carp-streamer cards, 2 sky cards, summary card, rulebook, fish token</span></p>
         
         <div class="buy-btns"><a class="btn buy" href="https://pandakinema.booth.pm/items/8425486" target="_blank" rel="noopener"><span lang="ja">BOOTHで購入</span><span lang="en">Buy on BOOTH</span> <span aria-hidden="true">↗</span></a><a class="btn xshare" href="https://x.com/intent/post?text=%E3%80%8E%E3%81%93%E3%81%84%E3%81%93%E3%81%84%E3%81%AE%E3%81%BC%E3%82%8A+%E7%9C%9F%E6%89%93%E3%80%8F%E3%81%82%E3%81%92%E3%82%8D%21%E3%81%93%E3%81%84%E3%81%AE%E3%81%BC%E3%82%8A&amp;url=https%3A%2F%2Fpandakinema.com%2Fgames%2Fkoikoi%2F&amp;hashtags=%E3%83%91%E3%83%B3%E3%83%80%E3%82%AD%E3%83%8D%E3%83%9E%2C%E3%81%93%E3%81%84%E3%81%93%E3%81%84%E3%81%AE%E3%81%BC%E3%82%8A%E7%9C%9F%E6%89%93" target="_blank" rel="noopener"><img src="/img/site/icon_x_mark.svg?v=1f13369f" alt="" width="14" height="14"><span lang="ja">Xでシェア</span><span lang="en">Share on X</span></a></div>
       </div>
@@ -985,6 +989,14 @@
   @media (max-width:650px){
     .pkf{gap:22px 16px;max-width:none;padding:28px 0 26px}
     .pkf a{padding:7px 0}
+  }
+  /* いちばん下の行(© ・ アクセス解析の注記 ・ BACK TO TOP)。置き場所と余白は各ページの .site-footer のまま、文字の見た目と押せる大きさだけ、ここで全ページそろえる。
+     この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
+  .site-footer{color:#cdd2d4;font-size:12px}
+  .site-footer>a{display:inline-flex;align-items:center;font-family:var(--cond);font-size:14px;font-weight:400;letter-spacing:.08em;color:inherit;text-decoration:none}
+  @media (max-width:650px){
+    .site-footer{flex-direction:column;gap:2px;text-align:center;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+    .site-footer>a{min-height:44px;padding:0 20px}   /* 指で押せる高さにする。文字だけだと高さ10pxほどで、すぐ上の注記のリンクとの間も10pxしかなかった */
   }
 </style>
 
