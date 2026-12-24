@@ -107,7 +107,7 @@ characters:
       A female Trico with beautiful three-colored tail feathers.
 
       Everyone adores her. She loves sparkly things.
-contents_ja: ゲームカード30枚(各色10枚)、リードプレイヤーマーカー1枚、サマリー1枚、トリコマーカー3個、遊び方説明書1枚
+contents_ja: ゲームカード30枚(各色10枚)、リードプレイヤーマーカー1枚、サマリー1枚、トリコマーカー3個、遊びかた説明書1枚
 contents_en: 30 game cards (10 per color), lead player marker, summary card, 3
   Trico markers, rulebook
 steps:
@@ -121,7 +121,7 @@ steps:
   text_en: Declare **“Nico!”** at 2 colors and **“Trico!”** at 3! **Whoever declares Trico wins the round!**
 gallery:
   - image: img/gallery/tg_manual1.webp
-    caption_ja: 遊び方説明書(表)
+    caption_ja: 遊びかた説明書(表)
     caption_en: Rulebook (front)
     wide: true
   - image: img/package/trico_pkg_lg.webp
@@ -133,7 +133,7 @@ gallery:
     caption_en: Summary card
     wide: false
   - image: img/gallery/tg_manual2.webp
-    caption_ja: 遊び方説明書(裏)
+    caption_ja: 遊びかた説明書(裏)
     caption_en: Rulebook (back)
     wide: true
 pkg: img/package/trico_pkg_lg.webp

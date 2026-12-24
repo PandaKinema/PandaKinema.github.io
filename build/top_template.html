@@ -151,6 +151,11 @@
     #about.sec{padding-top:48px}   /* ABOUT は上下の点線から同じ距離に */
     .sec-h{display:flex;align-items:center;gap:14px;margin:0 0 14px}
     .sec-h h2{margin:0;font-size:clamp(30px,3.6vw,42px);line-height:1}
+    /* 列の下の、文字だけの案内(例:遊びかた説明書はこちら →) */
+    .sec-more{margin:12px 0 0;text-align:right;font-size:13px;font-weight:700}
+    .sec-more a{display:inline-flex;align-items:center;gap:.5em;padding:4px 0;color:var(--soft)}
+    .sec-more a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+    .sec-more b{font-weight:700}
     .boxbtn{padding:5px 10px 4px;border:1.5px solid var(--text);border-radius:2px;background:transparent;font-size:14px;font-weight:800;cursor:pointer}
     .boxbtn:hover{background:var(--text);color:var(--bg)}
     .shuf{align-items:center;gap:8px;font-size:14px;font-weight:800;cursor:pointer;user-select:none}
@@ -500,6 +505,7 @@
 {{cards}}
     </ul>
     <div class="pager js-only" data-for="boardrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pd"></div><button class="tri next" type="button" aria-label="次へ"></button></div>
+    <p class="sec-more"><a href="rules/">{{L:遊びかた説明書(WEB版)はこちら|How to Play (Web edition)}}<b aria-hidden="true">→</b></a></p>
   </section>
 
   <section class="sec" id="tools" aria-labelledby="tools-title">

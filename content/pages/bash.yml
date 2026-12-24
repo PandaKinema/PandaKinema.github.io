@@ -86,7 +86,7 @@ steps:
       the game.**
 gallery:
   - image: img/gallery/sg_manual1.webp
-    caption_ja: 遊び方説明書(表)
+    caption_ja: 遊びかた説明書(表)
     caption_en: Rulebook (front)
     wide: true
   - image: img/package/mini_bash.webp
@@ -94,7 +94,7 @@ gallery:
     caption_en: Box
     wide: false
   - image: img/gallery/sg_manual2.webp
-    caption_ja: 遊び方説明書(裏)
+    caption_ja: 遊びかた説明書(裏)
     caption_en: Rulebook (back)
     wide: true
   - image: img/gallery/BASH_img.jpg
@@ -107,7 +107,7 @@ gallery:
     wide: false
 pkg: img/package/mini_bash.webp
 fab_pkg: img/package/mini_bash.webp
-contents_ja: 数字カード20枚、プレイヤーカード2枚、星トークン2個、遊び方説明書1枚
+contents_ja: 数字カード20枚、プレイヤーカード2枚、星トークン2個、遊びかた説明書1枚
 contents_en: 20 number cards, 2 player cards, 2 star tokens, rulebook
 credits:
   - role_ja: ゲームデザイン・アートワーク

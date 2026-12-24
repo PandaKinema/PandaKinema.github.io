@@ -1,4 +1,4 @@
-  /* ===== パンダキネマ 遊び方説明書(WEB版) 共通 =====
+  /* ===== パンダキネマ 遊びかた説明書(WEB版) 共通 =====
      作品ごとに変えるのは :root の色・書体・アイコンだけ(build.py が meta.yml から差し込む)。
      紙の説明書と同じ組み:上は表紙(ロゴと物語)、本文に章ごとの白い座布団。強調は赤。
      背景・帯は作品ページと同じ:表紙=作品ページのSTORYの欄、本文=「どんなゲーム?」の欄、帯は本文の内側(上下)に */
@@ -267,6 +267,12 @@
   .credits{margin:0;padding-top:14px;border-top:1.5px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink-soft)}
   .credits+.credits{padding-top:0;border-top:0}
   .legend .chg{display:inline-block;padding:0 7px;border-radius:4px;background:var(--hl);color:#fff;font-size:11.5px;font-weight:800}
+
+  /* 注意:印刷した説明書と同じ内容を、囲いなしの文字だけで(更新履歴のあと。目次には出さない) */
+  .cautions{padding:4px 6px 0;color:var(--on-body);font-size:12.5px;line-height:1.75}
+  .cautions-t{margin:0 0 4px;font-weight:800}
+  .cautions ul{margin:0;padding-left:1.3em}
+  .cautions li+li{margin-top:2px}
 
   /* 作品ページへ */
   .back{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding-top:12px}

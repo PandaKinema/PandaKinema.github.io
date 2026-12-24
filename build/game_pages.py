@@ -55,7 +55,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import media
 WEB = TOP_IMG = media.IMG   # 画像はすべて img(作品ごとのフォルダ)
-MANUAL_JA = '#'   # 遊び方説明書(日本語)のURLが決まったら差し替え
+MANUAL_JA = '#'   # 遊びかた説明書(日本語)のURLが決まったら差し替え
 MANUAL_EN = '#'   # 英語版のURL
 BOOTH = 'https://pandakinema.booth.pm/'   # 商品ページのURLが決まったら差し替え
 # 売り切れのとき、購入欄の価格の代わりに出す文(<wbr> は折り返してよい位置)
@@ -370,8 +370,8 @@ def apply(key):
     _text = '『%s』%s' % (_nm, str(d.get('catch_ja') or '').strip())
     g['share_url'] = 'https://x.com/intent/post?' + _up.urlencode({'text': _text, 'url': 'https://pandakinema.com/games/%s/' % key, 'hashtags': ','.join(['パンダキネマ'] + _tags)})
     has_rules = os.path.isfile(os.path.join(ROOT, 'content', 'rules', key, 'body.html'))
-    g['manual_ja'] = d.get('manual_ja') or ('rules/' if has_rules else '#')   # 空なら遊び方説明書(WEB版)
-    # 英語:空なら英語版の遊び方説明書(rules/en/)。日本語のURLだけ自分で入れたときは、それと同じ
+    g['manual_ja'] = d.get('manual_ja') or ('rules/' if has_rules else '#')   # 空なら遊びかた説明書(WEB版)
+    # 英語:空なら英語版の遊びかた説明書(rules/en/)。日本語のURLだけ自分で入れたときは、それと同じ
     g['manual_en'] = d.get('manual_en') or (g['manual_ja'] if d.get('manual_ja') or not has_rules else 'rules/en/')
     g['site'] = site
     g['games'] = games
@@ -730,12 +730,12 @@ GAMES['trico'] = dict(
                '<span class="t4c" style="--k:0">' + tcard('r27') + '</span><span class="t4c" style="--k:1">' + tcard('y21') + '</span><span class="t4c" style="--k:2">' + tcard('p9') + '</span>'
                '<span class="t4say"><b class="t4n">' + L('ニコ!', 'Nico!') + '</b><b class="t4t">' + L('トリコ!', 'Trico!') + '</b></span></div></div>'),
     ],
-    gallery=[('tg_manual1.webp', '遊び方説明書(表)', 'Rulebook (front)', 'wide'), ('trico_pkg_lg.webp', 'パッケージ', 'Box', ''),
-             ('tg_summary.webp', 'サマリー', 'Summary card', ''), ('tg_manual2.webp', '遊び方説明書(裏)', 'Rulebook (back)', 'wide')],
+    gallery=[('tg_manual1.webp', '遊びかた説明書(表)', 'Rulebook (front)', 'wide'), ('trico_pkg_lg.webp', 'パッケージ', 'Box', ''),
+             ('tg_summary.webp', 'サマリー', 'Summary card', ''), ('tg_manual2.webp', '遊びかた説明書(裏)', 'Rulebook (back)', 'wide')],
     gallery_todo=[],
     fab_pkg='trico_pkg.webp',
     pkg='trico_pkg_lg.webp', pkg_size=(567, 900),
-    contents=L('ゲームカード30枚(各色10枚)、リードプレイヤーマーカー1枚、サマリー1枚、トリコマーカー3個、遊び方説明書1枚',
+    contents=L('ゲームカード30枚(各色10枚)、リードプレイヤーマーカー1枚、サマリー1枚、トリコマーカー3個、遊びかた説明書1枚',
                '30 game cards (10 per color), lead player marker, summary card, 3 Trico markers, rulebook'),
     price='',
     credits=[(L('デザイン・アートワーク', 'Design & Artwork'), L('ゐするぎ', 'Isurugi')), (L('印刷', 'Printing'), 'グラフィック'),
@@ -783,7 +783,7 @@ GAMES['bibilu'] = dict(
     gallery=[('g_rule.webp', '説明シート「ビビルの塔はこんなゲーム!」', 'Rules summary sheet', 'wide'), ('g_pkg_front.webp', 'パッケージ(表)', 'Box (front)', ''), ('g_pkg_back.webp', 'パッケージ(裏)', 'Box (back)', '')],
     gallery_todo=[('プレイ中の写真', 'Gameplay photos'), ('内容物の写真', 'Components photo')],
     pkg='b_pkg.webp', pkg_size=(498, 760),
-    contents=L('カード40枚(1〜10が4セット)、トゥーパ トークン5個、遊び方説明書(JA/EN)各1枚', '40 cards (1–10 ×4), 5 Tupa tokens, rulebook (JA/EN)'),
+    contents=L('カード40枚(1〜10が4セット)、トゥーパ トークン5個、遊びかた説明書(JA/EN)各1枚', '40 cards (1–10 ×4), 5 Tupa tokens, rulebook (JA/EN)'),
     price=L('3,300円', '¥3,300'),
     credits=[(L('ゲームデザイン・アートワーク', 'Game Design & Artwork'), L('ゐするぎ', 'Isurugi')), (L('印刷', 'Printing'), L('萬印堂 様', '萬印堂')), (L('トークン製造', 'Tokens'), L('Sui Works 様', 'Sui Works')), ('Special Thanks', L('テストプレイをしてくれた皆さん', 'Everyone who playtested')), (L('発行', 'Published'), L('2026年10月', 'October 2026'))],
 )
@@ -955,7 +955,7 @@ GAMES['moko'] = dict(
     gallery=[], gallery_todo=[],
     fab_pkg='pkg_moko.webp',
     pkg='pkg_moko.webp', pkg_size=(520, 825),
-    contents=L('カード32枚(モコ10枚、パカ10枚、ポメ6枚、ガブ6枚)、アクリルトークン1個、遊び方説明書1枚', '32 cards (Moko 10, Paka 10, Pome 6, Gabu 6), acrylic token, rulebook'),
+    contents=L('カード32枚(モコ10枚、パカ10枚、ポメ6枚、ガブ6枚)、アクリルトークン1個、遊びかた説明書1枚', '32 cards (Moko 10, Paka 10, Pome 6, Gabu 6), acrylic token, rulebook'),
     price='',
     credits=[(L('ゲームデザイン・アートワーク', 'Game Design & Artwork'), L('ゐするぎ', 'Isurugi'))],
 )
@@ -2193,7 +2193,7 @@ TEMPLATE = r'''<!doctype html>
 {{steps_html}}
         <div class="flow-ui" hidden><button class="fnav prev" type="button" aria-label="前のカード">‹</button><div class="flow-bar" aria-hidden="true"><span></span></div><button class="fnav next" type="button" aria-label="次のカード">›</button></div>
       </div>
-      <div class="manual-link reveal"><p>{{L:くわしいルールは遊び方説明書で|Full rules are in the rulebook}}</p><a class="btn" lang="ja" href="{{manual_ja}}"{{manual_tgt}}>遊び方説明書を読む <span aria-hidden="true">{{manual_ar}}</span></a><a class="btn" lang="en" href="{{manual_en}}"{{manual_tgt}}>Read the rulebook <span aria-hidden="true">{{manual_ar}}</span></a></div>
+      <div class="manual-link reveal"><p>{{L:くわしいルールは遊びかた説明書で|Full rules are in How to Play}}</p><a class="btn" lang="ja" href="{{manual_ja}}"{{manual_tgt}}>遊びかた説明書を読む <span aria-hidden="true">{{manual_ar}}</span></a><a class="btn" lang="en" href="{{manual_en}}"{{manual_tgt}}>Read How to Play <span aria-hidden="true">{{manual_ar}}</span></a></div>
     </div>
   </section>
 

@@ -1,4 +1,4 @@
-# 遊び方説明書(WEB版)を作る
+# 遊びかた説明書(WEB版)を作る
 #   content/rules/<key>/meta.yml  … 色・ロゴ・人数・表紙の文(表紙と目次の材料)
 #   content/rules/<key>/body.html … 章(<section class="panel" id="...">)を並べたもの。動画・更新履歴・目次は自動
 #   content/rules/<key>/extra.css … その作品の図だけで使う見た目
@@ -36,8 +36,8 @@ except ImportError:
 JA = re.compile(r'[぀-ヿ㐀-鿿]')
 TAG = re.compile(r'<(/?)([a-zA-Z0-9]+)\b[^>]*?(/?)>')
 VOID = {'br', 'img', 'wbr', 'meta', 'link', 'input', 'hr', 'source'}
-NOBREAK = ['遊び方', '捨て札', '手札', '山札', '場札', 'ダミー山札', 'ダミープレイヤー', '天罰マーク', '順位処理', '数字カード', 'トゥーパ トークン',
-           '遊び方説明書', 'ラウンド勝利マーカー', 'リードプレイヤー', 'トリコマーカー', 'リードプレイヤーマーカー', '仮想プレイヤー']
+NOBREAK = ['遊び方', '遊びかた', '捨て札', '手札', '山札', '場札', 'ダミー山札', 'ダミープレイヤー', '天罰マーク', '順位処理', '数字カード', 'トゥーパ トークン',
+           '遊びかた説明書', 'ラウンド勝利マーカー', 'リードプレイヤー', 'トリコマーカー', 'リードプレイヤーマーカー', '仮想プレイヤー']
 WARN_ICON = ('<svg viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.2 21 18.8H1z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
              '<path d="M11 6.6v6.2" stroke="var(--head)" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="15.6" r="1.4" fill="var(--head)"/></svg>')
 MARKS = {'rule': ('ルール変更', 'Rule change'), 'errata': ('訂正', 'Correction')}
@@ -150,14 +150,14 @@ def localize(p, lang, key, info):
     """日英を並べたページ p から、その言語だけのページを作る(頭の部分の文言・URL・言語の切り替えも)"""
     ja, en = info['url_ja'], info['url_en']
     head = {
-        'ja': dict(head_title='%s 遊び方説明書(WEB版) | パンダキネマ' % info['title_ja'],
-                   head_desc='%sの遊び方説明書(WEB版)。%s。英語版もあります。' % (info['title_ja'], info['toc_ja']),
-                   og_desc='%sの遊び方説明書(WEB版)。英語版もあります。' % info['title_ja'],
+        'ja': dict(head_title='%s 遊びかた説明書(WEB版) | パンダキネマ' % info['title_ja'],
+                   head_desc='%sの遊びかた説明書(WEB版)。%s。英語版もあります。' % (info['title_ja'], info['toc_ja']),
+                   og_desc='%sの遊びかた説明書(WEB版)。英語版もあります。' % info['title_ja'],
                    page_url=ja, og_locale='ja_JP', og_locale_alt='en_US',
                    href_ja='./', href_en='en/', cur_ja=' aria-current="page"', cur_en=''),
-        'en': dict(head_title='%s Rulebook (Web edition) | Panda Kinema' % info['title_en'],
-                   head_desc='The rulebook (Web edition) for %s: %s. Also available in Japanese.' % (info['title_en'], info['toc_en']),
-                   og_desc='The rulebook (Web edition) for %s. Also available in Japanese.' % info['title_en'],
+        'en': dict(head_title='%s How to Play (Web edition) | Panda Kinema' % info['title_en'],
+                   head_desc='How to play %s (Web edition): %s. Also available in Japanese.' % (info['title_en'], info['toc_en']),
+                   og_desc='How to play %s (Web edition). Also available in Japanese.' % info['title_en'],
                    page_url=en, og_locale='en_US', og_locale_alt='ja_JP',
                    href_ja='../', href_en='./', cur_ja='', cur_en=' aria-current="page"'),
     }[lang]
@@ -275,6 +275,13 @@ def build_page(key):
     common = read(os.path.join(TPL, 'common.css'))
     page_yml = load(os.path.join(ROOT, 'content', 'pages', key + '.yml')) if os.path.isfile(os.path.join(ROOT, 'content', 'pages', key + '.yml')) else {}
 
+    # 注意(印刷した説明書と同じ内容):本文の <div class="cautions">…</div> を、更新履歴のあと(いちばん最後)に出す。目次には出さない
+    cautions = ''
+    cm = re.search(r'\n[ \t]*(?:<!--[^\n]*-->\n[ \t]*)?<div class="cautions">.*?\n[ \t]*</div>\n', body, flags=re.S)
+    if cm:
+        cautions = cm.group(0).lstrip('\n')
+        body = body[:cm.start()] + '\n' + body[cm.end():]
+
     toc_items, toc_plain, toc_plain_en = make_toc(body)
     toc_items.append('        <li><a href="#history"><span class="ja">更新履歴</span><span class="en">Updates</span></a></li>')
     hist = history_of(key, meta)
@@ -314,7 +321,7 @@ def build_page(key):
     rep = {
         'common_css': common, 'theme': theme, 'extra_css': extra, 'fonts': fonts,
         'toc': '\n'.join(toc_items),
-        'body': body, 'video': video, 'history': history_html(hist), 'credits': credits,
+        'body': body, 'video': video, 'history': history_html(hist), 'credits': credits, 'cautions': cautions,
         'updated': max((h['date'] for h in hist), default=''),
         'logo': '{{img:%s}}' % meta['logo'],
         'logo_alt_en': H.escape(str(meta.get('logo_alt_en') or meta['title_en'])),

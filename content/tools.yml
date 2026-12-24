@@ -1,15 +1,4 @@
 # PLAY&TOOLS に並ぶツール。main = メインカラー(背景)、accent = アクセントカラー(文字)。key はバナーの順番で使う名前
-- key: rules
-  name: 遊び方説明書(WEB版)
-  name_en: Rulebooks (Web edition)
-  url: /rules/
-  title_image: ''
-  image: img/tools/tool_rules_screen.webp
-  thumb: img/tools/tool_rules_icon.webp
-  intro_ja: ボードゲームの遊び方説明書。日本語と英語で読めます。
-  intro_en: Rulebooks for our board games, in Japanese and English.
-  main: '#5d6d78'
-  accent: '#ffffff'
 - key: moji
   name: ビビル文字ジェネレータ
   name_en: Bibilu Script Generator

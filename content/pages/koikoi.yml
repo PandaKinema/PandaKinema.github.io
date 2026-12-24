@@ -66,7 +66,7 @@ steps:
     text_en: Pull the token by your score. **After 3 hands, if the token is on your side, you win.**
 gallery:
   - image: img/gallery/kg_manual1.webp
-    caption_ja: 遊び方説明書(表)
+    caption_ja: 遊びかた説明書(表)
     caption_en: Rulebook (front)
     wide: true
   - image: img/package/mini_koikoi.webp
@@ -74,7 +74,7 @@ gallery:
     caption_en: Box
     wide: false
   - image: img/gallery/kg_manual2.webp
-    caption_ja: 遊び方説明書(裏)
+    caption_ja: 遊びかた説明書(裏)
     caption_en: Rulebook (back)
     wide: true
   - image: img/gallery/kg_summary1.webp
@@ -83,7 +83,7 @@ gallery:
     wide: false
 pkg: img/package/mini_koikoi.webp
 fab_pkg: img/package/mini_koikoi.webp
-contents_ja: こいのぼりカード25枚、そらカード2枚、サマリー1枚、遊び方説明書1枚、おさかなトークン1個
+contents_ja: こいのぼりカード25枚、そらカード2枚、サマリー1枚、遊びかた説明書1枚、おさかなトークン1個
 contents_en: 25 carp-streamer cards, 2 sky cards, summary card, rulebook, fish token
 credits:
   - role_ja: ゲームデザイン・アートワーク

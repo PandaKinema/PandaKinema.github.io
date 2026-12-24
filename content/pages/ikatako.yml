@@ -92,7 +92,7 @@ gallery:
     caption_en: Box
     wide: false
   - image: img/gallery/ig_manual1.webp
-    caption_ja: 遊び方説明書(表)
+    caption_ja: 遊びかた説明書(表)
     caption_en: Rulebook (front)
     wide: true
   - image: img/gallery/ig_summary1.webp
@@ -100,7 +100,7 @@ gallery:
     caption_en: Summary card
     wide: false
   - image: img/gallery/ig_manual2.webp
-    caption_ja: 遊び方説明書(裏)
+    caption_ja: 遊びかた説明書(裏)
     caption_en: Rulebook (back)
     wide: true
   - image: img/gallery/ig_summary3.webp
@@ -109,7 +109,7 @@ gallery:
     wide: false
 pkg: img/package/pkg_ikatako.webp
 fab_pkg: img/package/pkg_ikatako.webp
-contents_ja: ノーマルカード14枚、特殊カード4枚、危険カード9枚、トラブルカード3枚、サマリー2枚、遊び方説明書1枚
+contents_ja: ノーマルカード14枚、特殊カード4枚、危険カード9枚、トラブルカード3枚、サマリー2枚、遊びかた説明書1枚
 contents_en: 14 normal cards, 4 special cards, 9 danger cards, 3 trouble cards,
   2 summary cards, rulebook
 credits:

@@ -2,7 +2,7 @@
 # 大きめの変更を本番に入れる前に、いまの content/ と build/ で組み立てたページを「本番とは別の場所」で見るためのもの。
 #
 #   1) いつもの順でページを組み立てる(build.py → news_cards.py → game_pages.py → rules.py)
-#   2) python build/preview.py DIR     → DIR に preview/ の中身を書き出す(トップ・作品ページ・遊び方説明書)
+#   2) python build/preview.py DIR     → DIR に preview/ の中身を書き出す(トップ・作品ページ・遊びかた説明書)
 #   3) DIR の中身を main の preview/ に置く(content/ や build/ は main に入れない → 本番のページは変わらない)
 #
 # 本番との違い:
