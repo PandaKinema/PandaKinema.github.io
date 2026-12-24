@@ -150,6 +150,16 @@ def lead(ja, en):
     return '<span lang="ja">%s</span><span lang="en">%s</span>' % (ja, en)
 
 WD_JA = '月火水木金土日'; WD_EN = ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')
+def news_more_html():
+    """NEWS は3件まで見えて、4件目からは枠の中でスクロール。隠れている分があるときの印(押すと送る)"""
+    rest = len(NEWS or []) - 3
+    if rest <= 0:
+        return ''
+    return ('    <button class="news-more" id="newsmore" type="button" hidden>'
+            '<span class="m"><span lang="ja">ほか%d件 ▾</span><span lang="en">%d more ▾</span></span>'
+            '<span class="b"><span lang="ja">最新へ ▴</span><span lang="en">Latest ▴</span></span></button>\n' % (rest, rest))
+
+
 def events_html():
     """EVENT(出展するイベント):日付の早い順。過ぎたものは出さない(ページを開いたときにも、過ぎたものを隠す)。なければ欄ごと出さない"""
     import datetime
@@ -354,7 +364,7 @@ def render():
     if SITE.get('ogp_image'):
         ogp = '  <meta property="og:url" content="%s">\n  <meta property="og:image" content="%simg/%s">' % (SITE_URL, SITE_URL, img(SITE['ogp_image']))
     v = dict(shuf_hidden='' if sum(1 for x in VIDEOS if x.get('youtube')) > 1 else ' hidden', catw='%.2f' % catw, total=total, radios=radios, bars=bars, cyc=cyc, pick=pick, slides='\n'.join(slides), slide=slide, news=news, cards='\n'.join(cards), vids=vids, tools=tools,
-             site_title=e(SITE.get('site_title') or 'パンダキネマ'), event=events_html(), footer_nav=parts.footer_nav('', 'lang'),
+             site_title=e(SITE.get('site_title') or 'パンダキネマ'), event=events_html(), footer_nav=parts.footer_nav('', 'lang'), news_more=news_more_html(),
              booth=e(SITE['booth']), x=e(SITE['x']), gm=e(SITE['gamemarket']), mail=e(SITE['mail']), note=e(SITE['note']), member_x=e(SITE['member_x']),
              about=TW(SITE.get('about_ja'), SITE.get('about_en')), ogp=ogp, modals=modals,
              site_description=e(''.join(l.strip() for l in str(SITE.get('about_ja') or '').split('\n')) or 'パンダキネマ:世界観から遊びまでを1つの作品として制作する創作サークル。'),

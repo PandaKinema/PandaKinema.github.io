@@ -438,6 +438,27 @@ textarea:focus{outline:none;border-color:var(--ink3);box-shadow:0 0 0 3px var(--
 
 <section class="tail">
  <div class="wrap">
+<!-- pkf:start 共通フッターの案内(中身は build/parts.py。build/sync_parts.py が入れるので、この間は手で直さない) -->
+<style>
+  /* 共通フッターの案内(build/parts.py)。2列(ご利用案内 / パンダキネマ)。PCは左寄せ、スマホは横いっぱいを半分ずつ */
+  .pkf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;max-width:480px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
+  .pkf-h{margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
+  .pkf ul{margin:0;padding:0;list-style:none}
+  .pkf li{margin:0;padding:0}
+  .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:600;text-decoration:none}
+  .pkf a:hover{text-decoration:underline;text-underline-offset:4px}
+  .pkf i{margin-left:.35em;font-style:normal;font-size:.85em;opacity:.65}
+  @media (max-width:650px){
+    .pkf{gap:22px 16px;max-width:none;padding:28px 0 26px}
+    .pkf a{padding:7px 0}
+  }
+</style>
+
+<nav class="pkf" aria-label="フッターの案内">
+  <div class="pkf-g"><p class="pkf-h">ご利用案内</p><ul><li><a href="/rules/">遊びかた説明書</a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener">公式通販(BOOTH)<i aria-hidden="true">↗</i></a></li><li><a href="mailto:pandak11415@gmail.com">お問い合わせ</a></li></ul></div>
+  <div class="pkf-g"><p class="pkf-h">パンダキネマ</p><ul><li><a href="/#about">パンダキネマについて</a></li><li><a href="/#news">お知らせ</a></li><li><a href="/#event">出展情報</a></li></ul></div>
+</nav>
+<!-- pkf:end -->
   <footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note">このサイトはアクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</small></span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer>
  </div>
 </section>

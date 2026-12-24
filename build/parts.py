@@ -3,6 +3,7 @@
 
 いまあるのは、フッターの案内(ご利用案内 / パンダキネマ の2列)だけ。
 トップ(build.py)・作品ページ(game_pages.py)・遊びかた説明書と一覧(rules.py)が、同じ関数を呼ぶ。
+手で作ってあるページ(404・ビビル文字ジェネレータ・カードモックツクールの使い方ガイド)には、build/sync_parts.py が同じ中身を差し込む。
 
 役割の分け方(2026-12-24 に決定):
   ヘッダー  … サイト全体のナビゲーション
@@ -15,6 +16,7 @@
              遊びかた説明書は '{{root}}' のまま渡す(あとで rules.py が置きかえる)
       mode … 'lang'  : <span lang="ja"> / <span lang="en">(トップ・作品ページ。その場で切り替わる)
              'class' : <span class="ja"> / <span class="en">(遊びかた説明書。言語ごとに別のページへ分ける)
+             'ja'    : 日本語だけ(言語の切り替えがないページ。404 とビビル文字ジェネレータ)
 
 リンク先はすべて今あるもの(トップの各欄、遊びかた説明書の一覧、BOOTH、メール)。フッターのためだけのページは作らない。
 お知らせ・出展情報・パンダキネマについては、中身が増えたら独立したページを考える(それまではトップの欄へ)。
@@ -67,6 +69,8 @@ def footer_nav(root, mode='lang'):
     e = lambda v: H.escape(str(v or ''), quote=True)
 
     def T(ja, en):
+        if mode == 'ja':
+            return ja
         if mode == 'class':
             return '<span class="ja">%s</span><span class="en">%s</span>' % (ja, en)
         return '<span lang="ja">%s</span><span lang="en">%s</span>' % (ja, en)
