@@ -623,7 +623,10 @@
     function sync(){ var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4; at=0; items.forEach(function(it,k){ if(it.offsetLeft<=row.scrollLeft+8) at=k }); if(end && row.scrollLeft>4) at=items.length-1;
       $$("button",pd).forEach(function(b,k){ b.setAttribute("aria-current",k===at?"true":"false") }); prev.disabled=row.scrollLeft<4; next.disabled=end;
       pg.style.visibility=row.scrollWidth>row.clientWidth+4?"visible":"hidden" }
-    prev.addEventListener("click",function(){ go(at-1) }); next.addEventListener("click",function(){ go(at+1) });
+    /* ◀ ▶:いまの位置から見て、手前(先)にあるいちばん近いカードへ送る。「いま何枚目か」から1つ引く(足す)だけだと、列の終わりで ◀ が効かなかった(送り先が列の終わりより先になるため) */
+    function lf(it){ return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft }
+    prev.addEventListener("click",function(){ var x=row.scrollLeft,k=0; items.forEach(function(it,i){ if(lf(it)<x-Math.min(40,it.offsetWidth/4)) k=i }); go(k) });
+    next.addEventListener("click",function(){ var x=row.scrollLeft,k=items.length-1; for(var i=0;i<items.length;i++){ if(lf(items[i])>x+4){ k=i; break } } go(k) });
     row.addEventListener("scroll",function(){ requestAnimationFrame(sync) },{passive:true}); window.addEventListener("resize",sync);
     row.addEventListener("transitionend",function(e){ if(e.propertyName==="flex-basis") sync() });
     sync() });

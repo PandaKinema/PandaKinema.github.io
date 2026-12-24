@@ -67,7 +67,10 @@
   .tc-to{width:30px;height:28px;background:var(--hl);clip-path:polygon(0 30%,52% 30%,52% 0,100% 50%,52% 100%,52% 70%,0 70%)}
   .tc-note{margin:0;color:var(--hl);font-size:14px;font-weight:800;line-height:1.6;text-align:center}
   html[data-lang="en"] .tc-c{font-size:.92em}
+  /* PC:色カードは左の文字のすぐ右に置き、ひと組を帯のまんなかに寄せる(2026-12-25 本人の了承。スマホと同じ考え方。前は色カードだけ帯のまんなかで、文字と離れていた)。3行で列の位置がそろうように、結果の列は幅を決める */
   @media (min-width:561px){ html[data-lang="en"] .tc-row{grid-template-columns:minmax(0,1.3fr) auto auto minmax(0,1fr)} }
+  @media (min-width:600px){ html:not([data-lang="en"]) .tc-row{grid-template-columns:max-content auto auto 10em;justify-content:center;gap:0 18px} }
+  @media (min-width:720px){ html[data-lang="en"] .tc-row{grid-template-columns:max-content auto auto 11em;justify-content:center;gap:0 18px} }   /* 英語は語が長いので、帯に収まる幅から(それより狭い幅は前の並びのまま) */
   @media (max-width:560px){
     .tc-cond{gap:12px}
     /* 色カードは、左の文字のすぐ右に置く(2026-12-24 本人の指定。前は帯の右はし)。文字の列は「文字の幅ぶん」だけ取り、帯に入りきらない幅のときは文字が折り返す(94px = カード3枚 82px + すき間 12px) */
