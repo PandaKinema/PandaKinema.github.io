@@ -620,7 +620,7 @@ GAMES['trico'] = dict(
     /* 1コマ目:P3(リード)が表で出す → P1・P2が裏で出す → せーの!で表に。リードプレイヤーマーカーはカードの横に横向きで */
     .tpl{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:12px;padding:24px 0 6px}
     .tpl figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
-    .tlab{padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10px;font-weight:800}
+    .tlab{padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800}
     .tpl .lf{--card-w:48px}
     .tpl .tcd{width:48px}
     .tlead{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -853,7 +853,7 @@ GAMES['moko'] = dict(
     .mkdeck{position:absolute;left:0;top:62px;width:46px;height:68px;z-index:5}
     .mkdeck .mkc{position:absolute;left:0;top:0}
     .mkdeck .mkc:nth-child(2){top:-3px}.mkdeck .mkc:nth-child(3){top:-6px}
-    .mkcap{position:absolute;left:23px;top:36px;translate:-50% 0;padding:1px 9px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10.5px;font-weight:800;white-space:nowrap;z-index:6}
+    .mkcap{position:absolute;left:23px;top:34px;translate:-50% 0;padding:1px 9px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;z-index:6}
     .mkmv{position:absolute;left:calc(var(--cx) - 23px);top:calc(var(--cy) - 32px);width:46px;height:64px;z-index:6}
     .mkmv .mkc{position:absolute;left:0;top:0}
     .mkbub{position:absolute;padding:3px 11px;border-radius:999px;background:#e8467a;color:#fff;font-size:13px;font-weight:900;white-space:nowrap;letter-spacing:.04em;z-index:7}
@@ -869,13 +869,13 @@ GAMES['moko'] = dict(
     /* 4コマ目:4人の手札。ガブは消える */
     .mk4{display:grid;grid-template-columns:1fr 1fr;gap:10px 6px;width:100%;padding-top:10px}
     .mk4 .pl{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0}
-    .mk4 .lab{position:relative;display:flex;gap:6px;align-items:center;font-size:10.5px;font-weight:800}
+    .mk4 .lab{position:relative;display:flex;gap:6px;align-items:center;font-size:12px;font-weight:800}
     .mk4 .lab b{padding:0 7px;border-radius:999px;background:var(--p-ink);color:#fff}
     .mk4 .hand{display:flex;justify-content:center;height:48px;align-items:flex-end;width:100%}
     .mk4 .hand .mkc{width:32px;margin-left:-14px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
     .mk4 .hand .mkc:first-child{margin-left:0}
-    .mk4 .zero{display:grid;place-items:center;width:32px;height:44px;border:2px dashed color-mix(in srgb,var(--p-ink) 40%,transparent);border-radius:4px;font-size:10px;font-weight:800}
-    .mk4 .win{position:absolute;left:50%;bottom:calc(100% + 2px);translate:-50% 0;padding:0 7px;white-space:nowrap;border-radius:999px;background:#e8467a;color:#fff;font-size:11px;font-weight:900}
+    .mk4 .zero{display:grid;place-items:center;width:32px;height:44px;border:2px dashed color-mix(in srgb,var(--p-ink) 40%,transparent);border-radius:4px;font-size:12px;font-weight:800}
+    .mk4 .win{position:absolute;left:50%;bottom:calc(100% + 2px);translate:-50% 0;padding:0 7px;white-space:nowrap;border-radius:999px;background:#e8467a;color:#fff;font-size:12px;font-weight:900}
     .mk4 .n{min-width:0}
     @media all{
       /* 1:手札からめくりながら左下の山へ */
@@ -1007,18 +1007,19 @@ GAMES['ikatako'] = dict(
     .idg{display:flex;gap:10px;align-items:flex-start;justify-content:center}
     .idg figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
     .idg .icd{width:56px}
-    .idg figcaption{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;line-height:1.2;text-align:center;white-space:nowrap}
-    .idg figcaption b{padding:2px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:11px}
+    .idg figcaption{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:800;line-height:1.2;text-align:center;white-space:nowrap}
+    .idg figcaption b{padding:2px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px}
     .idg figcaption em{font-style:normal;color:#e8343d;font-size:13px;font-weight:900}
     .irow{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:5px}
     .irow .icd{width:40px}
-    .ilabel{position:absolute;left:50%;bottom:-2px;translate:-50% 0;font-size:10px;font-weight:800;opacity:.7;white-space:nowrap}
+    .ilabel{position:absolute;left:50%;bottom:-5px;translate:-50% 0;font-size:12px;line-height:1;font-weight:800;opacity:.7;white-space:nowrap}
     .itake{position:absolute;left:99px;top:4px;width:42px}
     .itake .icd{width:42px}
+    .s3 .irow{bottom:12px}   /* 下に「得点」のラベルが入る高さを空ける(取ったカードの行き先 itake も同じだけ上げてある) */
     .s3 .burst{left:150px;top:0;width:52px;height:52px;font-size:17px;--bc:#0a4fa0}
     .iflip{display:block;transform-origin:50% 50%}
     .s4 .burst{left:8px;top:6px;width:64px;height:64px;font-size:15px}
-    .itag{position:absolute;left:50%;top:-22px;translate:-50% 0;padding:1px 8px;border-radius:999px;background:#e8343d;color:#fff;font-size:11px;font-weight:800;white-space:nowrap}
+    .itag{position:absolute;left:50%;top:-24px;translate:-50% 0;padding:1px 8px;border-radius:999px;background:#e8343d;color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
     .s4 .irow{bottom:30px}
     .s4 .irow .icd{width:48px}
     /* 協力・ソロ */
@@ -1028,13 +1029,13 @@ GAMES['ikatako'] = dict(
     .ipc2{display:block}
     .q1 .burst,.q2 .burst,.q3 .burst{position:absolute;width:54px;height:54px;font-size:16px;--bc:#0a4fa0}
     .q3 .burst{--bc:#e8343d;font-size:13px}
-    .iplus{position:absolute;left:118px;top:126px;padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:11px;font-weight:800}
+    .iplus{position:absolute;left:118px;top:126px;padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800}
     .imiss{position:absolute;left:0;right:0;top:66px;display:flex;justify-content:center;gap:16px}
     .ipile{position:relative;display:block;width:40px;height:58px}
     .ipile .icd{position:absolute;left:0;top:0;width:40px}.ipile .icd+.icd{left:5px;top:5px;rotate:6deg}
-    .ilab{position:absolute;left:50%;top:138px;translate:-50% 0;font-size:11px;font-weight:800}
+    .ilab{position:absolute;left:50%;top:138px;translate:-50% 0;font-size:12px;font-weight:800}
     .ito{left:50%;top:auto;bottom:4px;translate:-50% 0}
-    .ilab2{position:absolute;padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10.5px;font-weight:800;white-space:nowrap}
+    .ilab2{position:absolute;padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
     .iempty{display:block;width:40px;aspect-ratio:300/420;border:2px dashed color-mix(in srgb,var(--p-ink) 40%,transparent);border-radius:4px}
     .burst.ibig{position:relative;width:86px;height:86px;font-size:15px}
     .q4 .isum b,.o4 .isum b{font-size:16px}
@@ -1060,7 +1061,7 @@ GAMES['ikatako'] = dict(
       .idg figcaption{animation:icap 7s ease infinite;animation-delay:calc(var(--i) * .5s)}
       @keyframes icap{0%,12%{opacity:0;scale:.4}17%{opacity:1;scale:1.12}20%,84%{opacity:1;scale:1}92%,100%{opacity:0}}
       .itake{animation:itake 6s cubic-bezier(.5,0,.3,1) infinite}
-      @keyframes itake{0%{opacity:0;translate:0 -16px}8%,40%{opacity:1;translate:0 0}62%,86%{opacity:1;translate:46px 114px}94%,100%{opacity:0;translate:46px 114px}}
+      @keyframes itake{0%{opacity:0;translate:0 -16px}8%,40%{opacity:1;translate:0 0}62%,86%{opacity:1;translate:46px 108px}94%,100%{opacity:0;translate:46px 108px}}
       .s3 .burst{animation:lmark 6s ease infinite;animation-delay:-1.3s}
       .s4 .burst{animation:lmark 6s ease infinite;animation-delay:-1.5s}
       .iflip{animation:iflip 6s cubic-bezier(.4,1.5,.5,1) infinite}
@@ -1076,18 +1077,18 @@ GAMES['ikatako'] = dict(
     .io .imv{position:absolute;width:38px;height:53px;z-index:2}
     .io .imv .icd{position:absolute;left:0;top:0}
     .io .ilab2{z-index:3}
-    .itg{position:absolute;padding:1px 8px;border-radius:999px;background:#e8343d;color:#fff;font-size:11px;font-weight:900;white-space:nowrap;z-index:4;translate:-50% 0}
+    .itg{position:absolute;padding:1px 8px;border-radius:999px;background:#e8343d;color:#fff;font-size:12px;font-weight:900;white-space:nowrap;z-index:4;translate:-50% 0}
     .iyaku{display:flex;flex-direction:column;gap:8px}
-    .iyaku .row{display:flex;align-items:center;gap:10px}
-    .iyaku .cs{display:flex;width:112px}
-    .iyaku .icd{width:30px;margin-right:-3px;border-radius:3px}
-    .iyaku p{margin:0;display:flex;flex-direction:column;font-size:10.5px;font-weight:800;line-height:1.3;color:var(--p-ink)}
-    .iyaku p b{align-self:flex-start;padding:1px 9px;border-radius:999px;background:#e8343d;color:#fff;font-size:11.5px;font-weight:900}
-    .ititle{display:flex;align-items:center;gap:12px}
+    .iyaku .row{display:flex;align-items:center;gap:8px}
+    .iyaku .cs{display:flex;width:106px}
+    .iyaku .icd{width:30px;margin-right:-5px;border-radius:3px}
+    .iyaku p{margin:0;display:flex;flex-direction:column;font-size:12px;font-weight:800;line-height:1.3;color:var(--p-ink)}
+    .iyaku p b{align-self:flex-start;padding:1px 9px;border-radius:999px;background:#e8343d;color:#fff;font-size:12px;font-weight:900}
+    .ititle{display:flex;align-items:center;gap:10px}
     .ititle .burst.ibig{width:78px;height:78px;flex:none}
     .ititle ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
     .ititle li{display:flex;align-items:center;gap:6px;padding:2px 10px 2px 4px;border-radius:999px;font-size:12px;font-weight:900;color:var(--p-ink);white-space:nowrap}
-    .ititle li i{font-style:normal;min-width:52px;padding:1px 6px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10px;text-align:center}
+    .ititle li i{font-style:normal;min-width:58px;padding:1px 6px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;text-align:center}
     @media all{
       /* 1コマ目(16秒):右へ 0-22% / 左へ 24-46% / 差し込み 48-72% / トラブル 74-94% */
       .io .imv{animation:none}
@@ -1227,7 +1228,7 @@ GAMES['koikoi'] = dict(
     .snum.snum{width:68px;height:40px;font-size:22px}   /* 番号の下のおさかな:横長なので大きく */
     /* ===== こいこいのぼり:遊び方の図 ===== */
     .kcd{display:block;width:38px;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-    .kcap{position:absolute;padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10px;font-weight:800;white-space:nowrap}
+    .kcap{position:absolute;padding:1px 6px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
     .kbub{position:absolute;padding:2px 10px;border-radius:999px;background:#e8343d;color:#fff;font-size:12px;font-weight:900;white-space:nowrap;z-index:3}
     /* 1:手札と山札からペア */
     .ka{position:relative;flex:none;width:240px;height:182px}
@@ -1236,21 +1237,21 @@ GAMES['koikoi'] = dict(
     .ka .kmv .kcd{position:absolute;left:0;top:0}
     /* 2:役の一覧 */
     .kyaku{display:flex;flex-direction:column;gap:9px}
-    .kyaku .row{display:flex;align-items:center;gap:10px}
-    .kyaku .cs{display:flex;width:128px}
+    .kyaku .row{display:flex;align-items:center;gap:8px}
+    .kyaku .cs{display:flex;width:124px}
     .kyaku .kcd{width:28px;margin-right:-4px}
-    .kyaku p{margin:0;padding:2px 10px;border-radius:999px;background:#e8343d;color:#fff;font-size:11px;font-weight:900;white-space:nowrap}
+    .kyaku p{margin:0;padding:2px 8px;border-radius:999px;background:#e8343d;color:#fff;font-size:12px;font-weight:900;white-space:nowrap}
     /* 3・4:そらカードとおさかなトークン */
     .ksk{position:relative;flex:none;width:234px;display:flex;flex-direction:column;align-items:center;gap:8px}
     .ksora{position:relative;display:flex;gap:2px}
     .ksora>img{width:116px;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
     .ksora>img.kfish{position:absolute;left:var(--fx,100px);top:24px;width:34px;border-radius:0;box-shadow:none;z-index:2;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.4))}
     .kside{display:flex;justify-content:space-between;width:100%;margin-top:-4px}
-    .kside span{padding:0 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10px;font-weight:800}
+    .kside span{padding:0 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800}
     .kchoice{display:flex;gap:8px}
     .kchoice b{padding:3px 12px;border-radius:999px;background:#fff;color:var(--p-ink);border:2px solid var(--p-ink);font-size:13px;font-weight:900}
     .kmsg{position:relative;width:100%;height:34px}
-    .kmsg p{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:800;line-height:1.35;color:var(--p-ink);text-align:center}
+    .kmsg p{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:800;line-height:1.35;color:var(--p-ink);text-align:center}
     .kmsg p em{font-style:normal;color:#e8343d}
     .kround{position:relative;height:22px;width:100%}
     .kround b{position:absolute;left:50%;translate:-50% 0;padding:2px 12px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:900;white-space:nowrap}
@@ -1307,7 +1308,7 @@ GAMES['koikoi'] = dict(
     steps=[
         dict(cls='s1', b=L('手札から1枚選び、場に出します。続けて山札を上から1枚めくります。どちらも[[場に同じ色があれば、ペアで獲得します。]]', 'Play 1 card from your hand, then flip the top card of the deck. Either way, [[if the table has the same color, take them as a pair.]]'),
              v='<div class="ka">' + kcd('b1', '', 'left:35px;top:0') + kcd('g3', '', 'left:79px;top:0') + kcd('r1', '', 'left:123px;top:0') + kcd('k5', '', 'left:167px;top:0')
-               + '<span class="kcap" style="left:0;top:24px">' + L('場札', 'Table') + '</span>'
+               + '<span class="kcap" style="right:204px;top:23px">' + L('場札', 'Table') + '</span>'
                + kcd('b5', '', 'left:50px;top:98px') + kcd('k3', '', 'left:80px;top:98px')
                + '<span class="kmv h" style="left:20px;top:98px;--dx:117px;--dy:-78px;width:38px;height:63px">' + kcd('r3') + '</span>'
                + kcd('ura', '', 'left:184px;top:104px') + kcd('ura', '', 'left:184px;top:101px')
