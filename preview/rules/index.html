@@ -89,6 +89,13 @@
   .meta{display:flex;flex-direction:column;gap:4px;min-width:0}
   .nm{font-size:14.5px;font-weight:800;line-height:1.4}
   .up{color:var(--muted);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+  /* 日付の横の曜日(トップの NEWS・EVENT と同じ形)。数字も曜日も、箱を大文字の高さに切りつめてから、まんなかでそろえる。
+     下(ベースライン)でそろえると、漢字が数字より下がって見える。書体や大きさが変わっても同じ結果になる(見出しの .cap と同じ考え方)。
+     切りつめに対応していないブラウザでは、1文字ぶんの高さの箱どうしをまんなかでそろえる */
+  .dw{display:inline-flex;align-items:center;white-space:nowrap}
+  .dn,.wd{display:block;line-height:1;text-box:trim-both cap alphabetic}
+  .wd{margin-left:.3em;font-size:.86em;font-weight:700;letter-spacing:0;opacity:.8}
+
   .fix{align-self:flex-start;padding:2px 7px;border-radius:4px;background:var(--red);color:#fff;font-size:11px;font-weight:800;line-height:1.5}
 
   /* 広い画面:ヘッダーとフッターの中身を、本文(幅1100px)の左右にそろえる */
@@ -123,27 +130,27 @@
   <ul class="list">
       <li><a class="rb" href="../games/bibilu/rules/" data-href-en="../games/bibilu/rules/en/">
         <span class="face"><img src="/img/card/bibilu_bdg.webp?v=9047fbdd" alt="ビビルの塔" loading="lazy"></span>
-        <span class="meta"><span class="nm"><span class="ja"><span class="bx">ビビルの<wbr>塔</span></span><span class="en">The Tower of BIBILU</span></span><span class="up"><span class="ja"><span class="bx">最終更新 2026.12.07</span></span><span class="en">Updated 2026.12.07</span></span><span class="fix"><span class="ja"><span class="bx">説明書の<wbr>訂正あり</span></span><span class="en">Includes corrections</span></span></span>
+        <span class="meta"><span class="nm"><span class="ja"><span class="bx">ビビルの<wbr>塔</span></span><span class="en">The Tower of BIBILU</span></span><span class="up"><span class="ja"><span class="bx">最終更新 <span class="dw"><span class="dn">2026.12.07</span><small class="wd">(月)</small></span></span></span><span class="en">Updated <span class="dw"><span class="dn">2026.12.07</span><small class="wd"> Mon</small></span></span></span><span class="fix"><span class="ja"><span class="bx">説明書の<wbr>訂正あり</span></span><span class="en">Includes corrections</span></span></span>
       </a></li>
       <li><a class="rb" href="../games/trico/rules/" data-href-en="../games/trico/rules/en/">
         <span class="face"><img src="/img/card/trico_bdg.png?v=f8773036" alt="TRICO!" loading="lazy"></span>
-        <span class="meta"><span class="nm"><span class="ja">TRICO!</span><span class="en">TRICO!</span></span><span class="up"><span class="ja"><span class="bx">最終更新 2026.12.07</span></span><span class="en">Updated 2026.12.07</span></span></span>
+        <span class="meta"><span class="nm"><span class="ja">TRICO!</span><span class="en">TRICO!</span></span><span class="up"><span class="ja"><span class="bx">最終更新 <span class="dw"><span class="dn">2026.12.07</span><small class="wd">(月)</small></span></span></span><span class="en">Updated <span class="dw"><span class="dn">2026.12.07</span><small class="wd"> Mon</small></span></span></span></span>
       </a></li>
       <li><a class="rb" href="../games/ikatako/rules/" data-href-en="../games/ikatako/rules/en/">
         <span class="face"><img src="/img/card/ikatako_bdg.webp?v=c4865976" alt="イカタコ" loading="lazy"></span>
-        <span class="meta"><span class="nm"><span class="ja"><span class="bx">イカタコ</span></span><span class="en">IKATAKO</span></span><span class="up"><span class="ja"><span class="bx">最終更新 2026.11.01</span></span><span class="en">Updated 2026.11.01</span></span><span class="fix"><span class="ja"><span class="bx">説明書の<wbr>訂正あり</span></span><span class="en">Includes corrections</span></span></span>
+        <span class="meta"><span class="nm"><span class="ja"><span class="bx">イカタコ</span></span><span class="en">IKATAKO</span></span><span class="up"><span class="ja"><span class="bx">最終更新 <span class="dw"><span class="dn">2026.11.01</span><small class="wd">(日)</small></span></span></span><span class="en">Updated <span class="dw"><span class="dn">2026.11.01</span><small class="wd"> Sun</small></span></span></span><span class="fix"><span class="ja"><span class="bx">説明書の<wbr>訂正あり</span></span><span class="en">Includes corrections</span></span></span>
       </a></li>
       <li><a class="rb" href="../games/moko/rules/" data-href-en="../games/moko/rules/en/">
         <span class="face"><img src="/img/card/mocochaka_bdg.png?v=5a20c323" alt="モコチャカ" loading="lazy"></span>
-        <span class="meta"><span class="nm"><span class="ja"><span class="bx">モコチャカ</span></span><span class="en">Mokochaka</span></span><span class="up"><span class="ja"><span class="bx">最終更新 2026.11.01</span></span><span class="en">Updated 2026.11.01</span></span></span>
+        <span class="meta"><span class="nm"><span class="ja"><span class="bx">モコチャカ</span></span><span class="en">Mokochaka</span></span><span class="up"><span class="ja"><span class="bx">最終更新 <span class="dw"><span class="dn">2026.11.01</span><small class="wd">(日)</small></span></span></span><span class="en">Updated <span class="dw"><span class="dn">2026.11.01</span><small class="wd"> Sun</small></span></span></span></span>
       </a></li>
       <li><a class="rb" href="../games/koikoi/rules/" data-href-en="../games/koikoi/rules/en/">
         <span class="face"><img src="/img/card/koikoi_bdg.webp?v=7f82cfc8" alt="こいこいのぼり 真打" loading="lazy"></span>
-        <span class="meta"><span class="nm"><span class="ja"><span class="bx">こいこいのぼり 真打</span></span><span class="en">KOIKOINOBORI SHINUCHI</span></span><span class="up"><span class="ja"><span class="bx">最終更新 2026.11.01</span></span><span class="en">Updated 2026.11.01</span></span><span class="fix"><span class="ja"><span class="bx">説明書の<wbr>訂正あり</span></span><span class="en">Includes corrections</span></span></span>
+        <span class="meta"><span class="nm"><span class="ja"><span class="bx">こいこいのぼり 真打</span></span><span class="en">KOIKOINOBORI SHINUCHI</span></span><span class="up"><span class="ja"><span class="bx">最終更新 <span class="dw"><span class="dn">2026.11.01</span><small class="wd">(日)</small></span></span></span><span class="en">Updated <span class="dw"><span class="dn">2026.11.01</span><small class="wd"> Sun</small></span></span></span><span class="fix"><span class="ja"><span class="bx">説明書の<wbr>訂正あり</span></span><span class="en">Includes corrections</span></span></span>
       </a></li>
       <li><a class="rb" href="../games/bash/rules/" data-href-en="../games/bash/rules/en/">
         <span class="face"><img src="/img/card/bash_bdg.webp?v=9af5638b" alt="BASH&amp;SMASH!" loading="lazy"></span>
-        <span class="meta"><span class="nm"><span class="ja">BASH&amp;SMASH!</span><span class="en">BASH&amp;SMASH!</span></span><span class="up"><span class="ja"><span class="bx">最終更新 2026.11.01</span></span><span class="en">Updated 2026.11.01</span></span></span>
+        <span class="meta"><span class="nm"><span class="ja">BASH&amp;SMASH!</span><span class="en">BASH&amp;SMASH!</span></span><span class="up"><span class="ja"><span class="bx">最終更新 <span class="dw"><span class="dn">2026.11.01</span><small class="wd">(日)</small></span></span></span><span class="en">Updated <span class="dw"><span class="dn">2026.11.01</span><small class="wd"> Sun</small></span></span></span></span>
       </a></li>
   </ul>
 </main>

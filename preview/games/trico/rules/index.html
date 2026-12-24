@@ -123,7 +123,7 @@
   .spec dt{font-size:11px;opacity:.72}
   .spec dd{margin:0}
   .cover-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:12.5px;font-weight:700;opacity:.75}
-  .cover-meta a{position:relative;text-underline-offset:3px}
+  .cover-meta a{position:relative;text-decoration:none;background:linear-gradient(currentColor,currentColor) left calc(100% - 1px)/100% 1px no-repeat}   /* 下線は線を引いて出す:日付と曜日は箱(inline-flex)なので、文字の下線だと「最終更新」の下にしか付かない */
   .cover-meta a::after{content:"";position:absolute;inset:-12px 0}   /* 「最終更新」:押せる範囲を上下に広げる(文字だけだと高さ19px) */
   .story{display:flex;flex-direction:column;gap:10px;padding-left:40px;border-left:2px solid color-mix(in srgb,var(--on-cover) 22%,transparent)}
   .catch{margin:0;font-size:clamp(24px,3.4vw,32px);font-weight:900;line-height:1.25;text-wrap:balance}
@@ -293,7 +293,13 @@
 
   /* 更新履歴 */
   .log{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border-top:1.5px solid var(--line)}
-  .log li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 4px;border-bottom:1.5px solid var(--line);font-size:15px;line-height:1.7}
+  /* 日付の横の曜日(トップの NEWS・EVENT と同じ形)。数字も曜日も、箱を大文字の高さに切りつめてから、まんなかでそろえる。
+     下(ベースライン)でそろえると、漢字が数字より下がって見える。書体や大きさが変わっても同じ結果になる(見出しの .cap と同じ考え方)。
+     切りつめに対応していないブラウザでは、1文字ぶんの高さの箱どうしをまんなかでそろえる */
+  .dw{display:inline-flex;align-items:center;white-space:nowrap}
+  .dn,.wd{display:block;line-height:1;text-box:trim-both cap alphabetic}
+  .wd{margin-left:.3em;font-size:.86em;font-weight:700;letter-spacing:0;opacity:.8}
+  .log li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:16px;padding:14px 4px;border-bottom:1.5px solid var(--line);font-size:15px;line-height:1.7}
   .log time{font:700 18px/1.5 var(--cond);letter-spacing:.04em;font-variant-numeric:tabular-nums}
   @media (max-width:560px){ .log li{grid-template-columns:minmax(0,1fr);gap:0} }   /* スマホ:日付の下に文を置く(横に並べると文の列が1行11字ほどになり、短い文でも何行にもなっていた) */
   .log .chg{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:4px;background:var(--hl);color:#fff;font-size:12px;font-weight:800;vertical-align:2px}
@@ -476,7 +482,7 @@
           <div><dt><span class="ja"><span class="bx">時間</span></span></dt><dd><span class="ja"><span class="bx">10〜15分</span></span></dd></div>
           <div><dt><span class="ja"><span class="bx">年齢</span></span></dt><dd><span class="ja"><span class="bx">6歳から</span></span></dd></div>
         </dl>
-        <p class="cover-meta"><a href="#history"><span class="ja"><span class="bx">最終更新 2026.12.07</span></span></a><span><span class="ja"><span class="bx">2025年11月発行の<wbr>説明書に<wbr>対応</span></span></span></p>
+        <p class="cover-meta"><a href="#history"><span class="ja"><span class="bx">最終更新 <span class="dw"><span class="dn">2026.12.07</span><small class="wd">(月)</small></span></span></span></a><span><span class="ja"><span class="bx">2025年11月発行の<wbr>説明書に<wbr>対応</span></span></span></p>
       </div>
       <div class="story">
         <p class="catch"><span class="ja"><span class="bx">あの<wbr>コを<wbr>とりこに<wbr>する<wbr>ために</span></span></p>
@@ -754,8 +760,8 @@
       <section class="panel" id="history" aria-labelledby="h-history">
         <h2 id="h-history"><span class="ja"><span class="bx">更新履歴</span></span></h2>
         <ol class="log">
-          <li><time datetime="2026-12-07">2026.12.07</time><span><span class="ja"><span class="bx">アピールの<wbr>流れ❷に、<wbr>WEB版で<wbr>抜けていた<wbr>「リードプレイヤーから<wbr>時計回りに」の<wbr>指定を、<wbr>印刷した<wbr>説明書に<wbr>合わせて<wbr>追加しました。</span></span></span></li>
-          <li><time datetime="2026-11-01">2026.11.01</time><span><span class="ja"><span class="bx">WEB版を<wbr>公開しました。</span></span></span></li>
+          <li><time datetime="2026-12-07"><span class="dw"><span class="dn">2026.12.07</span><small class="wd"><span class="ja"><span class="bx">(月)</span></span></small></span></time><span><span class="ja"><span class="bx">アピールの<wbr>流れ❷に、<wbr>WEB版で<wbr>抜けていた<wbr>「リードプレイヤーから<wbr>時計回りに」の<wbr>指定を、<wbr>印刷した<wbr>説明書に<wbr>合わせて<wbr>追加しました。</span></span></span></li>
+          <li><time datetime="2026-11-01"><span class="dw"><span class="dn">2026.11.01</span><small class="wd"><span class="ja"><span class="bx">(日)</span></span></small></span></time><span><span class="ja"><span class="bx">WEB版を<wbr>公開しました。</span></span></span></li>
         </ol>
         <p class="legend"><span class="ja"><span class="bx">ルールが<wbr>変わった<wbr>更新には <span class="nw"><span class="chg">ルール変更</span>、</span><wbr>印刷した<wbr>説明書の<wbr>誤りを<wbr>直した<wbr>更新には <span class="chg">訂正</span> の<wbr>印を<wbr>付けます。</span></span></p>
         
