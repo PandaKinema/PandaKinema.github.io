@@ -971,8 +971,9 @@
 <section class="lineup-sec gut" id="lineup" aria-labelledby="contents-title">
 <style>
   /* CONTENTS:カードの列(build/parts.py)。横に送れる。スマホでは少し小さく。カードの幅と高さは数字で決める(縦横比 560:790 → 163×230 / 128×180) */
-  .pkc-h{margin:0 0 14px;font-family:var(--cond);font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1;letter-spacing:.01em;text-transform:uppercase;text-align:left;color:#f3f2ee}
-  .pkc-h small{margin-left:10px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;color:#cdd2d4;text-transform:none}   /* 見出しに添える日本語名「コンテンツ」。トップの見出し(.cond .jl)と同じ見た目。英語表示では出ない */
+  .pkc-h{display:flex;align-items:center;gap:10px;min-height:1em;margin:0 0 14px;font-family:var(--cond);font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1;letter-spacing:.01em;text-transform:uppercase;text-align:left;color:#f3f2ee}
+  .pkc-ht{display:block;line-height:1;text-box:trim-both cap alphabetic}   /* 英字は大文字の高さに切りつめて、横の日本語名と高さのまんなかでそろえる(トップの見出しと同じ) */
+  .pkc-h small{font-family:var(--sans);font-size:12px;font-weight:700;line-height:1.2;letter-spacing:.08em;color:#cdd2d4;text-transform:none}   /* 見出しに添える日本語名「コンテンツ」。トップの見出し(.cond .jl)と同じ見た目。英語表示では出ない */
   .pkc-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
   .pkc-row::-webkit-scrollbar{display:none}
   .pkc-row li{flex:none;margin:0;padding:0}
@@ -991,7 +992,7 @@
     .pkc-card{width:128px;height:180px}
   }
 </style>
-<p class="pkc-h" id="contents-title" role="heading" aria-level="2">CONTENTS</p>
+<p class="pkc-h" id="contents-title" role="heading" aria-level="2"><span class="pkc-ht">CONTENTS</span></p>
 <ul class="pkc-row" aria-labelledby="contents-title">
     <li><a class="pkc-card" href="../../../../games/bibilu/"><img src="/img/card/bibilu_bdg.webp" alt="The Tower of BIBILU" loading="lazy"></a></li>
     <li><a class="pkc-card" href="../../../../games/trico/"><img src="/img/card/trico_bdg.png" alt="TRICO!" loading="lazy"></a></li>
