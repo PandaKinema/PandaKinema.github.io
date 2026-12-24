@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pyyaml pillow budoux
+      - run: pip install pyyaml pillow budoux==0.10.5   # BudouX は版で折り返しの位置が変わるので固定(上げるときは説明書の表示を確かめてから)
       - name: build and commit
         run: |
           git config user.name "github-actions[bot]"

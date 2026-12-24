@@ -341,8 +341,12 @@ def build_page(key):
     return meta, hist, {lang: localize(p, lang, key, info) for lang in ('ja', 'en')}
 
 
+def shop_url():   # ナビの SHOP:サークルのBOOTH(content/site.yml の booth)
+    return H.escape(str((load(os.path.join(ROOT, 'content', 'site.yml')) or {}).get('booth') or 'https://pandakinema.booth.pm/'))
+
+
 def finish(p, root, game_page, rules_index, img_prefix, used, preview=False):
-    p = p.replace('{{root}}', root).replace('{{game_page}}', game_page).replace('{{rules_index}}', rules_index)
+    p = p.replace('{{root}}', root).replace('{{game_page}}', game_page).replace('{{rules_index}}', rules_index).replace('{{shop}}', shop_url())
     if not preview:
         p = p.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
     p = fill_imgs(p, img_prefix, used)
@@ -369,7 +373,7 @@ def index_page(items, root, link, img_prefix, used, preview=False):
     site = load(os.path.join(ROOT, 'content', 'site.yml'))
     og = str(site.get('ogp_image') or '')
     og = (SITE_URL + 'img/' + og.split('img/', 1)[-1]) if og else ''
-    p = t.replace('{{cards}}', '\n'.join(cards)).replace('{{root}}', root).replace('{{og_image}}', og)
+    p = t.replace('{{cards}}', '\n'.join(cards)).replace('{{root}}', root).replace('{{og_image}}', og).replace('{{shop}}', shop_url())
     if not og:
         p = re.sub(r'<meta property="og:image"[^>]*>\n', '', p)
     p = phrase_all(p, NOBREAK)

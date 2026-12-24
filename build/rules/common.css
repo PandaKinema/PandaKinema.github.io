@@ -41,6 +41,7 @@
   .site-nav::-webkit-scrollbar{display:none}
   .site-nav a{display:flex;align-items:center;height:28px;white-space:nowrap;text-decoration:none;opacity:.9}
   .site-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+  .site-nav .shop i{margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75}
   .lang{display:flex;flex:none;margin-left:auto;border:1.5px solid #f3f2ee;border-radius:2px}
   .lang button{height:26px;padding:0 9px;border:0;background:none;color:#9aa3a9;font:700 16px var(--cond);cursor:pointer}
   .lang button[aria-pressed="true"]{background:#f3f2ee;color:#000}

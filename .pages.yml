@@ -31,6 +31,26 @@ content:
       - { name: body_en, label: 内容(英語), type: text, hidden: true }
       - { name: link, label: リンク先, type: string, description: "ポップアップの下に「リンクを開く」ボタンが出ます。URL、または games/bibilu/ のようなサイト内のページ。空ならボタンなし" }
 
+  - name: events
+    label: イベント(出展予定)
+    type: file
+    path: content/events.yml
+    description: "NEWS の下の EVENT に、日付の早い順で出ます。日付を過ぎたものは自動で表示されなくなります(消さなくてOK)。予定が1つもないときは EVENT の欄ごと出ません"
+    format: yaml
+    list: true
+    fields:
+      - { name: date, label: 日付, type: date, required: true, description: "イベントの日。この日を過ぎると表示されなくなります" }
+      - { name: name_ja, label: イベント名, type: string, required: true }
+      - { name: name_en, label: イベント名(英語), type: string, description: "空なら日本語をそのまま表示", hidden: true }
+      - { name: place_ja, label: 会場, type: string, description: "例:東京ビッグサイト 西1〜4ホール" }
+      - { name: place_en, label: 会場(英語), type: string, hidden: true }
+      - { name: time, label: 時間, type: string, description: "例:11:00〜16:00。空でOK" }
+      - { name: status_ja, label: 印, type: string, description: "イベント名の横に出る小さな印。例:申込中。確定したら空に" }
+      - { name: status_en, label: 印(英語), type: string, description: "例:Applied", hidden: true }
+      - { name: booth_ja, label: ブース, type: string, description: "ブース番号など。例:ブース A-12。決まったら入れる(空でOK)" }
+      - { name: booth_en, label: ブース(英語), type: string, description: "例:Booth A-12", hidden: true }
+      - { name: link, label: リンク先, type: string, description: "イベントの公式サイトのURL。空ならリンクなし" }
+
   - name: videos
     label: 動画(MOVIE)
     type: file
@@ -76,6 +96,8 @@ content:
       - { name: hashtag, label: Xのハッシュタグ, type: string, description: "作品ページの「Xでシェア」に付くタグ(#なし、複数はカンマ区切り)。#パンダキネマ は自動で付きます。空なら作品名から" }
       - { name: new, label: 新作マークを付ける, type: boolean, description: "オンにすると、カードの上の中央とバナーに「新作」が出ます" }
       - { name: soldout, label: 売り切れ, type: boolean, description: "オンにすると、トップの「BOOTHで購入」が押せない「SOLD OUT」に。作品ページは価格が消えて在庫切れのお知らせと「入荷お知らせを受け取る(BOOTH)」ボタンになります。再販したらオフに" }
+      - { name: restock_ja, label: 再販の予定, type: string, description: "売り切れのとき、作品ページの在庫切れのお知らせの2行目に出る文。例:再販を検討しています。決まり次第お知らせします。 空なら「再販が決まり次第お知らせします。」" }
+      - { name: restock_en, label: 再販の予定(英語), type: string, hidden: true }
       - { name: front, label: 閉じたカードの画像, type: image, options: { path: img/card }, description: "縦長 840×1185(比率 約1:1.41)で作った画像をそのまま使います" }
       - { name: pkg, label: パッケージ, type: image, options: { path: img/package }, description: "開いたカードとバナーに出ます。背景が透明なPNG/WebP。横長の画像は横長の置き方になります" }
       - { name: logo, label: ロゴ, type: image, options: { path: img/logo }, description: "背景が透明なPNG" }
@@ -1088,6 +1110,7 @@ content:
     format: yaml
     fields:
       - { name: slide_seconds, label: バナーが切り替わる秒数, type: number }
+      - { name: site_title, label: トップページのタイトル, type: string, description: "ブラウザのタブと検索結果に出るタイトル。例:パンダキネマ｜オリジナルボードゲーム。空なら「パンダキネマ」" }
       - { name: booth, label: BOOTH のURL, type: string }
       - { name: x, label: パンダキネマの X, type: string }
       - { name: gamemarket, label: ゲームマーケットのURL, type: string }
@@ -1101,6 +1124,8 @@ content:
       - { name: brand_copy_image, label: 看板バナーの一言(画像), type: image, options: { path: img/site }, description: "ロゴの下に出す文字の画像(白・背景透明)。あれば下の文字より優先" }
       - { name: brand_copy_ja, label: 看板バナーの一言, type: string, description: "ロゴの下に出る1行(画像がないとき。画像があるときは読み上げ用)" }
       - { name: brand_copy_en, label: 看板バナーの一言(英語), type: string, hidden: true }
+      - { name: brand_lead_ja, label: 看板バナーの一文, type: text, description: "一言(Play, Now Showing.)の下に出る、何をしているかの説明。改行したところは、スマホの幅のときだけ折り返します(PCでは1行)。空なら出ません" }
+      - { name: brand_lead_en, label: 看板バナーの一文(英語), type: text, hidden: true }
       - { name: member_label, label: メンバー欄の見出し, type: string, description: "例:MEMBER / DIRECTOR / FOUNDER" }
       - { name: member_name_ja, label: 名前, type: string }
       - { name: member_name_en, label: 名前(英語), type: string, hidden: true }

@@ -59,12 +59,29 @@ MANUAL_JA = '#'   # 遊び方説明書(日本語)のURLが決まったら差し�
 MANUAL_EN = '#'   # 英語版のURL
 BOOTH = 'https://pandakinema.booth.pm/'   # 商品ページのURLが決まったら差し替え
 # 売り切れのとき、購入欄の価格の代わりに出す文(<wbr> は折り返してよい位置)
-SOLDOUT_NOTE = ('<p class="soldout"><b>SOLD OUT</b>{{L:'
-                '現在は<wbr>在庫切れです。<br>再販が<wbr>決まり次第<wbr>お知らせします。<br>'
-                'BOOTHで<wbr>「入荷お知らせメール」に<wbr>登録すると、<wbr>再入荷のときに<wbr>メールが<wbr>届きます。'
-                '|'
-                'Currently out of stock. We’ll announce when it’s back.<br>Sign up on BOOTH to get an email when it’s restocked.'
-                '}}</p>')
+try:   # 日本語の折り返し位置(BudouX)。入っていなければ句読点のあとで折り返す
+    import budoux as _budoux
+    _BX = _budoux.load_default_japanese_parser()
+except ImportError:
+    _BX = None
+def wbr(t):
+    t = str(t or '').strip()
+    if _BX:
+        out = '<wbr>'.join(H.escape(c) for c in _BX.parse(t))
+        for w in ('決まり次第',):   # 途中で折り返さない言葉(そのあとでは折り返してよい)
+            out = re.sub('(?:<wbr>)?'.join(map(re.escape, w)) + '(?:<wbr>)?(?=.)', w + '<wbr>', out)
+        return out
+    return re.sub(r'([、。])(?=.)', r'\1<wbr>', H.escape(t))
+def soldout_note(ja=None, en=None):
+    """売り切れのとき、購入欄の価格の代わりに出す文。2行目(再販の予定)は、ボードゲーム(カード)の「再販の予定」に入れた文に変えられる"""
+    mid_ja = wbr(ja) if ja else '再販が<wbr>決まり次第<wbr>お知らせします。'
+    mid_en = H.escape(str(en or '').strip()) or ('We’ll announce when it’s back.' if not ja else '')
+    return ('<p class="soldout"><b>SOLD OUT</b>{{L:'
+            '現在は<wbr>在庫切れです。<br>' + mid_ja + '<br>'
+            'BOOTHで<wbr>「入荷お知らせメール」に<wbr>登録すると、<wbr>再入荷のときに<wbr>メールが<wbr>届きます。'
+            '|'
+            'Currently out of stock.' + (' ' + mid_en if mid_en else '') + '<br>Sign up on BOOTH to get an email when it’s restocked.'
+            '}}</p>')
 
 def L(ja, en):   # 日本語/英語。切替ボタンで表示が変わる
     return '{{L:%s|%s}}' % (ja, en)
@@ -344,6 +361,8 @@ def apply(key):
         g['spec'] = [(L('人数', 'Players'), L('%s人' % t['players'], str(t['players']).replace('〜', '–'))), (L('時間', 'Time'), L('%s分' % t['time'], '%s min' % str(t['time']).replace('〜', '–'))), (L('年齢', 'Age'), L('%s歳から' % t['age'], '%s+' % t['age']))]
     g['booth'] = d.get('booth') or (t or {}).get('booth') or site.get('booth') or BOOTH
     g['soldout'] = bool((t or {}).get('soldout'))   # ボードゲーム(カード)の「売り切れ」
+    g['restock'] = ((t or {}).get('restock_ja'), (t or {}).get('restock_en'))   # 売り切れのお知らせの2行目(再販の予定)
+    g['shop'] = site.get('booth') or BOOTH   # ナビの SHOP(サークルのBOOTH)
     # Xでシェア:『作品名』+キャッチ+ページのURL+ハッシュタグ(#パンダキネマ と作品名。カードの「ハッシュタグ」で変えられる)
     import urllib.parse as _up
     _nm = str((t or {}).get('name') or d.get('title') or key)
@@ -1437,6 +1456,7 @@ TEMPLATE = r'''<!doctype html>
     .site-nav::-webkit-scrollbar{display:none}
     .site-nav a{display:flex;align-items:center;height:28px;white-space:nowrap;opacity:.9}
     .site-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+    .site-nav .shop i{margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75}
     .lang{display:flex;margin-left:auto;border:1.5px solid #f3f2ee;border-radius:2px}
     .lang[hidden]{display:none}
     .lang button{display:flex;align-items:center;height:26px;padding:0 9px;border:0;border-radius:0;background:none;color:#9aa3a9;font:700 16px var(--cond);cursor:pointer}
@@ -2105,7 +2125,7 @@ TEMPLATE = r'''<!doctype html>
   <div class="bar">
     <a class="brand" href="../../"><img src="../../img/{{header_logo}}" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
-    <nav class="site-nav" aria-label="サイト"><a href="../../#news"><span class="cap">NEWS</span></a><a href="../../#board"><span class="cap">BOARD GAME</span></a><a href="../../#movie"><span class="cap">MOVIE</span></a><a href="../../#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="../../#about"><span class="cap">ABOUT</span></a></nav>
+    <nav class="site-nav" aria-label="サイト"><a href="../../#news"><span class="cap">NEWS</span></a><a href="../../#board"><span class="cap">BOARD GAME</span></a><a href="../../#movie"><span class="cap">MOVIE</span></a><a href="../../#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="../../rules/"><span class="cap">RULES</span></a><a href="../../#about"><span class="cap">ABOUT</span></a><a class="shop" href="{{shop}}" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang" role="group" aria-label="言語 / Language" hidden><button type="button" data-l="ja" aria-pressed="true"><span class="cap">JA</span></button><button type="button" data-l="en" aria-pressed="false"><span class="cap">EN</span></button></div>
     <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
   </div>
@@ -2594,10 +2614,10 @@ def render(key):
                                 + ['          <figure class="gslide"><div class="gph">{{L:%s(準備中)|%s (coming soon)}}</div></figure>' % (e(t), e(te)) for t, te in g.get('gallery_todo', [])]),
         gdots_html=''.join('<button type="button" aria-label="%d枚目"%s></button>' % (i + 1, ' aria-current="true"' if i == 0 else '') for i in range(len(g.get('gallery', [])) + len(g.get('gallery_todo', [])))),
         pkg=g['pkg'], pkg_w=g['pkg_size'][0], pkg_h=g['pkg_size'][1], contents=br(e(g['contents'])),
-        price_html=SOLDOUT_NOTE if g.get('soldout') else ('<p class="price">%s<small>{{L:BOOTH価格|on BOOTH}}</small></p>' % e(g['price'])) if g['price'] else '',
+        price_html=soldout_note(*g.get('restock', (None, None))) if g.get('soldout') else ('<p class="price">%s<small>{{L:BOOTH価格|on BOOTH}}</small></p>' % e(g['price'])) if g['price'] else '',
         buy_label=L('入荷お知らせを受け取る(BOOTH)', 'Get restock alerts on BOOTH') if g.get('soldout') else L('BOOTHで購入', 'Buy on BOOTH'),
         buy_cls=' restock' if g.get('soldout') else '',
-        credits_html=credits,
+        credits_html=credits, shop=e(g['shop']),
         chara_html=g.get('chara_html') or ('<div class="chara-slides"><div class="chara-slide cur"><div class="fig-wrap">%s</div><figcaption><span class="chara-name">%s</span><span class="chara-note">%s</span></figcaption></div></div>' % (g.get('chara_fig', ''), e(g.get('chara_name', '')), e(g.get('chara_note', '')).replace('\n', '<br>'))),
         piece_img=g.get('piece_img', ''), piece_alt=e(g.get('piece_alt', '')),
         chara_note=e(g.get('chara_note', '')).replace('\n', '<br>'),
