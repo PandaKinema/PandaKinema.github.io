@@ -246,7 +246,10 @@
   .card.sel img{outline:3px solid var(--hl);outline-offset:2px}
   .card.dim img{opacity:.35}
   .arrow{align-self:center;flex:none;width:0;height:0;border-left:13px solid var(--head);border-block:9px solid transparent;opacity:.85}
+  /* 横に並びきらない図は、縦に積んで矢印を下向きに(そのまま折り返すと、矢印だけが行き先と別の行に残る)。
+     stack-sm = 幅560px以下で積む / stack-xs = 幅374px以下(小さめのスマホ)でだけ積む。図を足すときは、幅320〜430pxで矢印の先が同じ行にあるか確かめる */
   @media (max-width:560px){ .viz.stack-sm{flex-direction:column;align-items:center} .viz.stack-sm>.arrow{transform:rotate(90deg)} }
+  @media (max-width:374px){ .viz.stack-xs{flex-direction:column;align-items:center} .viz.stack-xs>.arrow{transform:rotate(90deg)} }
   /* 2つ以上を見くらべる図:点線で区切る */
   .viz.split{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));align-items:start;gap:0;padding-inline:0}
   .viz.split>.grp{padding-inline:12px}
@@ -372,6 +375,7 @@
   .viz.tc-top{align-items:flex-start}
   .viz.tc-top>.arrow{align-self:flex-start;margin-top:calc(var(--cw,52px) * .7 - 9px)}
   @media (min-width:900px){ .viz.tc-top>.arrow{margin-top:33px} }
+  @media (max-width:374px){ .viz.tc-top.stack-xs{align-items:center} .viz.tc-top.stack-xs>.arrow{align-self:center;margin-top:0} }   /* 縦に積むときは、矢印を真ん中に */
 
   /* 内容物:説明書と同じく、カード30枚を6列に。右に小物 */
   .tc-contents{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:24px 28px;align-items:start}
@@ -425,6 +429,8 @@
     .tc-r.sm{font-size:.9em}
     .tc-note{font-size:13px;text-align:left}
   }
+  /* 幅の狭いスマホ:文字の列を伸び縮みする側にする(文字がカードの下にもぐり込まないように。入りきらないときは文字が折り返す) */
+  @media (max-width:374px){ .tc-row{grid-template-columns:minmax(0,1fr) auto} }
 
   /* 場のカードの WIN:赤い札をカードの上に */
   .tc-win-row{padding-top:16px}
@@ -560,7 +566,7 @@
           <li class="step" id="step1">
             <div class="step-head tc-head"><span class="snum" aria-hidden="true"><b>1</b></span>
               <div class="tc-txt"><p class="ja"><span class="bx">リードプレイヤーが<wbr>手札から<wbr>1枚、<wbr>カードを<wbr>表向きに<wbr>公開します。</span></p></div></div>
-            <div class="viz tc-top" role="img" aria-label="リードプレイヤーが赤の21を表向きに出す">
+            <div class="viz tc-top stack-xs" role="img" aria-label="リードプレイヤーが赤の21を表向きに出す">
               <div class="grp"><span class="card tc-lh"><img src="/img/parts/tcr_lead.webp?v=389b5e34" alt=""></span><span class="lbl"><span class="ja"><span class="bx">リードプレイヤー</span></span></span></div>
               <span class="arrow" aria-hidden="true"></span>
               <div class="grp"><span class="card"><img src="/img/parts/tcr_r21.webp?v=c45572cb" alt=""></span><span class="lbl"><span class="ja"><span class="bx">表向きに<wbr>公開</span></span></span></div>
@@ -629,7 +635,7 @@
         <div class="prose">
           <p class="ja"><span class="bx">獲得した<wbr>カードが<wbr>2色に<wbr>なったら、<em><wbr>「ニコ!」</em>と<wbr>宣言します。</span></p>
           
-          <div class="viz" role="img" aria-label="獲得したカードが紫と黄の2色になったら「ニコ!」と宣言する">
+          <div class="viz stack-xs" role="img" aria-label="獲得したカードが紫と黄の2色になったら「ニコ!」と宣言する">
             <div class="grp"><div class="row"><span class="card"><img src="/img/parts/tcr_p24.webp?v=8bfd167e" alt=""></span><span class="card"><img src="/img/parts/tcr_y6.webp?v=664a919d" alt=""></span></div><span class="lbl"><span class="ja"><span class="bx">2色</span></span></span></div>
             <span class="arrow" aria-hidden="true"></span>
             <div class="grp tc-call"><img class="tc-chara" src="/img/chara/t_nico.webp?v=c1b4542c" alt=""><span class="tag hl"><span class="ja"><span class="bx">「ニコ!」</span></span></span></div>
@@ -670,7 +676,7 @@
           <h3 class="tc-band"><span class="ja"><span class="bx">ゲームの<wbr>終了</span></span></h3>
           <p class="ja"><span class="bx">誰かが<wbr>トリコマーカーを<wbr>2つ<wbr>獲得した<wbr>時、<wbr>ゲームは<wbr>終了します。<wbr>ニコの<wbr>ハートを<wbr>射止めたのは<wbr>勝利した<wbr>あなたです!</span></p>
           
-          <div class="viz" role="img" aria-label="トリコマーカーを2つ獲得したらゲームの勝者">
+          <div class="viz stack-sm" role="img" aria-label="トリコマーカーを2つ獲得したらゲームの勝者">
             <div class="grp"><span class="tc-marks" aria-hidden="true"><img src="/img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="/img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span><span class="lbl"><span class="ja"><span class="bx">トリコマーカー2つ</span></span></span></div>
             <span class="arrow" aria-hidden="true"></span>
             <img class="tc-pair" src="/img/chara/t_pair.webp?v=ba0fb92e" alt="">
@@ -693,7 +699,7 @@
           <li class="step" id="two1">
             <div class="step-head tc-head"><span class="snum" aria-hidden="true"><b>1</b></span>
               <div class="tc-txt"><p class="ja"><span class="bx">仮想プレイヤーの<wbr>山札の<wbr>上から<wbr>1枚、<wbr>カードを<wbr>表向きに<wbr>公開します。</span></p></div></div>
-            <div class="viz" role="img" aria-label="仮想プレイヤーの山札の上から1枚、黄の18を表向きに公開する">
+            <div class="viz stack-xs" role="img" aria-label="仮想プレイヤーの山札の上から1枚、黄の18を表向きに公開する">
               <div class="grp"><span class="tag"><span class="ja"><span class="bx">仮想プレイヤー(山札)</span></span></span><div class="deck" aria-hidden="true"><span class="card"><img src="/img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="/img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="/img/parts/tcr_ura.webp?v=77e4165d" alt=""></span></div></div>
               <span class="arrow" aria-hidden="true"></span>
               <div class="grp"><span class="card"><img src="/img/parts/tcr_y18.webp?v=8652d0fa" alt=""></span><span class="lbl"><span class="ja"><span class="bx">表向きに<wbr>公開</span></span></span></div>
@@ -772,12 +778,12 @@
 <!-- CONTENTS:ほかのボードゲーム → ツール(作品ページのいちばん下と同じ) -->
 <section class="lineup-sec gut" id="lineup" aria-labelledby="contents-title">
 <style>
-  /* CONTENTS:カードの列(build/parts.py)。横に送れる。スマホでは少し小さく */
+  /* CONTENTS:カードの列(build/parts.py)。横に送れる。スマホでは少し小さく。カードの幅と高さは数字で決める(縦横比 560:790 → 163×230 / 128×180) */
   .pkc-h{margin:0 0 14px;font-family:var(--cond);font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1;letter-spacing:.01em;text-transform:uppercase;text-align:left;color:#f3f2ee}
   .pkc-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
   .pkc-row::-webkit-scrollbar{display:none}
   .pkc-row li{flex:none;margin:0;padding:0}
-  .pkc-card{position:relative;display:block;height:230px;aspect-ratio:560/790;border-radius:10px;overflow:hidden;text-decoration:none;transition:translate .2s ease}
+  .pkc-card{position:relative;display:block;width:163px;height:230px;border-radius:10px;overflow:hidden;text-decoration:none;transition:translate .2s ease}
   .pkc-card:hover{translate:0 -4px}
   .pkc-card>img{display:block;width:100%;height:100%;object-fit:cover}
   .pkc-tool{display:flex;flex-direction:column}
@@ -789,7 +795,7 @@
   .pkc-name img{display:block;width:100%;height:auto}
   .pkc-new{position:absolute;left:50%;top:8px;translate:-50% 0;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;background:#e8343d;color:#fff;font:700 16px/1 var(--cond);letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
   @media (max-width:650px){
-    .pkc-card{height:180px}
+    .pkc-card{width:128px;height:180px}
   }
 </style>
 <p class="pkc-h" id="contents-title" role="heading" aria-level="2">CONTENTS</p>
