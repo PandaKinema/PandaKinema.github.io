@@ -1920,7 +1920,6 @@ TEMPLATE = r'''<!doctype html>
     /* ===== 6. ほかの作品 ===== */
     .dotline{height:4px;margin-top:56px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
     .lineup-sec{padding-top:34px}
-    .lineup-h{margin:0 0 14px;font-family:var(--cond);font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:.01em;text-transform:uppercase}
     .bg-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
     .bg-row::-webkit-scrollbar{display:none}
     .bg-row li{flex:none}
@@ -2244,14 +2243,11 @@ TEMPLATE = r'''<!doctype html>
   </dl>
 </section>
 
-<!-- 6. CONTENTS:ほかのボードゲーム → ツール(トップと同じカード・少し小さめ) -->
+<!-- 6. CONTENTS:ほかのボードゲーム → ツール(トップと同じカード・少し小さめ)。中身は build/parts.py(全ページ同じ) -->
 <div class="wrap"><div class="dotline" aria-hidden="true"></div></div>
-<section class="lineup-sec" id="lineup" aria-labelledby="lineup-title">
+<section class="lineup-sec" id="lineup" aria-labelledby="contents-title">
   <div class="wrap">
-    <h2 class="lineup-h" id="lineup-title"><span class="cap">CONTENTS</span></h2>
-    <ul class="bg-row">
-{{lineup_html}}
-    </ul>
+{{pk_contents}}
   </div>
 </section>
 
@@ -2451,11 +2447,6 @@ def tool_art(t):   # ツールの絵(トップの PLAY&TOOLS と同じもの)。
     if t['key'] == 'moji':
         return '<span class="bt-tupa"><img class="tb" src="../../img/b_tupa_body.webp" alt=""><img class="to" src="../../img/b_tupa_orb.webp" alt=""></span>'
     return ''
-def tool_title(t):
-    if t.get('title_image'):
-        return '<img class="bt-title" src="../../img/%s" alt="%s" loading="lazy">' % (imgname(t['title_image']), H.escape(t['name']))
-    return H.escape(t['name'])
-
 def card_href(x):   # トップのカードのリンク先を、作品ページから見た場所に
     u = str(x.get('page') or '')
     if u.startswith('http'):
@@ -2464,23 +2455,6 @@ def card_href(x):   # トップのカードのリンク先を、作品ページ�
         return '../' + u[len('games/'):]
     return u or '../../#board'
 
-def game_card(x):   # トップと同じボードゲームのカード
-    e = H.escape
-    return '      <li><a class="bg-card" href="%s"%s><img src="../../img/%s" alt="%s" loading="lazy">%s</a></li>' % (
-        card_href(x), ' target="_blank" rel="noopener"' if str(x.get('page') or '').startswith('http') else '', imgname(x['front']), e(x['name']),
-        '<span class="bg-new"><span class="cap">NEW</span></span>' if x.get('new') else '')
-def tool_card(t):   # トップと同じツールのカード(閉じたカードの画像があればそれ、なければ 絵+タイトル。背景=メインカラー、文字=アクセントカラー)
-    e = H.escape
-    new = '<span class="bg-new"><span class="cap">NEW</span></span>' if t.get('new') else ''
-    c = {'main': t.get('main') or '#163f53', 'accent': t.get('accent') or '#ffffff', 'white': '#ffffff', 'black': '#000000'}
-    sel = str(t.get('bg') or 'main')
-    cbg = c.get(sel, c['main'])
-    cfg = c['accent'] if sel == 'main' else (c['main'] if sel == 'accent' else max((c['main'], c['accent']), key=lambda x: contrast(x, cbg)))
-    tgt = ' target="_blank" rel="noopener"' if str(t['url']).startswith('http') else ''   # サイトの中のページ(/rules/ など)は同じタブで
-    if t.get('front'):
-        return '      <li><a class="bg-card" href="%s"%s><img src="../../img/%s" alt="%s" loading="lazy">%s</a></li>' % (e(t['url']), tgt, imgname(t['front']), e(t['name']), new)
-    return '      <li><a class="bg-card bg-tool" href="%s"%s style="background:%s;color:%s">%s<span class="bt-name">%s</span>%s</a></li>' % (
-        e(t['url']), tgt, e(cbg), e(cfg), tool_art(t), tool_title(t), new)
 OGP_CACHE = None
 def link_card(x):   # リンク(note の記事など):ページのOGPからタイトル・画像・サイト名を読んでカードに
     global OGP_CACHE
@@ -2632,7 +2606,7 @@ def render(key):
             '' if v.get('youtube') else ' soon', ' data-poster' if v.get('poster') else '', e(yt(v.get('youtube'))), e(str(v.get('kind_ja') or '')), ('../../img/' + imgname(v['poster'])) if v.get('poster') else uri(g['poster']),
             '<span class="vplay" aria-hidden="true">▶</span>' if v.get('youtube') else '<span class="vsoon">{{L:準備中|Coming soon}}</span>', LL(v, 'kind')) for v in g['videos']),
         vdots_html=''.join('<button type="button"%s>%s</button>' % (' aria-current="true"' if i == 0 else '', LL(v, 'kind')) for i, v in enumerate(g['videos'])),
-        lineup_html='\n'.join([game_card(x) for x in g['games'].values() if x['key'] != key] + [tool_card(t) for t in g['tools']]),
+        pk_contents=parts.contents('../../', 'lang', key),   # いちばん下の CONTENTS(共通パーツ)。「contents」は内容物の欄で使っている
         related_html=series_html(g, key) + related_html(g, key),
         video_hidden='' if g['videos'] else ' hidden',
         video_tex=' tex' if g.get('video_tex') else '',

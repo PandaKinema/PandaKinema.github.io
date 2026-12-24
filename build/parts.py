@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
 """共通パーツ:どのページにも「同じ中身」で入るもの。直すのはここ1か所。
 
-いまあるのは、フッターの案内(ご利用案内 / パンダキネマ の2列)だけ。
+あるのは2つ。どちらも「CONTENTS → フッターの案内」の順で、セットで置く。
+  ・CONTENTS(ほかのボードゲーム → ツールのカードの列)… contents(root, mode, here)
+  ・フッターの案内(ご利用案内 / パンダキネマ の2列)…… footer_nav(root, mode)
 トップ(build.py)・作品ページ(game_pages.py)・遊びかた説明書と一覧(rules.py)が、同じ関数を呼ぶ。
+CONTENTS を置かないのは、ページ自体が作品の並びになっているトップと、遊びかた説明書の一覧だけ。
 手で作ってあるページ(404・ビビル文字ジェネレータ・カードモックツクールの使い方ガイド)には、build/sync_parts.py が同じ中身を差し込む。
 
 役割の分け方(2026-12-24 に決定):
@@ -11,6 +14,7 @@
   フッター  … サポートと、レーベルの公式情報への入口
 作品への入口はヘッダーと CONTENTS にあるので、フッターには「作品」の列を置かない。
 
+    parts.contents(root, mode, here)   … here は、いま開いているページの作品やツール(games.yml / tools.yml の key)。そのカードは並べない
     parts.footer_nav(root, mode)
       root … そのページからサイトのトップへの相対パス。トップは ''、作品ページは '../../'。
              遊びかた説明書は '{{root}}' のまま渡す(あとで rules.py が置きかえる)
@@ -27,6 +31,8 @@ import html as H
 import os
 
 import yaml
+
+import media   # 画像の置き場(名前だけで書いた画像も見つける)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -99,3 +105,104 @@ def footer_nav(root, mode='lang'):
             T(ja, en), ''.join('<li>%s</li>' % a for a in links)))
     out.append('</nav>')
     return '\n'.join(out)
+
+
+# ───────── CONTENTS(ほかのボードゲーム → ツール。トップと同じカードを少し小さく) ─────────
+CONTENTS_CSS = '''<style>
+  /* CONTENTS:カードの列(build/parts.py)。横に送れる。スマホでは少し小さく */
+  .pkc-h{margin:0 0 14px;font-family:var(--cond);font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1;letter-spacing:.01em;text-transform:uppercase;text-align:left;color:#f3f2ee}
+  .pkc-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
+  .pkc-row::-webkit-scrollbar{display:none}
+  .pkc-row li{flex:none;margin:0;padding:0}
+  .pkc-card{position:relative;display:block;height:230px;aspect-ratio:560/790;border-radius:10px;overflow:hidden;text-decoration:none;transition:translate .2s ease}
+  .pkc-card:hover{translate:0 -4px}
+  .pkc-card>img{display:block;width:100%;height:100%;object-fit:cover}
+  .pkc-tool{display:flex;flex-direction:column}
+  .pkc-tool .pkc-shot{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+  .pkc-tupa{position:relative;display:block;width:52%;aspect-ratio:1164/1562;margin:16% auto 4%}
+  .pkc-tupa .tb{position:absolute;left:0;bottom:0;width:100%}
+  .pkc-tupa .to{position:absolute;left:50%;top:0;width:30.4%;translate:-50% 0;filter:drop-shadow(0 0 6px rgba(27,185,238,.7))}
+  .pkc-name{display:flex;align-items:center;justify-content:center;flex:1;padding:8px 10px;font-size:13px;font-weight:900;line-height:1.35;text-align:center}
+  .pkc-name img{display:block;width:100%;height:auto}
+  .pkc-new{position:absolute;left:50%;top:8px;translate:-50% 0;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;background:#e8343d;color:#fff;font:700 16px/1 var(--cond);letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  @media (max-width:650px){
+    .pkc-card{height:180px}
+  }
+</style>
+'''
+
+
+def _lum(c):
+    c = str(c).lstrip('#'); f = lambda v: v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4
+    r, g, b = (f(int(c[i:i + 2], 16) / 255) for i in (0, 2, 4))
+    return .2126 * r + .7152 * g + .0722 * b
+
+
+def _contrast(a, b):
+    la, lb = _lum(a), _lum(b)
+    return (max(la, lb) + .05) / (min(la, lb) + .05)
+
+
+def _title_en(key, default):
+    """英語の作品名は、その作品の遊びかた説明書(content/rules/<key>/meta.yml)から"""
+    path = os.path.join(ROOT, 'content', 'rules', key, 'meta.yml')
+    if not os.path.isfile(path):
+        return default
+    with open(path, encoding='utf-8') as f:
+        return str((yaml.safe_load(f) or {}).get('title_en') or default)
+
+
+def contents(root, mode='lang', here=None):
+    e = lambda v: H.escape(str(v or ''), quote=True)
+    games = _load('games.yml') or []
+    tools = _load('tools.yml') or []
+
+    def pic(v):
+        return root + 'img/' + media.path(v)
+
+    def alt(ja, en):      # 画像の代わりの文字。説明書は言語ごとに別のページなので、英語も持たせる
+        return 'alt="%s" alt-en="%s"' % (e(ja), e(en)) if mode == 'class' else 'alt="%s"' % e(ja)
+
+    def text(ja, en):
+        if mode == 'ja':
+            return e(ja)
+        if mode == 'class':
+            return '<span class="ja">%s</span><span class="en">%s</span>' % (e(ja), e(en))
+        return '<span lang="ja">%s</span><span lang="en">%s</span>' % (e(ja), e(en))
+
+    def href(u, fallback):   # サイトの中のページは、このページから見た場所に。外のURL(http〜)は別タブで
+        u = str(u or '').strip()
+        if u.startswith('http'):
+            return '%s" target="_blank" rel="noopener' % e(u)
+        return root + e(u.lstrip('/') or fallback)
+
+    new = '<span class="pkc-new">NEW</span>'
+    out = []
+    for g in games:
+        if g.get('key') == here or not g.get('front'):
+            continue
+        out.append('    <li><a class="pkc-card" href="%s"><img src="%s" %s loading="lazy">%s</a></li>' % (
+            href(g.get('page'), '#board'), pic(g['front']), alt(g['name'], _title_en(g['key'], g['name'])), new if g.get('new') else ''))
+    for t in tools:
+        if t.get('key') == here:
+            continue
+        ja, en = str(t['name']), str(t.get('name_en') or t['name'])
+        if t.get('front'):   # 閉じたカードの画像があるツール
+            out.append('    <li><a class="pkc-card" href="%s"><img src="%s" %s loading="lazy">%s</a></li>' % (
+                href(t.get('url'), '#tools'), pic(t['front']), alt(ja, en), new if t.get('new') else ''))
+            continue
+        # 画像がないツール:絵 + タイトル。背景 = メインカラー、文字 = アクセントカラー
+        c = {'main': t.get('main') or '#163f53', 'accent': t.get('accent') or '#ffffff', 'white': '#ffffff', 'black': '#000000'}
+        sel = str(t.get('bg') or 'main')
+        cbg = c.get(sel, c['main'])
+        cfg = c['accent'] if sel == 'main' else (c['main'] if sel == 'accent' else max((c['main'], c['accent']), key=lambda x: _contrast(x, cbg)))
+        art = ''
+        if t.get('thumb') or t.get('image'):
+            art = '<img class="pkc-shot" src="%s" alt="" loading="lazy">' % pic(t.get('thumb') or t.get('image'))
+        elif t.get('key') == 'moji':   # トゥーパ(体と玉)
+            art = '<span class="pkc-tupa"><img class="tb" src="%s" alt=""><img class="to" src="%s" alt=""></span>' % (pic('b_tupa_body.webp'), pic('b_tupa_orb.webp'))
+        name = ('<img src="%s" %s loading="lazy">' % (pic(t['title_image']), alt(ja, en))) if t.get('title_image') else text(ja, en)
+        out.append('    <li><a class="pkc-card pkc-tool" href="%s" style="background:%s;color:%s">%s<span class="pkc-name">%s</span>%s</a></li>' % (
+            href(t.get('url'), '#tools'), e(cbg), e(cfg), art, name, new if t.get('new') else ''))
+    return (CONTENTS_CSS + '<p class="pkc-h" id="contents-title" role="heading" aria-level="2">CONTENTS</p>\n'
+            '<ul class="pkc-row" aria-labelledby="contents-title">\n' + '\n'.join(out) + '\n</ul>')
