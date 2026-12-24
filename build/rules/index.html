@@ -92,6 +92,13 @@
   .meta{display:flex;flex-direction:column;gap:4px;min-width:0}
   .nm{font-size:14.5px;font-weight:800;line-height:1.4}
   .up{color:var(--muted);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+  /* 日付の横の曜日(トップの NEWS・EVENT と同じ形)。数字も曜日も、箱を大文字の高さに切りつめてから、まんなかでそろえる。
+     下(ベースライン)でそろえると、漢字が数字より下がって見える。書体や大きさが変わっても同じ結果になる(見出しの .cap と同じ考え方)。
+     切りつめに対応していないブラウザでは、1文字ぶんの高さの箱どうしをまんなかでそろえる */
+  .dw{display:inline-flex;align-items:center;white-space:nowrap}
+  .dn,.wd{display:block;line-height:1;text-box:trim-both cap alphabetic}
+  .wd{margin-left:.3em;font-size:.86em;font-weight:700;letter-spacing:0;opacity:.8}
+
   .fix{align-self:flex-start;padding:2px 7px;border-radius:4px;background:var(--red);color:#fff;font-size:11px;font-weight:800;line-height:1.5}
 
   /* 広い画面:ヘッダーとフッターの中身を、本文(幅1100px)の左右にそろえる */

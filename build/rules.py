@@ -217,13 +217,27 @@ def history_of(key, meta):
     return rows
 
 
+WD_JA = '月火水木金土日'; WD_EN = ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')
+def date_wd(date, lang=None):
+    """日付+曜日(トップの NEWS・EVENT と同じ形。2026-12-24 本人の指示)。'2026.12.07' → 2026.12.07(月) / 英語は 2026.12.07 Mon。
+    lang を渡すとその言語だけ、渡さなければ日英の両方を入れる(版を分けるときに片方が残る)"""
+    import datetime
+    try:
+        d = datetime.date.fromisoformat(str(date).replace('.', '-'))
+    except ValueError:
+        return str(date)
+    ja, en = '(%s)' % WD_JA[d.weekday()], ' ' + WD_EN[d.weekday()]
+    w = ja if lang == 'ja' else en if lang == 'en' else '<span class="ja">%s</span><span class="en">%s</span>' % (ja, en)
+    return '<span class="dw"><span class="dn">%s</span><small class="wd">%s</small></span>' % (date, w)
+
+
 def history_html(rows):
     out = []
     for h in rows:
         mk = MARKS.get(h['mark'])
         badge = '<span class="chg"><span class="ja">%s</span><span class="en">%s</span></span>' % mk if mk else ''
         out.append('          <li><time datetime="%s">%s</time><span>%s<span class="ja">%s</span><span class="en">%s</span></span></li>' % (
-            h['date'].replace('.', '-'), h['date'], badge, H.escape(h['ja']), H.escape(h['en'] or h['ja'])))
+            h['date'].replace('.', '-'), date_wd(h['date']), badge, H.escape(h['ja']), H.escape(h['en'] or h['ja'])))
     return '\n'.join(out)
 
 
@@ -294,7 +308,7 @@ def build_page(key):
         toc_items.insert(0, '        <li><a href="#video"><span class="ja">動画で見る</span><span class="en">Video</span></a></li>')
         video = ('      <section class="panel" id="video" aria-labelledby="h-video">\n'
                  '        <h2 id="h-video"><span class="ja">動画で見る</span><span class="en">Watch the Video</span></h2>\n'
-                 '        <div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s 遊び方動画" title-en="%s how-to-play video" '
+                 '        <div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s 遊びかた動画" title-en="%s how-to-play video" '
                  'allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy" style="position:absolute;inset:0;width:100%%;height:100%%;border:0"></iframe></div>\n'
                  '      </section>\n') % (H.escape(yt), H.escape(meta['title_ja']), H.escape(meta['title_en']))
 
@@ -323,7 +337,7 @@ def build_page(key):
         'common_css': common, 'theme': theme, 'extra_css': extra, 'fonts': fonts,
         'toc': '\n'.join(toc_items),
         'body': body, 'video': video, 'history': history_html(hist), 'credits': credits, 'cautions': cautions,
-        'updated': max((h['date'] for h in hist), default=''),
+        'updated_ja': date_wd(max((h['date'] for h in hist), default=''), 'ja'), 'updated_en': date_wd(max((h['date'] for h in hist), default=''), 'en'),
         'logo': '{{img:%s}}' % meta['logo'],
         'logo_alt_en': H.escape(str(meta.get('logo_alt_en') or meta['title_en'])),
         'series': series_band(meta),
@@ -380,7 +394,7 @@ def index_page(items, root, link, img_prefix, used, preview=False):
         cards.append(   # 行き先は表示中の言語の版(英語表示なら data-href-en。切り替えは下の script)
             '      <li><a class="rb" href="%s" data-href-en="%s">\n        <span class="face">%s</span>\n'
             '        <span class="meta"><span class="nm"><span class="ja">%s</span><span class="en">%s</span></span><span class="up"><span class="ja">最終更新 %s</span><span class="en">Updated %s</span></span>%s</span>\n      </a></li>' % (
-                link(key), re.sub(r'(index\.html)?$', r'en/\1', link(key), count=1), face, H.escape(meta['title_ja']), H.escape(meta['title_en']), upd, upd,
+                link(key), re.sub(r'(index\.html)?$', r'en/\1', link(key), count=1), face, H.escape(meta['title_ja']), H.escape(meta['title_en']), date_wd(upd, 'ja'), date_wd(upd, 'en'),
                 '<span class="fix"><span class="ja">説明書の訂正あり</span><span class="en">Includes corrections</span></span>' if fix else ''))
     site = load(os.path.join(ROOT, 'content', 'site.yml'))
     og = str(site.get('ogp_image') or '')

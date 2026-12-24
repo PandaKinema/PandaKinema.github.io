@@ -2614,7 +2614,7 @@ def render(key):
             <div class="step-head"><span class="snum" aria-label="ステップ%d"><b>%d</b></span><p class="step-lead"><span>%s</span></p></div>
             <div class="viz">%s</div>
           </li>''' % (st.get('cls', ''), n + 1, n + 1, rich_L(st['b']), st['v'])
-    steps = '\n'.join('        <ol class="steps" tabindex="0" aria-label="遊び方の流れ(横にスクロール)"%s>\n%s\n        </ol>' % (
+    steps = '\n'.join('        <ol class="steps" tabindex="0" aria-label="遊びかたの流れ(横にスクロール)"%s>\n%s\n        </ol>' % (
         '' if k == 0 else ' hidden', '\n'.join(li(n, st) for n, st in enumerate(g['steps'][a:b]))) for k, (_, _, a, b) in enumerate(groups))
     tabs_html = ''
     if g.get('tabs'):   # 遊び方が複数あるとき:タブで切り替え

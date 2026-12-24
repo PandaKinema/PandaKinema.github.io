@@ -60,7 +60,7 @@ content:
     fields:
       - { name: work, label: 作品, type: select, options: { values: [ { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" } ] }, description: "選んだ作品のページの「紹介動画」にも出ます" }  # AUTO:games
       - { name: title, label: 作品名, type: string, hidden: true }
-      - { name: kind_ja, label: 種類, type: string, description: "例:遊び方動画 / 予告編" }
+      - { name: kind_ja, label: 種類, type: string, description: "例:遊びかた動画 / 予告編" }
       - { name: kind_en, label: 種類(英語), type: string, description: "例:How to play / Trailer", hidden: true }
       - { name: poster, label: サムネイル, type: image, options: { path: img/video }, description: "16:9 の画像" }
       - { name: youtube, label: YouTube の動画ID, type: string, description: "YouTubeのURL(またはID)。空なら「準備中」" }
