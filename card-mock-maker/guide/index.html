@@ -757,7 +757,9 @@
   var pd=pg.querySelector(".pkc-pd"),prev=pg.querySelector(".prev"),next=pg.querySelector(".next"),items=[].slice.call(row.children),at=0;
   function left(it){return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft}
   function go(k){k=Math.max(0,Math.min(items.length-1,k));row.scrollTo({left:left(items[k]),behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
-  items.forEach(function(it,k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label",(k+1)+"番目");b.addEventListener("click",function(){go(k)});pd.appendChild(b)});
+  items.forEach(function(it,k){var b=document.createElement("button");b.type="button";b.addEventListener("click",function(){go(k)});pd.appendChild(b)});
+  function lab(){var en=/^en/i.test(document.documentElement.lang||"");prev.setAttribute("aria-label",en?"Previous":"前へ");next.setAttribute("aria-label",en?"Next":"次へ");[].forEach.call(pd.children,function(b,k){b.setAttribute("aria-label",en?"Item "+(k+1):(k+1)+"番目")})}   /* 読み上げ用の言葉は、表示の言語に合わせる */
+  lab();if(window.MutationObserver)new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   function sync(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;at=0;items.forEach(function(it,k){if(left(it)<=row.scrollLeft+8)at=k});if(end&&row.scrollLeft>4)at=items.length-1;
     [].forEach.call(pd.children,function(b,k){b.setAttribute("aria-current",k===at?"true":"false")});prev.disabled=row.scrollLeft<4;next.disabled=end;pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
   prev.addEventListener("click",function(){var x=row.scrollLeft,k=0;items.forEach(function(it,i){if(left(it)<x-Math.min(40,it.offsetWidth/4))k=i});go(k)});

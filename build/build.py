@@ -365,8 +365,11 @@ def render():
         lo = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % i
         return ('src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" onload="if(this.naturalWidth&lt;=120&amp;&amp;this.src!==\'%s\')this.src=\'%s\'" '
                 'onerror="this.onerror=null;this.src=\'%s\'"') % (i, lo, lo, lo)
+    def vname(v):   # 動画のカードの作品名。英語表示では、その作品の遊びかた説明書の英語名(日本語のままだった)
+        ja = GAME_NAME.get(v.get('work')) or v.get('title') or ''
+        return T(ja, parts._title_en(str(v.get('work')), ja) if v.get('work') else ja)
     vids = '\n'.join('        <li><button class="vid" type="button" data-yt="%s" aria-label="%s"><img %s alt="" loading="lazy"><span class="v-play" aria-hidden="true">▶</span><span class="v-t"><b>%s</b><small>%s</small></span>%s</button></li>'
-                     % (e(yt_id(v.get('youtube'))), e(GAME_NAME.get(v.get('work')) or v.get('title') or ''), vposter(v), e(GAME_NAME.get(v.get('work')) or v.get('title') or ''), T(v.get('kind_ja'), v.get('kind_en')),
+                     % (e(yt_id(v.get('youtube'))), e(GAME_NAME.get(v.get('work')) or v.get('title') or ''), vposter(v), vname(v), T(v.get('kind_ja'), v.get('kind_en')),
                         '' if v.get('youtube') else '<span class="v-soon">%s</span>' % L('準備中', 'Coming soon')) for v in VIDEOS if v.get('youtube'))   # 準備中(YouTubeのURLがない)ものは出さない
     tools = '\n'.join(card(t, tool=True) for t in TOOLS)
     tools += '\n        <li class="card soon"><span>COMING SOON</span></li>'

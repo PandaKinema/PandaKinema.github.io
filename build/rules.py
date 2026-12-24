@@ -83,9 +83,9 @@ def phrase(inner, nobreak):
 
 
 def phrase_all(src, nobreak):
-    """class="ja" の要素(と ul.ja / ol.ja / dl.ja の中)の中身に <wbr> を入れる。目次は除く"""
+    """class="ja" の要素(と ul.ja / ol.ja / dl.ja の中)の中身に <wbr> を入れる。
+    目次も入れる(PC幅の左の目次で、長い項目が「…によるボー/ナス」と語の途中で折り返していた。スマホの目次は1行なので変わらない)"""
     start = src.index('<body>')
-    toc0 = src.find('<nav class="toc"'); toc1 = src.find('</nav>', toc0) if toc0 >= 0 else -1
     spans = []
     for m in TAG.finditer(src, start):
         if m.group(1) or m.group(3):
@@ -94,7 +94,7 @@ def phrase_all(src, nobreak):
         if name in ('script', 'style'):
             continue
         cls = re.search(r'class="([^"]*)"', m.group(0))
-        if not cls or 'ja' not in cls.group(1).split() or (toc0 >= 0 and toc0 <= m.start() <= toc1):
+        if not cls or 'ja' not in cls.group(1).split():
             continue
         c0, _ = close_of(src, name, m.end())
         if name in ('ul', 'ol', 'dl'):

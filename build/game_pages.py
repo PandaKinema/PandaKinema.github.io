@@ -2560,7 +2560,9 @@ def open_card(x, tool=False):
     intro = L(e(str(intro)).replace('\n', ''), e(str(x.get('intro_en') or intro)).replace('\n', ' '))
     return ('      <li><a class="bg-card bg-link rel-open" href="%s"%s><span class="ro-vis%s" style="background:%s;color:%s">%s%s</span>'
             '<span class="bl-t"><b>%s</b><span class="ro-intro">%s</span><small>%s</small></span></a></li>') % (
-        e(href), extra, ' ro-tool' if tool else '', e(bg), e(fg), art, lg, e(x['name']), intro, label)
+        e(href), extra, ' ro-tool' if tool else '', e(bg), e(fg), art, lg,
+        L(e(x['name']), e(str(x.get('name_en') or (x['name'] if tool else parts._title_en(str(x.get('key')), x['name']))))),   # 英語表示では英語の名前(ツールは name_en、作品は説明書の英語名)
+        intro, label)
 
 def related_html(g, key):   # 関連コンテンツ:選んだ作品・ツールのカード。なければ何も出さない
     tools = {t['key']: t for t in g['tools']}
