@@ -42,6 +42,8 @@
     .cap,.sec-h h2,.news h2{display:block;line-height:1;text-box:trim-both cap alphabetic}
     @supports not (text-box:trim-both cap alphabetic){ :root{--cond:"Avenir Next Condensed","DIN Condensed","Arial Narrow","Helvetica Neue",var(--sans)} }
     .cond{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.01em;font-stretch:condensed}
+    /* 見出しに添える日本語名(2026-12-24 本人の発案)。フッターの項目と同じ言葉にする(NEWS=お知らせ、EVENT=出展情報)。英語表示では出ない。共通パーツの CONTENTS(build/parts.py の .pkc-h small)も同じ見た目 */
+    .cond .jl{margin-left:10px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--soft);text-transform:none;font-stretch:normal}
 
     /* ヘッダー */
     /* ヘッダー:バナーの上に透けて重なる。下へ進むと半透明の板になる */
@@ -173,12 +175,6 @@
     @media(max-width:650px){.guide{display:grid;min-width:0}}
     .boxbtn{padding:5px 10px 4px;border:1.5px solid var(--text);border-radius:2px;background:transparent;font-size:14px;font-weight:800;cursor:pointer}
     .boxbtn:hover{background:var(--text);color:var(--bg)}
-    .shuf{align-items:center;gap:8px;font-size:14px;font-weight:800;cursor:pointer;user-select:none}
-    .shuf input{position:absolute;opacity:0;width:1px;height:1px}
-    .shuf i{display:grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--text);border-radius:3px}
-    .shuf input:checked+i{background:var(--text)}
-    .shuf input:checked+i::after{content:"";width:5px;height:10px;margin-top:-3px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;rotate:45deg}
-    .shuf input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}
 
     /* 2. NEWS */
     .news{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 16px;margin:22px var(--side) 0;padding:14px 16px 12px 18px;border:1.5px solid var(--line)}
@@ -214,7 +210,7 @@
     .event .st{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1.5px solid var(--text);font-size:11.5px;line-height:1;white-space:nowrap}
     .event .pl{display:flex;gap:.9em;min-width:0;color:var(--muted);font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden}
     .event .pl span{overflow:hidden;text-overflow:ellipsis}
-    .event .pl .bt{color:var(--text);font-weight:700}
+    .event .t .bt{margin-left:8px;font-size:12px;font-weight:700;color:var(--soft);white-space:nowrap}   /* 名前の右に添える短い言葉(午後の部、ブース番号など) */
     .event li a:hover .t{text-decoration:underline}
     .nscroll{flex-direction:column;justify-content:space-between}
     .nscroll button{width:22px;height:18px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
@@ -430,16 +426,17 @@
       .nav{font-size:14px;gap:12px}
       .home img{height:26px}
       .news{padding:12px}
-      .news li a{flex-wrap:wrap;gap:3px 8px;padding:7px 0;font-size:13px;line-height:1.5}   /* スマホ:日付とカテゴリの下にタイトル(最後まで見える) */
+      .news li a{flex-wrap:wrap;gap:3px 8px;padding:7px 0;font-size:14px;line-height:1.5}   /* スマホ:日付とカテゴリの下にタイトル(最後まで見える) */
       .news li a .t{flex-basis:100%;white-space:normal;overflow:visible}
       .news li+li a{border-top:1px solid var(--line)}
       .news ul{max-height:calc(3 * 66px)}
       .news li a,.event li a{position:relative;padding-right:24px}   /* 押せる行の印は右端に */
       .news li a::after{position:absolute;right:4px;top:50%;translate:0 -50%}
-      .news time{font-size:11.5px}
-      .event li>*{flex-wrap:wrap;gap:3px 8px;padding:8px 0;font-size:13px;line-height:1.5}   /* スマホ:日付と印 → 名前 → 会場・時間 */
+      .news time{font-size:12px}
+      .event li>*{flex-wrap:wrap;gap:3px 8px;padding:8px 0;font-size:14px;line-height:1.5}   /* スマホ:日付と印 → 名前 → 会場・時間 */
       .event li+li>*{border-top:1px solid var(--line)}
-      .event time{order:1}.event .st{order:2;height:18px;font-size:10.5px}.event .t{order:3;flex-basis:100%;white-space:normal}.event .pl{order:4;flex-basis:100%;flex-wrap:wrap;gap:0 .9em;white-space:normal;font-size:11.5px}
+      .event time{order:1}.event .st{order:2;height:18px;font-size:10.5px}.event .t{order:3;flex-basis:100%;white-space:normal}.event .pl{order:4;flex-basis:100%;display:block;white-space:normal;font-size:12.5px}
+      .event .pl>span{display:inline;overflow:visible}.event .pl>span:not(:last-child){margin-right:.9em}.event .pl .tm{display:inline-block;white-space:nowrap}   /* 会場が長くて折り返すとき、時間は続きの行に入る(会場の最後の1語だけが残って、時間がさらに次の行、とならないように。英語で起きる) */
       .trow li{flex-basis:150px}
       .tool{min-height:240px}
       .tl-t{padding:10px}
@@ -463,7 +460,6 @@
     .lang label{display:flex;align-items:center;height:26px;padding:0 9px}
     .nav a{display:flex;align-items:center;height:28px;padding:0}
     .home{display:flex;align-items:center;height:28px}
-    .shuf{line-height:1}
     .bars label,.tri{flex:none}
     @media (max-width:520px){
       .mail .addr{order:-1;flex-basis:100%}
@@ -525,7 +521,7 @@
   </section>
 
   <section class="news" id="news" aria-labelledby="news-title" style="--catw:4.00">
-    <h2 class="cond" id="news-title">NEWS</h2>
+    <h2 class="cond" id="news-title">NEWS<small class="jl" lang="ja">お知らせ</small></h2>
     <ul id="newslist">
         <li><a href="#n1" data-nm="n1"><time>2026.12.07</time><span class="cat"><span lang="ja">お知らせ</span><span lang="en">News</span></span><span class="t"><span lang="ja">遊びかた説明書(WEB版)を更新しました</span><span lang="en">How to Play (Web edition) updated</span></span></a></li>
         <li><a href="#n2" data-nm="n2"><time>2026.11.10</time><span class="cat"><span lang="ja">公開</span><span lang="en">Launch</span></span><span class="t"><span lang="ja">カードモックツクール Ver.1.0を公開しました</span><span lang="en">Card Mock Maker Ver.1.0 is out</span></span></a></li>
@@ -536,17 +532,17 @@
   </section>
 
   <section class="news event" id="event" aria-labelledby="event-title">
-    <h2 class="cond" id="event-title">EVENT</h2>
+    <h2 class="cond" id="event-title">EVENT<small class="jl" lang="ja">出展情報</small></h2>
     <ul id="eventlist">
-        <li data-d="2027-02-07"><span class="ev"><time datetime="2027-02-07">2027.02.07<small><span lang="ja">(日)</span><span lang="en"> Sun</span></small></time><span class="t"><span lang="ja">ボドゲサミット2027</span><span lang="en">Bodoge Summit 2027</span></span><span class="pl"><span><span lang="ja">台東区民会館(東京・浅草)</span><span lang="en">Taito Kumin Kaikan, Asakusa, Tokyo</span></span><span>13:30〜16:30</span><span class="bt"><span lang="ja">午後の部に出展</span><span lang="en">Afternoon session only</span></span></span></span></li>
-        <li data-d="2027-02-20"><a href="https://sites.google.com/view/tegepa/" target="_blank" rel="noopener"><time datetime="2027-02-20">2027.02.20<small><span lang="ja">(土)</span><span lang="en"> Sat</span></small></time><span class="t"><span lang="ja">テーブルゲームパーク(テゲパ)</span><span lang="en">Table Game Park (Tegepa)</span></span><span class="pl"><span><span lang="ja">東京文具共和会館(東京・浅草橋)</span><span lang="en">Tokyo Bungu Kyowa Kaikan, Asakusabashi, Tokyo</span></span><span>11:00〜16:30</span></span></a></li>
-        <li data-d="2027-03-14"><a href="https://www.comitia.co.jp/" target="_blank" rel="noopener"><time datetime="2027-03-14">2027.03.14<small><span lang="ja">(日)</span><span lang="en"> Sun</span></small></time><span class="t"><span lang="ja">COMITIA159</span><span lang="en">COMITIA159</span></span><span class="st"><span lang="ja">申込中</span><span lang="en">Applied</span></span><span class="pl"><span><span lang="ja">東京ビッグサイト 西1〜4ホール</span><span lang="en">Tokyo Big Sight, West Halls 1–4</span></span><span>11:00〜16:00</span></span></a></li>
-        <li data-d="2027-04-10"><a href="https://boardgame-rakuichi.com/" target="_blank" rel="noopener"><time datetime="2027-04-10">2027.04.10<small><span lang="ja">(土)</span><span lang="en"> Sat</span></small></time><span class="t"><span lang="ja">第6回 名古屋ボードゲーム楽市</span><span lang="en">6th Nagoya Board Game Rakuichi</span></span><span class="pl"><span><span lang="ja">名古屋国際会議場 イベントホール</span><span lang="en">Nagoya Congress Center, Event Hall</span></span><span>11:00〜17:00</span></span></a></li>
+        <li data-d="2027-02-07"><span class="ev"><time datetime="2027-02-07">2027.02.07<small><span lang="ja">(日)</span><span lang="en"> Sun</span></small></time><span class="t"><span lang="ja">ボドゲサミット2027</span><span lang="en">Bodoge Summit 2027</span><small class="bt"><span lang="ja">午後の部</span><span lang="en">Afternoon session</span></small></span><span class="pl"><span><span lang="ja">台東区民会館(東京・浅草)</span><span lang="en">Taito Kumin Kaikan, Asakusa, Tokyo</span></span><span class="tm">13:30〜16:30</span></span></span></li>
+        <li data-d="2027-02-20"><a href="https://sites.google.com/view/tegepa/" target="_blank" rel="noopener"><time datetime="2027-02-20">2027.02.20<small><span lang="ja">(土)</span><span lang="en"> Sat</span></small></time><span class="t"><span lang="ja">テーブルゲームパーク(テゲパ)</span><span lang="en">Table Game Park (Tegepa)</span></span><span class="pl"><span><span lang="ja">東京文具共和会館(東京・浅草橋)</span><span lang="en">Tokyo Bungu Kyowa Kaikan, Asakusabashi, Tokyo</span></span><span class="tm">11:00〜16:30</span></span></a></li>
+        <li data-d="2027-03-14"><a href="https://www.comitia.co.jp/" target="_blank" rel="noopener"><time datetime="2027-03-14">2027.03.14<small><span lang="ja">(日)</span><span lang="en"> Sun</span></small></time><span class="t"><span lang="ja">COMITIA159</span><span lang="en">COMITIA159</span></span><span class="st"><span lang="ja">申込中</span><span lang="en">Applied</span></span><span class="pl"><span><span lang="ja">東京ビッグサイト 西1〜4ホール</span><span lang="en">Tokyo Big Sight, West Halls 1–4</span></span><span class="tm">11:00〜16:00</span></span></a></li>
+        <li data-d="2027-04-10"><a href="https://boardgame-rakuichi.com/" target="_blank" rel="noopener"><time datetime="2027-04-10">2027.04.10<small><span lang="ja">(土)</span><span lang="en"> Sat</span></small></time><span class="t"><span lang="ja">第6回 名古屋ボードゲーム楽市</span><span lang="en">6th Nagoya Board Game Rakuichi</span></span><span class="pl"><span><span lang="ja">名古屋国際会議場 イベントホール</span><span lang="en">Nagoya Congress Center, Event Hall</span></span><span class="tm">11:00〜17:00</span></span></a></li>
     </ul>
   </section>
 
   <section class="sec" id="board" aria-labelledby="board-title">
-    <div class="sec-h"><h2 class="cond" id="board-title">BOARD GAME</h2></div>
+    <div class="sec-h"><h2 class="cond" id="board-title">BOARD GAME<small class="jl" lang="ja">ボードゲーム</small></h2></div>
     <input class="sr" type="radio" name="board" id="board-x" aria-label="とじる">
     <ul class="row" id="boardrow">
         <li class="card" style="--c1:#fff5d7;--c2:#153e53"><input class="sr" type="radio" name="board" id="c-bibilu"><label class="c-face" for="c-bibilu"><img src="/img/card/bibilu_bdg.webp?v=9047fbdd" alt="ビビルの塔" loading="lazy"></label><div class="c-open"><img class="o-pkg" src="/img/package/pkg_bibilu.webp?v=76008a40" alt="" loading="lazy"><div class="o-txt"><span class="o-logo" role="img" aria-label="ビビルの塔" style="--lg:url(/img/logo/logo_bibilu.png?v=01884218);aspect-ratio:1244/344;--lc:#fff5d7"></span><span class="pill" style="--pc:#fff5d7;--pt:#153e53">2〜4<span lang="ja">人</span><span lang="en"> players</span> / 10〜15<span lang="ja">分</span><span lang="en"> min</span> / 6<span lang="ja">歳から</span><span lang="en">+</span></span><p class="o-genre"><span lang="ja">ジャンル:</span><span lang="en">Genre: </span><span lang="ja">バッティング・ハンドマネジメント</span><span lang="en">Simultaneous play / Hand management</span></p><div class="o-btns"><a class="wb" href="games/bibilu/"><b class="ar" aria-hidden="true">▶︎</b><span lang="ja">見る</span><span lang="en">View</span></a><span class="wb off">SOLD OUT</span></div></div><label class="o-x" for="board-x" aria-label="とじる"></label></div></li>
@@ -561,7 +557,7 @@
   </section>
 
   <section class="sec" id="tools" aria-labelledby="tools-title">
-    <div class="sec-h"><h2 class="cond" id="tools-title">PLAY&amp;TOOLS</h2></div>
+    <div class="sec-h"><h2 class="cond" id="tools-title">PLAY&amp;TOOLS<small class="jl" lang="ja">プレイ&amp;ツールズ</small></h2></div>
     <input class="sr" type="radio" name="tools" id="tools-x" aria-label="とじる">
     <ul class="row" id="toolrow">
         <li class="card" style="--c1:#ffffff;--c2:#163f53"><input class="sr" type="radio" name="tools" id="c-moji"><label class="c-face" for="c-moji"><span class="c-auto"><span class="tupa tl-tupa"><img class="tb" src="/img/chara/b_tupa_body.webp?v=f35a06f0" alt="トゥーパ"><img class="to" src="/img/chara/b_tupa_orb.webp?v=3f820354" alt=""></span><span class="c-auto-t"><img class="tl-title" src="/img/logo/moji_title.png?v=ea6476ce" alt="ビビル文字ジェネレータ"></span></span></label><div class="c-open"><span class="o-art"><span class="tupa"><img class="tb" src="/img/chara/b_tupa_body.webp?v=f35a06f0" alt="トゥーパ"><img class="to" src="/img/chara/b_tupa_orb.webp?v=3f820354" alt=""></span></span><div class="o-txt"><img class="o-logo" src="/img/logo/moji_title.png?v=ea6476ce" alt="ビビル文字ジェネレータ" width="2304" height="216"><p class="o-intro"><span lang="ja">ことばをビビル文字に変換して遊べます。</span><span lang="en">Turn your words into Bibilu script.</span></p><div class="o-btns"><a class="wb" href="/preview/bibilu-moji/" target="_blank" rel="noopener"><b class="ar" aria-hidden="true">▶︎</b><span lang="ja">見る</span><span lang="en">View</span></a></div></div><label class="o-x" for="tools-x" aria-label="とじる"></label></div></li>
@@ -572,7 +568,7 @@
   </section>
 
   <section class="sec" id="movie" aria-labelledby="movie-title">
-    <div class="sec-h"><h2 class="cond" id="movie-title">MOVIE</h2><label class="shuf js-only"><input type="checkbox" id="shuffle"><i aria-hidden="true"></i><span lang="ja">シャッフル再生</span><span lang="en">Shuffle play</span></label></div>
+    <div class="sec-h"><h2 class="cond" id="movie-title">MOVIE<small class="jl" lang="ja">動画</small></h2></div>
     <ul class="vrow" id="vrow">
         <li><button class="vid" type="button" data-yt="Af6Nz9MXJ4M" aria-label="ビビルの塔"><img src="https://i.ytimg.com/vi/Af6Nz9MXJ4M/maxresdefault.jpg" onload="if(this.naturalWidth&lt;=120&amp;&amp;this.src!=='https://i.ytimg.com/vi/Af6Nz9MXJ4M/hqdefault.jpg')this.src='https://i.ytimg.com/vi/Af6Nz9MXJ4M/hqdefault.jpg'" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Af6Nz9MXJ4M/hqdefault.jpg'" alt="" loading="lazy"><span class="v-play" aria-hidden="true">▶</span><span class="v-t"><b>ビビルの塔</b><small><span lang="ja">遊び方動画</span><span lang="en">How to play</span></small></span></button></li>
         <li><button class="vid" type="button" data-yt="y-kmQJgl9Dg" aria-label="ビビルの塔"><img src="https://i.ytimg.com/vi/y-kmQJgl9Dg/maxresdefault.jpg" onload="if(this.naturalWidth&lt;=120&amp;&amp;this.src!=='https://i.ytimg.com/vi/y-kmQJgl9Dg/hqdefault.jpg')this.src='https://i.ytimg.com/vi/y-kmQJgl9Dg/hqdefault.jpg'" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/y-kmQJgl9Dg/hqdefault.jpg'" alt="" loading="lazy"><span class="v-play" aria-hidden="true">▶</span><span class="v-t"><b>ビビルの塔</b><small><span lang="ja">PV</span><span lang="en">Promo video</span></small></span></button></li>
@@ -694,18 +690,12 @@
     sync() });
   /* カード:開いたら見える位置へ */
   $$(".row .card .sr").forEach(function(r){ r.addEventListener("change",function(){ var c=r.parentNode, brow=c.parentNode; setTimeout(function(){ var a=c.getBoundingClientRect(), b=brow.getBoundingClientRect(); if(a.left<b.left||a.right>b.right) brow.scrollBy({left:a.left-b.left}) },470) }) });
-  /* MOVIE:サムネを押すと再生。シャッフルでランダムに */
+  /* MOVIE:サムネを押すと再生 */
   var vids=$$(".vid"), last=-1;
   function play(v){ var yt=(v.getAttribute("data-yt")||"").trim(); if(!yt){ v.classList.remove("shake"); void v.offsetWidth; v.classList.add("shake"); return }
     if($("iframe",v)) return; var f=document.createElement("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+yt+"?autoplay=1&rel=0"; f.allow="autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen=true; v.appendChild(f);
     /* アクセス解析:動画の再生を記録 */ if(window.gtag) gtag("event","video_start",{video_title:v.getAttribute("aria-label")||"",video_url:"https://www.youtube.com/watch?v="+yt,video_provider:"youtube",video_place:"top"}) }
   vids.forEach(function(v){ v.addEventListener("click",function(){ play(v) }) });
-  /* シャッフル再生:オンで並びをランダムにして先頭から再生、オフで元の並びへ */
-  var vrow=$("#vrow"), order=$$("li",vrow);
-  $("#shuffle").addEventListener("change",function(){ var li=order.slice();
-    if(this.checked){ for(var i=li.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=li[i]; li[i]=li[j]; li[j]=t } }
-    li.forEach(function(x){ vrow.appendChild(x) }); vrow.scrollTo({left:0});
-    if(this.checked) setTimeout(function(){ play($(".vid",li[0])) },350) });
   /* バナーの「詳しく見る」(ミニシアター):カードを開いて見える位置へ */
   $$("label.wb[for^='c-']",hero).forEach(function(b){ b.addEventListener("click",function(){ setTimeout(function(){ $("#board").scrollIntoView({behavior:"smooth"}) },30) }) });
   /* メールのコピー */

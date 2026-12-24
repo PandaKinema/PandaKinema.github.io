@@ -705,6 +705,7 @@
 <style>
   /* CONTENTS:カードの列(build/parts.py)。横に送れる。スマホでは少し小さく。カードの幅と高さは数字で決める(縦横比 560:790 → 163×230 / 128×180) */
   .pkc-h{margin:0 0 14px;font-family:var(--cond);font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1;letter-spacing:.01em;text-transform:uppercase;text-align:left;color:#f3f2ee}
+  .pkc-h small{margin-left:10px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;color:#cdd2d4;text-transform:none}   /* 見出しに添える日本語名「コンテンツ」。トップの見出し(.cond .jl)と同じ見た目。英語表示では出ない */
   .pkc-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
   .pkc-row::-webkit-scrollbar{display:none}
   .pkc-row li{flex:none;margin:0;padding:0}
@@ -723,7 +724,7 @@
     .pkc-card{width:128px;height:180px}
   }
 </style>
-<p class="pkc-h" id="contents-title" role="heading" aria-level="2">CONTENTS</p>
+<p class="pkc-h" id="contents-title" role="heading" aria-level="2">CONTENTS<small lang="ja">コンテンツ</small></p>
 <ul class="pkc-row" aria-labelledby="contents-title">
     <li><a class="pkc-card" href="/preview/games/bibilu/"><img src="/img/card/bibilu_bdg.webp" alt="ビビルの塔" loading="lazy"></a></li>
     <li><a class="pkc-card" href="/preview/games/trico/"><img src="/img/card/trico_bdg.png" alt="TRICO!" loading="lazy"></a></li>
