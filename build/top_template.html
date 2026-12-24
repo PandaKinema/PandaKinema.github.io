@@ -464,7 +464,7 @@
     /* スマホ:ロゴとJA/ENだけ。カテゴリは右のメニュー(≡)から */
     .navtg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
     .menu-btn{display:none}
-    @media (max-width:650px){
+    @media (max-width:800px){   /* メニューを三本線に畳む幅。項目を足したり名前を長くしたりしたら、800〜900pxで収まるか確かめる */
       .bar{position:relative;gap:10px;min-height:52px}
       .menu-btn{display:grid;place-items:center;order:3;flex:none;width:36px;height:36px;margin-right:-6px;cursor:pointer}
       .menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:20px;height:2px;border-radius:1px;background:#f3f2ee;transition:transform .25s ease,background .2s ease}
@@ -481,6 +481,8 @@
       .nav a:first-child{border-top:0}
       .lang{order:2}
       .lang label,.lang button{height:22px;padding:0 7px;font-size:13px}
+    }
+    @media (max-width:650px){
       .sp{display:inline}
       .b-brand .bb-lead{margin-top:-6px;font-size:12.5px;letter-spacing:.04em}
     }
@@ -492,7 +494,7 @@
   <div class="bar">
     <a class="home" href="#top"><img src="img/{{header_logo}}" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
-    <nav class="nav cond" aria-label="サイト"><a href="#news"><span class="cap">NEWS</span></a><a href="#board"><span class="cap">BOARD GAME</span></a><a href="#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="#movie"><span class="cap">MOVIE</span></a><a href="rules/"><span class="cap">RULES</span></a><a href="#about"><span class="cap">ABOUT</span></a><a class="shop" href="{{booth}}" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
+    <nav class="nav cond" aria-label="サイト"><a href="#news"><span class="cap">NEWS</span></a><a href="#board"><span class="cap">BOARD GAME</span></a><a href="#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="#movie"><span class="cap">MOVIE</span></a><a href="rules/"><span class="cap">HOW TO PLAY</span></a><a href="#about"><span class="cap">ABOUT</span></a><a class="shop" href="{{booth}}" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang cond" role="group" aria-label="言語 / Language"><label for="lang-ja"><span class="cap">JA</span></label><label for="lang-en"><span class="cap">EN</span></label></div>
     <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
   </div>

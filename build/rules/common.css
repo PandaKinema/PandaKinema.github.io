@@ -51,7 +51,7 @@
   /* スマホ:ロゴとJA/ENだけ。カテゴリは右のメニュー(≡)から(サイトのほかのページと同じ) */
   .navtg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
   .menu-btn{display:none}
-  @media (max-width:650px){
+  @media (max-width:800px){
     :root{--bar-h:52px}
     .site-header .bar{position:relative;gap:10px}
     .brand img{height:26px}
