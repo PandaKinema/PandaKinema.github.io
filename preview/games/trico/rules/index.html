@@ -204,6 +204,7 @@
   .cards img{width:100%;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
   .things{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
   .things img{width:var(--tw,46px)}
+  .things.fit{flex-wrap:nowrap} .things.fit img{flex:0 1 var(--tw,46px);min-width:0}   /* fit = 折り返さず、入りきらないときは少し小さくして1行に(トークン5個が「4個+1個」になる幅があった) */
   .sheet-icon{display:flex;gap:6px}
   .sheet-icon span{display:grid;place-items:center;width:40px;height:54px;border-radius:3px;background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.25);font:700 14px var(--cond);letter-spacing:.06em}
   .sheet-icon span:last-child{background:var(--head);color:var(--on-head)}
@@ -252,6 +253,11 @@
      stack-sm = 幅560px以下で積む / stack-xs = 幅374px以下(小さめのスマホ)でだけ積む。図を足すときは、幅320〜430pxで矢印の先が同じ行にあるか確かめる */
   @media (max-width:560px){ .viz.stack-sm{flex-direction:column;align-items:center} .viz.stack-sm>.arrow{transform:rotate(90deg)} }
   @media (max-width:374px){ .viz.stack-xs{flex-direction:column;align-items:center} .viz.stack-xs>.arrow{transform:rotate(90deg)} }
+  /* stack-md = 本文の箱(.panel)の中の幅が640px未満のとき積む。画面の幅ではなく箱の幅で決めるので、左に目次が出て本文がせまくなる幅(900〜960px)でも効く。
+     stack-sm だけの図は、幅561〜720pxと900〜960pxで、矢印だけが行き先と別の行に残るものがあった(ビビルの塔の手順1と天罰、こいこいのぼりの手順1と2)。
+     箱の幅で決める書き方(コンテナクエリ)に対応していない古いブラウザでは、stack-sm の動きのまま */
+  .panel{container-type:inline-size}
+  @container (max-width:639px){ .viz.stack-md{flex-direction:column;align-items:center} .viz.stack-md>.arrow{transform:rotate(90deg)} }
   /* 2つ以上を見くらべる図:点線で区切る */
   .viz.split{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));align-items:start;gap:0;padding-inline:0}
   .viz.split>.grp{padding-inline:12px}
@@ -505,18 +511,18 @@
     <nav class="toc" aria-label="目次">
       <p>Index</p>
       <ol>
-        <li><a href="#contents"><span class="ja">内容物</span></a></li>
-        <li><a href="#overview"><span class="ja">ゲームの目的</span></a></li>
-        <li><a href="#setup"><span class="ja">ゲームの準備</span></a></li>
-        <li><a href="#flow"><span class="ja">アピールの流れ</span></a>
+        <li><a href="#contents"><span class="ja"><span class="bx">内容物</span></span></a></li>
+        <li><a href="#overview"><span class="ja"><span class="bx">ゲームの<wbr>目的</span></span></a></li>
+        <li><a href="#setup"><span class="ja"><span class="bx">ゲームの<wbr>準備</span></span></a></li>
+        <li><a href="#flow"><span class="ja"><span class="bx">アピールの<wbr>流れ</span></span></a>
           <div class="sub" aria-label="手順"><a href="#step1">1</a><a href="#step2">2</a><a href="#step3">3</a><a href="#step4">4</a><a href="#step5">5</a></div></li>
-        <li><a href="#nico"><span class="ja">ニコ!</span></a></li>
-        <li><a href="#trico"><span class="ja">トリコ!</span></a></li>
-        <li><a href="#end"><span class="ja">ラウンド・ゲームの終了</span></a></li>
-        <li><a href="#two"><span class="ja">2人用ルール</span></a>
+        <li><a href="#nico"><span class="ja"><span class="bx">ニコ!</span></span></a></li>
+        <li><a href="#trico"><span class="ja"><span class="bx">トリコ!</span></span></a></li>
+        <li><a href="#end"><span class="ja"><span class="bx">ラウンド・ゲームの<wbr>終了</span></span></a></li>
+        <li><a href="#two"><span class="ja"><span class="bx">2人用ルール</span></span></a>
           <div class="sub" aria-label="手順"><a href="#two1">1</a><a href="#two2">2</a><a href="#two3">3</a><a href="#two4">4</a></div></li>
-        <li><a href="#qa"><span class="ja">よくある質問</span></a></li>
-        <li><a href="#history"><span class="ja">更新履歴</span></a></li>
+        <li><a href="#qa"><span class="ja"><span class="bx">よく<wbr>ある<wbr>質問</span></span></a></li>
+        <li><a href="#history"><span class="ja"><span class="bx">更新履歴</span></span></a></li>
       </ol>
     </nav>
 
@@ -539,7 +545,7 @@
             </div>
           </div>
           <div class="tc-items">
-            <div class="tc-item"><span class="tc-pic"><img class="tc-one tc-lh" src="/img/parts/tcr_lead.webp?v=389b5e34" alt=""></span><p class="clbl"><span class="ja"><span class="bx">リードプレイヤーマーカー<wbr>:1枚</span></span></p></div>
+            <div class="tc-item"><span class="tc-pic"><img class="tc-one tc-lh" src="/img/parts/tcr_lead.webp?v=389b5e34" alt=""></span><p class="clbl"><span class="ja"><span class="bx">リードプレイヤー<wbr>マーカー:1枚</span></span></p></div>
             <div class="tc-item"><span class="tc-pic"><span class="tc-turn"><img class="tc-one" src="/img/parts/tcr_sum.webp?v=31b5f47c" alt=""></span></span><p class="clbl"><span class="ja"><span class="bx">サマリー:1枚</span></span></p></div>
             <div class="tc-item"><span class="tc-pic"><img class="tc-man" src="/img/parts/tc_manual_sm.webp?v=191b726d" alt=""></span><p class="clbl"><span class="ja"><span class="bx">遊びかた説明書:1枚</span></span></p></div>
             <div class="tc-item"><span class="tc-pic"><span class="tc-marks" aria-hidden="true"><img src="/img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="/img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="/img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span></span><p class="clbl"><span class="ja"><span class="bx">トリコマーカー:3個</span></span></p></div>
@@ -846,7 +852,9 @@
   var pd=pg.querySelector(".pkc-pd"),prev=pg.querySelector(".prev"),next=pg.querySelector(".next"),items=[].slice.call(row.children),at=0;
   function left(it){return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft}
   function go(k){k=Math.max(0,Math.min(items.length-1,k));row.scrollTo({left:left(items[k]),behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
-  items.forEach(function(it,k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label",(k+1)+"番目");b.addEventListener("click",function(){go(k)});pd.appendChild(b)});
+  items.forEach(function(it,k){var b=document.createElement("button");b.type="button";b.addEventListener("click",function(){go(k)});pd.appendChild(b)});
+  function lab(){var en=/^en/i.test(document.documentElement.lang||"");prev.setAttribute("aria-label",en?"Previous":"前へ");next.setAttribute("aria-label",en?"Next":"次へ");[].forEach.call(pd.children,function(b,k){b.setAttribute("aria-label",en?"Item "+(k+1):(k+1)+"番目")})}   /* 読み上げ用の言葉は、表示の言語に合わせる */
+  lab();if(window.MutationObserver)new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   function sync(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;at=0;items.forEach(function(it,k){if(left(it)<=row.scrollLeft+8)at=k});if(end&&row.scrollLeft>4)at=items.length-1;
     [].forEach.call(pd.children,function(b,k){b.setAttribute("aria-current",k===at?"true":"false")});prev.disabled=row.scrollLeft<4;next.disabled=end;pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
   prev.addEventListener("click",function(){var x=row.scrollLeft,k=0;items.forEach(function(it,i){if(left(it)<x-Math.min(40,it.offsetWidth/4))k=i});go(k)});

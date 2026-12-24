@@ -204,6 +204,7 @@
   .cards img{width:100%;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
   .things{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
   .things img{width:var(--tw,46px)}
+  .things.fit{flex-wrap:nowrap} .things.fit img{flex:0 1 var(--tw,46px);min-width:0}   /* fit = 折り返さず、入りきらないときは少し小さくして1行に(トークン5個が「4個+1個」になる幅があった) */
   .sheet-icon{display:flex;gap:6px}
   .sheet-icon span{display:grid;place-items:center;width:40px;height:54px;border-radius:3px;background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.25);font:700 14px var(--cond);letter-spacing:.06em}
   .sheet-icon span:last-child{background:var(--head);color:var(--on-head)}
@@ -252,6 +253,11 @@
      stack-sm = 幅560px以下で積む / stack-xs = 幅374px以下(小さめのスマホ)でだけ積む。図を足すときは、幅320〜430pxで矢印の先が同じ行にあるか確かめる */
   @media (max-width:560px){ .viz.stack-sm{flex-direction:column;align-items:center} .viz.stack-sm>.arrow{transform:rotate(90deg)} }
   @media (max-width:374px){ .viz.stack-xs{flex-direction:column;align-items:center} .viz.stack-xs>.arrow{transform:rotate(90deg)} }
+  /* stack-md = 本文の箱(.panel)の中の幅が640px未満のとき積む。画面の幅ではなく箱の幅で決めるので、左に目次が出て本文がせまくなる幅(900〜960px)でも効く。
+     stack-sm だけの図は、幅561〜720pxと900〜960pxで、矢印だけが行き先と別の行に残るものがあった(ビビルの塔の手順1と天罰、こいこいのぼりの手順1と2)。
+     箱の幅で決める書き方(コンテナクエリ)に対応していない古いブラウザでは、stack-sm の動きのまま */
+  .panel{container-type:inline-size}
+  @container (max-width:639px){ .viz.stack-md{flex-direction:column;align-items:center} .viz.stack-md>.arrow{transform:rotate(90deg)} }
   /* 2つ以上を見くらべる図:点線で区切る */
   .viz.split{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));align-items:start;gap:0;padding-inline:0}
   .viz.split>.grp{padding-inline:12px}
@@ -519,15 +525,15 @@
     <nav class="toc" aria-label="目次">
       <p>Index</p>
       <ol>
-        <li><a href="#contents"><span class="ja">内容物</span></a></li>
-        <li><a href="#overview"><span class="ja">どんなゲーム?</span></a></li>
-        <li><a href="#setup"><span class="ja">ゲームの準備</span></a></li>
-        <li><a href="#flow"><span class="ja">ゲームの進め方</span></a>
+        <li><a href="#contents"><span class="ja"><span class="bx">内容物</span></span></a></li>
+        <li><a href="#overview"><span class="ja"><span class="bx">どんな<wbr>ゲーム?</span></span></a></li>
+        <li><a href="#setup"><span class="ja"><span class="bx">ゲームの<wbr>準備</span></span></a></li>
+        <li><a href="#flow"><span class="ja"><span class="bx">ゲームの<wbr>進め方</span></span></a>
           <div class="sub" aria-label="手順"><a href="#step1">1</a><a href="#step2">2</a><a href="#step3">3</a></div></li>
-        <li><a href="#token"><span class="ja">トークンの移動</span></a></li>
-        <li><a href="#end"><span class="ja">局、ゲームの終了</span></a></li>
+        <li><a href="#token"><span class="ja"><span class="bx">トークンの<wbr>移動</span></span></a></li>
+        <li><a href="#end"><span class="ja"><span class="bx">局、<wbr>ゲームの<wbr>終了</span></span></a></li>
         <li><a href="#qa">Q&amp;A</a></li>
-        <li><a href="#history"><span class="ja">更新履歴</span></a></li>
+        <li><a href="#history"><span class="ja"><span class="bx">更新履歴</span></span></a></li>
       </ol>
     </nav>
 
@@ -545,7 +551,7 @@
         <div class="crow two">
           <div class="cbox">
             <p class="clbl"><span class="ja"><span class="bx">そらカード:2枚<small>(表は<wbr>青空、<wbr>裏は<wbr>夕焼け)</small></span></span></p>
-            <div class="things skies" role="img" aria-label="そらカード2枚"><img src="/img/parts/kc_sl.webp?v=c05392f3" alt=""><img src="/img/parts/kc_sr.webp?v=7233a647" alt=""></div>
+            <div class="things skies fit" role="img" aria-label="そらカード2枚"><img src="/img/parts/kc_sl.webp?v=c05392f3" alt=""><img src="/img/parts/kc_sr.webp?v=7233a647" alt=""></div>
           </div>
           <div class="cbox">
             <p class="clbl"><span class="ja"><span class="bx">サマリー:1枚</span></span></p>
@@ -621,7 +627,7 @@
             <div class="step-head"><span class="snum" aria-hidden="true"><b>1</b></span><h3><span class="ja"><span class="bx">手札から<wbr>場に<wbr>1枚出す</span></span></h3></div>
             <p class="ja"><span class="bx">①手札から<wbr>1枚選び、<wbr>場に<wbr>出します。<wbr>場に<wbr>同じ<wbr>色が<wbr>あれば、<wbr>ペアで<wbr>獲得します。<br>(場に<wbr>同じ<wbr>色が<wbr>複数あっても<wbr>ペアに<wbr>できるのは<wbr>1枚です。)<br>②獲得したカードは<wbr>手元に<wbr>表向きで<wbr>置いて<wbr>おきます。<br><em>※同じ<wbr>色の<wbr>カードが<wbr>場に<wbr>なければ<wbr>そのまま<wbr>場に<wbr>置いて<wbr>おきます。</em></span></p>
             
-            <div class="viz stack-sm k" role="img" aria-label="手札から赤の3を出し、場札の赤の1とペアにして獲得する">
+            <div class="viz stack-sm stack-md k" role="img" aria-label="手札から赤の3を出し、場札の赤の1とペアにして獲得する">
               <div class="grp"><span class="lbl"><span class="ja"><span class="bx">手札</span></span></span><div class="hand"><span class="card"><img src="/img/parts/kc_b1.webp?v=5d6dc5da" alt=""></span><span class="card"><img src="/img/parts/kc_k1.webp?v=b4702d8e" alt=""></span><span class="card"><img src="/img/parts/kc_b1.webp?v=5d6dc5da" alt=""></span><span class="card"><img src="/img/parts/kc_g1.webp?v=7d18401d" alt=""></span><span class="card sel up"><img src="/img/parts/kc_r3.webp?v=f96ecfda" alt=""></span></div><span class="lbl"><span class="ja"><span class="bx">①1枚選んで<wbr>場に<wbr>出す</span></span></span></div>
               <span class="arrow" aria-hidden="true"></span>
               <div class="grp"><span class="lbl"><span class="ja"><span class="bx">場札</span></span></span><div class="row"><span class="card"><img src="/img/parts/kc_b1.webp?v=5d6dc5da" alt=""></span><span class="card"><img src="/img/parts/kc_k5.webp?v=da2c0a63" alt=""></span><span class="card"><img src="/img/parts/kc_g3.webp?v=e1da7497" alt=""></span><span class="card sel"><img src="/img/parts/kc_r1.webp?v=1c0bd412" alt=""></span><span class="card"><img src="/img/parts/kc_k3.webp?v=e48aec66" alt=""></span></div><span class="lbl"><span class="ja"><span class="bx">同じ<wbr>色(赤)と<wbr>ペア</span></span></span></div>
@@ -634,7 +640,7 @@
             <div class="step-head"><span class="snum" aria-hidden="true"><b>2</b></span><h3><span class="ja"><span class="bx">山札から<wbr>カードを<wbr>めくる</span></span></h3></div>
             <p class="ja"><span class="bx">①山札を<wbr>上から<wbr>1枚めくります。<wbr>場に<wbr>同じ<wbr>色が<wbr>あれば、<wbr>ペアで<wbr>獲得します。<br>(場に<wbr>同じ<wbr>色が<wbr>複数あっても<wbr>ペアに<wbr>できるのは<wbr>1枚です。)<br><em>※同じ<wbr>色の<wbr>カードが<wbr>場に<wbr>なければ<wbr>そのまま<wbr>場に<wbr>置いて<wbr>おきます。</em><br>②獲得したカードは<wbr>手元に<wbr>表向きで<wbr>置いて<wbr>おきます。</span></p>
             
-            <div class="viz stack-sm k" role="img" aria-label="山札から青の3をめくり、場札の青の1とペアにして獲得する">
+            <div class="viz stack-sm stack-md k" role="img" aria-label="山札から青の3をめくり、場札の青の1とペアにして獲得する">
               <div class="grp"><span class="lbl"><span class="ja"><span class="bx">山札</span></span></span><div class="row"><div class="deck" aria-hidden="true"><span class="card"><img src="/img/parts/kc_ura.webp?v=ded4ca0d" alt=""></span><span class="card"><img src="/img/parts/kc_ura.webp?v=ded4ca0d" alt=""></span><span class="card"><img src="/img/parts/kc_ura.webp?v=ded4ca0d" alt=""></span></div><span class="card sel"><img src="/img/parts/kc_b3.webp?v=145adfb4" alt=""></span></div><span class="lbl"><span class="ja"><span class="bx">①1枚めくる</span></span></span></div>
               <span class="arrow" aria-hidden="true"></span>
               <div class="grp"><span class="lbl"><span class="ja"><span class="bx">場札</span></span></span><div class="row"><span class="card sel"><img src="/img/parts/kc_b1.webp?v=5d6dc5da" alt=""></span><span class="card"><img src="/img/parts/kc_k5.webp?v=da2c0a63" alt=""></span><span class="card"><img src="/img/parts/kc_g3.webp?v=e1da7497" alt=""></span><span class="card"><img src="/img/parts/kc_k3.webp?v=e48aec66" alt=""></span></div><span class="lbl"><span class="ja"><span class="bx">同じ<wbr>色(青)と<wbr>ペア</span></span></span></div>
@@ -792,7 +798,9 @@
   var pd=pg.querySelector(".pkc-pd"),prev=pg.querySelector(".prev"),next=pg.querySelector(".next"),items=[].slice.call(row.children),at=0;
   function left(it){return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft}
   function go(k){k=Math.max(0,Math.min(items.length-1,k));row.scrollTo({left:left(items[k]),behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
-  items.forEach(function(it,k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label",(k+1)+"番目");b.addEventListener("click",function(){go(k)});pd.appendChild(b)});
+  items.forEach(function(it,k){var b=document.createElement("button");b.type="button";b.addEventListener("click",function(){go(k)});pd.appendChild(b)});
+  function lab(){var en=/^en/i.test(document.documentElement.lang||"");prev.setAttribute("aria-label",en?"Previous":"前へ");next.setAttribute("aria-label",en?"Next":"次へ");[].forEach.call(pd.children,function(b,k){b.setAttribute("aria-label",en?"Item "+(k+1):(k+1)+"番目")})}   /* 読み上げ用の言葉は、表示の言語に合わせる */
+  lab();if(window.MutationObserver)new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   function sync(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;at=0;items.forEach(function(it,k){if(left(it)<=row.scrollLeft+8)at=k});if(end&&row.scrollLeft>4)at=items.length-1;
     [].forEach.call(pd.children,function(b,k){b.setAttribute("aria-current",k===at?"true":"false")});prev.disabled=row.scrollLeft<4;next.disabled=end;pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
   prev.addEventListener("click",function(){var x=row.scrollLeft,k=0;items.forEach(function(it,i){if(left(it)<x-Math.min(40,it.offsetWidth/4))k=i});go(k)});
