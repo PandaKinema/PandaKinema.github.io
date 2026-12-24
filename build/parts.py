@@ -120,6 +120,7 @@ def footer_nav(root, mode='lang'):
 CONTENTS_CSS = '''<style>
   /* CONTENTS:カードの列(build/parts.py)。横に送れる。スマホでは少し小さく。カードの幅と高さは数字で決める(縦横比 560:790 → 163×230 / 128×180) */
   .pkc-h{margin:0 0 14px;font-family:var(--cond);font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1;letter-spacing:.01em;text-transform:uppercase;text-align:left;color:#f3f2ee}
+  .pkc-h small{margin-left:10px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;color:#cdd2d4;text-transform:none}   /* 見出しに添える日本語名「コンテンツ」。トップの見出し(.cond .jl)と同じ見た目。英語表示では出ない */
   .pkc-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
   .pkc-row::-webkit-scrollbar{display:none}
   .pkc-row li{flex:none;margin:0;padding:0}
@@ -213,5 +214,6 @@ def contents(root, mode='lang', here=None):
         name = ('<img src="%s" %s loading="lazy">' % (pic(t['title_image']), alt(ja, en))) if t.get('title_image') else text(ja, en)
         out.append('    <li><a class="pkc-card pkc-tool" href="%s" style="background:%s;color:%s">%s<span class="pkc-name">%s</span>%s</a></li>' % (
             href(t.get('url'), '#tools'), e(cbg), e(cfg), art, name, new if t.get('new') else ''))
-    return (CONTENTS_CSS + '<p class="pkc-h" id="contents-title" role="heading" aria-level="2">CONTENTS</p>\n'
-            '<ul class="pkc-row" aria-labelledby="contents-title">\n' + '\n'.join(out) + '\n</ul>')
+    jl = {'ja': '<small>コンテンツ</small>', 'class': '<small class="ja">コンテンツ</small>'}.get(mode, '<small lang="ja">コンテンツ</small>')   # 日本語名(英語表示では出ない)
+    return (CONTENTS_CSS + '<p class="pkc-h" id="contents-title" role="heading" aria-level="2">CONTENTS%s</p>\n' % jl
+            + '<ul class="pkc-row" aria-labelledby="contents-title">\n' + '\n'.join(out) + '\n</ul>')

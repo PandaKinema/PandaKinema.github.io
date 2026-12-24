@@ -47,7 +47,7 @@ content:
       - { name: time, label: 時間, type: string, description: "例:11:00〜16:00。空でOK" }
       - { name: status_ja, label: 印, type: string, description: "イベント名の横に出る小さな印。例:申込中。確定したら空に" }
       - { name: status_en, label: 印(英語), type: string, description: "例:Applied", hidden: true }
-      - { name: booth_ja, label: ブース, type: string, description: "ブース番号など。例:ブース A-12。決まったら入れる(空でOK)" }
+      - { name: booth_ja, label: ブース, type: string, description: "イベント名の右に小さく出る短い言葉。例:ブース A-12、午後の部。決まったら入れる(空でOK)" }
       - { name: booth_en, label: ブース(英語), type: string, description: "例:Booth A-12", hidden: true }
       - { name: link, label: リンク先, type: string, description: "イベントの公式サイトのURL。空ならリンクなし" }
 
