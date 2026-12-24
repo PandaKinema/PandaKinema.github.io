@@ -402,35 +402,36 @@
   }
   @media (max-width:560px){ .tc-head{gap:10px} .snum{width:46px;height:36px} .snum b{font-size:17px} .tc-txt{padding-top:5px} }
 
-  /* アピールの勝利条件:サマリーと同じ黄色の帯。カードは帯からはみ出すくらい大きく、傾けて */
-  .tc-cond{display:flex;flex-direction:column;gap:16px;padding:6px 0 2px;color:var(--main);font-family:var(--num)}
-  .tc-cond-t{align-self:center;margin:0 0 2px;padding:.28em 1.5em .32em;border-radius:999px;background:var(--accent);font-size:clamp(20px,2.6vw,25px);font-weight:800;line-height:1.25;letter-spacing:.04em;text-align:center}
-  .tc-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);align-items:center;gap:0 clamp(10px,1.8vw,18px);min-height:56px;padding:0 clamp(16px,2.6vw,28px);border-radius:999px;background:var(--accent);font-size:clamp(16px,1.9vw,19px);font-weight:800;line-height:1.3}
-  .tc-c b{font-size:1.3em;letter-spacing:.02em}
-  .tc-r{text-align:center}
-  .tc-r.sm{font-size:.86em}
-  .tc-r em{color:var(--hl)}
-  .chips{display:flex;gap:5px;margin-block:-9px}
-  .chips i{display:block;width:30px;height:40px;border:3px solid #fff;border-radius:6px;box-shadow:0 0 0 2.5px var(--main);rotate:15deg}
+  /* アピールの勝利条件:印刷した説明書と同じ並び(文字 → 色カード → 矢印 → 結果 を、1本の黄色い帯に)。どの画面幅でも並びは変えない。
+     大きさは全部 em で、もとになる文字の大きさ(--f)を箱の幅から決めるので、スマホでは並びのまま全体が小さくなる。
+     寸法は紙(2025年11月発行)の実測。小さい文字を1として:帯の長さ26・高さ2.2/太い文字1.25/カード1.72×2.4・傾き16度・並びの間隔2.13/
+     矢印1.55×1.4/帯と帯のすき間0.66。2色の行の結果は赤の2行。
+     英語は文字が長いので、条件を2行に、結果を少し小さくして同じ帯に収める */
+  .tc-cond{display:flex;flex-direction:column;align-items:center;padding:6px 0 2px;color:var(--main);font-family:var(--num);font-weight:800}
+  .tc-cond>*{--f:min(18px,calc((100vw - 68px) / 26.5));font-size:var(--f)}   /* 箱の幅 = 画面の幅 - 68px(スマホ)。下の @supports が使えるブラウザーでは、箱の幅そのものから決める */
+  @supports (width:1cqw){ .tc-cond{container-type:inline-size} .tc-cond>*{--f:min(18px,calc(100cqw / 26.5))} }
+  .tc-cond-t{margin:0 0 .8em;padding:.2em 1.3em .26em;border-radius:999px;background:var(--main);color:#fff;font-size:calc(var(--f) * 1.1);line-height:1.25;letter-spacing:.04em;text-align:center}
+  .tc-row{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);align-items:center;width:26em;max-width:100%;min-height:2.2em;padding:0 .75em 0 .7em;border-radius:999px;background:var(--accent);line-height:1.15}
+  .tc-row+.tc-row{margin-top:.66em}
+  .tc-c{margin-right:.95em;white-space:nowrap}
+  .tc-c b{font-size:1.25em;letter-spacing:.02em}
+  .chips{display:flex;gap:.41em;margin-block:-.16em}
+  .chips i{display:block;width:1.72em;height:2.4em;border:.14em solid #fff;border-radius:.28em;box-shadow:0 0 0 .09em var(--main);rotate:16deg}
   .chips i.p{background:#7a5ba6}
   .chips i.y{background:#fbc900}
   .chips i.r{background:#e8323c}
-  .tc-to{width:30px;height:28px;background:var(--hl);clip-path:polygon(0 30%,52% 30%,52% 0,100% 50%,52% 100%,52% 70%,0 70%)}
-  .tc-note{margin:0;color:var(--hl);font-size:14px;font-weight:800;line-height:1.6;text-align:center}
-  html[data-lang="en"] .tc-c{font-size:.92em}
-  @media (min-width:561px){ html[data-lang="en"] .tc-row{grid-template-columns:minmax(0,1.3fr) auto auto minmax(0,1fr)} }
-  @media (max-width:560px){
-    .tc-cond{gap:12px}
-    .tc-row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"c chips" "r r";gap:10px 10px;padding:12px 16px 10px;border-radius:22px;font-size:16px}
-    .tc-c{grid-area:c}.chips{grid-area:chips;justify-self:end;margin-block:-4px 0}.chips i{width:24px;height:32px;border-width:2.5px;border-radius:5px;box-shadow:0 0 0 2px var(--main)}
-    .tc-to{display:none}
-    .tc-r{grid-area:r;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.55)}
-    .tc-r::before{content:"";flex:none;width:22px;height:20px;background:var(--hl);clip-path:polygon(0 30%,52% 30%,52% 0,100% 50%,52% 100%,52% 70%,0 70%)}
-    .tc-r.sm{font-size:.9em}
-    .tc-note{font-size:13px;text-align:left}
-  }
-  /* 幅の狭いスマホ:文字の列を伸び縮みする側にする(文字がカードの下にもぐり込まないように。入りきらないときは文字が折り返す) */
-  @media (max-width:374px){ .tc-row{grid-template-columns:minmax(0,1fr) auto} }
+  .tc-to{width:1.55em;height:1.4em;margin:0 .5em 0 .8em;background:var(--hl);clip-path:polygon(0 30%,52% 30%,52% 0,100% 50%,52% 100%,52% 70%,0 70%)}
+  .tc-r{font-size:1.25em;text-align:center;white-space:nowrap}
+  .tc-c wbr,.tc-r wbr{display:none}   /* 文節の切れ目の印(<wbr>)は nowrap でも折り返してしまうので、帯の中では消す */
+  .tc-r.sm{font-size:1em;line-height:1.02;color:var(--hl)}
+  .tc-r em{color:var(--hl)}
+  .tc-note{width:calc(var(--f) * 26);max-width:100%;margin:calc(var(--f) * .8) 0 0;padding-left:calc(var(--f) * .7 + 1em);text-indent:-1em;color:var(--hl);font-size:max(12px,calc(var(--f) * .85));line-height:1.5;text-align:left;text-wrap:balance}
+  html[data-lang="en"] .tc-c{max-width:7em;margin-right:.6em;white-space:normal;line-height:1.02;font-size:.9em}
+  html[data-lang="en"] .tc-c b{font-size:1.3em}
+  html[data-lang="en"] .tc-r{font-size:1.1em;white-space:normal;line-height:1.05}
+  html[data-lang="en"] .tc-r.sm{font-size:.8em;white-space:nowrap}
+  html[data-lang="en"] .tc-c wbr,html[data-lang="en"] .tc-r wbr{display:inline}
+  html[data-lang="en"] .tc-note{padding-left:calc(var(--f) * .7);text-indent:0}
 
   /* 場のカードの WIN:赤い札をカードの上に */
   .tc-win-row{padding-top:16px}
@@ -543,7 +544,7 @@
         <h2 id="h-setup"><span class="ja"><span class="bx">ゲームの<wbr>準備</span></span></h2>
         <div class="prose">
           <p class="rnote"><a href="#two"><span class="ja"><span class="bx">※こちらは<wbr>3人用の<wbr>ルールです。<wbr>2人で<wbr>遊ぶ際は<wbr>下の<wbr>「2人用ルール」を<wbr>参照してください。</span></span></a></p>
-          <p class="ja"><span class="bx">カードを<wbr>よく<wbr>混ぜて<wbr>全員に<wbr>配り切ります。<wbr>1人に<wbr>配られる<wbr>手札は<wbr>10枚です。<br>適当な<wbr>方法で<em><wbr>リードプレイヤー(親)</em>を<wbr>決めたら、<wbr>その<wbr>人は<wbr>リードプレイヤーマーカーを<wbr>受け取り、<wbr>手元に<wbr>置いてください。<em><wbr>トリコマーカーは<wbr>ラウンドの<wbr>勝者が<wbr>獲得します。</em><wbr>最初は<wbr>全員が<wbr>手の<wbr>届く<wbr>適当な<wbr>位置に<wbr>置いてください。</span></p>
+          <p class="ja"><span class="bx">カードを<wbr>よく<wbr>混ぜて<wbr>全員に<wbr>配り切ります。<wbr>1人に<wbr>配られる<wbr>手札は<wbr>10枚です。<br>適当な<wbr>方法で<b><wbr>リードプレイヤー(親)</b>を<wbr>決めたら、<wbr>その<wbr>人は<wbr>リードプレイヤーマーカーを<wbr>受け取り、<wbr>手元に<wbr>置いてください。<b><wbr>トリコマーカーは<wbr>ラウンドの<wbr>勝者が<wbr>獲得します。</b><wbr>最初は<wbr>全員が<wbr>手の<wbr>届く<wbr>適当な<wbr>位置に<wbr>置いてください。</span></p>
           
           <div class="viz" role="img" aria-label="3人に手札を10枚ずつ配り、リードプレイヤーはリードプレイヤーマーカーを受け取る。トリコマーカーは全員が手の届く位置に置く">
             <div class="grp"><span class="tag"><span class="ja"><span class="bx">リードプレイヤー</span></span></span><div class="row" style="align-items:center"><div class="deck"><span class="card"><img src="/img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="/img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="/img/parts/tcr_ura.webp?v=77e4165d" alt=""></span></div><span class="card tc-lh"><img src="/img/parts/tcr_lead.webp?v=389b5e34" alt=""></span></div><span class="lbl"><span class="ja"><span class="bx">手札10枚</span></span></span></div>
@@ -591,7 +592,7 @@
               <div class="tc-row"><span class="tc-c"><span class="ja"><span class="bx">・場の<wbr>色が<b><wbr>1色</b></span></span></span><span class="chips" role="img" aria-label="紫・紫・紫"><i class="p"></i><i class="p"></i><i class="p"></i></span><span class="tc-to" aria-hidden="true"></span><span class="tc-r"><span class="ja"><span class="bx">最も<wbr>大きい<wbr>数</span></span></span></div>
               <div class="tc-row"><span class="tc-c"><span class="ja"><span class="bx">・場の<wbr>色が<b><wbr>2色</b></span></span></span><span class="chips" role="img" aria-label="紫・紫・黄"><i class="p"></i><i class="p"></i><i class="y"></i></span><span class="tc-to" aria-hidden="true"></span><span class="tc-r sm"><span class="ja"><span class="bx">同じ<wbr>色の<wbr>中で<br>最も<em><wbr>小さい</em><wbr>数</span></span></span></div>
               <div class="tc-row"><span class="tc-c"><span class="ja"><span class="bx">・場の<wbr>色が<b><wbr>3色</b></span></span></span><span class="chips" role="img" aria-label="紫・黄・赤"><i class="p"></i><i class="y"></i><i class="r"></i></span><span class="tc-to" aria-hidden="true"></span><span class="tc-r"><span class="ja"><span class="bx">最も<wbr>大きい<wbr>数</span></span></span></div>
-              <p class="tc-note"><span class="ja"><span class="bx">※勝った<wbr>カードが<wbr>複数あった<wbr>場合アピールは<wbr>無効と<wbr>なり、<wbr>全て<wbr>捨て札に<wbr>なる。</span></span></p>
+              <p class="tc-note"><span class="ja"><span class="bx">※勝った<wbr>カードが<wbr>複数あった<wbr>場合この<wbr>アピールは<wbr>無効と<wbr>なり、<wbr>全て<wbr>捨て札に<wbr>なる。</span></span></p>
             </div>
             <div class="viz" role="img" aria-label="場の色が3色なので、最も大きい紫の30の勝ち">
               <div class="grp"><div class="row tc-win-row"><span class="card"><img src="/img/parts/tcr_r21.webp?v=c45572cb" alt=""></span><span class="card sel"><b class="tc-win">WIN</b><img src="/img/parts/tcr_p30.webp?v=45ee2d77" alt=""></span><span class="card"><img src="/img/parts/tcr_y12.webp?v=e090c5c6" alt=""></span></div><span class="lbl"><span class="ja"><span class="bx">場</span></span></span></div>
@@ -691,7 +692,7 @@
           <p class="ja"><span class="bx">トリコを<wbr>2人で<wbr>遊ぶ時は、<wbr>少しだけ<wbr>遊び方が<wbr>変化します。<wbr>残った<wbr>10枚の<wbr>カードを<b><wbr>仮想プレイヤー</b>と<wbr>して<wbr>扱い、<b><wbr>常に<wbr>リードプレイヤーの<wbr>役割を<wbr>務めます。</b><wbr>仮想プレイヤーが<wbr>勝利した<wbr>場合アピールは<wbr>無効と<wbr>なり、<wbr>捨て札に<wbr>なります。<wbr>2人の<wbr>プレイヤーは<wbr>仮想プレイヤーが<wbr>勝たないように<wbr>しつつ、<wbr>お互いを<wbr>出し抜かなければいけません。</span></p>
           
           <h3 class="tc-band"><span class="ja"><span class="bx">ゲームの<wbr>準備</span></span></h3>
-          <p class="ja"><span class="bx">カードを<wbr>よく<wbr>混ぜて<wbr>手札を<wbr>10枚ずつ<wbr>配ります。<br>残った<wbr>10枚の<wbr>カードは<wbr>積み重ねて<wbr>山札の<wbr>状態に<wbr>して、<em><wbr>仮想プレイヤー</em>と<wbr>して<wbr>扱います。<br><em>2人用ルールでは<wbr>リードプレイヤーマーカーは<wbr>使用しません。<wbr>常に<wbr>仮想プレイヤーが<wbr>リードプレイヤーを<wbr>務めます。</em><wbr>トリコマーカーは<wbr>ラウンドの<wbr>勝者が<wbr>獲得します。<wbr>最初は<wbr>全員が<wbr>手の<wbr>届く<wbr>適当な<wbr>位置に<wbr>置いてください。</span></p>
+          <p class="ja"><span class="bx">カードを<wbr>よく<wbr>混ぜて<wbr>手札を<wbr>10枚ずつ<wbr>配ります。<br>残った<wbr>10枚の<wbr>カードは<wbr>積み重ねて<wbr>山札の<wbr>状態に<wbr>して、<em><wbr>仮想プレイヤー</em>と<wbr>して<wbr>扱います。<br><em>2人用ルールでは<wbr>リードプレイヤーマーカーは<wbr>使用しません。<wbr>常に<wbr>仮想プレイヤーが<wbr>リードプレイヤーを<wbr>務めます。</em><b><wbr>トリコマーカーは<wbr>ラウンドの<wbr>勝者が<wbr>獲得します。</b><wbr>最初は<wbr>全員が<wbr>手の<wbr>届く<wbr>適当な<wbr>位置に<wbr>置いてください。</span></p>
           
           <h3 class="tc-band"><span class="ja"><span class="bx">アピールの<wbr>流れ</span></span></h3>
         </div>
