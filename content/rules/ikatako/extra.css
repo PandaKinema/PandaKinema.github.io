@@ -81,6 +81,8 @@
   .stk img:nth-child(2){left:6px;top:6px;rotate:4deg}
   .stk img:nth-child(3){left:10px;top:10px;rotate:-5deg}
   .stk.faded img{opacity:.4}
+  /* 「ミス!」+重ねたカード:ひとまとまり(スマホで図を縦に積むとき、この2つは横に並べたままにする)。PCでは今までと同じ並び */
+  .miss-from{display:flex;align-self:stretch;align-items:flex-end;justify-content:center;gap:22px}
   .mid-row{align-items:center}
   .say{max-width:120px;font-size:12.5px;font-weight:800;line-height:1.5}
   .say b{display:block;color:var(--hl);font-size:16px}

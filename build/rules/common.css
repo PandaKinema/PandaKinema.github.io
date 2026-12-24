@@ -217,7 +217,10 @@
   .card.sel img{outline:3px solid var(--hl);outline-offset:2px}
   .card.dim img{opacity:.35}
   .arrow{align-self:center;flex:none;width:0;height:0;border-left:13px solid var(--head);border-block:9px solid transparent;opacity:.85}
+  /* 横に並びきらない図は、縦に積んで矢印を下向きに(そのまま折り返すと、矢印だけが行き先と別の行に残る)。
+     stack-sm = 幅560px以下で積む / stack-xs = 幅374px以下(小さめのスマホ)でだけ積む。図を足すときは、幅320〜430pxで矢印の先が同じ行にあるか確かめる */
   @media (max-width:560px){ .viz.stack-sm{flex-direction:column;align-items:center} .viz.stack-sm>.arrow{transform:rotate(90deg)} }
+  @media (max-width:374px){ .viz.stack-xs{flex-direction:column;align-items:center} .viz.stack-xs>.arrow{transform:rotate(90deg)} }
   /* 2つ以上を見くらべる図:点線で区切る */
   .viz.split{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));align-items:start;gap:0;padding-inline:0}
   .viz.split>.grp{padding-inline:12px}

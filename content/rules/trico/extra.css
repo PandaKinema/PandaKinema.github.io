@@ -21,6 +21,7 @@
   .viz.tc-top{align-items:flex-start}
   .viz.tc-top>.arrow{align-self:flex-start;margin-top:calc(var(--cw,52px) * .7 - 9px)}
   @media (min-width:900px){ .viz.tc-top>.arrow{margin-top:33px} }
+  @media (max-width:374px){ .viz.tc-top.stack-xs{align-items:center} .viz.tc-top.stack-xs>.arrow{align-self:center;margin-top:0} }   /* 縦に積むときは、矢印を真ん中に */
 
   /* 内容物:説明書と同じく、カード30枚を6列に。右に小物 */
   .tc-contents{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:24px 28px;align-items:start}
@@ -74,6 +75,8 @@
     .tc-r.sm{font-size:.9em}
     .tc-note{font-size:13px;text-align:left}
   }
+  /* 幅の狭いスマホ:文字の列を伸び縮みする側にする(文字がカードの下にもぐり込まないように。入りきらないときは文字が折り返す) */
+  @media (max-width:374px){ .tc-row{grid-template-columns:minmax(0,1fr) auto} }
 
   /* 場のカードの WIN:赤い札をカードの上に */
   .tc-win-row{padding-top:16px}
