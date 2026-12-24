@@ -123,7 +123,8 @@
   .spec dt{font-size:11px;opacity:.72}
   .spec dd{margin:0}
   .cover-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:12.5px;font-weight:700;opacity:.75}
-  .cover-meta a{text-underline-offset:3px}
+  .cover-meta a{position:relative;text-underline-offset:3px}
+  .cover-meta a::after{content:"";position:absolute;inset:-12px 0}   /* 「最終更新」:押せる範囲を上下に広げる(文字だけだと高さ19px) */
   .story{display:flex;flex-direction:column;gap:10px;padding-left:40px;border-left:2px solid color-mix(in srgb,var(--on-cover) 22%,transparent)}
   .catch{margin:0;font-size:clamp(24px,3.4vw,32px);font-weight:900;line-height:1.25;text-wrap:balance}
   .story p{margin:0}
@@ -297,6 +298,7 @@
   @media (max-width:560px){ .log li{grid-template-columns:minmax(0,1fr);gap:0} }   /* スマホ:日付の下に文を置く(横に並べると文の列が1行11字ほどになり、短い文でも何行にもなっていた) */
   .log .chg{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:4px;background:var(--hl);color:#fff;font-size:12px;font-weight:800;vertical-align:2px}
   .legend{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+  .legend .nw{white-space:nowrap}   /* 印と、すぐあとの「、」を離さない(Safari で「、」が行の頭に来ていた) */
   /* クレジット(奥付にあたるところ。meta.yml の credits_ja / credits_en) */
   .credits{margin:0;padding-top:14px;border-top:1.5px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink-soft)}
   .credits+.credits{padding-top:0;border-top:0}
@@ -411,7 +413,7 @@
   .rxg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .rxr.shout{justify-content:center}
   .tl{display:flex;flex-direction:column;gap:4px;margin:0;padding-left:1.2em;font-size:14px;line-height:1.7}
-  @media (max-width:560px){ .rxg{grid-template-columns:minmax(0,1fr)} .rxr.top{flex-direction:column} }
+  @media (max-width:560px){ .rxg{grid-template-columns:minmax(0,1fr)} .rxr.top{flex-direction:column} .rxr.col-sm{flex-direction:column;align-items:flex-start;gap:8px} }   /* col-sm:カードが3枚ならぶ行は、スマホでは文をカードの下に(横だと文の列が細すぎて「サルベージ/!」と切れていた) */
   /* 囲み */
   .box.sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   @media (max-width:620px){ .box.sp{grid-template-columns:minmax(0,1fr)} }
@@ -656,7 +658,7 @@
                 </div>
                 <div class="rxb">
                   <p class="pill"><span class="ja"><span class="bx">特殊カードの<wbr>時</span></span></p>
-                  <div class="rxr"><span class="row"><span class="card"><img src="/img/parts/ic_6u.webp?v=3512306d" alt="うずしお6"></span><span class="card"><img src="/img/parts/ic_9u.webp?v=b336318a" alt="うずしお9"></span><span class="card"><img src="/img/parts/ic_1s.webp?v=f3afa4a7" alt="サルベージ1"></span></span>
+                  <div class="rxr col-sm"><span class="row"><span class="card"><img src="/img/parts/ic_6u.webp?v=3512306d" alt="うずしお6"></span><span class="card"><img src="/img/parts/ic_9u.webp?v=b336318a" alt="うずしお9"></span><span class="card"><img src="/img/parts/ic_1s.webp?v=f3afa4a7" alt="サルベージ1"></span></span>
                     <p><span class="ja"><span class="bx">名前を<wbr>さけぶ。<br>「うずしお!」<wbr>「サルベージ!」</span></span></p></div>
                 </div>
                 <div class="rxb danger">
@@ -690,7 +692,7 @@
               
             </div></div>
             <div class="box sp">
-              <div class="rxr"><span class="row"><span class="card"><img src="/img/parts/ic_6u.webp?v=3512306d" alt="うずしお6"></span><span class="card"><img src="/img/parts/ic_9u.webp?v=b336318a" alt="うずしお9"></span></span>
+              <div class="rxr col-sm"><span class="row"><span class="card"><img src="/img/parts/ic_6u.webp?v=3512306d" alt="うずしお6"></span><span class="card"><img src="/img/parts/ic_9u.webp?v=b336318a" alt="うずしお9"></span></span>
                 <p><span class="ja"><span class="bx"><b>うずしお(6、<wbr>9):</b><br>減点または<wbr>この<wbr>カードを<wbr>減点と<wbr>して<wbr>押し付ける。</span></span></p></div>
               <div class="rxr"><span class="card"><img src="/img/parts/ic_1s.webp?v=f3afa4a7" alt="サルベージ1"></span>
                 <p><span class="ja"><span class="bx"><b>サルベージ(1):</b><br>自分の<wbr>任意の<wbr>減点1枚を<wbr>得点に<wbr>戻すことができる。</span></span></p></div>
@@ -773,7 +775,7 @@
             </div>
             <div class="rxb">
               <p class="pill"><span class="ja"><span class="bx">特殊カードの<wbr>時</span></span></p>
-              <div class="rxr"><span class="row"><span class="card"><img src="/img/parts/ic_6u.webp?v=3512306d" alt="うずしお6"></span><span class="card"><img src="/img/parts/ic_9u.webp?v=b336318a" alt="うずしお9"></span><span class="card"><img src="/img/parts/ic_1s.webp?v=f3afa4a7" alt="サルベージ1"></span></span>
+              <div class="rxr col-sm"><span class="row"><span class="card"><img src="/img/parts/ic_6u.webp?v=3512306d" alt="うずしお6"></span><span class="card"><img src="/img/parts/ic_9u.webp?v=b336318a" alt="うずしお9"></span><span class="card"><img src="/img/parts/ic_1s.webp?v=f3afa4a7" alt="サルベージ1"></span></span>
                 <p><span class="ja"><span class="bx">「うずしお!」<br>「サルベージ!」<br>と<wbr>名前を<wbr>さけんでから<wbr>数字を<wbr>宣言する。</span></span></p></div>
               <p><span class="ja"><span class="bx">その<wbr>あと、<wbr>それぞれ効果を<wbr>発動します。<br><em>うずしお(6、<wbr>9):次の<wbr>人から<wbr>プレイ順が<wbr>逆回りに<wbr>なる。</em><br><em>サルベージ(1):最も<wbr>古い<wbr>ミス山(後述)を<wbr>回収して、<wbr>山札の<wbr>一番下に<wbr>置く。</em></span></span></p>
             </div>
@@ -892,7 +894,7 @@
                 <p><span class="ja"><span class="bx">この<wbr>カードを<wbr>配置した<wbr>あと、<wbr>山札の<wbr>上から<wbr>カードを<wbr>2枚めくる。<em><wbr>そのうち1枚を<wbr>得点と<wbr>して<wbr>配置し、<wbr>もう<wbr>1枚を<wbr>山札の<wbr>下に<wbr>戻します。</em></span></span></p></div></div>
             </div>
             <div class="box">
-              <div class="rxr"><span class="row"><span class="card"><img src="/img/parts/ic_6u.webp?v=3512306d" alt="うずしお6"></span><span class="card"><img src="/img/parts/ic_9u.webp?v=b336318a" alt="うずしお9"></span></span>
+              <div class="rxr col-sm"><span class="row"><span class="card"><img src="/img/parts/ic_6u.webp?v=3512306d" alt="うずしお6"></span><span class="card"><img src="/img/parts/ic_9u.webp?v=b336318a" alt="うずしお9"></span></span>
                 <div><h4><span class="ja"><span class="bx">うずしお(6、<wbr>9):</span></span></h4>
                 <p><span class="ja"><span class="bx">この<wbr>カードを<wbr>配置した<wbr>時、<em><wbr>隣接する<wbr>得点カードを<wbr>上下逆さま</em>に<wbr>します。<wbr>得点は<wbr>減点に<wbr>なり、<wbr>減点は<wbr>得点に<wbr>なります。</span></span></p></div></div>
             </div>
@@ -953,7 +955,7 @@
           <li><time datetime="2026-11-01">2026.11.01</time><span><span class="chg"><span class="ja"><span class="bx">訂正</span></span></span><span class="ja"><span class="bx">説明書の<wbr>誤りを<wbr>訂正しました<wbr>(内容物:ノーマルカードは<wbr>「4、<wbr>5×3枚」<wbr>/対戦ルール:<wbr>「イカタコ(18)」は<wbr>両手/協力ルール:ミス山は<wbr>サルベージの<wbr>効果で<wbr>回収できる)。</span></span></span></li>
           <li><time datetime="2026-11-01">2026.11.01</time><span><span class="ja"><span class="bx">WEB版を<wbr>公開しました。</span></span></span></li>
         </ol>
-        <p class="legend"><span class="ja"><span class="bx">ルールが<wbr>変わった<wbr>更新には <span class="chg">ルール変更</span>、<wbr>印刷した<wbr>説明書の<wbr>誤りを<wbr>直した<wbr>更新には <span class="chg">訂正</span> の<wbr>印を<wbr>付けます。</span></span></p>
+        <p class="legend"><span class="ja"><span class="bx">ルールが<wbr>変わった<wbr>更新には <span class="nw"><span class="chg">ルール変更</span>、</span><wbr>印刷した<wbr>説明書の<wbr>誤りを<wbr>直した<wbr>更新には <span class="chg">訂正</span> の<wbr>印を<wbr>付けます。</span></span></p>
       </section>
 
 
@@ -1023,6 +1025,12 @@
   /* いちばん下の行(© ・ アクセス解析の注記 ・ BACK TO TOP)。置き場所と余白は各ページの .site-footer のまま、文字の見た目と押せる大きさだけ、ここで全ページそろえる。
      この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
   .site-footer{color:#cdd2d4;font-size:12px}
+  /* ヘッダーの小さい押しどころ(ロゴ 26×28px、JA/EN 高さ22px):見た目はそのまま、押せる範囲だけ広げる。全ページ共通(2026-12-24) */
+  .site-header .home,.site-header .brand,.site-header .lang>*{position:relative}
+  .site-header .home::after,.site-header .brand::after{content:"";position:absolute;inset:-10px -8px}
+  .site-header .lang>*::after{content:"";position:absolute;inset:-12px 0}
+  /* 日本語の禁則をきびしめに:行の頭に「ー」や小さい「ッ」「ャ」が来ないようにする(Safari は指定がないと来る)。全ページ共通 */
+  body{line-break:strict}
   .site-footer>a{display:inline-flex;align-items:center;font-family:var(--cond);font-size:14px;font-weight:400;letter-spacing:.08em;color:inherit;text-decoration:none}
   @media (max-width:650px){
     .site-footer{flex-direction:column;gap:2px;text-align:center;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
