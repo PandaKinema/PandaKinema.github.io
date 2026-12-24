@@ -24,7 +24,7 @@
     :root{--bg:#1b2228;--bg2:#222b32;--line:#3a464f;--text:#f3f2ee;--muted:#9aa3a9;--soft:#cdd2d4;
       --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;
       --cond:"DIN Condensed","Avenir Next Condensed","Arial Narrow","Helvetica Neue",var(--sans);
-      --side:max(16px,3vw,calc((100vw - 1380px) / 2)); --icon:url(/img/site/pk_icon.png?v=7b63c2e2)}   /* 左右の余白。中身の幅は最大1380px(広い画面では中央に寄る)。カード6枚(1356px)が、スクロールバーの幅を引いても収まる広さ */
+      --side:max(16px,min(3vw,42px),calc((100vw - 1380px) / 2)); --icon:url(/img/site/pk_icon.png?v=7b63c2e2)}   /* 左右の余白。中身の幅は最大1380px(広い画面では中央に寄る)。カード6枚(1356px)が、スクロールバーの幅を引いても収まる広さ */
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:64px}
     body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-feature-settings:"palt";overflow-x:clip}
@@ -705,6 +705,10 @@
     row.addEventListener("scroll",function(){ requestAnimationFrame(sync) },{passive:true}); window.addEventListener("resize",sync);
     row.addEventListener("transitionend",function(e){ if(e.propertyName==="flex-basis") sync() });
     sync() });
+  /* PC:カーソルを乗せて開いたカードが、列の右(左)はしからはみ出すとき、全体が見える位置まで列を送る。
+     はみ出したぶんだけ送るので、カードはカーソルの下にとどまる(左はしを列の左にそろえると、カードがカーソルから外れて閉じてしまう) */
+  if(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches) $$(".row").forEach(function(brow){ brow.addEventListener("transitionend",function(e){ var c=e.target; if(e.propertyName!=="flex-basis"||!c.classList||!c.classList.contains("card")||!c.matches(":hover")) return;
+    var a=c.getBoundingClientRect(), b=brow.getBoundingClientRect(); if(a.right>b.right+2) brow.scrollBy({left:a.right-b.right}); else if(a.left<b.left-2) brow.scrollBy({left:a.left-b.left}) }) });
   /* カード:開いたら見える位置へ */
   $$(".row .card .sr").forEach(function(r){ r.addEventListener("change",function(){ var c=r.parentNode, brow=c.parentNode; setTimeout(function(){ var a=c.getBoundingClientRect(), b=brow.getBoundingClientRect(); if(a.left<b.left||a.right>b.right) brow.scrollBy({left:a.left-b.left}) },470) }) });
   /* MOVIE:サムネを押すと再生 */
