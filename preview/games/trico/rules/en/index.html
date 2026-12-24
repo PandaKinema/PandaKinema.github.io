@@ -7,16 +7,16 @@
 <script>/* 以前の ?lang=ja / ?lang=en 付きのリンクは、その言語のページへ */(function(m){ if(m&&m[1]!=="en") location.replace((m[1]==="en"?"./":"../")+location.hash) })(location.search.match(/[?&]lang=(ja|en)(?:&|$)/))</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b2228">
-<title>TRICO! Rulebook (Web edition) | Panda Kinema</title>
-<meta name="description" content="The rulebook (Web edition) for TRICO!: Contents, Object of the Game, Game Setup, The Appeal, Nico!, Trico!, End of Round &amp; Game, Update History. Also available in Japanese.">
+<title>TRICO! How to Play (Web edition) | Panda Kinema</title>
+<meta name="description" content="How to play TRICO! (Web edition): Contents, Object of the Game, Game Setup, The Appeal, Nico!, Trico!, End of Round &amp; Game, Update History. Also available in Japanese.">
 <link rel="canonical" href="https://pandakinema.com/games/trico/rules/en/">
 <link rel="alternate" hreflang="ja" href="https://pandakinema.com/games/trico/rules/">
 <link rel="alternate" hreflang="en" href="https://pandakinema.com/games/trico/rules/en/">
 <link rel="alternate" hreflang="x-default" href="https://pandakinema.com/games/trico/rules/en/">
-<meta property="og:title" content="TRICO! Rulebook (Web edition) | Panda Kinema">
+<meta property="og:title" content="TRICO! How to Play (Web edition) | Panda Kinema">
 <meta property="og:site_name" content="パンダキネマ">
 <meta property="og:type" content="website">
-<meta property="og:description" content="The rulebook (Web edition) for TRICO!. Also available in Japanese.">
+<meta property="og:description" content="How to play TRICO! (Web edition). Also available in Japanese.">
 <meta property="og:url" content="https://pandakinema.com/games/trico/rules/en/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&amp;display=swap">
 <style>
-  /* ===== パンダキネマ 遊び方説明書(WEB版) 共通 =====
+  /* ===== パンダキネマ 遊びかた説明書(WEB版) 共通 =====
      作品ごとに変えるのは :root の色・書体・アイコンだけ(build.py が meta.yml から差し込む)。
      紙の説明書と同じ組み:上は表紙(ロゴと物語)、本文に章ごとの白い座布団。強調は赤。
      背景・帯は作品ページと同じ:表紙=作品ページのSTORYの欄、本文=「どんなゲーム?」の欄、帯は本文の内側(上下)に */
@@ -297,6 +297,12 @@
   .credits+.credits{padding-top:0;border-top:0}
   .legend .chg{display:inline-block;padding:0 7px;border-radius:4px;background:var(--hl);color:#fff;font-size:11.5px;font-weight:800}
 
+  /* 注意:印刷した説明書と同じ内容を、囲いなしの文字だけで(更新履歴のあと。目次には出さない) */
+  .cautions{padding:4px 6px 0;color:var(--on-body);font-size:12.5px;line-height:1.75}
+  .cautions-t{margin:0 0 4px;font-weight:800}
+  .cautions ul{margin:0;padding-left:1.3em}
+  .cautions li+li{margin-top:2px}
+
   /* 作品ページへ */
   .back{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding-top:12px}
   .btn{display:inline-flex;align-items:center;gap:.5em;padding:13px 26px;border-radius:999px;background:var(--on-body);color:var(--body);font-size:14px;font-weight:800;letter-spacing:.04em;text-decoration:none;transition:translate .15s}
@@ -465,7 +471,7 @@
     <div class="inner gut">
       <div class="title-block">
         <h1 class="h1"><img src="/img/logo/trico_logo_purple.png?v=5670a940" alt="TRICO!"></h1>
-        <p class="doc-name"><span class="en">Rulebook (Web edition)</span></p>
+        <p class="doc-name"><span class="en">How to Play (Web edition)</span></p>
         <dl class="spec">
           <div><dt><span class="en">Players</span></dt><dd><span class="en">2–3</span></dd></div>
           <div><dt><span class="en">Time</span></dt><dd><span class="en">10–15 min</span></dd></div>
@@ -755,10 +761,11 @@
         <p class="credits en">English translation support: Nathan Trimmer (@kidsplinter)</p>
       </section>
 
+
       <div class="back">
         <a class="btn" href="../../"><span class="en">Back to TRICO!</span></a>
         <a class="btn ghost" href="https://pandakinema.booth.pm/items/7555824" target="_blank" rel="noopener"><span class="en">Buy on BOOTH</span> <span aria-hidden="true">↗</span></a>
-        <a class="btn ghost" href="../../../../rules/"><span class="en">All rulebooks</span></a>
+        <a class="btn ghost" href="../../../../rules/"><span class="en">How to Play for all games</span></a>
       </div>
     </main>
   </div>
@@ -774,7 +781,6 @@
     <li><a class="bg-card" href="../../../../games/moko/"><img src="/img/card/mocochaka_bdg.png?v=5a20c323" alt="Mokochaka" loading="lazy"></a></li>
     <li><a class="bg-card" href="../../../../games/koikoi/"><img src="/img/card/koikoi_bdg.webp?v=7f82cfc8" alt="KOIKOINOBORI SHINUCHI" loading="lazy"></a></li>
     <li><a class="bg-card" href="../../../../games/bash/"><img src="/img/card/bash_bdg.webp?v=9af5638b" alt="BASH&amp;SMASH!" loading="lazy"></a></li>
-    <li><a class="bg-card bg-tool" href="../../../../rules/" style="background:#5d6d78;color:#ffffff"><img class="bt-shot" src="/img/tools/tool_rules_icon.webp?v=279b7db8" alt="" loading="lazy"><span class="bt-name"><span class="en">Rulebooks (Web edition)</span></span></a></li>
     <li><a class="bg-card bg-tool" href="https://pandakinema.com/bibilu-moji/" target="_blank" rel="noopener" style="background:#163f53;color:#ffffff"><span class="bt-tupa"><img class="tb" src="/img/chara/b_tupa_body.webp?v=f35a06f0" alt=""><img class="to" src="/img/chara/b_tupa_orb.webp?v=3f820354" alt=""></span><span class="bt-name"><img class="bt-title" src="/img/logo/moji_title.png?v=ea6476ce" alt="Bibilu Script Generator" loading="lazy"></span></a></li>
     <li><a class="bg-card" href="https://pandakinema.com/card-mock-maker/" target="_blank" rel="noopener"><img src="/img/tools/tool_cmm_front.webp?v=8705d2b4" alt="Card Mock Maker" loading="lazy"></a></li>
   </ul>

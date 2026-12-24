@@ -7,16 +7,16 @@
 <script>/* 以前の ?lang=ja / ?lang=en 付きのリンクは、その言語のページへ */(function(m){ if(m&&m[1]!=="ja") location.replace((m[1]==="en"?"en/":"./")+location.hash) })(location.search.match(/[?&]lang=(ja|en)(?:&|$)/))</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b2228">
-<title>ビビルの塔 遊び方説明書(WEB版) | パンダキネマ</title>
-<meta name="description" content="ビビルの塔の遊び方説明書(WEB版)。内容物、どんなゲーム?、ゲームの準備、ゲームの流れ、2人プレイの遊びかた、更新履歴。英語版もあります。">
+<title>ビビルの塔 遊びかた説明書(WEB版) | パンダキネマ</title>
+<meta name="description" content="ビビルの塔の遊びかた説明書(WEB版)。内容物、どんなゲーム?、ゲームの準備、ゲームの流れ、2人プレイの遊びかた、更新履歴。英語版もあります。">
 <link rel="canonical" href="https://pandakinema.com/games/bibilu/rules/">
 <link rel="alternate" hreflang="ja" href="https://pandakinema.com/games/bibilu/rules/">
 <link rel="alternate" hreflang="en" href="https://pandakinema.com/games/bibilu/rules/en/">
 <link rel="alternate" hreflang="x-default" href="https://pandakinema.com/games/bibilu/rules/en/">
-<meta property="og:title" content="ビビルの塔 遊び方説明書(WEB版) | パンダキネマ">
+<meta property="og:title" content="ビビルの塔 遊びかた説明書(WEB版) | パンダキネマ">
 <meta property="og:site_name" content="パンダキネマ">
 <meta property="og:type" content="website">
-<meta property="og:description" content="ビビルの塔の遊び方説明書(WEB版)。英語版もあります。">
+<meta property="og:description" content="ビビルの塔の遊びかた説明書(WEB版)。英語版もあります。">
 <meta property="og:url" content="https://pandakinema.com/games/bibilu/rules/">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;display=swap">
 <style>
-  /* ===== パンダキネマ 遊び方説明書(WEB版) 共通 =====
+  /* ===== パンダキネマ 遊びかた説明書(WEB版) 共通 =====
      作品ごとに変えるのは :root の色・書体・アイコンだけ(build.py が meta.yml から差し込む)。
      紙の説明書と同じ組み:上は表紙(ロゴと物語)、本文に章ごとの白い座布団。強調は赤。
      背景・帯は作品ページと同じ:表紙=作品ページのSTORYの欄、本文=「どんなゲーム?」の欄、帯は本文の内側(上下)に */
@@ -297,6 +297,12 @@
   .credits+.credits{padding-top:0;border-top:0}
   .legend .chg{display:inline-block;padding:0 7px;border-radius:4px;background:var(--hl);color:#fff;font-size:11.5px;font-weight:800}
 
+  /* 注意:印刷した説明書と同じ内容を、囲いなしの文字だけで(更新履歴のあと。目次には出さない) */
+  .cautions{padding:4px 6px 0;color:var(--on-body);font-size:12.5px;line-height:1.75}
+  .cautions-t{margin:0 0 4px;font-weight:800}
+  .cautions ul{margin:0;padding-left:1.3em}
+  .cautions li+li{margin-top:2px}
+
   /* 作品ページへ */
   .back{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding-top:12px}
   .btn{display:inline-flex;align-items:center;gap:.5em;padding:13px 26px;border-radius:999px;background:var(--on-body);color:var(--body);font-size:14px;font-weight:800;letter-spacing:.04em;text-decoration:none;transition:translate .15s}
@@ -410,7 +416,7 @@
     <div class="inner gut">
       <div class="title-block">
         <h1 class="h1"><img src="/img/logo/b_logo_navy.png?v=70e9a992" alt="ビビルの塔 THE TOWER OF BIBILU"></h1>
-        <p class="doc-name"><span class="ja"><span class="bx">遊び方説明書(WEB版)</span></span></p>
+        <p class="doc-name"><span class="ja"><span class="bx">遊びかた説明書(WEB版)</span></span></p>
         <dl class="spec">
           <div><dt><span class="ja"><span class="bx">人数</span></span></dt><dd><span class="ja"><span class="bx">2〜4人</span></span></dd></div>
           <div><dt><span class="ja"><span class="bx">時間</span></span></dt><dd><span class="ja"><span class="bx">10〜15分</span></span></dd></div>
@@ -461,7 +467,7 @@
             <div class="things" role="img" aria-label="トゥーパ トークン5個"><img src="/img/parts/b_token.webp?v=e3853686" alt=""><img src="/img/parts/b_token.webp?v=e3853686" alt=""><img src="/img/parts/b_token.webp?v=e3853686" alt=""><img src="/img/parts/b_token.webp?v=e3853686" alt=""><img src="/img/parts/b_token.webp?v=e3853686" alt=""></div>
           </div>
           <div class="cbox">
-            <p class="clbl"><span class="ja"><span class="bx">遊び方説明書(JA / EN):各1枚</span></span></p>
+            <p class="clbl"><span class="ja"><span class="bx">遊びかた説明書(JA / EN):各1枚</span></span></p>
             <div class="sheet-icon" aria-hidden="true"><span>JA</span><span>EN</span></div>
           </div>
         </div>
@@ -636,10 +642,22 @@
         <p class="legend"><span class="ja"><span class="bx">ルールが<wbr>変わった<wbr>更新には <span class="chg">ルール変更</span>、<wbr>印刷した<wbr>説明書の<wbr>誤りを<wbr>直した<wbr>更新には <span class="chg">訂正</span> の<wbr>印を<wbr>付けます。</span></span></p>
       </section>
 
+      <!-- 注意:印刷した説明書と同じ内容。WEB版では囲いなしの文字だけにして、更新履歴のあと(いちばん最後)に出す。目次には出さない -->
+      <div class="cautions">
+        <p class="cautions-t"><span class="ja"><span class="bx">注意(必ず<wbr>お読みください)</span></span></p>
+        <ul class="ja">
+          <li><span class="bx">小部品が<wbr>あります。<wbr>誤飲・窒息の<wbr>危険が<wbr>ありますので、<wbr>3才未満の<wbr>お子様には<wbr>絶対に<wbr>与えないでください。</span></li>
+          <li><span class="bx">高温多湿の<wbr>場所に<wbr>放置しないでください。<wbr>変質の<wbr>恐れが<wbr>あります。</span></li>
+          <li><span class="bx">火に<wbr>近づけないでください。<wbr>変形・火災の<wbr>原因に<wbr>なります。</span></li>
+          <li><span class="bx">使用後は<wbr>3才未満の<wbr>お子様の<wbr>手の<wbr>届かない<wbr>場所に<wbr>保管してください。</span></li>
+        </ul>
+        
+      </div>
+
       <div class="back">
         <a class="btn" href="../"><span class="ja"><span class="bx">ビビルの<wbr>塔の<wbr>作品ページへ</span></span></a>
         <a class="btn ghost" href="https://pandakinema.booth.pm/items/8795134" target="_blank" rel="noopener"><span class="ja"><span class="bx">入荷お知らせを<wbr>受け取る<wbr>(BOOTH)</span></span> <span aria-hidden="true">↗</span></a>
-        <a class="btn ghost" href="../../../rules/"><span class="ja"><span class="bx">遊び方説明書の<wbr>一覧へ</span></span></a>
+        <a class="btn ghost" href="../../../rules/"><span class="ja"><span class="bx">遊びかた説明書の<wbr>一覧へ</span></span></a>
       </div>
     </main>
   </div>
@@ -655,7 +673,6 @@
     <li><a class="bg-card" href="../../../games/moko/"><img src="/img/card/mocochaka_bdg.png?v=5a20c323" alt="モコチャカ" loading="lazy"></a></li>
     <li><a class="bg-card" href="../../../games/koikoi/"><img src="/img/card/koikoi_bdg.webp?v=7f82cfc8" alt="こいこいのぼり 真打" loading="lazy"></a></li>
     <li><a class="bg-card" href="../../../games/bash/"><img src="/img/card/bash_bdg.webp?v=9af5638b" alt="BASH&amp;SMASH!" loading="lazy"></a></li>
-    <li><a class="bg-card bg-tool" href="../../../rules/" style="background:#5d6d78;color:#ffffff"><img class="bt-shot" src="/img/tools/tool_rules_icon.webp?v=279b7db8" alt="" loading="lazy"><span class="bt-name"><span class="ja"><span class="bx">遊び方説明書(WEB版)</span></span></span></a></li>
     <li><a class="bg-card bg-tool" href="https://pandakinema.com/bibilu-moji/" target="_blank" rel="noopener" style="background:#163f53;color:#ffffff"><span class="bt-tupa"><img class="tb" src="/img/chara/b_tupa_body.webp?v=f35a06f0" alt=""><img class="to" src="/img/chara/b_tupa_orb.webp?v=3f820354" alt=""></span><span class="bt-name"><img class="bt-title" src="/img/logo/moji_title.png?v=ea6476ce" alt="ビビル文字ジェネレータ" loading="lazy"></span></a></li>
     <li><a class="bg-card" href="https://pandakinema.com/card-mock-maker/" target="_blank" rel="noopener"><img src="/img/tools/tool_cmm_front.webp?v=8705d2b4" alt="カードモックツクール" loading="lazy"></a></li>
   </ul>
