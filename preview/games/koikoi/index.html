@@ -188,7 +188,7 @@
     .snum.snum{width:68px;height:40px;font-size:22px}   /* 番号の下のおさかな:横長なので大きく */
     /* ===== こいこいのぼり:遊び方の図 ===== */
     .kcd{display:block;width:38px;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-    .kcap{position:absolute;padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10px;font-weight:800;white-space:nowrap}
+    .kcap{position:absolute;padding:1px 6px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
     .kbub{position:absolute;padding:2px 10px;border-radius:999px;background:#e8343d;color:#fff;font-size:12px;font-weight:900;white-space:nowrap;z-index:3}
     /* 1:手札と山札からペア */
     .ka{position:relative;flex:none;width:240px;height:182px}
@@ -197,21 +197,21 @@
     .ka .kmv .kcd{position:absolute;left:0;top:0}
     /* 2:役の一覧 */
     .kyaku{display:flex;flex-direction:column;gap:9px}
-    .kyaku .row{display:flex;align-items:center;gap:10px}
-    .kyaku .cs{display:flex;width:128px}
+    .kyaku .row{display:flex;align-items:center;gap:8px}
+    .kyaku .cs{display:flex;width:124px}
     .kyaku .kcd{width:28px;margin-right:-4px}
-    .kyaku p{margin:0;padding:2px 10px;border-radius:999px;background:#e8343d;color:#fff;font-size:11px;font-weight:900;white-space:nowrap}
+    .kyaku p{margin:0;padding:2px 8px;border-radius:999px;background:#e8343d;color:#fff;font-size:12px;font-weight:900;white-space:nowrap}
     /* 3・4:そらカードとおさかなトークン */
     .ksk{position:relative;flex:none;width:234px;display:flex;flex-direction:column;align-items:center;gap:8px}
     .ksora{position:relative;display:flex;gap:2px}
     .ksora>img{width:116px;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
     .ksora>img.kfish{position:absolute;left:var(--fx,100px);top:24px;width:34px;border-radius:0;box-shadow:none;z-index:2;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.4))}
     .kside{display:flex;justify-content:space-between;width:100%;margin-top:-4px}
-    .kside span{padding:0 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10px;font-weight:800}
+    .kside span{padding:0 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800}
     .kchoice{display:flex;gap:8px}
     .kchoice b{padding:3px 12px;border-radius:999px;background:#fff;color:var(--p-ink);border:2px solid var(--p-ink);font-size:13px;font-weight:900}
     .kmsg{position:relative;width:100%;height:34px}
-    .kmsg p{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:800;line-height:1.35;color:var(--p-ink);text-align:center}
+    .kmsg p{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:800;line-height:1.35;color:var(--p-ink);text-align:center}
     .kmsg p em{font-style:normal;color:#e8343d}
     .kround{position:relative;height:22px;width:100%}
     .kround b{position:absolute;left:50%;translate:-50% 0;padding:2px 12px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:900;white-space:nowrap}
@@ -867,7 +867,7 @@
         <ol class="steps" tabindex="0" aria-label="遊びかたの流れ(横にスクロール)">
           <li class="step s1">
             <div class="step-head"><span class="snum" aria-label="ステップ1"><b>1</b></span><p class="step-lead"><span><span lang="ja"><span class="bx">手札から<wbr>1枚選び、<wbr>場に<wbr>出します。<wbr>続けて<wbr>山札を<wbr>上から<wbr>1枚めくります。<wbr>どちらも<em><wbr>場に<wbr>同じ<wbr>色が<wbr>あれば、<wbr>ペアで<wbr>獲得します。</em></span></span><span lang="en">Play 1 card from your hand, then flip the top card of the deck. Either way, <em>if the table has the same color, take them as a pair.</em></span></span></p></div>
-            <div class="viz"><div class="ka"><img class="kcd " style="left:35px;top:0" src="/img/parts/kc_b1.webp?v=5d6dc5da" alt="青の1"><img class="kcd " style="left:79px;top:0" src="/img/parts/kc_g3.webp?v=e1da7497" alt="緑の3"><img class="kcd " style="left:123px;top:0" src="/img/parts/kc_r1.webp?v=1c0bd412" alt="赤の1"><img class="kcd " style="left:167px;top:0" src="/img/parts/kc_k5.webp?v=da2c0a63" alt="黒の5"><span class="kcap" style="left:0;top:24px"><span lang="ja">場札</span><span lang="en">Table</span></span><img class="kcd " style="left:50px;top:98px" src="/img/parts/kc_b5.webp?v=176f9345" alt="青の5"><img class="kcd " style="left:80px;top:98px" src="/img/parts/kc_k3.webp?v=e48aec66" alt="黒の3"><span class="kmv h" style="left:20px;top:98px;--dx:117px;--dy:-78px;width:38px;height:63px"><img class="kcd " style="" src="/img/parts/kc_r3.webp?v=f96ecfda" alt="赤の3"></span><img class="kcd " style="left:184px;top:104px" src="/img/parts/kc_ura.webp?v=ded4ca0d" alt=""><img class="kcd " style="left:184px;top:101px" src="/img/parts/kc_ura.webp?v=ded4ca0d" alt=""><span class="kmv d" style="left:184px;top:98px;--dx:-91px;--dy:-78px;width:38px;height:63px"><img class="kcd back" style="" src="/img/parts/kc_ura.webp?v=ded4ca0d" alt=""><img class="kcd front" style="" src="/img/parts/kc_g1.webp?v=7d18401d" alt="緑の1"></span><span class="kcap" style="left:44px;top:166px"><span lang="ja">手札</span><span lang="en">Hand</span></span><span class="kcap" style="left:184px;top:166px"><span lang="ja">山札</span><span lang="en">Deck</span></span><span class="kbub p1" style="left:156px;top:76px"><span lang="ja">ペア!</span><span lang="en">Pair!</span></span><span class="kbub p2" style="left:68px;top:76px"><span lang="ja">ペア!</span><span lang="en">Pair!</span></span></div></div>
+            <div class="viz"><div class="ka"><img class="kcd " style="left:35px;top:0" src="/img/parts/kc_b1.webp?v=5d6dc5da" alt="青の1"><img class="kcd " style="left:79px;top:0" src="/img/parts/kc_g3.webp?v=e1da7497" alt="緑の3"><img class="kcd " style="left:123px;top:0" src="/img/parts/kc_r1.webp?v=1c0bd412" alt="赤の1"><img class="kcd " style="left:167px;top:0" src="/img/parts/kc_k5.webp?v=da2c0a63" alt="黒の5"><span class="kcap" style="right:204px;top:23px"><span lang="ja">場札</span><span lang="en">Table</span></span><img class="kcd " style="left:50px;top:98px" src="/img/parts/kc_b5.webp?v=176f9345" alt="青の5"><img class="kcd " style="left:80px;top:98px" src="/img/parts/kc_k3.webp?v=e48aec66" alt="黒の3"><span class="kmv h" style="left:20px;top:98px;--dx:117px;--dy:-78px;width:38px;height:63px"><img class="kcd " style="" src="/img/parts/kc_r3.webp?v=f96ecfda" alt="赤の3"></span><img class="kcd " style="left:184px;top:104px" src="/img/parts/kc_ura.webp?v=ded4ca0d" alt=""><img class="kcd " style="left:184px;top:101px" src="/img/parts/kc_ura.webp?v=ded4ca0d" alt=""><span class="kmv d" style="left:184px;top:98px;--dx:-91px;--dy:-78px;width:38px;height:63px"><img class="kcd back" style="" src="/img/parts/kc_ura.webp?v=ded4ca0d" alt=""><img class="kcd front" style="" src="/img/parts/kc_g1.webp?v=7d18401d" alt="緑の1"></span><span class="kcap" style="left:44px;top:166px"><span lang="ja">手札</span><span lang="en">Hand</span></span><span class="kcap" style="left:184px;top:166px"><span lang="ja">山札</span><span lang="en">Deck</span></span><span class="kbub p1" style="left:156px;top:76px"><span lang="ja">ペア!</span><span lang="en">Pair!</span></span><span class="kbub p2" style="left:68px;top:76px"><span lang="ja">ペア!</span><span lang="en">Pair!</span></span></div></div>
           </li>
           <li class="step s3">
             <div class="step-head"><span class="snum" aria-label="ステップ2"><b>2</b></span><p class="step-lead"><span><span lang="ja"><span class="bx">獲得したカードで<wbr>役を<wbr>作ります。<br><em>1:5枚(1点)</em><br><em>3:4枚(3点)</em><br><em>5:色の<wbr>異なる<wbr>3枚(5点)</em></span></span><span lang="en">Make sets with the cards you took.<br><em>1: five cards (1 pt)</em><br><em>3: four cards (3 pts)</em><br><em>5: three cards of different colors (5 pts)</em></span></span></p></div>

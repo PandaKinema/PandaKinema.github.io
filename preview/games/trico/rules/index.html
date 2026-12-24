@@ -397,6 +397,9 @@
   .tc-item .clbl{flex:1;min-width:0}
   .tc-one{width:52px;border-radius:4.2%/3%;box-shadow:0 1px 4px rgba(0,0,0,.2)}
   .tc-one.tc-lh{width:76px;border-radius:3%/4.2%}
+  /* サマリー:横置き(紙の説明書と同じ。リードプレイヤーマーカーと同じ大きさ)。画像は縦向きに入っているので、箱を横長に取って中で90度回す。影は回したあとで下に落ちる向きにする */
+  .tc-turn{position:relative;display:block;width:76px;height:54.3px}
+  .tc-turn .tc-one{position:absolute;left:50%;top:50%;width:54.3px;max-width:none;translate:-50% -50%;rotate:90deg;box-shadow:1px 0 4px rgba(0,0,0,.2)}
   /* リードプレイヤーマーカーは横向きが正しい向き。図ではカードと同じ高さに */
   .card.tc-lh{width:calc(var(--cw,52px) * 1.957)}
   .card.tc-lh img{border-radius:3%/4.2%}
@@ -533,7 +536,7 @@
           </div>
           <div class="tc-items">
             <div class="tc-item"><span class="tc-pic"><img class="tc-one tc-lh" src="/img/parts/tcr_lead.webp?v=389b5e34" alt=""></span><p class="clbl"><span class="ja"><span class="bx">リードプレイヤーマーカー<wbr>:1枚</span></span></p></div>
-            <div class="tc-item"><span class="tc-pic"><img class="tc-one" src="/img/parts/tcr_sum.webp?v=31b5f47c" alt=""></span><p class="clbl"><span class="ja"><span class="bx">サマリー:1枚</span></span></p></div>
+            <div class="tc-item"><span class="tc-pic"><span class="tc-turn"><img class="tc-one" src="/img/parts/tcr_sum.webp?v=31b5f47c" alt=""></span></span><p class="clbl"><span class="ja"><span class="bx">サマリー:1枚</span></span></p></div>
             <div class="tc-item"><span class="tc-pic"><img class="tc-man" src="/img/parts/tc_manual_sm.webp?v=191b726d" alt=""></span><p class="clbl"><span class="ja"><span class="bx">遊びかた説明書:1枚</span></span></p></div>
             <div class="tc-item"><span class="tc-pic"><span class="tc-marks" aria-hidden="true"><img src="/img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="/img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="/img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span></span><p class="clbl"><span class="ja"><span class="bx">トリコマーカー:3個</span></span></p></div>
           </div>
