@@ -287,7 +287,7 @@
     .vdots{display:flex;justify-content:center;gap:8px;margin-top:18px}
     /* 画面幅いっぱいの黒帯=スクリーン */
     /* 動画の所の背景は、どの作品も無地(背景の色だけ)。こいこいのぼりと BASH&SMASH! だけ模様を敷く設定(video_tex)があったが、作品ごとの差をなくすためにやめた(2026-12-25) */
-    .cinema{padding-top:68px;padding-bottom:72px}   /* ほかの項目(.band)と同じ余白。帯の模様を全作品で外したので、その分(上下に約18px)を詰めた(2026-12-25) */
+    .cinema{padding-top:56px;padding-bottom:60px}   /* ほかの項目(.band)と同じ余白。帯の模様を全作品で外したので、その分(上下に約18px)を詰め、さらに12px詰めた(2026-12-25。帯の無くなった所の空きが目立ったため) */
     .cinema .sec-head{margin-bottom:28px}
     .screen-band{background:#070707;padding:34px 0}
     .cinema .vplayer{max-width:none;width:min(1400px,calc(100% - 120px));margin-inline:auto}
@@ -300,7 +300,9 @@
     }
 
     /* ===== 帯:背景の色と帯・見出しの色を交互に ===== */
-    .band{position:relative;padding:68px 0 72px}   /* 模様のある項目(.tex)も同じ余白。帯の模様の分の上乗せ(18px)は、帯を全作品で外したのでやめた(2026-12-25) */
+    .band{position:relative;padding:56px 0 60px}   /* どの項目も同じ余白(模様のある項目 .tex も同じ)。帯の模様を全作品で外したあと、空きが目立ったので 68・72 → 56・60 に詰めた(2026-12-25) */
+    /* 同じ背景でとなり合う項目(「どんなゲーム?」と購入)の間は、余白1つ分。色の境目が無い所で上下の余白が2つ重なると、そこだけ倍に空いて見える */
+    .texrun>.band+.band{padding-top:0}
     .band>.wrap{position:relative;z-index:1}
     .band-c{z-index:2;background:var(--b2-bg);color:var(--b2-ink);--orn-c:currentColor;
       --sec-bg:var(--b2-ink);--sec-ink:var(--b2-bg);--accent:var(--b2-ink);--on-accent:var(--b2-bg)}
@@ -752,8 +754,8 @@
       .gnav{top:calc(min(56vh,420px) / 2);width:38px;height:38px}
       .gnav.prev{left:6px}.gnav.next{right:6px}
       .vplay{width:56px;height:56px;font-size:19px}
-      .cinema{padding:50px 0 54px}
-      .band{padding:50px 0 54px}
+      .cinema{padding:40px 0 44px}
+      .band{padding:40px 0 44px}
       .gband.top{top:14px}.gband.bottom{bottom:14px}
       .panel{padding:20px 16px;border-radius:16px}
       .chara-in{gap:28px}
