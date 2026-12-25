@@ -120,7 +120,7 @@
   .doc-name{margin:0;padding:.38em 1.2em .42em;border-radius:999px;background:var(--on-cover);color:var(--cover);font-size:clamp(16px,2.2vw,19px);font-weight:800;letter-spacing:.04em}
   .spec{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0;font-size:15px;font-weight:800}
   .spec div{display:flex;align-items:baseline;gap:6px}
-  .spec dt{font-size:11px;opacity:.72}
+  .spec dt{font-size:12px;opacity:.72}
   .spec dd{margin:0}
   .cover-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:12.5px;font-weight:700;opacity:.75}
   .cover-meta a{position:relative;text-decoration:none;background:linear-gradient(currentColor,currentColor) left calc(100% - 1px)/100% 1px no-repeat}   /* 下線は線を引いて出す:日付と曜日は箱(inline-flex)なので、文字の下線だと「最終更新」の下にしか付かない */
@@ -304,7 +304,7 @@
      切りつめに対応していないブラウザでは、1文字ぶんの高さの箱どうしをまんなかでそろえる */
   .dw{display:inline-flex;align-items:center;white-space:nowrap}
   .dn,.wd{display:block;line-height:1;text-box:trim-both cap alphabetic}
-  .wd{margin-left:.3em;font-size:.86em;font-weight:700;letter-spacing:0;opacity:.8}
+  .wd{margin-left:.3em;font-size:max(12px,.86em);font-weight:700;letter-spacing:0;opacity:.8}
   .log li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:16px;padding:14px 4px;border-bottom:1.5px solid var(--line);font-size:15px;line-height:1.7}
   .log time{font:700 18px/1.5 var(--cond);letter-spacing:.04em;font-variant-numeric:tabular-nums}
   @media (max-width:560px){ .log li{grid-template-columns:minmax(0,1fr);gap:0} }   /* スマホ:日付の下に文を置く(横に並べると文の列が1行11字ほどになり、短い文でも何行にもなっていた) */
@@ -314,7 +314,7 @@
   /* クレジット(奥付にあたるところ。meta.yml の credits_ja / credits_en) */
   .credits{margin:0;padding-top:14px;border-top:1.5px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink-soft)}
   .credits+.credits{padding-top:0;border-top:0}
-  .legend .chg{display:inline-block;padding:0 7px;border-radius:4px;background:var(--hl);color:#fff;font-size:11.5px;font-weight:800}
+  .legend .chg{display:inline-block;padding:0 7px;border-radius:4px;background:var(--hl);color:#fff;font-size:12px;font-weight:800}
 
   /* 注意:印刷した説明書と同じ内容を、囲いなしの文字だけで(更新履歴のあと。目次には出さない) */
   .cautions{padding:4px 6px 0;color:var(--on-body);font-size:12.5px;line-height:1.75}
@@ -334,12 +334,13 @@
   .lineup-sec .dotline{margin-top:50px}
 
   .pkf-box{background:var(--foot)}
-  /* 広い画面:ヘッダー・CONTENTS・フッターの中身を、本文の紙(幅1100px)の左右にそろえる。背景は画面いっぱいのまま */
-  .lineup-sec.gut,.pkf-box.gut,.site-footer.gut{padding-left:max(16px,env(safe-area-inset-left,0px),calc(50% - 550px));padding-right:max(16px,env(safe-area-inset-right,0px),calc(50% - 550px))}
+  /* ヘッダー・CONTENTS・フッターの左右の余白は、どのページもトップと同じ決まり(中身は最大1380px)。本文の紙(幅1100px)だけが内側に入る。背景は画面いっぱいのまま */
+  .lineup-sec.gut,.pkf-box.gut,.site-footer.gut{padding-left:max(16px,env(safe-area-inset-left,0px),min(3vw,42px),calc((100vw - 1380px) / 2));padding-right:max(16px,env(safe-area-inset-right,0px),min(3vw,42px),calc((100vw - 1380px) / 2))}
   .site-header .bar.gut{padding-left:max(16px,env(safe-area-inset-left,0px),min(3vw,42px),calc((100vw - 1380px) / 2));padding-right:max(16px,env(safe-area-inset-right,0px),min(3vw,42px),calc((100vw - 1380px) / 2))}   /* ヘッダーの左右の余白は、どのページもトップと同じ決まり(ページを移ってもロゴとメニューが動かない。2026-12-25) */
   .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));background:var(--foot);color:#cdd2d4;font-size:12px}
   .site-footer a{color:inherit;font:400 14px var(--cond);letter-spacing:.08em;text-decoration:none}
-  .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
+  .site-footer .ga-note{display:block;margin-top:4px;font-size:12px;opacity:.7}
+  .site-footer .ga-note .gn{display:inline-block}   /* 狭い画面では「…解析に」のあとで折り返す(最後の1文字だけが次の行に残らないように) */
   .site-footer .ga-note a{font:inherit;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}
   @media (max-width:650px){ .site-footer{flex-direction:column;gap:8px;text-align:center} }
 
@@ -417,15 +418,16 @@
   .fld .pc.sel img{outline:.3em solid var(--hl);outline-offset:.15em}
   .fld .pc.slot{height:5.6em;border:.2em dashed var(--ink-soft);border-radius:.4em;background:var(--paper)}
   .fld .tok{position:absolute;left:calc((var(--x) - 2.4) * var(--fs));top:calc((var(--y) - 2.3) * var(--fs));width:calc(4.8 * var(--fs));z-index:3;filter:drop-shadow(0 .2em .3em rgba(0,0,0,.25))}
-  .fld .t{position:absolute;left:calc(var(--x) * var(--fs));top:calc(var(--y) * var(--fs));translate:-50% -50%;font-size:1.35em;font-weight:900;white-space:nowrap;z-index:5}
-  .fld .t.hl{color:var(--hl);font-size:1.25em;line-height:1.35;text-align:center}
+  .fld .t{position:absolute;left:calc(var(--x) * var(--fs));top:calc(var(--y) * var(--fs));translate:-50% -50%;width:max-content;font-size:max(12px,1.35em);font-weight:900;white-space:nowrap;z-index:5}   /* width:max-content … 行の切れ目を <br> だけにする(箱の右はしまでの幅で折り返されて、ブラウザによって行数が変わっていた) */
+  .fld .t.hl{color:var(--hl);font-size:max(12px,1.25em);line-height:1.35;text-align:center}
+  html[data-lang="en"] .fld .t.hl{font-size:1.25em}   /* 英語は12pxにすると、トークンと「Hand」の間に入りきらない(左右のすき間が5px前後になる)ので、もとの大きさ */
   .fhand{display:flex;flex-direction:column;align-items:center;gap:.5em}
   .fhand .dk{position:relative;width:4.6em;height:6.2em}
   .fhand .dk img{position:absolute;width:4em;border-radius:.35em;box-shadow:0 .15em .4em rgba(0,0,0,.25)}
   .fhand .dk img:nth-child(1){left:0;top:0}
   .fhand .dk img:nth-child(2){left:.3em;top:.3em}
   .fhand .dk img:nth-child(3){left:.6em;top:.6em}
-  .fhand b{font-size:1.35em;font-weight:900}
+  .fhand b{font-size:max(12px,1.35em);font-weight:900}
   .farrow{flex:none;width:0;height:0;border-left:1.4em solid var(--hl);border-block:1em solid transparent}
   /* 準備の例(4人):四隅に手札、真ん中に場 */
   .setup4{display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;align-items:center;justify-items:center;gap:1em 1.2em}
@@ -579,7 +581,7 @@
           <h3><span class="en">1. Game Setup</span></h3>
           <div class="ez-two">
             <p><span class="en">Shuffle the cards well and lay out 3 in the play area. Put the token in the middle. Deal the rest evenly to everyone, and if any cards are left over, stack them on any of the 3 cards in the play area. Hold your hand as a face-down stack. Whoever has not been sleeping well lately is the start player.</span></p>
-            <div class="viz"><div class="fwrap sm"><div class="fld" role="img" aria-label="The token in the middle, with 3 cards around it. Leftover cards go on the 3 cards in the play area"><span class="pc" style="--x:10.5;--y:4.4;--r:0deg;--z:1"><img src="/img/parts/mc_o2.webp?v=4e86d656" alt=""></span><span class="pc" style="--x:13.7;--y:3.5;--r:12deg;--z:2"><img src="/img/parts/mc_g1.webp?v=2e6d5046" alt=""></span><img class="tok" src="/img/parts/m_token.webp?v=dccd8947" alt="" style="--x:10.5;--y:10.2"><span class="pc" style="--x:5.6;--y:14.6;--r:40deg;--z:1"><img src="/img/parts/mc_m3.webp?v=cbe36c13" alt=""></span><span class="pc" style="--x:15.4;--y:14.6;--r:-40deg;--z:1"><img src="/img/parts/mc_p1.webp?v=c727d89c" alt=""></span><span class="t" style="--x:4.2;--y:9.6"><span class="en">Play area</span></span><span class="t hl" style="--x:17.6;--y:9.2"><span class="en">Extra cards<br>go on a pile.</span></span></div></div></div>
+            <div class="viz"><div class="fwrap sm"><div class="fld" role="img" aria-label="The token in the middle, with 3 cards around it. Leftover cards go on the 3 cards in the play area"><span class="pc" style="--x:10.5;--y:4.4;--r:0deg;--z:1"><img src="/img/parts/mc_o2.webp?v=4e86d656" alt=""></span><span class="pc" style="--x:13.7;--y:3.5;--r:12deg;--z:2"><img src="/img/parts/mc_g1.webp?v=2e6d5046" alt=""></span><img class="tok" src="/img/parts/m_token.webp?v=dccd8947" alt="" style="--x:10.5;--y:10.2"><span class="pc" style="--x:5.6;--y:14.6;--r:40deg;--z:1"><img src="/img/parts/mc_m3.webp?v=cbe36c13" alt=""></span><span class="pc" style="--x:15.4;--y:14.6;--r:-40deg;--z:1"><img src="/img/parts/mc_p1.webp?v=c727d89c" alt=""></span><span class="t" style="--x:4.2;--y:9.6"><span class="en">Play area</span></span><span class="t hl" style="--x:17.6;--y:9.0"><span class="en">Extra cards<br>go on a pile.</span></span></div></div></div>
           </div>
         </div>
         <div class="ez-sec">
@@ -627,7 +629,7 @@
           <li><span class="en">Each player holds their own hand face down in one hand. You may also leave it on the table in front of you.</span></li>
           <li><span class="en">Whoever has been sleeping the least lately is the first start player.</span></li>
         </ol>
-        <figure class="fig"><figcaption class="fig-t"><span class="en">Setup example (4 players)</span></figcaption><div class="viz"><div class="fwrap"><div class="setup4" role="img" aria-label="The token in the middle, with 3 cards around it as piles. The 4 players hold their hands face down. Leftover cards that could not be dealt evenly go on a pile"><div class="fhand" style="grid-column:1;grid-row:1"><span class="dk"><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""></span><b><span class="en">Hand</span></b></div><div class="fld"><span class="pc" style="--x:10.5;--y:4.4;--r:0deg;--z:1"><img src="/img/parts/mc_o2.webp?v=4e86d656" alt=""></span><span class="pc" style="--x:13.7;--y:3.5;--r:12deg;--z:2"><img src="/img/parts/mc_g1.webp?v=2e6d5046" alt=""></span><img class="tok" src="/img/parts/m_token.webp?v=dccd8947" alt="" style="--x:10.5;--y:10.2"><span class="pc" style="--x:5.6;--y:14.6;--r:40deg;--z:1"><img src="/img/parts/mc_m3.webp?v=cbe36c13" alt=""></span><span class="pc" style="--x:15.4;--y:14.6;--r:-40deg;--z:1"><img src="/img/parts/mc_p1.webp?v=c727d89c" alt=""></span><span class="t" style="--x:4.2;--y:9.6"><span class="en">Play area</span></span><span class="t" style="--x:7.2;--y:3.0"><span class="en">Pile</span></span><span class="t" style="--x:1.4;--y:18.4"><span class="en">Pile</span></span><span class="t" style="--x:19.6;--y:18.4"><span class="en">Pile</span></span><span class="t hl" style="--x:17.6;--y:9.2"><span class="en">Extra cards<br>go on a pile.</span></span></div><div class="fhand" style="grid-column:3;grid-row:1"><span class="dk"><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""></span><b><span class="en">Hand</span></b></div><div class="fhand" style="grid-column:1;grid-row:2"><span class="dk"><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""></span><b><span class="en">Hand</span></b></div><div class="fhand" style="grid-column:3;grid-row:2"><span class="dk"><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""></span><b><span class="en">Hand</span></b></div></div></div></div></figure>
+        <figure class="fig"><figcaption class="fig-t"><span class="en">Setup example (4 players)</span></figcaption><div class="viz"><div class="fwrap"><div class="setup4" role="img" aria-label="The token in the middle, with 3 cards around it as piles. The 4 players hold their hands face down. Leftover cards that could not be dealt evenly go on a pile"><div class="fhand" style="grid-column:1;grid-row:1"><span class="dk"><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""></span><b><span class="en">Hand</span></b></div><div class="fld"><span class="pc" style="--x:10.5;--y:4.4;--r:0deg;--z:1"><img src="/img/parts/mc_o2.webp?v=4e86d656" alt=""></span><span class="pc" style="--x:13.7;--y:3.5;--r:12deg;--z:2"><img src="/img/parts/mc_g1.webp?v=2e6d5046" alt=""></span><img class="tok" src="/img/parts/m_token.webp?v=dccd8947" alt="" style="--x:10.5;--y:10.2"><span class="pc" style="--x:5.6;--y:14.6;--r:40deg;--z:1"><img src="/img/parts/mc_m3.webp?v=cbe36c13" alt=""></span><span class="pc" style="--x:15.4;--y:14.6;--r:-40deg;--z:1"><img src="/img/parts/mc_p1.webp?v=c727d89c" alt=""></span><span class="t" style="--x:4.2;--y:9.6"><span class="en">Play area</span></span><span class="t" style="--x:7.2;--y:3.0"><span class="en">Pile</span></span><span class="t" style="--x:1.4;--y:18.4"><span class="en">Pile</span></span><span class="t" style="--x:19.6;--y:18.4"><span class="en">Pile</span></span><span class="t hl" style="--x:17.6;--y:9.0"><span class="en">Extra cards<br>go on a pile.</span></span></div><div class="fhand" style="grid-column:3;grid-row:1"><span class="dk"><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""></span><b><span class="en">Hand</span></b></div><div class="fhand" style="grid-column:1;grid-row:2"><span class="dk"><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""></span><b><span class="en">Hand</span></b></div><div class="fhand" style="grid-column:3;grid-row:2"><span class="dk"><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""><img src="/img/parts/mc_ura.webp?v=f8ecea8c" alt=""></span><b><span class="en">Hand</span></b></div></div></div></div></figure>
       </section>
       <!-- 2.ゲームの手順 -->
       <section class="panel" id="flow" aria-labelledby="h-flow" data-toc="2.ゲームの手順|2. Turn Procedure">
@@ -833,7 +835,7 @@
 <style>
   /* 共通フッターの案内(build/parts.py)。2列(ご利用案内 / パンダキネマ)。PCは左寄せ、スマホは横いっぱいを半分ずつ */
   .pkf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;max-width:480px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
-  .pkf-h{margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
+  .pkf-h{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
   .pkf ul{margin:0;padding:0;list-style:none}
   .pkf li{margin:0;padding:0}
   .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:600;text-decoration:none}

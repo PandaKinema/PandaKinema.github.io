@@ -127,9 +127,9 @@
     .bars{display:flex;gap:8px}
     .bars label{position:relative;display:block;width:36px;padding:7px 0;cursor:pointer}
     .bars label::before,.bars i{content:"";position:absolute;left:0;top:50%;height:3px;translate:0 -50%;border-radius:1px}
-    .bars label::before{right:0;background:rgba(255,255,255,.35)}
+    .bars label::before{right:0;background:rgba(255,255,255,.35);background:color-mix(in srgb,var(--bar,#fff) 35%,transparent)}   /* --bar:地が明るいスライドでは、そのスライドの文字の色(黄色いスライドでは白い線が見えなかった)。ほかは白 */
     .bars label::after{content:"";position:absolute;inset:-14px 0}   /* 押せる範囲を上下に広げる(線は高さ3px、押しどころは14pxだった) */
-    .bars i{width:0;background:#fff;animation:fill var(--total) linear infinite both;animation-delay:var(--d)}
+    .bars i{width:0;background:var(--bar,#fff);animation:fill var(--total) linear infinite both;animation-delay:var(--d)}
     .hero:has(.br:checked) .slide{animation:none;opacity:0;visibility:hidden}
     .hero:has(.br:checked) .bars i{animation:none;width:0}
     .hero:has(#br1:checked) .s1{opacity:1;visibility:visible;z-index:2}
@@ -188,7 +188,7 @@
     .news li{scroll-snap-align:start}
     .news li a{display:flex;align-items:center;gap:12px;min-height:32px;font-size:14px;font-weight:700}
     .news time{font-variant-numeric:tabular-nums;white-space:nowrap}
-    .news .cat{padding:1px 6px;border:1.5px solid var(--text);font-size:11.5px;white-space:nowrap}
+    .news .cat{padding:1px 6px;border:1.5px solid var(--text);font-size:12px;white-space:nowrap}
     /* カテゴリはいちばん長いものと同じ幅。短いものは字の間を空けてそろえる。タイトルの頭が縦にそろう */
     .news .cat{flex:none;box-sizing:content-box;width:calc(var(--catw,4) * 1em);justify-content:center}
     .news .cat [lang="ja"]{flex:1;text-align:justify;text-align-last:justify}
@@ -211,10 +211,10 @@
     .event li>*{display:flex;align-items:center;gap:12px;min-height:32px;font-size:14px;font-weight:700}
     /* 日付の横の曜日(NEWS・EVENT・お知らせの詳しい表示で共通)。数字と曜日は、それぞれの行のまんなかでそろえる(ベースラインでそろえると、括弧と漢字が数字より下がって見える) */
     .news time,.nm-meta time{display:flex;align-items:center}
-    .news time small,.nm-meta time small{margin-left:.35em;font-size:.86em;font-weight:700;line-height:1;color:var(--soft)}
+    .news time small,.nm-meta time small{margin-left:.35em;font-size:max(12px,.86em);font-weight:700;line-height:1;color:var(--soft)}
     .news time small [lang="en"],.nm-meta time small [lang="en"]{display:inline-block;min-width:2.5em}   /* 英語の曜日は幅がまちまちなので、次の項目の位置がそろうように幅を持たせる */
     .event .t{flex:none;overflow:visible}
-    .event .st{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1.5px solid var(--text);font-size:11.5px;line-height:1;white-space:nowrap}
+    .event .st{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1.5px solid var(--text);font-size:12px;line-height:1;white-space:nowrap}
     .event .pl{display:flex;align-items:baseline;gap:.9em;min-width:0;color:var(--muted);font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden}   /* baseline:英語表示で、会場(英字だけ)と時間(「〜」が和文の書体になる)の高さがずれるのを防ぐ */
     .event .pl span{overflow:hidden;text-overflow:ellipsis}
     .event .t .bt{margin-left:8px;font-size:12px;font-weight:700;color:var(--soft);white-space:nowrap}   /* 名前の右に添える短い言葉(午後の部、ブース番号など) */
@@ -237,7 +237,7 @@
     .nm-bg{position:absolute;inset:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
     .nm-box{position:relative;width:min(560px,100%);max-height:min(80svh,640px);overflow-y:auto;padding:26px 26px 24px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);animation:rise .3s ease both}
     .nm-meta{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;font-weight:700}
-    .nm-meta .cat{padding:1px 7px;border:1.5px solid var(--text);font-size:11.5px}
+    .nm-meta .cat{padding:1px 7px;border:1.5px solid var(--text);font-size:12px}
     .nm-meta time{font-variant-numeric:tabular-nums;color:var(--soft)}
     .nm-t{margin:0 30px 0 0;font-size:19px;line-height:1.5}
     .nm-body{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.9;color:var(--soft)}
@@ -388,7 +388,8 @@
     .pkf-box{margin:0 var(--side)}
     .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 var(--side);padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle,var(--soft) 1.6px,transparent 2px) 0 0/16px 4px repeat-x;font-size:12px;color:var(--soft)}
     .site-footer a{font-family:var(--cond);font-size:14px;letter-spacing:.08em}
-    .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
+    .site-footer .ga-note{display:block;margin-top:4px;font-size:12px;opacity:.7}
+    .site-footer .ga-note .gn{display:inline-block}   /* 狭い画面では「…解析に」のあとで折り返す(最後の1文字だけが次の行に残らないように) */
     .site-footer .ga-note a{font:inherit;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}
 
     @media (max-width:760px){
@@ -448,7 +449,7 @@
       .news time{font-size:12px}
       .event li>*{flex-wrap:wrap;gap:3px 8px;padding:8px 0;font-size:14px;line-height:1.5}   /* スマホ:日付と印 → 名前 → 会場・時間 */
       .event li+li>*{border-top:1px solid var(--line)}
-      .event time{order:1}.event .st{order:2;height:18px;font-size:10.5px}.event .t{order:3;flex-basis:100%;white-space:normal}.event .pl{order:4;flex-basis:100%;display:block;white-space:normal;font-size:12.5px}
+      .event time{order:1}.event .st{order:2}.event .t{order:3;flex-basis:100%;white-space:normal}.event .pl{order:4;flex-basis:100%;display:block;white-space:normal;font-size:12.5px}
       .event .pl>span{display:inline;overflow:visible}.event .pl>span:not(:last-child){margin-right:.9em}.event .pl .tm{display:inline-block;white-space:nowrap}   /* 会場が長くて折り返すとき、時間は続きの行に入る(会場の最後の1語だけが残って、時間がさらに次の行、とならないように。英語で起きる) */
       .trow li{flex-basis:150px}
       .tool{min-height:240px}
@@ -626,7 +627,7 @@
 <style>
   /* 共通フッターの案内(build/parts.py)。2列(ご利用案内 / パンダキネマ)。PCは左寄せ、スマホは横いっぱいを半分ずつ */
   .pkf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;max-width:480px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
-  .pkf-h{margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
+  .pkf-h{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
   .pkf ul{margin:0;padding:0;list-style:none}
   .pkf li{margin:0;padding:0}
   .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:600;text-decoration:none}
@@ -657,7 +658,7 @@
   <div class="pkf-g"><p class="pkf-h"><span lang="ja">パンダキネマ</span><span lang="en">Panda Kinema</span></p><ul><li><a href="#about"><span lang="ja">パンダキネマについて</span><span lang="en">About</span></a></li><li><a href="#news"><span lang="ja">新着情報</span><span lang="en">News</span></a></li><li><a href="#event"><span lang="ja">出展情報</span><span lang="en">Events</span></a></li></ul></div>
 </nav>
 </div>
-<footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note"><span lang="ja">このサイトはアクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</span><span lang="en">This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a></span></small></span><a href="#top"><span class="cap">BACK TO TOP ↑</span></a></footer>
+<footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note"><span lang="ja"><span class="gn">このサイトはアクセス解析に</span><span class="gn"><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</span></span><span lang="en">This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a></span></small></span><a href="#top"><span class="cap">BACK TO TOP ↑</span></a></footer>
 
 <script>
 (function(){
@@ -674,7 +675,7 @@
   /* バナー:バーが満ちたら次へ。◀▶・バー・スワイプでも動かせる。マウスを乗せている間は止まる */
   var hero=$("#hero"), slides=$$(".slide",hero), bars=$$(".bars label",hero), cur=0, n=slides.length;
   hero.classList.add("jsc");
-  function show(i){ cur=(i+n)%n; slides.forEach(function(s,k){ s.classList.toggle("cur",k===cur); var y=$(".b-yt",s); if(y){ if(k===cur){ if(!$("iframe",y)){ var id=y.getAttribute("data-yt"), st=y.getAttribute("data-start"), en=y.getAttribute("data-end"), f=document.createElement("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1"+(st?"&start="+Math.floor(st):"")+(en?"&end="+Math.ceil(en):""); f.allow="autoplay; encrypted-media"; f.tabIndex=-1; f.title=""; y.appendChild(f) } } else y.innerHTML="" } var v=$("video",s); if(v){ if(k===cur){ v.currentTime=+(v.getAttribute("data-start")||0); var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}) } else v.pause() } }); bars.forEach(function(b){ b.classList.remove("on") }); void hero.offsetWidth; bars[cur].classList.add("on") }
+  function show(i){ cur=(i+n)%n; slides.forEach(function(s,k){ s.classList.toggle("cur",k===cur); var y=$(".b-yt",s); if(y){ if(k===cur){ if(!$("iframe",y)){ var id=y.getAttribute("data-yt"), st=y.getAttribute("data-start"), en=y.getAttribute("data-end"), f=document.createElement("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1"+(st?"&start="+Math.floor(st):"")+(en?"&end="+Math.ceil(en):""); f.allow="autoplay; encrypted-media"; f.tabIndex=-1; f.title=""; y.appendChild(f) } } else y.innerHTML="" } var v=$("video",s); if(v){ if(k===cur){ v.currentTime=+(v.getAttribute("data-start")||0); var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}) } else v.pause() } }); bars.forEach(function(b){ b.classList.remove("on") }); void hero.offsetWidth; bars[cur].classList.add("on"); var fc=getComputedStyle(slides[cur]).color, fm=fc.match(/[\d.]+/g)||[255,255,255]; hero.style.setProperty("--bar",(.2126*fm[0]+.7152*fm[1]+.0722*fm[2])/255<.5?fc:"#fff") }   /* 下の線の色:文字が濃い色のスライド(地が明るい)では文字の色、それ以外は白 */
   /* mp4:終わりの秒が決まっていれば、そこで開始の秒に戻す */
   $$("video[data-end]",hero).forEach(function(v){ v.addEventListener("timeupdate",function(){ if(v.currentTime>=+v.getAttribute("data-end")) v.currentTime=+(v.getAttribute("data-start")||0) }) });
   bars.forEach(function(b,k){ b.addEventListener("click",function(e){ e.preventDefault(); show(k) }); $("i",b).addEventListener("animationend",function(){ if(k===cur && n>1) show(cur+1) }) });
@@ -717,8 +718,9 @@
      はみ出したぶんだけ送るので、カードはカーソルの下にとどまる(左はしを列の左にそろえると、カードがカーソルから外れて閉じてしまう) */
   if(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches) $$(".row").forEach(function(brow){ brow.addEventListener("transitionend",function(e){ var c=e.target; if(e.propertyName!=="flex-basis"||!c.classList||!c.classList.contains("card")||!c.matches(":hover")) return;
     var a=c.getBoundingClientRect(), b=brow.getBoundingClientRect(); if(a.right>b.right+2) brow.scrollBy({left:a.right-b.right}); else if(a.left<b.left-2) brow.scrollBy({left:a.left-b.left}) }) });
-  /* カード:開いたら見える位置へ */
-  $$(".row .card .sr").forEach(function(r){ r.addEventListener("change",function(){ var c=r.parentNode, brow=c.parentNode; setTimeout(function(){ var a=c.getBoundingClientRect(), b=brow.getBoundingClientRect(); if(a.left<b.left||a.right>b.right) brow.scrollBy({left:a.left-b.left}) },470) }) });
+  /* カード:開いたら見える位置へ(開く動きが終わってから。PC は動きが 0.55 秒なので、0.47 秒だと右はしが数px切れたまま止まっていた) */
+  var fine=!!(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches);
+  $$(".row .card .sr").forEach(function(r){ r.addEventListener("change",function(){ var c=r.parentNode, brow=c.parentNode; setTimeout(function(){ var a=c.getBoundingClientRect(), b=brow.getBoundingClientRect(); if(a.left<b.left||a.right>b.right) brow.scrollBy({left:a.left-b.left}) },fine?600:470) }) });
   /* MOVIE:サムネを押すと再生 */
   var vids=$$(".vid"), last=-1;
   function play(v){ var yt=(v.getAttribute("data-yt")||"").trim(); if(!yt){ v.classList.remove("shake"); void v.offsetWidth; v.classList.add("shake"); return }
