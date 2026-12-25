@@ -40,7 +40,13 @@ def TW(ja, en):
     def w(line):
         if not _BX:
             return e(line)
-        out = '<wbr>'.join(e(c) for c in _BX.parse(line))
+        segs = []
+        for c in _BX.parse(line):   # 「!」「。」などで始まるかたまりは、前のかたまりにつなぐ(行の頭に来させない)
+            if segs and re.match(r'[!！?？、。，．）)」』】・…ー]', c):
+                segs[-1] += c
+            else:
+                segs.append(c)
+        out = '<wbr>'.join(e(c) for c in segs)
         for k in KEEP:
             out = re.sub('(?:<wbr>)?'.join(map(re.escape, k)), k, out)
         return out
@@ -352,11 +358,11 @@ def render():
     cats = [(str(x.get('cat_ja') or ''), str(CAT_EN.get(x.get('cat_ja')) or x.get('cat_en') or x.get('cat_ja') or '')) for x in NEWS]
     catw = max([len(j) for j, _ in cats] + [len(en) * .62 for _, en in cats] + [2])   # いちばん長いカテゴリの幅(文字数)
     news = '\n'.join('        <li><a href="#n%d" data-nm="n%d"><time>%s</time><span class="cat">%s</span><span class="t">%s</span></a></li>' % (
-        k + 1, k + 1, date_wd(x['date']), T(x.get('cat_ja'), CAT_EN.get(x.get('cat_ja')) or x.get('cat_en')), T(x.get('text_ja'), x.get('text_en'))) for k, x in enumerate(NEWS))
+        k + 1, k + 1, date_wd(x['date']), T(x.get('cat_ja'), CAT_EN.get(x.get('cat_ja')) or x.get('cat_en')), TW(x.get('text_ja'), x.get('text_en'))) for k, x in enumerate(NEWS))
     modals = '\n'.join(
         '  <div class="nm" id="n%d" role="dialog" aria-modal="true" aria-labelledby="n%dt"><a class="nm-bg" href="#news" aria-label="とじる"></a><div class="nm-box">'
         '<p class="nm-meta"><span class="cat">%s</span><time>%s</time></p><h3 class="nm-t" id="n%dt">%s</h3>%s%s<a class="nm-x" href="#news" aria-label="とじる"></a></div></div>' % (
-            k + 1, k + 1, T(x.get('cat_ja'), CAT_EN.get(x.get('cat_ja')) or x.get('cat_en')), date_wd(x['date']), k + 1, T(x.get('text_ja'), x.get('text_en')),
+            k + 1, k + 1, T(x.get('cat_ja'), CAT_EN.get(x.get('cat_ja')) or x.get('cat_en')), date_wd(x['date']), k + 1, TW(x.get('text_ja'), x.get('text_en')),
             '<div class="nm-body">%s</div>' % TW(x.get('body_ja'), x.get('body_en')) if x.get('body_ja') else '',   # 本文は文節の切れ目でだけ折り返す(「ありがと/うございます」のように言葉の途中で切れていた)
             '<p class="nm-link"><a class="wb" href="%s"%s>%s%s</a></p>' % (e(x['link']), ext(x['link']), AR, L('リンクを開く', 'Open link')) if x.get('link') else '')
         for k, x in enumerate(NEWS))
@@ -388,7 +394,7 @@ def render():
              header_logo=img(SITE.get('header_logo') or 'brand.png'), member_handle=e('@' + (re.search(r'(?:x|twitter)\.com/([\w]+)', str(SITE.get('member_x') or '')) or re.search(r'(.*)', 'panda_kinema')).group(1)), about_copy=('<img class="a-copy" src="img/%s" alt="%s" loading="lazy">' % (img(SITE['brand_copy_image']), e(str(SITE.get('brand_copy_ja') or '')))) if SITE.get('brand_copy_image') else '', about_logo=img(SITE.get('about_logo') or 'logo_pk_kana.png'), icon=img(SITE.get('icon') or 'pk_icon.png'),
              member_label=e(SITE.get('member_label') or 'MEMBER'), member_name=T(SITE.get('member_name_ja') or 'ゐするぎ', SITE.get('member_name_en') or 'Isurugi'),
              member_role=e(SITE.get('member_role') or ''),
-             member_bio=('<p class="a-bio">%s</p>' % T(SITE.get('member_bio_ja'), SITE.get('member_bio_en'))) if SITE.get('member_bio_ja') else '',
+             member_bio=('<p class="a-bio">%s</p>' % TW(SITE.get('member_bio_ja'), SITE.get('member_bio_en'))) if SITE.get('member_bio_ja') else '',
              member_ava=('<img src="img/%s" alt="">' % img(SITE['member_icon'])) if SITE.get('member_icon') else '<i></i>')
     s = open(os.path.join(ROOT, 'build', 'top_template.html'), encoding='utf-8').read()
     for _ in range(2):

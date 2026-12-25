@@ -1876,7 +1876,7 @@ TEMPLATE = r'''<!doctype html>
     .xi{width:14px;height:14px;background:currentColor;-webkit-mask:url(../../img/site/icon_x_mark.svg) center/contain no-repeat;mask:url(../../img/site/icon_x_mark.svg) center/contain no-repeat}
     .buy-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}   /* BOOTHとXを横並び */
     .buy-box .buy-btns .btn{margin-top:0}
-    @media (max-width:650px){ .buy-box .buy-btns .btn{flex:1 1 0;min-width:0;padding-inline:10px;white-space:nowrap} }
+    @media (max-width:650px){ .buy-box .buy-btns .btn{flex:1 1 0;min-width:max-content;padding-inline:10px;white-space:nowrap} }   /* min-width:max-content … 文字が入りきらないときは、ボタンを縮めずに次の行へ送る(英語の幅320pxで「Buy on BOOTH」がボタンからはみ出していた) */
     @media (max-width:650px){ .buy-box .buy-btns.restock .btn.buy{flex:1 1 100%} }   /* 入荷お知らせは長いので1行まるごと、Xはその下 */
     .sr-row .sr-here small{color:#e8343d;font-weight:800}
     .sr-dot{margin-top:64px}
