@@ -581,6 +581,9 @@
     .btn.xshare{background:#000;color:#fff;gap:.5em}   /* Xでシェア:Xの黒 */
     .btn.xshare img{width:14px;height:14px}
     .hshare{gap:.55em}   /* トップはXでシェアだけ(購入は右下の浮いているBOOTH) */
+    /* 最初の画面のボタンの並び:[遊びかた説明書][Xでシェア]。説明書のほうは線だけのボタンで、色はメインビジュアルの文字の色(currentColor)。作品ごとの設定はいらない */
+    .hbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+    .hero .btn.hrule{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
     .xi{width:14px;height:14px;background:currentColor;-webkit-mask:url(/img/site/icon_x_mark.svg?v=1f13369f) center/contain no-repeat;mask:url(/img/site/icon_x_mark.svg?v=1f13369f) center/contain no-repeat}
     .buy-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}   /* BOOTHとXを横並び */
     .buy-box .buy-btns .btn{margin-top:0}
@@ -784,6 +787,8 @@
       .hero.hero-stage .hero-main{margin-block:36px 0}
       .billing{flex-direction:column;gap:14px;width:100%}
       .billing .btn{width:100%;justify-content:center}
+      .hbtns{width:100%}
+      .billing .hbtns .btn{flex:1 1 auto;width:auto;min-width:max-content;padding-inline:10px;white-space:nowrap}   /* 2つを横に。入りきらない幅では、縮めずに次の行へ */
       .screen-band{padding:14px 0}
       .cinema .vplayer{width:100%}
       .gitem,.gph{height:min(56vh,420px);padding:12px}
@@ -863,7 +868,7 @@
             <div><dt><span lang="ja">時間</span><span lang="en">Time</span></dt><dd><span lang="ja">10〜15分</span><span lang="en">10–15 min</span></dd></div>
             <div><dt><span lang="ja">年齢</span><span lang="en">Age</span></dt><dd><span lang="ja">6歳から</span><span lang="en">6+</span></dd></div>
           </dl>
-          <a class="btn buy hshare" href="https://x.com/intent/post?text=%E3%80%8ETRICO%21%E3%80%8F%E3%81%82%E3%81%AE%E3%82%B3%E3%82%92%E3%81%A8%E3%82%8A%E3%81%93%E3%81%AB%E3%81%99%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AB&amp;url=https%3A%2F%2Fpandakinema.com%2Fgames%2Ftrico%2F&amp;hashtags=%E3%83%91%E3%83%B3%E3%83%80%E3%82%AD%E3%83%8D%E3%83%9E%2CTRICO" target="_blank" rel="noopener"><span class="xi" aria-hidden="true"></span><span lang="ja">Xでシェア</span><span lang="en">Share on X</span></a>
+          <div class="hbtns"><a class="btn hrule" lang="ja" href="rules/">遊びかた説明書 <span aria-hidden="true">→</span></a><a class="btn hrule" lang="en" href="rules/en/">How to Play <span aria-hidden="true">→</span></a><a class="btn buy hshare" href="https://x.com/intent/post?text=%E3%80%8ETRICO%21%E3%80%8F%E3%81%82%E3%81%AE%E3%82%B3%E3%82%92%E3%81%A8%E3%82%8A%E3%81%93%E3%81%AB%E3%81%99%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AB&amp;url=https%3A%2F%2Fpandakinema.com%2Fgames%2Ftrico%2F&amp;hashtags=%E3%83%91%E3%83%B3%E3%83%80%E3%82%AD%E3%83%8D%E3%83%9E%2CTRICO" target="_blank" rel="noopener"><span class="xi" aria-hidden="true"></span><span lang="ja">Xでシェア</span><span lang="en">Share on X</span></a></div>
         </div>
       </div>
     </div>
@@ -996,13 +1001,11 @@
   .pkc-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
   .pkc-row::-webkit-scrollbar{display:none}
   .pkc-row li{flex:none;margin:0;padding:0}
-  /* 列の下の ◀ ● ● ▶(トップの列と同じ形。2026-12-25 本人の指示「将来のことも考えて矢印つける」)。列が入りきらないときだけ出る。スクリプトが動かないときは出ない */
-  .pkc-pg{display:flex;justify-content:center;align-items:center;gap:8px;margin:10px 0 0}
+  /* 列の下の ◀ ▬ ▶(トップの列と同じ形。2026-12-25 本人の指示「将来のことも考えて矢印つける」)。列が入りきらないときだけ出る。スクリプトが動かないときは出ない */
+  .pkc-pg{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0 0}
   .pkc-pg[hidden]{display:none}
-  .pkc-pd{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-  .pkc-pd button{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:background .2s,scale .2s}
-  .pkc-pd button::after{content:"";position:absolute;inset:-12px -8px}
-  .pkc-pd button[aria-current="true"]{background:#fff;scale:1.3}
+  .pkc-pb{position:relative;width:min(220px,40vw);height:4px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}   /* 列の位置を示すバー(トップの列、作品ページの .flow-bar と同じ形) */
+  .pkc-pb span{position:absolute;top:0;bottom:0;left:var(--l,0%);width:var(--w,40%);border-radius:4px;background:#fff}
   .pkc-tri{position:relative;display:grid;place-items:center;flex:none;width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer}
   .pkc-tri::after{content:"";position:absolute;inset:-12px 0 -12px -18px}.pkc-tri.next::after{inset:-12px -18px -12px 0}
   .pkc-tri::before{content:"";border-style:solid;border-color:transparent}
@@ -1034,16 +1037,15 @@
     <li><a class="pkc-card pkc-tool" href="/preview/bibilu-moji/" target="_blank" rel="noopener" style="background:#163f53;color:#ffffff"><span class="pkc-tupa"><img class="tb" src="/img/chara/b_tupa_body.webp?v=f35a06f0" alt=""><img class="to" src="/img/chara/b_tupa_orb.webp?v=3f820354" alt=""></span><span class="pkc-name"><img src="/img/logo/moji_title.png?v=ea6476ce" alt="ビビル文字ジェネレータ" loading="lazy"></span></a></li>
     <li><a class="pkc-card" href="https://pandakinema.com/card-mock-maker/" target="_blank" rel="noopener"><img src="/img/tools/tool_cmm_front.webp?v=8705d2b4" alt="カードモックツクール" loading="lazy"></a></li>
 </ul>
-<div class="pkc-pg" hidden><button class="pkc-tri prev" type="button" aria-label="前へ"></button><div class="pkc-pd"></div><button class="pkc-tri next" type="button" aria-label="次へ"></button></div>
+<div class="pkc-pg" hidden><button class="pkc-tri prev" type="button" aria-label="前へ"></button><div class="pkc-pb" aria-hidden="true"><span></span></div><button class="pkc-tri next" type="button" aria-label="次へ"></button></div>
 <script>(function(){var pg=document.currentScript.previousElementSibling,row=pg&&pg.previousElementSibling;if(!row||!pg)return;
-  var pd=pg.querySelector(".pkc-pd"),prev=pg.querySelector(".prev"),next=pg.querySelector(".next"),items=[].slice.call(row.children),at=0;
+  var pb=pg.querySelector(".pkc-pb span"),prev=pg.querySelector(".prev"),next=pg.querySelector(".next"),items=[].slice.call(row.children);
   function left(it){return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft}
   function go(k){k=Math.max(0,Math.min(items.length-1,k));row.scrollTo({left:left(items[k]),behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
-  items.forEach(function(it,k){var b=document.createElement("button");b.type="button";b.addEventListener("click",function(){go(k)});pd.appendChild(b)});
-  function lab(){var en=/^en/i.test(document.documentElement.lang||"");prev.setAttribute("aria-label",en?"Previous":"前へ");next.setAttribute("aria-label",en?"Next":"次へ");[].forEach.call(pd.children,function(b,k){b.setAttribute("aria-label",en?"Item "+(k+1):(k+1)+"番目")})}   /* 読み上げ用の言葉は、表示の言語に合わせる */
+  function lab(){var en=/^en/i.test(document.documentElement.lang||"");prev.setAttribute("aria-label",en?"Previous":"前へ");next.setAttribute("aria-label",en?"Next":"次へ")}   /* 読み上げ用の言葉は、表示の言語に合わせる */
   lab();if(window.MutationObserver)new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-  function sync(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;at=0;items.forEach(function(it,k){if(left(it)<=row.scrollLeft+8)at=k});if(end&&row.scrollLeft>4)at=items.length-1;
-    [].forEach.call(pd.children,function(b,k){b.setAttribute("aria-current",k===at?"true":"false")});prev.disabled=row.scrollLeft<4;next.disabled=end;pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
+  function sync(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;
+    pb.style.setProperty("--w",(row.clientWidth/row.scrollWidth*100)+"%");pb.style.setProperty("--l",(row.scrollLeft/row.scrollWidth*100)+"%");prev.disabled=row.scrollLeft<4;next.disabled=end;pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
   prev.addEventListener("click",function(){var x=row.scrollLeft,k=0;items.forEach(function(it,i){if(left(it)<x-Math.min(40,it.offsetWidth/4))k=i});go(k)});
   next.addEventListener("click",function(){var x=row.scrollLeft,k=items.length-1;for(var i=0;i<items.length;i++){if(left(items[i])>x+4){k=i;break}}go(k)});
   row.addEventListener("scroll",function(){requestAnimationFrame(sync)},{passive:true});window.addEventListener("resize",sync);window.addEventListener("load",sync);sync()})();</script>
