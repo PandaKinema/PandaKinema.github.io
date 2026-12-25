@@ -61,7 +61,7 @@ FOOTER_CSS = '''<style>
   .pkf ul{margin:0;padding:0;list-style:none}
   .pkf li{margin:0;padding:0}
   .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:600;text-decoration:none}
-  .pkf a:hover{text-decoration:underline;text-underline-offset:4px}
+  @media (hover:hover){.pkf a:hover{text-decoration:underline;text-underline-offset:4px}}
   .pkf i{margin-left:.35em;font-style:normal;font-size:.85em;opacity:.65}
   @media (max-width:650px){
     .pkf{gap:22px 16px;max-width:none;padding:28px 0 26px}
@@ -84,7 +84,17 @@ FOOTER_CSS = '''<style>
     .site-footer{flex-direction:column;gap:2px;text-align:center;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
     .site-footer>a{min-height:44px;padding:0 20px}   /* 指で押せる高さにする。文字だけだと高さ10pxほどで、すぐ上の注記のリンクとの間も10pxしかなかった */
   }
+  /* ===== 押したときの反応(全ページ共通。2026-12 の監査から)=====
+     ボタンは少し縮めて暗く、カードや動画の枠は縮みを小さく、文字のリンクは薄く。端末を問わず出る。
+     ホバーの見た目は、各ページで @media (hover:hover) の中(マウスの端末だけ)。スマホで押したあとに浮いたまま残らないように。
+     すぐ下の <script> は、iPhone で押している間の見た目(:active)がすぐ出るようにするための空の受け口 */
+  .btn,.wb,.fab,.boxbtn,.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter,.cnav,.gnav,.soc,.c-face,.tri,.pkc-tri,.menu-btn{-webkit-tap-highlight-color:transparent}
+  /* :active は、押せないただの箱にも付く(押している間、その箱と親がすべて当てはまる)。だから a と button に限る。.guide は使い方ガイドの <main> にも使っているクラス */
+  :is(a,button):is(.btn,.wb,.fab,.boxbtn,.cnav,.gnav,.soc,.tri,.pkc-tri):active:not([disabled],.off){scale:.97;filter:brightness(.93);transition:scale .08s ease,filter .08s ease}
+  :is(a,button):is(.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter):active:not([disabled]),.card:has(> .c-face:active){scale:.98;filter:brightness(.93);transition:scale .08s ease,filter .08s ease}
+  :is(.site-nav a,.nav a,.news li a,.event li a,.news-more,.toc a,.pkf a,.mx-link,.rnote a):active{opacity:.6}
 </style>
+<script>document.addEventListener("touchstart",function(){},{passive:true})</script>
 '''
 
 
@@ -151,11 +161,11 @@ CONTENTS_CSS = '''<style>
   .pkc-row::-webkit-scrollbar{display:none}
   .pkc-row li{flex:none;margin:0;padding:0}
   /* 列の下の ◀ ● ● ▶(トップの列と同じ形。2026-12-25 本人の指示「将来のことも考えて矢印つける」)。列が入りきらないときだけ出る。スクリプトが動かないときは出ない */
-  .pkc-pg{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px 0 0}
+  .pkc-pg{display:flex;justify-content:center;align-items:center;gap:8px;margin:10px 0 0}
   .pkc-pg[hidden]{display:none}
-  .pkc-pd{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .pkc-pd{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
   .pkc-pd button{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:background .2s,scale .2s}
-  .pkc-pd button::after{content:"";position:absolute;inset:-12px -6px}
+  .pkc-pd button::after{content:"";position:absolute;inset:-12px -8px}
   .pkc-pd button[aria-current="true"]{background:#fff;scale:1.3}
   .pkc-tri{position:relative;display:grid;place-items:center;flex:none;width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer}
   .pkc-tri::after{content:"";position:absolute;inset:-12px 0 -12px -18px}.pkc-tri.next::after{inset:-12px -18px -12px 0}
@@ -164,7 +174,7 @@ CONTENTS_CSS = '''<style>
   .pkc-tri.next::before{border-width:5px 0 5px 7px;border-left-color:#fff}
   .pkc-tri[disabled]{opacity:.25;cursor:default}
   .pkc-card{position:relative;display:block;width:163px;height:230px;border-radius:10px;overflow:hidden;text-decoration:none;transition:translate .2s ease}
-  .pkc-card:hover{translate:0 -4px}
+  @media (hover:hover){.pkc-card:hover{translate:0 -4px}}
   .pkc-card>img{display:block;width:100%;height:100%;object-fit:cover}
   .pkc-tool{display:flex;flex-direction:column}
   .pkc-tool .pkc-shot{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}

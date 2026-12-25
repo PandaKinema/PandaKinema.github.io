@@ -1457,7 +1457,7 @@ TEMPLATE = r'''<!doctype html>
     .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);overflow-x:auto;scrollbar-width:none;color:#f3f2ee;font-family:var(--cond);font-size:clamp(14px,1.6vw,19px);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
     .site-nav::-webkit-scrollbar{display:none}
     .site-nav a{display:flex;align-items:center;height:28px;white-space:nowrap;opacity:.9}
-    .site-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+    @media (hover:hover){.site-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}}
     .site-nav .shop i{margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75}
     .lang{display:flex;margin-left:auto;border:1.5px solid #f3f2ee;border-radius:2px}
     .lang[hidden]{display:none}
@@ -1508,7 +1508,7 @@ TEMPLATE = r'''<!doctype html>
     .sec-row::after{-webkit-mask-image:var(--orn-r,var(--orn));mask-image:var(--orn-r,var(--orn))}   /* 右側だけ別の飾りも */
     .sec-head .sec-h{margin:0}
     .btn{display:inline-flex;align-items:center;gap:.6em;padding:13px 26px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:800;letter-spacing:.04em;transition:translate .15s ease,box-shadow .15s ease}
-    .btn:hover{translate:0 -2px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+    @media (hover:hover){.btn:hover{translate:0 -2px;box-shadow:0 6px 16px rgba(0,0,0,.18)}}
     .panel{background:#fff;color:var(--p-ink);border-radius:20px;padding:28px 30px}
     .panel .btn{background:var(--p-ink);color:#fff}
     /* BOOTHで購入:土台がメインカラー、文字がアクセントカラー。枠線はメインビジュアルの上のときだけ */
@@ -1597,14 +1597,14 @@ TEMPLATE = r'''<!doctype html>
     .vplayer{position:relative;max-width:860px;margin-inline:auto}
     .vtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000;box-shadow:0 0 0 0 rgba(var(--glow),0);transition:box-shadow .8s ease}
     /* 触れたときだけスクリーンが光る(ホバー・キーボードのフォーカス・再生中) */
-    .vplayer:hover .vtrack,.vtrack:focus-within,.vtrack.playing{box-shadow:0 0 50px 2px rgba(255,255,255,.22)}
+    .vtrack:focus-within,.vtrack.playing{box-shadow:0 0 50px 2px rgba(255,255,255,.22)}@media (hover:hover){.vplayer:hover .vtrack{box-shadow:0 0 50px 2px rgba(255,255,255,.22)}}
     .vtrack::-webkit-scrollbar{display:none}
     .vslide{flex:0 0 100%;scroll-snap-align:center;margin:0;position:relative;aspect-ratio:16/9;overflow:hidden}
     .vposter{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
     .vposter[disabled]{cursor:default}
     .vposter img{width:100%;height:100%;object-fit:cover}
     .vplay{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.94);color:#111;font-size:24px;padding-left:4px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:scale .2s ease}
-    .vposter:not([disabled]):hover .vplay{scale:1.08}
+    @media (hover:hover){.vposter:not([disabled]):hover .vplay{scale:1.08}}
     .vposter[disabled] .vplay{opacity:.5}
     .vmeta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 動画の種類(遊び方動画/PV)。画面には出さない:同じ名前が下の切り替えボタンにある(2026-12-24)。読み上げ用に文字だけ残す */
     /* 準備中の動画: ポスターを暗くして、真ん中に「準備中」 */
@@ -1683,7 +1683,7 @@ TEMPLATE = r'''<!doctype html>
     .cnav.prev{left:0}.cnav.next{right:0}
     .cnav.prev::before{border-width:7px 10px 7px 0;border-right-color:var(--b2-bg);margin-right:3px}
     .cnav.next::before{border-width:7px 0 7px 10px;border-left-color:var(--b2-bg);margin-left:3px}
-    .cnav:hover{scale:1.08}
+    @media (hover:hover){.cnav:hover{scale:1.08}}
     .cdots{display:flex;justify-content:center;gap:7px;margin-top:14px}
     .cdots i{width:7px;height:7px;border-radius:50%;background:var(--b2-ink);opacity:.3}
     .cdots i.on{opacity:1}
@@ -1773,7 +1773,7 @@ TEMPLATE = r'''<!doctype html>
     .gnav.prev::before{border-width:8px 12px 8px 0;border-right-color:var(--b2-bg);margin-right:3px}
     .gnav.next::before{border-width:8px 0 8px 12px;border-left-color:var(--b2-bg);margin-left:3px}
     .gnav[disabled]{opacity:0;pointer-events:none}
-    .gnav:hover{scale:1.06}
+    @media (hover:hover){.gnav:hover{scale:1.06}}
     .gdots{display:flex;justify-content:center;gap:8px;margin-top:16px}
     .gdots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:var(--b2-ink);opacity:.3;cursor:pointer}
     .gdots button[aria-current="true"]{opacity:1}
@@ -1937,7 +1937,7 @@ TEMPLATE = r'''<!doctype html>
     .bg-row::-webkit-scrollbar{display:none}
     .bg-row li{flex:none}
     .bg-card{position:relative;display:block;height:230px;aspect-ratio:560/790;border-radius:10px;overflow:hidden;transition:translate .2s ease}
-    .bg-card:hover{translate:0 -4px}
+    @media (hover:hover){.bg-card:hover{translate:0 -4px}}
     .bg-card>img{width:100%;height:100%;object-fit:cover}
     .bg-tool{display:flex;flex-direction:column}
     .bg-tool .bt-shot{width:100%;aspect-ratio:1;object-fit:cover}
@@ -1961,7 +1961,7 @@ TEMPLATE = r'''<!doctype html>
       opacity:0;translate:0 18px;visibility:hidden;transition:opacity .2s ease,translate .25s ease,visibility 0s linear .25s}
     .fab.show{opacity:1;translate:0 0;visibility:visible;transition:opacity .25s ease,translate .45s cubic-bezier(.3,1.6,.5,1),visibility 0s}
     .fab img{position:absolute;left:14px;bottom:7px;width:44px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));transition:rotate .2s ease,translate .2s ease}
-    .fab:hover img{translate:0 -4px}
+    @media (hover:hover){.fab:hover img{translate:0 -4px}}
 
     /* ===== スクロールの演出(見えたら再生、画面の外に出たら元に戻る) ===== */
     @media all{  /* 端末の「動きを減らす」設定に関係なく再生(パララックスと模様の横流れだけは設定に従う) */

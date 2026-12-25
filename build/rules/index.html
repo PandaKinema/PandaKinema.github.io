@@ -46,7 +46,7 @@
   .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);min-width:0;overflow-x:auto;scrollbar-width:none;color:var(--text);font:700 clamp(14px,1.6vw,19px) var(--cond);text-transform:uppercase;letter-spacing:.01em}   /* 字間はほかのページのメニューと同じ(無いとメニューの位置が最大9pxずれる) */
   .site-nav::-webkit-scrollbar{display:none}
   .site-nav a{display:flex;align-items:center;height:28px;white-space:nowrap;opacity:.9}
-  .site-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+  @media (hover:hover){.site-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}}
   .site-nav .shop i{margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75}
   .lang{display:flex;flex:none;margin-left:auto;border:1.5px solid var(--text);border-radius:2px}
   .lang button{height:26px;padding:0 9px;border:0;background:none;color:var(--muted);font:700 16px var(--cond);cursor:pointer}
@@ -89,7 +89,7 @@
   .face{display:block;aspect-ratio:841/1186;max-width:100%;border-radius:12px;overflow:hidden;background:#222b32;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:translate .2s ease,box-shadow .2s ease}
   .face img{width:100%;height:100%;object-fit:cover}
   .noimg{display:grid;place-items:center;height:100%;padding:12px;font-weight:800;text-align:center}
-  .rb:hover .face{translate:0 -4px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+  @media (hover:hover){.rb:hover .face{translate:0 -4px;box-shadow:0 10px 24px rgba(0,0,0,.45)}}
   .meta{display:flex;flex-direction:column;gap:4px;min-width:0}
   .nm{font-size:14.5px;font-weight:800;line-height:1.4}
   .up{color:var(--muted);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
