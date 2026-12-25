@@ -38,7 +38,6 @@ hero:
       rotate: 0
       motion: pop
 bg1_image: img/page/t_tex_c.png
-heading_icon: img/page/trico_icon.png
 step_icon: img/page/dia.png
 step_num_y: -4
 catch_ja: あのコをとりこにするために
