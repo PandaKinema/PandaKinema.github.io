@@ -1,0 +1,33 @@
+# 出展するイベント。NEWS の下の EVENT に、日付の早い順で出ます
+# 日付を過ぎたものは自動で表示されなくなります(消さなくてOK)。予定が1つもないときは EVENT の欄ごと出ません
+- date: 2027-02-07
+  name_ja: ボドゲサミット2027
+  name_en: Bodoge Summit 2027
+  place_ja: 台東区民会館(東京・浅草)
+  place_en: Taito Kumin Kaikan, Asakusa, Tokyo
+  time: 13:30〜16:30
+  booth_ja: 午後の部
+  booth_en: Afternoon session
+- date: 2027-02-20
+  name_ja: テーブルゲームパーク(テゲパ)
+  name_en: Table Game Park (Tegepa)
+  place_ja: 東京文具共和会館(東京・浅草橋)
+  place_en: Tokyo Bungu Kyowa Kaikan, Asakusabashi, Tokyo
+  time: 11:00〜16:30
+  link: https://sites.google.com/view/tegepa/
+- date: 2027-03-14
+  name_ja: COMITIA159
+  name_en: COMITIA159
+  place_ja: 東京ビッグサイト 西1〜4ホール
+  place_en: Tokyo Big Sight, West Halls 1–4
+  time: 11:00〜16:00
+  status_ja: 申込中
+  status_en: Applied
+  link: https://www.comitia.co.jp/
+- date: 2027-04-10
+  name_ja: 第6回 名古屋ボードゲーム楽市
+  name_en: 6th Nagoya Board Game Rakuichi
+  place_ja: 名古屋国際会議場 イベントホール
+  place_en: Nagoya Congress Center, Event Hall
+  time: 11:00〜17:00
+  link: https://boardgame-rakuichi.com/

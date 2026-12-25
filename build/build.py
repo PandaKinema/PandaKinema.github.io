@@ -8,6 +8,7 @@ import yaml
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import media
+import parts   # 共通パーツ(フッターの案内)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = ROOT          # サイトの一番上(2026-10 に new/ から移動)
@@ -27,6 +28,25 @@ def T(ja, en):   # 編集画面で入れた文。改行をそのまま反映す�
     br = lambda t: e(str(t or '')).strip().replace('\r\n', '\n').replace('\n', '<br>')
     ja = br(ja); en = br(en) or ja
     return '<span lang="ja">%s</span><span lang="en">%s</span>' % (ja, en)
+
+try:   # 日本語の折り返し位置(BudouX)。入っていなければ、ふつうの折り返し
+    import budoux as _budoux
+    _BX = _budoux.load_default_japanese_parser()
+except ImportError:
+    _BX = None
+KEEP = ('作品として',)   # 途中で折り返さない言葉
+def TW(ja, en):
+    """T と同じ(改行はそのまま反映)。日本語は文節の切れ目でだけ折り返す:スマホで言葉の途中で改行しない"""
+    def w(line):
+        if not _BX:
+            return e(line)
+        out = '<wbr>'.join(e(c) for c in _BX.parse(line))
+        for k in KEEP:
+            out = re.sub('(?:<wbr>)?'.join(map(re.escape, k)), k, out)
+        return out
+    j = '<br>'.join(w(l) for l in str(ja or '').strip().replace('\r\n', '\n').split('\n'))
+    en = e(str(en or '')).strip().replace('\r\n', '\n').replace('\n', '<br>')
+    return '<span lang="ja" class="kw">%s</span><span lang="en">%s</span>' % (j, en or j)
 
 def img(v):
     """画像の欄の値(img/trico/foo.png、foo.png など)を img からの場所に(フォルダが違っても名前で見つける)"""
@@ -60,6 +80,7 @@ NEWS = load('news')
 VIDEOS = load('videos')
 TOOLS = load('tools')
 BANNERS = [b if isinstance(b, dict) else {'key': b} for b in load('banners')]
+EVENTS = load('events') if os.path.isfile(os.path.join(ROOT, 'content', 'events.yml')) else []
 CAT_EN = {c['name']: c.get('name_en') for c in (load('categories') or []) if c.get('name')}
 GAME_NAME = {g['key']: g['name'] for g in GAMES}
 
@@ -89,10 +110,13 @@ def ACC(g):    # 帯・人数〜年齢の下地・文字:背景がメインな�
 
 def spec(g):
     return (str(g.get('players', '')), str(g.get('time', '')), str(g.get('age', '')))
+def dash(v):   # 「2〜4」「13:30〜16:30」は、英語表示では「–」にする(作品ページと説明書の英語と同じ書き方。トップだけ「〜」だった)
+    v = str(v)
+    return '{{L:%s|%s}}' % (v, v.replace('〜', '–').replace('～', '–')) if ('〜' in v or '～' in v) else v
 def spec_pill(s, bg, fg):
-    return '<span class="pill" style="--pc:%s;--pt:%s">%s{{L:人| players}} / %s{{L:分| min}} / %s{{L:歳から|+}}</span>' % (bg, fg, s[0], s[1], s[2])
+    return '<span class="pill" style="--pc:%s;--pt:%s">%s{{L:人| players}} / %s{{L:分| min}} / %s{{L:歳から|+}}</span>' % (bg, fg, dash(s[0]), dash(s[1]), s[2])
 def spec_line(s):
-    return '%s{{L:人| players}} / %s{{L:分| min}} / %s{{L:歳から|+}}' % s
+    return '%s{{L:人| players}} / %s{{L:分| min}} / %s{{L:歳から|+}}' % (dash(s[0]), dash(s[1]), s[2])
 def tlogo(g, cls, lc=None):   # ロゴを好きな色に塗る(マスク)。色が空ならロゴ画像の色のまま
     if not g.get('logo'):   # ロゴがない(ツールでタイトル画像もない)ときは名前を文字で
         return '<span class="%s tool-name">%s</span>' % (cls, e(g['name']))
@@ -118,11 +142,70 @@ def btns(g, card=False):
 def meta(g):   # バナー用:「2〜3人・10〜15分・6歳から」の次の行に「ジャンル:〜」
     s = spec(g)
     return '<span class="m-spec">%s{{L:人| players}}・%s{{L:分| min}}・%s{{L:歳から|+}}</span><span class="m-gen">%s%s</span>' % (
-        s[0], s[1], s[2], L('ジャンル：', 'Genre: '), T(g.get('genre_ja'), g.get('genre_en')))
+        dash(s[0]), dash(s[1]), s[2], L('ジャンル：', 'Genre: '), T(g.get('genre_ja'), g.get('genre_en')))
 def date(v):
     return str(v or '').strip().replace('-', '.').replace('/', '.')
-def genre(g):
-    return L('ジャンル:', 'Genre: ') + T(g.get('genre_ja'), g.get('genre_en'))
+
+def lead(ja, en):
+    """看板バナーのロゴの下の一文。編集画面での改行は、スマホの幅のときだけ折り返す(PCでは1行)"""
+    f = lambda t, sep: (sep + '<br class="sp">').join(e(l.strip()) for l in str(t or '').strip().splitlines() if l.strip())
+    ja = f(ja, ''); en = f(en, ' ') or ja
+    return '<span lang="ja">%s</span><span lang="en">%s</span>' % (ja, en)
+
+WD_JA = '月火水木金土日'; WD_EN = ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')
+def date_wd(v):
+    """日付+曜日。NEWS と EVENT で同じ形にする(片方だけ曜日があると、並んだときにそろわない。2026-12-24)"""
+    import datetime
+    d = v
+    if not isinstance(d, datetime.date):
+        try:
+            d = datetime.date.fromisoformat(str(v or '').strip().replace('/', '-').replace('.', '-'))
+        except ValueError:
+            return e(date(v))
+    return '%s<small>%s</small>' % (d.strftime('%Y.%m.%d'), L('(%s)' % WD_JA[d.weekday()], ' ' + WD_EN[d.weekday()]))
+def news_more_html():
+    """NEWS は3件まで見えて、4件目からは枠の中でスクロール。隠れている分があるときの印(押すと送る)"""
+    rest = len(NEWS or []) - 3
+    if rest <= 0:
+        return ''
+    return ('    <button class="news-more" id="newsmore" type="button" hidden>'
+            '<span class="m"><span lang="ja">ほか%d件 ▾</span><span lang="en">%d more ▾</span></span>'
+            '<span class="b"><span lang="ja">最新へ ▴</span><span lang="en">Latest ▴</span></span></button>\n' % (rest, rest))
+
+
+def events_html():
+    """EVENT(出展するイベント):日付の早い順。過ぎたものは出さない(ページを開いたときにも、過ぎたものを隠す)。なければ欄ごと出さない"""
+    import datetime
+    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date()   # 日本時間の今日
+    rows = []
+    for x in EVENTS or []:
+        d = x.get('date')
+        if not d or not x.get('name_ja'):
+            continue
+        if not isinstance(d, datetime.date):
+            d = datetime.date.fromisoformat(str(d).strip().replace('/', '-').replace('.', '-'))
+        if d >= today:
+            rows.append((d, x))
+    if not rows:
+        return ''
+    out = []
+    for d, x in sorted(rows, key=lambda r: r[0]):
+        place = T(x.get('place_ja'), x.get('place_en')) if x.get('place_ja') else ''
+        tm = e(str(x.get('time') or '').strip())
+        booth = ('<small class="bt">%s</small>' % T(x.get('booth_ja'), x.get('booth_en'))) if x.get('booth_ja') else ''   # 名前のすぐ右に小さく出す(午後の部、ブース番号など)
+        sub = ('<span>%s</span>' % place if place else '') + ('<span class="tm">%s</span>' % dash(tm) if tm else '')
+        inner = '<time datetime="%s">%s<small>%s</small></time><span class="t">%s%s</span>%s%s' % (
+            d.isoformat(), d.strftime('%Y.%m.%d'), L('(%s)' % WD_JA[d.weekday()], ' ' + WD_EN[d.weekday()]), T(x.get('name_ja'), x.get('name_en')), booth,
+            ('<span class="st">%s</span>' % T(x.get('status_ja'), x.get('status_en'))) if x.get('status_ja') else '',
+            ('<span class="pl">%s</span>' % sub) if sub else '')
+        link = str(x.get('link') or '').strip()
+        box = '<a href="%s"%s>%s</a>' % (e(link), ext(link), inner) if link else '<span class="ev">%s</span>' % inner
+        out.append('        <li data-d="%s">%s</li>' % (d.isoformat(), box))
+    return ('  <section class="news event" id="event" aria-labelledby="event-title">\n    <h2 class="cond" id="event-title"><span class="cap">EVENT</span><small class="jl" lang="ja">出展情報</small></h2>\n'
+            '    <ul id="eventlist">\n%s\n    </ul>\n  </section>\n') % '\n'.join(out)
+def genre(g):   # 日本語は「・」のあとでだけ折り返す(「バッティン/グ」のように語の途中で切れていた)
+    ja = '<wbr>'.join(e(x) for x in re.findall(r'[^・]+・?', str(g.get('genre_ja') or '').strip()))
+    return '<span lang="ja" class="kw">ジャンル:<wbr>%s</span><span lang="en">Genre: %s</span>' % (ja, e(str(g.get('genre_en') or g.get('genre_ja') or '').strip()))   # 箱がせまいカードでは「ジャンル:」のあとでも折り返せるように
 
 def yt_id(v):   # YouTube のURLでもIDでもOK
     v = str(v or '').strip()
@@ -220,7 +303,7 @@ def card(x, tool=False):
         shot = x.get('image') or x.get('thumb')
         art = ('<img class="o-pkg wide" src="img/%s" alt="" loading="lazy">' % img(shot)) if shot else '<span class="o-art">%s</span>' % tool_art(x, 'b')
         lg = dict(x, logo=x.get('title_image') or '', logo_color=x.get('logo_color') or 'original')
-        info = '<p class="o-intro">%s</p>' % T(x.get('intro_ja'), x.get('intro_en')) if x.get('intro_ja') else ''
+        info = '<p class="o-intro">%s</p>' % TW(x.get('intro_ja'), x.get('intro_en')) if x.get('intro_ja') else ''
         bt = tool_btn(x)
     else:
         w, h = size(x['pkg'])
@@ -242,9 +325,11 @@ def render():
     for i, b in enumerate(BANNERS):
         if b.get('key') == 'brand':   # 看板バナー:パンダキネマの英字ロゴ
             copy = T(SITE.get('brand_copy_ja') or str(SITE.get('about_ja') or '').split('\n')[0], SITE.get('brand_copy_en') or str(SITE.get('about_en') or '').split('\n')[0])
-            slides.append('      <article class="slide s%d b-brand" style="--d:%ds"><img class="bb-logo" src="img/%s" alt="PANDA KINEMA"%s>%s<div class="bb-btns"><a class="wb" href="#board"><b class="ar" aria-hidden="true">▶︎</b>%s</a><a class="wb" href="#about"><b class="ar" aria-hidden="true">▶︎</b>%s</a></div></article>' % (
+            slides.append('      <article class="slide s%d b-brand" style="--d:%ds"><h1 class="bb-h1"><img class="bb-logo" src="img/%s" alt="パンダキネマ PANDA KINEMA"%s></h1>%s%s<div class="bb-btns"><a class="wb" href="#board"><b class="ar" aria-hidden="true">▶︎</b>%s</a><a class="wb" href="#about"><b class="ar" aria-hidden="true">▶︎</b>%s</a></div></article>' % (
                 i + 1, i * slide, img(SITE.get('brand_logo') or 'logo_en.png'), '' if i == 0 else ' loading="lazy"',
-                ('<img class="bb-copyimg" src="img/%s" alt="%s">' % (img(SITE['brand_copy_image']), e(str(SITE.get('brand_copy_ja') or '')))) if SITE.get('brand_copy_image') else '<p class="bb-copy">%s</p>' % copy, L('作品を見る', 'Our games'), L('パンダキネマについて', 'About us')))
+                ('<img class="bb-copyimg" src="img/%s" alt="%s">' % (img(SITE['brand_copy_image']), e(str(SITE.get('brand_copy_ja') or '')))) if SITE.get('brand_copy_image') else '<p class="bb-copy">%s</p>' % copy,
+                ('<p class="bb-lead">%s</p>' % lead(SITE.get('brand_lead_ja'), SITE.get('brand_lead_en'))) if SITE.get('brand_lead_ja') else '',
+                L('作品を見る', 'Our games'), L('パンダキネマについて', 'About us')))
             continue
         if not b.get('key') and (b.get('image') or b.get('video') or b.get('youtube')):   # key なし:自分で作ったバナー画像・動画だけを出す
             alt = e(b.get('alt') or '')
@@ -267,11 +352,11 @@ def render():
     cats = [(str(x.get('cat_ja') or ''), str(CAT_EN.get(x.get('cat_ja')) or x.get('cat_en') or x.get('cat_ja') or '')) for x in NEWS]
     catw = max([len(j) for j, _ in cats] + [len(en) * .62 for _, en in cats] + [2])   # いちばん長いカテゴリの幅(文字数)
     news = '\n'.join('        <li><a href="#n%d" data-nm="n%d"><time>%s</time><span class="cat">%s</span><span class="t">%s</span></a></li>' % (
-        k + 1, k + 1, e(date(x['date'])), T(x.get('cat_ja'), CAT_EN.get(x.get('cat_ja')) or x.get('cat_en')), T(x.get('text_ja'), x.get('text_en'))) for k, x in enumerate(NEWS))
+        k + 1, k + 1, date_wd(x['date']), T(x.get('cat_ja'), CAT_EN.get(x.get('cat_ja')) or x.get('cat_en')), T(x.get('text_ja'), x.get('text_en'))) for k, x in enumerate(NEWS))
     modals = '\n'.join(
         '  <div class="nm" id="n%d" role="dialog" aria-modal="true" aria-labelledby="n%dt"><a class="nm-bg" href="#news" aria-label="とじる"></a><div class="nm-box">'
         '<p class="nm-meta"><span class="cat">%s</span><time>%s</time></p><h3 class="nm-t" id="n%dt">%s</h3>%s%s<a class="nm-x" href="#news" aria-label="とじる"></a></div></div>' % (
-            k + 1, k + 1, T(x.get('cat_ja'), CAT_EN.get(x.get('cat_ja')) or x.get('cat_en')), e(date(x['date'])), k + 1, T(x.get('text_ja'), x.get('text_en')),
+            k + 1, k + 1, T(x.get('cat_ja'), CAT_EN.get(x.get('cat_ja')) or x.get('cat_en')), date_wd(x['date']), k + 1, T(x.get('text_ja'), x.get('text_en')),
             '<div class="nm-body">%s</div>' % T(x.get('body_ja'), x.get('body_en')) if x.get('body_ja') else '',
             '<p class="nm-link"><a class="wb" href="%s"%s>%s%s</a></p>' % (e(x['link']), ext(x['link']), AR, L('リンクを開く', 'Open link')) if x.get('link') else '')
         for k, x in enumerate(NEWS))
@@ -283,8 +368,11 @@ def render():
         lo = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % i
         return ('src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" onload="if(this.naturalWidth&lt;=120&amp;&amp;this.src!==\'%s\')this.src=\'%s\'" '
                 'onerror="this.onerror=null;this.src=\'%s\'"') % (i, lo, lo, lo)
+    def vname(v):   # 動画のカードの作品名。英語表示では、その作品の遊びかた説明書の英語名(日本語のままだった)
+        ja = GAME_NAME.get(v.get('work')) or v.get('title') or ''
+        return T(ja, parts._title_en(str(v.get('work')), ja) if v.get('work') else ja)
     vids = '\n'.join('        <li><button class="vid" type="button" data-yt="%s" aria-label="%s"><img %s alt="" loading="lazy"><span class="v-play" aria-hidden="true">▶</span><span class="v-t"><b>%s</b><small>%s</small></span>%s</button></li>'
-                     % (e(yt_id(v.get('youtube'))), e(GAME_NAME.get(v.get('work')) or v.get('title') or ''), vposter(v), e(GAME_NAME.get(v.get('work')) or v.get('title') or ''), T(v.get('kind_ja'), v.get('kind_en')),
+                     % (e(yt_id(v.get('youtube'))), e(GAME_NAME.get(v.get('work')) or v.get('title') or ''), vposter(v), vname(v), T(v.get('kind_ja'), v.get('kind_en')),
                         '' if v.get('youtube') else '<span class="v-soon">%s</span>' % L('準備中', 'Coming soon')) for v in VIDEOS if v.get('youtube'))   # 準備中(YouTubeのURLがない)ものは出さない
     tools = '\n'.join(card(t, tool=True) for t in TOOLS)
     tools += '\n        <li class="card soon"><span>COMING SOON</span></li>'
@@ -292,9 +380,10 @@ def render():
     ogp = ''
     if SITE.get('ogp_image'):
         ogp = '  <meta property="og:url" content="%s">\n  <meta property="og:image" content="%simg/%s">' % (SITE_URL, SITE_URL, img(SITE['ogp_image']))
-    v = dict(shuf_hidden='' if sum(1 for x in VIDEOS if x.get('youtube')) > 1 else ' hidden', catw='%.2f' % catw, total=total, radios=radios, bars=bars, cyc=cyc, pick=pick, slides='\n'.join(slides), slide=slide, news=news, cards='\n'.join(cards), vids=vids, tools=tools,
+    v = dict(catw='%.2f' % catw, total=total, radios=radios, bars=bars, cyc=cyc, pick=pick, slides='\n'.join(slides), slide=slide, news=news, cards='\n'.join(cards), vids=vids, tools=tools,
+             site_title=e(SITE.get('site_title') or 'パンダキネマ'), event=events_html(), footer_nav=parts.footer_nav('', 'lang'), news_more=news_more_html(),
              booth=e(SITE['booth']), x=e(SITE['x']), gm=e(SITE['gamemarket']), mail=e(SITE['mail']), note=e(SITE['note']), member_x=e(SITE['member_x']),
-             about=T(SITE.get('about_ja'), SITE.get('about_en')), ogp=ogp, modals=modals,
+             about=TW(SITE.get('about_ja'), SITE.get('about_en')), ogp=ogp, modals=modals,
              site_description=e(''.join(l.strip() for l in str(SITE.get('about_ja') or '').split('\n')) or 'パンダキネマ:世界観から遊びまでを1つの作品として制作する創作サークル。'),
              header_logo=img(SITE.get('header_logo') or 'brand.png'), member_handle=e('@' + (re.search(r'(?:x|twitter)\.com/([\w]+)', str(SITE.get('member_x') or '')) or re.search(r'(.*)', 'panda_kinema')).group(1)), about_copy=('<img class="a-copy" src="img/%s" alt="%s" loading="lazy">' % (img(SITE['brand_copy_image']), e(str(SITE.get('brand_copy_ja') or '')))) if SITE.get('brand_copy_image') else '', about_logo=img(SITE.get('about_logo') or 'logo_pk_kana.png'), icon=img(SITE.get('icon') or 'pk_icon.png'),
              member_label=e(SITE.get('member_label') or 'MEMBER'), member_name=T(SITE.get('member_name_ja') or 'ゐするぎ', SITE.get('member_name_en') or 'Isurugi'),

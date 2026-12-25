@@ -92,7 +92,7 @@ gallery:
     caption_en: Box
     wide: false
   - image: img/gallery/ig_manual1.webp
-    caption_ja: 遊び方説明書(表)
+    caption_ja: 遊びかた説明書(表)
     caption_en: Rulebook (front)
     wide: true
   - image: img/gallery/ig_summary1.webp
@@ -100,7 +100,7 @@ gallery:
     caption_en: Summary card
     wide: false
   - image: img/gallery/ig_manual2.webp
-    caption_ja: 遊び方説明書(裏)
+    caption_ja: 遊びかた説明書(裏)
     caption_en: Rulebook (back)
     wide: true
   - image: img/gallery/ig_summary3.webp
@@ -109,7 +109,7 @@ gallery:
     wide: false
 pkg: img/package/pkg_ikatako.webp
 fab_pkg: img/package/pkg_ikatako.webp
-contents_ja: ノーマルカード14枚、特殊カード4枚、危険カード9枚、トラブルカード3枚、サマリー2枚、遊び方説明書1枚
+contents_ja: ノーマルカード14枚、特殊カード4枚、危険カード9枚、トラブルカード3枚、サマリー2枚、遊びかた説明書1枚
 contents_en: 14 normal cards, 4 special cards, 9 danger cards, 3 trouble cards,
   2 summary cards, rulebook
 credits:
@@ -118,6 +118,7 @@ credits:
     name_en: Isurugi
   - role_ja: 印刷
     name_ja: グラフィック
+    name_en: gr@phic
   - role_ja: Special Thanks
     name_ja: テストプレイをしてくれた皆さん
     name_en: Everyone who playtested
@@ -128,7 +129,7 @@ rules_history:
   - date: 2026-11-01
     mark: errata
     text_ja: "説明書の誤りを訂正しました(内容物:ノーマルカードは「4、5×3枚」/対戦ルール:「イカタコ(18)」は両手/協力ルール:ミス山はサルベージの効果で回収できる)。"
-    text_en: "Corrected errors in the printed rulebook (Contents: normal cards are 4 and 5 ×3 each / Versus rules: raise both hands for Ikatako (18) / Co-op rules: a miss pile can be taken back with Salvage)."
+    text_en: "Corrected errors in the printed rulebook (Components: normal cards are 4 and 5 ×3 each / Versus rules: raise both hands for Ikatako (18) / Co-op rules: a miss pile can be taken back with Salvage)."
   - date: 2026-11-01
     mark: ""
     text_ja: "WEB版を公開しました。"

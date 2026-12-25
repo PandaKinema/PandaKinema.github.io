@@ -1,4 +1,5 @@
 slide_seconds: 7
+site_title: パンダキネマ｜ボードゲームを中心とした創作レーベル
 booth: https://pandakinema.booth.pm/
 x: https://x.com/Pk_bdg
 gamemarket: https://gamemarket.jp/booth/6184
@@ -12,26 +13,29 @@ brand_logo: img/site/logo_en.png
 brand_copy_ja: Play, Now Showing.
 brand_copy_image: img/site/brand_copy.png
 brand_copy_en: Play, Now Showing.
+brand_lead_ja: |-
+  ボードゲームを中心に、
+  オリジナル作品を企画・制作・発行しています。
+brand_lead_en: |-
+  We plan, create and publish original works,
+  with a focus on board games.
 member_icon: img/site/isurugi_icon.png
 member_label: DIRECTOR
 member_name_ja: ゐするぎ
 member_name_en: Isurugi
 member_role: Game Design / Artwork
 member_bio_ja: |-
-  中の人。グラフィックデザイナー。
+  主宰。グラフィックデザイナー。
   映画やゲームを始めとする面白いものが好き。
 icon: img/site/pk_icon.png
 about_ja: |-
-  世界観から遊びまでを1つの作品として制作する創作サークルです。
-  2015年から活動しており、ゲームマーケットには2025年から出展しています。
-  近年はオリジナルのボードゲームを中心に制作しています。
-about_en: >-
-  A creative circle that makes each work as one whole, from its world to its
-  play.
-
+  パンダキネマは、世界観から遊びまでをひとつの作品としてつくる創作レーベルです。
+  ボードゲームを中心に、オリジナル作品を企画・制作・発行しています。
+  2015年に活動を始め、2025年からゲームマーケットに出展しています。
+about_en: |-
+  Panda Kinema is a creative label that makes each work as a whole, from its world to its play.
+  We plan, create and publish original works, with a focus on board games.
   Active since 2015, and exhibiting at Game Market since 2025.
-
-  These days we mainly make original board games.
 member_bio_en: |-
-  The one behind Panda Kinema. Graphic designer.
+  Runs Panda Kinema. Graphic designer.
   Loves anything fun, movies and games above all.

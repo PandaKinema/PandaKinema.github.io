@@ -7,8 +7,8 @@
   .snum{width:52px;height:40px}
   .snum b{font-size:19px}
   /* 手順に見出しがない(説明書どおり)ので、番号の横に本文を置く。番号は本文の高さの真ん中に */
-  .tc-head{align-items:center;gap:14px}
-  .tc-txt{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+  .tc-head{align-items:flex-start;gap:14px}   /* 番号は文の1行目に置く(まんなかだと、文が5〜7行になるスマホで読みはじめの行から離れる。2026-12-24) */
+  .tc-txt{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;padding-top:6px}   /* 上の余白:番号の高さ(40px)と1行目(約29px)のまんなかを合わせる */
   .tc-txt p{font-size:15.5px;line-height:1.85}
   .step{gap:16px}
 
@@ -21,6 +21,7 @@
   .viz.tc-top{align-items:flex-start}
   .viz.tc-top>.arrow{align-self:flex-start;margin-top:calc(var(--cw,52px) * .7 - 9px)}
   @media (min-width:900px){ .viz.tc-top>.arrow{margin-top:33px} }
+  @media (max-width:374px){ .viz.tc-top.stack-xs{align-items:center} .viz.tc-top.stack-xs>.arrow{align-self:center;margin-top:0} }   /* 縦に積むときは、矢印を真ん中に */
 
   /* 内容物:説明書と同じく、カード30枚を6列に。右に小物 */
   .tc-contents{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:24px 28px;align-items:start}
@@ -31,6 +32,9 @@
   .tc-item .clbl{flex:1;min-width:0}
   .tc-one{width:52px;border-radius:4.2%/3%;box-shadow:0 1px 4px rgba(0,0,0,.2)}
   .tc-one.tc-lh{width:76px;border-radius:3%/4.2%}
+  /* サマリー:横置き(紙の説明書と同じ。リードプレイヤーマーカーと同じ大きさ)。画像は縦向きに入っているので、箱を横長に取って中で90度回す。影は回したあとで下に落ちる向きにする */
+  .tc-turn{position:relative;display:block;width:76px;height:54.3px}
+  .tc-turn .tc-one{position:absolute;left:50%;top:50%;width:54.3px;max-width:none;translate:-50% -50%;rotate:90deg;box-shadow:1px 0 4px rgba(0,0,0,.2)}
   /* リードプレイヤーマーカーは横向きが正しい向き。図ではカードと同じ高さに */
   .card.tc-lh{width:calc(var(--cw,52px) * 1.957)}
   .card.tc-lh img{border-radius:3%/4.2%}
@@ -45,7 +49,7 @@
     .tc-pic{width:96px}
     .tc-pic .tc-marks img{width:28px}
   }
-  @media (max-width:560px){ .tc-head{gap:10px} .snum{width:46px;height:36px} .snum b{font-size:17px} .tc-txt{padding-top:5px} }
+  @media (max-width:560px){ .tc-head{gap:10px} .snum{width:46px;height:36px} .snum b{font-size:17px} .tc-txt{padding-top:4px} }
 
   /* アピールの勝利条件:サマリーと同じ黄色の帯。カードは帯からはみ出すくらい大きく、傾けて */
   .tc-cond{display:flex;flex-direction:column;gap:16px;padding:6px 0 2px;color:var(--main);font-family:var(--num)}
@@ -63,17 +67,22 @@
   .tc-to{width:30px;height:28px;background:var(--hl);clip-path:polygon(0 30%,52% 30%,52% 0,100% 50%,52% 100%,52% 70%,0 70%)}
   .tc-note{margin:0;color:var(--hl);font-size:14px;font-weight:800;line-height:1.6;text-align:center}
   html[data-lang="en"] .tc-c{font-size:.92em}
+  /* PC:色カードは左の文字のすぐ右に置き、ひと組を帯のまんなかに寄せる(2026-12-25 本人の了承。スマホと同じ考え方。前は色カードだけ帯のまんなかで、文字と離れていた)。3行で列の位置がそろうように、結果の列は幅を決める */
   @media (min-width:561px){ html[data-lang="en"] .tc-row{grid-template-columns:minmax(0,1.3fr) auto auto minmax(0,1fr)} }
+  @media (min-width:600px){ html:not([data-lang="en"]) .tc-row{grid-template-columns:max-content auto auto 10em;justify-content:center;gap:0 18px} }
+  @media (min-width:720px){ html[data-lang="en"] .tc-row{grid-template-columns:max-content auto auto 11em;justify-content:center;gap:0 18px} }   /* 英語は語が長いので、帯に収まる幅から(それより狭い幅は前の並びのまま) */
   @media (max-width:560px){
     .tc-cond{gap:12px}
-    .tc-row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"c chips" "r r";gap:10px 10px;padding:12px 16px 10px;border-radius:22px;font-size:16px}
-    .tc-c{grid-area:c}.chips{grid-area:chips;justify-self:end;margin-block:-4px 0}.chips i{width:24px;height:32px;border-width:2.5px;border-radius:5px;box-shadow:0 0 0 2px var(--main)}
+    /* 色カードは、左の文字のすぐ右に置く(2026-12-24 本人の指定。前は帯の右はし)。文字の列は「文字の幅ぶん」だけ取り、帯に入りきらない幅のときは文字が折り返す(94px = カード3枚 82px + すき間 12px) */
+    .tc-row{grid-template-columns:fit-content(calc(100% - 94px)) minmax(0,1fr);grid-template-areas:"c chips" "r r";gap:10px 12px;padding:12px 16px 10px;border-radius:22px;font-size:16px}
+    .tc-c{grid-area:c}.chips{grid-area:chips;justify-self:start;margin-block:-4px 0}.chips i{width:24px;height:32px;border-width:2.5px;border-radius:5px;box-shadow:0 0 0 2px var(--main)}
     .tc-to{display:none}
     .tc-r{grid-area:r;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.55)}
     .tc-r::before{content:"";flex:none;width:22px;height:20px;background:var(--hl);clip-path:polygon(0 30%,52% 30%,52% 0,100% 50%,52% 100%,52% 70%,0 70%)}
     .tc-r.sm{font-size:.9em}
     .tc-note{font-size:13px;text-align:left}
   }
+  @media (max-width:400px){ html[data-lang="en"] .tc-c{font-size:.84em} }   /* 英語:幅375pxで3行とも条件が1行に収まるように */
 
   /* 場のカードの WIN:赤い札をカードの上に */
   .tc-win-row{padding-top:16px}

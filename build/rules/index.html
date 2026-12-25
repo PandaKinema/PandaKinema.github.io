@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#1b2228">
-<title>遊び方説明書(WEB版) | パンダキネマ</title>
-<meta name="description" content="パンダキネマの各作品の遊び方説明書(WEB版)。日本語と英語で読めます。">
-<meta property="og:title" content="遊び方説明書(WEB版) | パンダキネマ">
+<title>遊びかた説明書(WEB版) | パンダキネマ</title>
+<meta name="description" content="パンダキネマのボードゲームの遊びかた説明書(WEB版)。日本語と英語で読めます。">
+<meta property="og:title" content="遊びかた説明書(WEB版) | パンダキネマ">
 <meta property="og:site_name" content="パンダキネマ">
 <meta property="og:type" content="website">
-<meta property="og:description" content="パンダキネマの各作品の遊び方説明書(WEB版)。日本語と英語で読めます。">
+<meta property="og:description" content="パンダキネマのボードゲームの遊びかた説明書(WEB版)。日本語と英語で読めます。">
 <meta property="og:url" content="https://pandakinema.com/rules/">
 <meta property="og:image" content="{{og_image}}">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-ZJKV3T71PZ");</script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-  /* 遊び方説明書の一覧:トップと同じ黒い下地に、BOARD GAME と同じ閉じたカード(タイトルだけ)を並べる */
+  /* 遊びかた説明書の一覧:トップと同じ黒い下地に、BOARD GAME と同じ閉じたカード(タイトルだけ)を並べる */
   :root{
     --bg:#1b2228; --bar:#000; --line:#3a464f; --text:#f3f2ee; --muted:#9aa3a9; --soft:#cdd2d4; --red:#e8343d;
     --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;
@@ -39,20 +39,22 @@
   .bx{word-break:keep-all;overflow-wrap:anywhere}
   .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-  .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar)}
+  .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar);transition:background .3s ease}
+  .site-header.scrolled{background:rgba(27,34,40,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* いちばん上=真っ黒、スクロールして下に重なったら曇りガラス(トップ・作品ページと同じ。2026-12-25 に全ページでそろえた) */
   .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:var(--bar-h)}
   .brand img{height:30px;width:auto}
-  .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);min-width:0;overflow-x:auto;scrollbar-width:none;color:var(--text);font:700 clamp(14px,1.6vw,19px) var(--cond);text-transform:uppercase}
+  .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);min-width:0;overflow-x:auto;scrollbar-width:none;color:var(--text);font:700 clamp(14px,1.6vw,19px) var(--cond);text-transform:uppercase;letter-spacing:.01em}   /* 字間はほかのページのメニューと同じ(無いとメニューの位置が最大9pxずれる) */
   .site-nav::-webkit-scrollbar{display:none}
   .site-nav a{display:flex;align-items:center;height:28px;white-space:nowrap;opacity:.9}
   .site-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+  .site-nav .shop i{margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75}
   .lang{display:flex;flex:none;margin-left:auto;border:1.5px solid var(--text);border-radius:2px}
   .lang button{height:26px;padding:0 9px;border:0;background:none;color:var(--muted);font:700 16px var(--cond);cursor:pointer}
   .lang button[aria-pressed="true"]{background:var(--text);color:#000}
   /* スマホ:ロゴとJA/ENだけ。カテゴリは右のメニュー(≡)から(サイトのほかのページと同じ) */
   .navtg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
   .menu-btn{display:none}
-  @media (max-width:650px){
+  @media (max-width:800px){
     :root{--bar-h:52px}
     .site-header .bar{position:relative;gap:10px}
     .brand img{height:26px}
@@ -91,11 +93,23 @@
   .meta{display:flex;flex-direction:column;gap:4px;min-width:0}
   .nm{font-size:14.5px;font-weight:800;line-height:1.4}
   .up{color:var(--muted);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
-  .fix{align-self:flex-start;padding:2px 7px;border-radius:4px;background:var(--red);color:#fff;font-size:11px;font-weight:800;line-height:1.5}
+  /* 日付の横の曜日(トップの NEWS・EVENT と同じ形)。数字も曜日も、箱を大文字の高さに切りつめてから、まんなかでそろえる。
+     下(ベースライン)でそろえると、漢字が数字より下がって見える。書体や大きさが変わっても同じ結果になる(見出しの .cap と同じ考え方)。
+     切りつめに対応していないブラウザでは、1文字ぶんの高さの箱どうしをまんなかでそろえる */
+  .dw{display:inline-flex;align-items:center;white-space:nowrap}
+  .dn,.wd{display:block;line-height:1;text-box:trim-both cap alphabetic}
+  .wd{margin-left:.3em;font-size:max(12px,.86em);font-weight:700;letter-spacing:0;opacity:.8}
 
-  .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:48px;padding-block:22px calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle,var(--soft) 1.6px,transparent 2px) 0 0/16px 4px repeat-x;color:var(--soft);font-size:12px}
-  .site-footer a{font:700 14px var(--cond);letter-spacing:.08em}
-  .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
+  .fix{align-self:flex-start;padding:2px 7px;border-radius:4px;background:var(--red);color:#fff;font-size:12px;font-weight:800;line-height:1.5}
+
+  /* ヘッダーとフッターの左右の余白は、どのページもトップと同じ決まり(中身は最大1380px) */
+  .pkf-box.gut,.site-footer.gut{padding-left:max(16px,env(safe-area-inset-left,0px),min(3vw,42px),calc((100vw - 1380px) / 2));padding-right:max(16px,env(safe-area-inset-right,0px),min(3vw,42px),calc((100vw - 1380px) / 2))}
+  .site-header .bar.gut{padding-left:max(16px,env(safe-area-inset-left,0px),min(3vw,42px),calc((100vw - 1380px) / 2));padding-right:max(16px,env(safe-area-inset-right,0px),min(3vw,42px),calc((100vw - 1380px) / 2))}   /* ヘッダーの左右の余白は、どのページもトップと同じ決まり(ページを移ってもロゴとメニューが動かない。2026-12-25) */
+  .pkf-box{margin-top:48px}
+  .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:0;padding-block:22px calc(28px + env(safe-area-inset-bottom,0px));color:var(--soft);font-size:12px}
+  .site-footer a{font:400 14px var(--cond);letter-spacing:.08em}
+  .site-footer .ga-note{display:block;margin-top:4px;font-size:12px;opacity:.7}
+  .site-footer .ga-note .gn{display:inline-block}   /* 狭い画面では「…解析に」のあとで折り返す(最後の1文字だけが次の行に残らないように) */
   .site-footer .ga-note a{font:inherit;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}
   @media (max-width:650px){ .site-footer{flex-direction:column;gap:8px;text-align:center} }
   @media (prefers-reduced-motion:reduce){ .face{transition:none} }
@@ -106,7 +120,7 @@
   <div class="bar gut">
     <a class="brand" href="{{root}}" aria-label="PANDA KINEMA トップへ"><img src="{{img:site/logo_icon.png}}" alt="PANDA KINEMA" width="240" height="240"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
-    <nav class="site-nav" aria-label="サイト"><a href="{{root}}#news">NEWS</a><a href="{{root}}#board">BOARD GAME</a><a href="{{root}}#movie">MOVIE</a><a href="{{root}}#tools">PLAY&amp;TOOLS</a><a href="{{root}}#about">ABOUT</a></nav>
+    <nav class="site-nav" aria-label="サイト"><a href="{{root}}#news">NEWS</a><a href="{{root}}#board">BOARD GAME</a><a href="{{root}}#tools">PLAY&amp;TOOLS</a><a href="{{root}}#movie">MOVIE</a><a href="{{root}}rules/">HOW TO PLAY</a><a href="{{root}}#about">ABOUT</a><a class="shop" href="{{shop}}" target="_blank" rel="noopener">SHOP<i aria-hidden="true">↗</i></a></nav>
     <div class="lang" role="group" aria-label="言語 / Language"><button type="button" data-l="ja" aria-pressed="true">JA</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
     <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
   </div>
@@ -114,20 +128,28 @@
 
 <main class="gut">
   <div class="head">
-    <h1>Rulebook</h1>
-    <p class="sub"><span class="ja">遊び方説明書(WEB版)</span><span class="en">Rulebooks (Web edition)</span></p>
-    <p class="lead ja">パンダキネマの各作品の遊び方説明書です。日本語と英語で読めます。印刷した説明書の誤りを直したところは、各ページの更新履歴に「訂正」の印を付けて残しています。</p>
-    <p class="lead en">Rulebooks for every Panda Kinema game, in Japanese and English. Where we have fixed an error in the printed rulebook, the update history on that page marks it as a correction.</p>
+    <h1>How to Play</h1>
+    <p class="sub"><span class="ja">遊びかた説明書(WEB版)</span><span class="en">Web edition</span></p>   <!-- 英語は見出しが How to Play なので、ここは「Web edition」だけ(同じ言葉が2回続いていた) -->
+    <p class="lead ja">パンダキネマのボードゲームの遊びかた説明書です。<br>日本語と英語で読めます。<br>訂正や変更があったときは、各ページの「更新履歴」でお知らせします。</p>
+    <p class="lead en">How to play Panda Kinema’s board games, in Japanese and English.<br>Corrections and changes are noted in each page’s update history.</p>
   </div>
   <ul class="list">
 {{cards}}
   </ul>
 </main>
 
-<footer class="site-footer gut"><span>©2015-2026 Panda Kinema<small class="ga-note"><span class="ja">このサイトはアクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</span><span class="en">This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a></span></small></span><a href="#top" id="totop">BACK TO TOP ↑</a></footer>
+<!-- 共通フッターの案内(中身は build/parts.py。全ページ同じ) -->
+<div class="pkf-box gut">
+  <div class="pk-rule" aria-hidden="true"></div>
+{{footer_nav}}
+  <div class="pk-rule" aria-hidden="true"></div>
+</div>
+<footer class="site-footer gut"><span>©2015-2026 Panda Kinema<small class="ga-note"><span class="ja"><span class="gn">このサイトはアクセス解析に</span><span class="gn"><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</span></span><span class="en">This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a></span></small></span><a href="#top" id="totop">BACK TO TOP ↑</a></footer>
 
 <script>
 (function(){
+  /* ヘッダー:スクロールしたら曇りガラスに(トップ・作品ページと同じ) */
+  (function(){ var shd=document.querySelector(".site-header"); if(!shd) return; function shs(){ shd.classList.toggle("scrolled",(window.scrollY||window.pageYOffset)>4) } addEventListener("scroll",shs,{passive:true}); shs() })();
   var root=document.documentElement;
   function setLang(l){
     root.setAttribute('data-lang',l); root.lang=l;

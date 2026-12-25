@@ -40,7 +40,12 @@
   .olsq li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
   .olsq p{line-height:1.85}
   .sqn{display:inline-grid;place-items:center;width:22px;height:22px;margin-top:.3em;border-radius:3px;background:var(--head);color:var(--on-head);font:var(--num-weight) 14px/1 var(--num)}
-  .lbl .sqn{width:18px;height:18px;margin:0 6px 0 0;font-size:12px;vertical-align:-3px}
+  /* 図のラベルの四角い数字:文字と高さのまんなかでそろえる。前は vertical-align:-3px で下げていて、数字の箱が文字より3〜4px下に見えていた。
+     文字の箱を大文字の高さに切りつめてから、まんなかでそろえる(更新履歴の日付と曜日 .dw と同じ考え方。書体が変わっても同じ結果になる)。
+     切りつめに対応していないブラウザでは、行の箱どうしをまんなかでそろえる */
+  .lbl.sq{display:flex;justify-content:center;align-items:center;gap:6px}
+  .lbl.sq .sqn{flex:none;width:18px;height:18px;margin:0;font-size:12px}
+  .lbl.sq>.ja,.lbl.sq>.en{text-box:trim-both cap alphabetic}
   .viz.setup{gap:20px 26px}
 
   /* そらカードとおさかなトークン */
@@ -56,7 +61,12 @@
   .movar{position:absolute;left:var(--a);width:calc(var(--b) - var(--a));top:-14px;height:4px;border-radius:2px;background:var(--hl)}
   .movar::after{content:"";position:absolute;right:-4px;top:-6px;border-block:8px solid transparent;border-left:12px solid var(--hl)}
   .sides{display:flex;justify-content:space-between;width:var(--sw,236px)}
-  .sides .tag{font-size:11.5px}
+  .sides .tag{font-size:12px}
+  /* 幅359px以下の小さいスマホ:そらカードと手札の列が、図の箱の内側に収まる大きさまで小さくなる(文字は変えない。100vw - 96px が箱の内側の幅) */
+  @media (max-width:359px){
+    .sky,.sides{max-width:100%}
+    .hands .card{--cw:min(44px,calc((100vw - 110px) / 5.84))}
+  }
 
   /* 自分の手番にすること */
   .turn{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 18px;padding:14px 16px;border-radius:12px;background:var(--soft)}

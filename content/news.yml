@@ -1,3 +1,11 @@
+- date: 2026-12-07
+  cat_ja: お知らせ
+  cat_en: News
+  text_ja: 遊びかた説明書(WEB版)を更新しました
+  text_en: How to Play (Web edition) updated
+  body_ja: 英語版を、作品ごとの専用ページに分けました。あわせて一部の説明文を見直しています。変更点は各説明書の「更新履歴」をご覧ください。
+  body_en: The English How to Play for each game now has its own page. We also revised some of the text. See the update history on each page for details.
+  link: rules/
 - date: 2026-11-10
   cat_ja: 公開
   cat_en: Launch
@@ -13,3 +21,11 @@
   text_en: Our official website is now open!
   body_ja: これまでに発表したボードゲームの情報や、ツールをまとめたサイトを作成しました！今後の情報発信はこちらのサイトをメインに行っていこうと思います。
   body_en: We've made a website that brings together our board games released so far and our tools! From now on, this site will be our main place for news.
+- date: 2026-10-19
+  cat_ja: お知らせ
+  cat_en: News
+  text_ja: 『ビビルの塔』は完売しました
+  text_en: The Tower of Bibilu has sold out
+  body_ja: 『ビビルの塔』は完売しました。たくさんの方に手に取っていただき、ありがとうございました。再販も検討しています。BOOTHで「入荷お知らせメール」に登録すると、再入荷のときにメールが届きます。
+  body_en: The Tower of Bibilu has sold out. Thank you to everyone who picked up a copy! We’re considering a reprint. Sign up on BOOTH to get an email when it’s back in stock.
+  link: games/bibilu/

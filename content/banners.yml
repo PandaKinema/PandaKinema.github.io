@@ -1,9 +1,9 @@
 - key: brand
-- key: bibilu
-  start: "2"
-- key: moji
 - key: trico
   start: "3"
+- key: bibilu
+  start: "2"
 - key: mockmaker
+- key: moji
 - key: moko
   start: "4"

@@ -31,6 +31,26 @@ content:
       - { name: body_en, label: 内容(英語), type: text, hidden: true }
       - { name: link, label: リンク先, type: string, description: "ポップアップの下に「リンクを開く」ボタンが出ます。URL、または games/bibilu/ のようなサイト内のページ。空ならボタンなし" }
 
+  - name: events
+    label: イベント(出展予定)
+    type: file
+    path: content/events.yml
+    description: "NEWS の下の EVENT に、日付の早い順で出ます。日付を過ぎたものは自動で表示されなくなります(消さなくてOK)。予定が1つもないときは EVENT の欄ごと出ません"
+    format: yaml
+    list: true
+    fields:
+      - { name: date, label: 日付, type: date, required: true, description: "イベントの日。この日を過ぎると表示されなくなります" }
+      - { name: name_ja, label: イベント名, type: string, required: true }
+      - { name: name_en, label: イベント名(英語), type: string, description: "空なら日本語をそのまま表示", hidden: true }
+      - { name: place_ja, label: 会場, type: string, description: "例:東京ビッグサイト 西1〜4ホール" }
+      - { name: place_en, label: 会場(英語), type: string, hidden: true }
+      - { name: time, label: 時間, type: string, description: "例:11:00〜16:00。空でOK" }
+      - { name: status_ja, label: 印, type: string, description: "イベント名の横に出る小さな印。例:申込中。確定したら空に" }
+      - { name: status_en, label: 印(英語), type: string, description: "例:Applied", hidden: true }
+      - { name: booth_ja, label: ブース, type: string, description: "イベント名の右に小さく出る短い言葉。例:ブース A-12、午後の部。決まったら入れる(空でOK)" }
+      - { name: booth_en, label: ブース(英語), type: string, description: "例:Booth A-12", hidden: true }
+      - { name: link, label: リンク先, type: string, description: "イベントの公式サイトのURL。空ならリンクなし" }
+
   - name: videos
     label: 動画(MOVIE)
     type: file
@@ -40,7 +60,7 @@ content:
     fields:
       - { name: work, label: 作品, type: select, options: { values: [ { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" } ] }, description: "選んだ作品のページの「紹介動画」にも出ます" }  # AUTO:games
       - { name: title, label: 作品名, type: string, hidden: true }
-      - { name: kind_ja, label: 種類, type: string, description: "例:遊び方動画 / 予告編" }
+      - { name: kind_ja, label: 種類, type: string, description: "例:遊びかた動画 / 予告編" }
       - { name: kind_en, label: 種類(英語), type: string, description: "例:How to play / Trailer", hidden: true }
       - { name: poster, label: サムネイル, type: image, options: { path: img/video }, description: "16:9 の画像" }
       - { name: youtube, label: YouTube の動画ID, type: string, description: "YouTubeのURL(またはID)。空なら「準備中」" }
@@ -52,7 +72,7 @@ content:
     format: yaml
     list: true
     fields:
-      - { name: key, label: 作品・ツール, type: select, options: { values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "rules", label: "遊び方説明書(WEB版)" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "バナーに出す作品かツール。自分で作った画像だけのバナーなら空のまま" }  # AUTO:works
+      - { name: key, label: 作品・ツール, type: select, options: { values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "バナーに出す作品かツール。自分で作った画像だけのバナーなら空のまま" }  # AUTO:works
       - { name: youtube, label: 背景で流すYouTube, type: string, description: "YouTubeのURL。key と一緒に入れると、ロゴやボタンはそのままで背景に音なしで流れます" }
       - { name: video, label: 背景で流す動画(mp4), type: file, options: { path: img/video }, description: "mp4 の動画。key と一緒に入れると背景で流れます(YouTubeより優先)。10MB以下くらいに" }
       - { name: start, label: 動画の開始(秒), type: string, description: "動画のどこから流すか。例:30 / 1:05。空なら最初から" }
@@ -76,6 +96,8 @@ content:
       - { name: hashtag, label: Xのハッシュタグ, type: string, description: "作品ページの「Xでシェア」に付くタグ(#なし、複数はカンマ区切り)。#パンダキネマ は自動で付きます。空なら作品名から" }
       - { name: new, label: 新作マークを付ける, type: boolean, description: "オンにすると、カードの上の中央とバナーに「新作」が出ます" }
       - { name: soldout, label: 売り切れ, type: boolean, description: "オンにすると、トップの「BOOTHで購入」が押せない「SOLD OUT」に。作品ページは価格が消えて在庫切れのお知らせと「入荷お知らせを受け取る(BOOTH)」ボタンになります。再販したらオフに" }
+      - { name: restock_ja, label: 再販の予定, type: string, description: "売り切れのとき、作品ページの在庫切れのお知らせの2行目に出る文。例:再販を検討しています。決まり次第お知らせします。 空なら「再販が決まり次第お知らせします。」" }
+      - { name: restock_en, label: 再販の予定(英語), type: string, hidden: true }
       - { name: front, label: 閉じたカードの画像, type: image, options: { path: img/card }, description: "縦長 840×1185(比率 約1:1.41)で作った画像をそのまま使います" }
       - { name: pkg, label: パッケージ, type: image, options: { path: img/package }, description: "開いたカードとバナーに出ます。背景が透明なPNG/WebP。横長の画像は横長の置き方になります" }
       - { name: logo, label: ロゴ, type: image, options: { path: img/logo }, description: "背景が透明なPNG" }
@@ -200,10 +222,10 @@ content:
             fields:
               - { name: text_ja, label: 説明, type: rich-text, description: "太字(B)にしたところが赤字(強調)" }
               - { name: text_en, label: 説明(英語), type: text, hidden: true }
-          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
-          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
+          - { name: manual_ja, label: 遊びかた説明書のURL, type: string, description: "空なら、このサイトの遊びかた説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
+          - { name: manual_en, label: 遊びかた説明書のURL(英語), type: string, description: "空なら、このサイトの遊びかた説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
           - name: rules_history
-            label: 遊び方説明書(WEB版)の更新履歴
+            label: 遊びかた説明書(WEB版)の更新履歴
             type: object
             list: true
             description: "説明書のページの「更新履歴」に、上にあるものから順に出ます。ルールが変わったときや、印刷した説明書の誤りを直したときは「印」を選ぶ"
@@ -237,7 +259,7 @@ content:
           - { name: price_ja, label: 価格, type: string, description: "例:3,300円。空なら出しません" }
           - { name: price_en, label: 価格(英語), type: string, description: "例:¥3,300", hidden: true }
           - { name: booth, label: BOOTHのURL, type: string, description: "空なら「ボードゲーム(カード)」のBOOTH、それも空ならサークルのBOOTH", hidden: true }
-          - { name: related, label: 関連コンテンツ, type: select, options: { multiple: true, values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "rules", label: "遊び方説明書(WEB版)" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "ページの下に出す関連コンテンツ(例:ビビル文字ジェネレータ)。空なら出ません" }  # AUTO:works
+          - { name: related, label: 関連コンテンツ, type: select, options: { multiple: true, values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "ページの下に出す関連コンテンツ(例:ビビル文字ジェネレータ)。空なら出ません" }  # AUTO:works
           - name: related_links
             label: 関連リンク
             description: "note の記事などのURLを入れると、そのページのタイトル・画像から自動でカードにします(関連コンテンツの後ろに並びます)"
@@ -351,10 +373,10 @@ content:
             fields:
               - { name: text_ja, label: 説明, type: rich-text, description: "太字(B)にしたところが赤字(強調)" }
               - { name: text_en, label: 説明(英語), type: text, hidden: true }
-          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
-          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
+          - { name: manual_ja, label: 遊びかた説明書のURL, type: string, description: "空なら、このサイトの遊びかた説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
+          - { name: manual_en, label: 遊びかた説明書のURL(英語), type: string, description: "空なら、このサイトの遊びかた説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
           - name: rules_history
-            label: 遊び方説明書(WEB版)の更新履歴
+            label: 遊びかた説明書(WEB版)の更新履歴
             type: object
             list: true
             description: "説明書のページの「更新履歴」に、上にあるものから順に出ます。ルールが変わったときや、印刷した説明書の誤りを直したときは「印」を選ぶ"
@@ -388,7 +410,7 @@ content:
           - { name: price_ja, label: 価格, type: string, description: "例:3,300円。空なら出しません" }
           - { name: price_en, label: 価格(英語), type: string, description: "例:¥3,300", hidden: true }
           - { name: booth, label: BOOTHのURL, type: string, description: "空なら「ボードゲーム(カード)」のBOOTH、それも空ならサークルのBOOTH", hidden: true }
-          - { name: related, label: 関連コンテンツ, type: select, options: { multiple: true, values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "rules", label: "遊び方説明書(WEB版)" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "ページの下に出す関連コンテンツ(例:ビビル文字ジェネレータ)。空なら出ません" }  # AUTO:works
+          - { name: related, label: 関連コンテンツ, type: select, options: { multiple: true, values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "ページの下に出す関連コンテンツ(例:ビビル文字ジェネレータ)。空なら出ません" }  # AUTO:works
           - name: related_links
             label: 関連リンク
             description: "note の記事などのURLを入れると、そのページのタイトル・画像から自動でカードにします(関連コンテンツの後ろに並びます)"
@@ -502,10 +524,10 @@ content:
             fields:
               - { name: text_ja, label: 説明, type: rich-text, description: "太字(B)にしたところが赤字(強調)" }
               - { name: text_en, label: 説明(英語), type: text, hidden: true }
-          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
-          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
+          - { name: manual_ja, label: 遊びかた説明書のURL, type: string, description: "空なら、このサイトの遊びかた説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
+          - { name: manual_en, label: 遊びかた説明書のURL(英語), type: string, description: "空なら、このサイトの遊びかた説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
           - name: rules_history
-            label: 遊び方説明書(WEB版)の更新履歴
+            label: 遊びかた説明書(WEB版)の更新履歴
             type: object
             list: true
             description: "説明書のページの「更新履歴」に、上にあるものから順に出ます。ルールが変わったときや、印刷した説明書の誤りを直したときは「印」を選ぶ"
@@ -539,7 +561,7 @@ content:
           - { name: price_ja, label: 価格, type: string, description: "例:3,300円。空なら出しません" }
           - { name: price_en, label: 価格(英語), type: string, description: "例:¥3,300", hidden: true }
           - { name: booth, label: BOOTHのURL, type: string, description: "空なら「ボードゲーム(カード)」のBOOTH、それも空ならサークルのBOOTH", hidden: true }
-          - { name: related, label: 関連コンテンツ, type: select, options: { multiple: true, values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "rules", label: "遊び方説明書(WEB版)" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "ページの下に出す関連コンテンツ(例:ビビル文字ジェネレータ)。空なら出ません" }  # AUTO:works
+          - { name: related, label: 関連コンテンツ, type: select, options: { multiple: true, values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "ページの下に出す関連コンテンツ(例:ビビル文字ジェネレータ)。空なら出ません" }  # AUTO:works
           - name: related_links
             label: 関連リンク
             description: "note の記事などのURLを入れると、そのページのタイトル・画像から自動でカードにします(関連コンテンツの後ろに並びます)"
@@ -653,10 +675,10 @@ content:
             fields:
               - { name: text_ja, label: 説明, type: rich-text, description: "太字(B)にしたところが赤字(強調)" }
               - { name: text_en, label: 説明(英語), type: text, hidden: true }
-          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
-          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
+          - { name: manual_ja, label: 遊びかた説明書のURL, type: string, description: "空なら、このサイトの遊びかた説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
+          - { name: manual_en, label: 遊びかた説明書のURL(英語), type: string, description: "空なら、このサイトの遊びかた説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
           - name: rules_history
-            label: 遊び方説明書(WEB版)の更新履歴
+            label: 遊びかた説明書(WEB版)の更新履歴
             type: object
             list: true
             description: "説明書のページの「更新履歴」に、上にあるものから順に出ます。ルールが変わったときや、印刷した説明書の誤りを直したときは「印」を選ぶ"
@@ -690,7 +712,7 @@ content:
           - { name: price_ja, label: 価格, type: string, description: "例:3,300円。空なら出しません" }
           - { name: price_en, label: 価格(英語), type: string, description: "例:¥3,300", hidden: true }
           - { name: booth, label: BOOTHのURL, type: string, description: "空なら「ボードゲーム(カード)」のBOOTH、それも空ならサークルのBOOTH", hidden: true }
-          - { name: related, label: 関連コンテンツ, type: select, options: { multiple: true, values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "rules", label: "遊び方説明書(WEB版)" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "ページの下に出す関連コンテンツ(例:ビビル文字ジェネレータ)。空なら出ません" }  # AUTO:works
+          - { name: related, label: 関連コンテンツ, type: select, options: { multiple: true, values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "ページの下に出す関連コンテンツ(例:ビビル文字ジェネレータ)。空なら出ません" }  # AUTO:works
           - name: related_links
             label: 関連リンク
             description: "note の記事などのURLを入れると、そのページのタイトル・画像から自動でカードにします(関連コンテンツの後ろに並びます)"
@@ -804,10 +826,10 @@ content:
             fields:
               - { name: text_ja, label: 説明, type: rich-text, description: "太字(B)にしたところが赤字(強調)" }
               - { name: text_en, label: 説明(英語), type: text, hidden: true }
-          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
-          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
+          - { name: manual_ja, label: 遊びかた説明書のURL, type: string, description: "空なら、このサイトの遊びかた説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
+          - { name: manual_en, label: 遊びかた説明書のURL(英語), type: string, description: "空なら、このサイトの遊びかた説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
           - name: rules_history
-            label: 遊び方説明書(WEB版)の更新履歴
+            label: 遊びかた説明書(WEB版)の更新履歴
             type: object
             list: true
             description: "説明書のページの「更新履歴」に、上にあるものから順に出ます。ルールが変わったときや、印刷した説明書の誤りを直したときは「印」を選ぶ"
@@ -841,7 +863,7 @@ content:
           - { name: price_ja, label: 価格, type: string, description: "例:3,300円。空なら出しません" }
           - { name: price_en, label: 価格(英語), type: string, description: "例:¥3,300", hidden: true }
           - { name: booth, label: BOOTHのURL, type: string, description: "空なら「ボードゲーム(カード)」のBOOTH、それも空ならサークルのBOOTH", hidden: true }
-          - { name: related, label: 関連コンテンツ, type: select, options: { multiple: true, values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "rules", label: "遊び方説明書(WEB版)" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "ページの下に出す関連コンテンツ(例:ビビル文字ジェネレータ)。空なら出ません" }  # AUTO:works
+          - { name: related, label: 関連コンテンツ, type: select, options: { multiple: true, values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "ページの下に出す関連コンテンツ(例:ビビル文字ジェネレータ)。空なら出ません" }  # AUTO:works
           - name: related_links
             label: 関連リンク
             description: "note の記事などのURLを入れると、そのページのタイトル・画像から自動でカードにします(関連コンテンツの後ろに並びます)"
@@ -955,10 +977,10 @@ content:
             fields:
               - { name: text_ja, label: 説明, type: rich-text, description: "太字(B)にしたところが赤字(強調)" }
               - { name: text_en, label: 説明(英語), type: text, hidden: true }
-          - { name: manual_ja, label: 遊び方説明書のURL, type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
-          - { name: manual_en, label: 遊び方説明書のURL(英語), type: string, description: "空なら、このサイトの遊び方説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
+          - { name: manual_ja, label: 遊びかた説明書のURL, type: string, description: "空なら、このサイトの遊びかた説明書(WEB版)の日本語版のページ(英語表示のときは英語版のページ)" }
+          - { name: manual_en, label: 遊びかた説明書のURL(英語), type: string, description: "空なら、このサイトの遊びかた説明書(WEB版)の英語版のページ(日本語のURLだけ入れたときはそれと同じ)", hidden: true }
           - name: rules_history
-            label: 遊び方説明書(WEB版)の更新履歴
+            label: 遊びかた説明書(WEB版)の更新履歴
             type: object
             list: true
             description: "説明書のページの「更新履歴」に、上にあるものから順に出ます。ルールが変わったときや、印刷した説明書の誤りを直したときは「印」を選ぶ"
@@ -992,7 +1014,7 @@ content:
           - { name: price_ja, label: 価格, type: string, description: "例:3,300円。空なら出しません" }
           - { name: price_en, label: 価格(英語), type: string, description: "例:¥3,300", hidden: true }
           - { name: booth, label: BOOTHのURL, type: string, description: "空なら「ボードゲーム(カード)」のBOOTH、それも空ならサークルのBOOTH", hidden: true }
-          - { name: related, label: 関連コンテンツ, type: select, options: { multiple: true, values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "rules", label: "遊び方説明書(WEB版)" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "ページの下に出す関連コンテンツ(例:ビビル文字ジェネレータ)。空なら出ません" }  # AUTO:works
+          - { name: related, label: 関連コンテンツ, type: select, options: { multiple: true, values: [ { value: "brand", label: "パンダキネマ(看板)" }, { value: "bibilu", label: "ビビルの塔" }, { value: "trico", label: "TRICO!" }, { value: "ikatako", label: "イカタコ" }, { value: "moko", label: "モコチャカ" }, { value: "koikoi", label: "こいこいのぼり 真打" }, { value: "bash", label: "BASH&SMASH!" }, { value: "moji", label: "ビビル文字ジェネレータ" }, { value: "mockmaker", label: "カードモックツクール" } ] }, description: "ページの下に出す関連コンテンツ(例:ビビル文字ジェネレータ)。空なら出ません" }  # AUTO:works
           - name: related_links
             label: 関連リンク
             description: "note の記事などのURLを入れると、そのページのタイトル・画像から自動でカードにします(関連コンテンツの後ろに並びます)"
@@ -1021,6 +1043,7 @@ content:
     fields:
       - { name: key, label: key(英小文字), type: string, required: true, description: "バナーの順番で使う名前" }
       - { name: name, label: ツール名, type: string, required: true }
+      - { name: name_en, label: ツール名(英語), type: string, description: "英語版の遊びかた説明書のいちばん下(CONTENTS)で使う名前。空なら日本語をそのまま表示", hidden: true }
       - { name: url, label: ツールのURL, type: string, required: true }
       - { name: new, label: 新作マークを付ける, type: boolean, description: "オンにすると、カードの上の中央に「新作」が出ます" }
       - { name: front, label: 閉じたカードの画像, type: image, options: { path: img/card }, description: "ボードゲームと同じ 840×1185。空なら一覧の絵とタイトルで作ります" }
@@ -1088,6 +1111,7 @@ content:
     format: yaml
     fields:
       - { name: slide_seconds, label: バナーが切り替わる秒数, type: number }
+      - { name: site_title, label: トップページのタイトル, type: string, description: "ブラウザのタブと検索結果に出るタイトル。例:パンダキネマ｜オリジナルボードゲーム。空なら「パンダキネマ」" }
       - { name: booth, label: BOOTH のURL, type: string }
       - { name: x, label: パンダキネマの X, type: string }
       - { name: gamemarket, label: ゲームマーケットのURL, type: string }
@@ -1101,6 +1125,8 @@ content:
       - { name: brand_copy_image, label: 看板バナーの一言(画像), type: image, options: { path: img/site }, description: "ロゴの下に出す文字の画像(白・背景透明)。あれば下の文字より優先" }
       - { name: brand_copy_ja, label: 看板バナーの一言, type: string, description: "ロゴの下に出る1行(画像がないとき。画像があるときは読み上げ用)" }
       - { name: brand_copy_en, label: 看板バナーの一言(英語), type: string, hidden: true }
+      - { name: brand_lead_ja, label: 看板バナーの一文, type: text, description: "一言(Play, Now Showing.)の下に出る、何をしているかの説明。改行したところは、スマホの幅のときだけ折り返します(PCでは1行)。空なら出ません" }
+      - { name: brand_lead_en, label: 看板バナーの一文(英語), type: text, hidden: true }
       - { name: member_label, label: メンバー欄の見出し, type: string, description: "例:MEMBER / DIRECTOR / FOUNDER" }
       - { name: member_name_ja, label: 名前, type: string }
       - { name: member_name_en, label: 名前(英語), type: string, hidden: true }

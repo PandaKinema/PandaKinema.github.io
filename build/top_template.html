@@ -9,7 +9,8 @@
   <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#1b2228">
-  <title>パンダキネマ</title>
+  <!-- ブラウザのタブと検索結果に出るタイトル:content/site.yml の site_title -->
+  <title>{{site_title}}</title>
   <!-- 検索結果の説明文:ABOUTの文(content/site.yml の about_ja)から自動で入ります -->
   <meta name="description" content="{{site_description}}">
   <meta property="og:title" content="パンダキネマ">
@@ -24,7 +25,7 @@
     :root{--bg:#1b2228;--bg2:#222b32;--line:#3a464f;--text:#f3f2ee;--muted:#9aa3a9;--soft:#cdd2d4;
       --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;
       --cond:"DIN Condensed","Avenir Next Condensed","Arial Narrow","Helvetica Neue",var(--sans);
-      --side:max(16px,3vw); --icon:url(img/{{icon}})}
+      --side:max(16px,min(3vw,42px),calc((100vw - 1380px) / 2)); --icon:url(img/{{icon}})}   /* 左右の余白。中身の幅は最大1380px(広い画面では中央に寄る)。カード6枚(1356px)が、スクロールバーの幅を引いても収まる広さ */
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:64px}
     body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-feature-settings:"palt";overflow-x:clip}
@@ -40,19 +41,23 @@
     .jsc .js-only[hidden]{display:none !important}
     /* 英字(細長い書体)は、文字の上下の余白を削って大文字の高さで中央にそろえる */
     .cap,.sec-h h2,.news h2{display:block;line-height:1;text-box:trim-both cap alphabetic}
+    .sec-h h2,.news h2{display:flex;align-items:center;gap:10px}   /* 見出し:英字(.cap)と、横に添える日本語名(.jl)を、大文字の高さのまんなかでそろえる(2026-12-24 本人の指摘。ベースラインでそろえると日本語が下がって見える) */
     @supports not (text-box:trim-both cap alphabetic){ :root{--cond:"Avenir Next Condensed","DIN Condensed","Arial Narrow","Helvetica Neue",var(--sans)} }
     .cond{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.01em;font-stretch:condensed}
+    /* 見出しに添える日本語名(2026-12-24 本人の発案)。フッターの項目と同じ言葉にする(NEWS=新着情報、EVENT=出展情報。「お知らせ」は NEWS のカテゴリ名と重なるので、見出しとフッターを「新着情報」にした)。英語表示では出ない。共通パーツの CONTENTS(build/parts.py の .pkc-h small)も同じ見た目 */
+    .cond .jl{font-family:var(--sans);font-size:12px;font-weight:700;line-height:1.2;letter-spacing:.08em;color:var(--soft);text-transform:none;font-stretch:normal}
 
     /* ヘッダー */
     /* ヘッダー:バナーの上に透けて重なる。下へ進むと半透明の板になる */
     .site-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:#000;transition:background .3s ease}
-    .site-header.scrolled{background:rgba(27,34,40,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* いちばん上=真っ黒、スクロールして下に重なったら曇りガラス */
+    .site-header.scrolled{background:rgba(27,34,40,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* いちばん上=真っ黒、スクロールして下に重なったら曇りガラス */
     /* ヘッダーは作品ページと同じく、いつも地の色(バナーの上には重ねない) */
     .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:56px;padding-inline:var(--side)}
     .home{flex:none;display:block}
     .home img{height:30px;width:auto}
     .nav{display:flex;gap:clamp(12px,2.2vw,30px);overflow-x:auto;scrollbar-width:none;font-size:clamp(14px,1.6vw,19px)}
     .nav::-webkit-scrollbar{display:none}
+    .nav .shop i{margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75}
     .nav a{white-space:nowrap;padding:8px 0;opacity:.9}.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
     .lang{display:flex;margin-left:auto;border:1.5px solid var(--text);border-radius:2px}
     .lang label{padding:5px 9px;color:var(--muted);font-size:16px;cursor:pointer}
@@ -63,7 +68,7 @@
     .hero{position:relative;height:clamp(460px,66svh,680px);overflow:hidden;background:#000}
     .slide{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;color:var(--fg,#fff);animation:cyc var(--total) infinite both;animation-delay:var(--d)}
 {{cyc}}
-    .b-art{position:absolute;right:max(20px,6vw);top:calc(56px + 4%);bottom:11%;width:46vw;display:flex;align-items:center;justify-content:center;pointer-events:none}
+    .b-art{position:absolute;right:max(20px,6vw,var(--side));top:calc(56px + 4%);bottom:11%;width:46vw;display:flex;align-items:center;justify-content:center;pointer-events:none}
     .b-pkg{height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,0,0,.3))}
     .b-mini{width:100%;height:auto;border-radius:8px;box-shadow:0 18px 30px -10px rgba(0,0,0,.45),0 3px 8px rgba(0,0,0,.2)}
     .b-art .tupa{height:78%;width:auto}
@@ -85,9 +90,13 @@
     .b-brand .bb-copy{margin:0;color:#e9e6dc;font-family:"IM Fell English","Times New Roman",serif;font-style:italic;font-size:clamp(20px,2.4vw,32px);font-weight:400;line-height:1.4;letter-spacing:.03em;text-shadow:0 0 1px rgba(255,255,255,.4),0 2px 6px rgba(0,0,0,.6);animation:rise 1s cubic-bezier(.2,.8,.2,1) .2s both}
     .b-brand .bb-copyimg{width:min(320px,46vw);height:auto;animation:rise 1s cubic-bezier(.2,.8,.2,1) .2s both}
     .b-brand .bb-btns{display:flex;gap:10px;animation:rise 1s cubic-bezier(.2,.8,.2,1) .35s both}
+    .b-brand .bb-h1{margin:0;line-height:0}
+    /* ロゴと一言の下の一文(何をしているか)。編集画面での改行(.sp)は、スマホの幅のときだけ折り返す */
+    .b-brand .bb-lead{margin:-8px 0 0;color:var(--soft);font-size:clamp(13px,1.2vw,16px);font-weight:700;line-height:1.75;letter-spacing:.06em;animation:rise 1s cubic-bezier(.2,.8,.2,1) .28s both}
+    .sp{display:none}
     .slide.has-vid::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.62) 30%,rgba(0,0,0,.25) 52%,rgba(0,0,0,0) 72%)}   /* 動画のときは文字のある左側を暗く */
     .slide::after{display:none}   /* 黒グラデなし。説明文はキーカラー(背景と違う方の色) */
-    .b-in{z-index:2;position:absolute;left:max(20px,6vw);top:50%;translate:0 -54%;z-index:2;width:min(540px,42vw);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+    .b-in{z-index:2;position:absolute;left:max(20px,6vw,var(--side));top:50%;translate:0 -54%;z-index:2;width:min(540px,42vw);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
     .b-logo{display:block;width:min(440px,100%);background:var(--lc);-webkit-mask:var(--lg) left center/contain no-repeat;mask:var(--lg) left center/contain no-repeat}
     .b-mlogo{width:min(400px,100%);filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
     .b-mtitle{width:min(460px,100%);filter:drop-shadow(0 3px 8px rgba(0,0,0,.3))}
@@ -113,11 +122,12 @@
     .slide .b-in>:nth-child(2){animation-delay:.08s}.slide .b-in>:nth-child(3){animation-delay:.16s}.slide .b-in>:nth-child(4){animation-delay:.24s}.slide .b-in>:nth-child(5){animation-delay:.32s}.slide .b-in>:nth-child(6){animation-delay:.4s}
     .hero.jsc .slide:not(.cur) .b-in>*{animation:none}
     /* 下のバー:今のバナーのバーが左から白くなり、満ちたら次へ */
-    .b-ui{position:absolute;left:max(20px,6vw);bottom:20px;z-index:5;display:flex}
+    .b-ui{position:absolute;left:max(20px,6vw,var(--side));bottom:20px;z-index:5;display:flex}
     .bars{display:flex;gap:8px}
     .bars label{position:relative;display:block;width:36px;padding:7px 0;cursor:pointer}
     .bars label::before,.bars i{content:"";position:absolute;left:0;top:50%;height:3px;translate:0 -50%;border-radius:1px}
     .bars label::before{right:0;background:rgba(255,255,255,.35)}
+    .bars label::after{content:"";position:absolute;inset:-14px 0}   /* 押せる範囲を上下に広げる(線は高さ3px、押しどころは14pxだった) */
     .bars i{width:0;background:#fff;animation:fill var(--total) linear infinite both;animation-delay:var(--d)}
     .hero:has(.br:checked) .slide{animation:none;opacity:0;visibility:hidden}
     .hero:has(.br:checked) .bars i{animation:none;width:0}
@@ -130,10 +140,12 @@
     @keyframes jfill{from{width:0}to{width:100%}}
     /* ◀ ● ● ▶(各列。点は並んでいる数だけ出る) */
     .pager{justify-content:center;align-items:center;gap:6px;margin:10px 0 0}
-    .pager .pd{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-    .pager .pd button{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:background .2s,scale .2s}
+    .pager .pd{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+    .pager .pd button{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:background .2s,scale .2s}
+    .pager .pd button::after{content:"";position:absolute;inset:-12px -6px}   /* 点は8px、間12px。押せる範囲は1つ20×32px(それまでは点6px・間6pxで、押しにくかった) */
     .pager .pd button[aria-current="true"]{background:#fff;scale:1.3}
-    .tri{display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer}
+    .tri{position:relative;display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer}
+    .tri::after{content:"";position:absolute;inset:-12px 0 -12px -18px}.tri.next::after{inset:-12px -18px -12px 0}   /* 押せる範囲を広げる(20×20pxだった)。まんなかの点の側には広げない */
     .tri::before{content:"";border-style:solid;border-color:transparent}
     .tri.prev::before{border-width:5px 7px 5px 0;border-right-color:#fff}
     .tri.next::before{border-width:5px 0 5px 7px;border-left-color:#fff}
@@ -145,14 +157,16 @@
     #about.sec{padding-top:48px}   /* ABOUT は上下の点線から同じ距離に */
     .sec-h{display:flex;align-items:center;gap:14px;margin:0 0 14px}
     .sec-h h2{margin:0;font-size:clamp(30px,3.6vw,42px);line-height:1}
+    /* 列の下の案内(遊びかた説明書へ)。NEWS と同じ四角い線の枠に入れて、左揃え。枠ごと押せる */
+    .guide{display:inline-grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 28px;min-width:min(420px,100%);margin:18px 0 0;padding:13px 16px 13px 18px;border:1.5px solid var(--line);color:var(--text);text-align:left;transition:border-color .2s,background-color .2s}
+    .guide-t{grid-column:1;font-size:16px;font-weight:800;line-height:1.5}
+    .guide-s{grid-column:1;font-size:12.5px;line-height:1.6;color:var(--muted)}
+    .guide b{grid-column:2;grid-row:1/span 2;font-size:18px;font-weight:700;transition:transform .2s}
+    .guide:hover{border-color:var(--soft);background:var(--bg2)}
+    .guide:hover b{transform:translateX(4px)}
+    @media(max-width:650px){.guide{display:grid;min-width:0}}
     .boxbtn{padding:5px 10px 4px;border:1.5px solid var(--text);border-radius:2px;background:transparent;font-size:14px;font-weight:800;cursor:pointer}
     .boxbtn:hover{background:var(--text);color:var(--bg)}
-    .shuf{align-items:center;gap:8px;font-size:14px;font-weight:800;cursor:pointer;user-select:none}
-    .shuf input{position:absolute;opacity:0;width:1px;height:1px}
-    .shuf i{display:grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--text);border-radius:3px}
-    .shuf input:checked+i{background:var(--text)}
-    .shuf input:checked+i::after{content:"";width:5px;height:10px;margin-top:-3px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;rotate:45deg}
-    .shuf input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}
 
     /* 2. NEWS */
     .news{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 16px;margin:22px var(--side) 0;padding:14px 16px 12px 18px;border:1.5px solid var(--line)}
@@ -162,13 +176,42 @@
     .news li{scroll-snap-align:start}
     .news li a{display:flex;align-items:center;gap:12px;min-height:32px;font-size:14px;font-weight:700}
     .news time{font-variant-numeric:tabular-nums;white-space:nowrap}
-    .news .cat{padding:1px 6px;border:1.5px solid var(--text);font-size:11.5px;white-space:nowrap}
+    .news .cat{padding:1px 6px;border:1.5px solid var(--text);font-size:12px;white-space:nowrap}
     /* カテゴリはいちばん長いものと同じ幅。短いものは字の間を空けてそろえる。タイトルの頭が縦にそろう */
     .news .cat{flex:none;box-sizing:content-box;width:calc(var(--catw,4) * 1em);justify-content:center}
     .news .cat [lang="ja"]{flex:1;text-align:justify;text-align-last:justify}
     .news .cat [lang="en"]{flex:1;text-align:center}
     .news .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .news li a:hover .t{text-decoration:underline}
+    /* 押せる行の印:NEWS は「›」(その場で開く)、EVENT は「↗」(外のサイトへ) */
+    .news li a::after{content:"›";flex:none;font-size:17px;line-height:1;color:var(--soft)}
+    .event li a::after{content:"↗";font-size:12px}
+    /* 4件目からは枠の中でスクロール。隠れている分があるときだけ「ほか◯件 ▾」を出す(押すと送る。最後まで行くと「最新へ ▴」) */
+    .news-more{justify-self:start;display:inline-flex;align-items:center;margin:-2px 0 0;padding:4px 0;border:0;background:none;color:var(--soft);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+    .news-more:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+    .news-more[hidden]{display:none}
+    .news-more .b,.news-more.end .m{display:none}
+    .news-more.end .b{display:inline}
+    /* 2.5 EVENT(出展するイベント):NEWS と同じ枠。日付|名前|申込中などの印|会場・時間 */
+    .event{margin-top:12px}
+    .event[hidden]{display:none}
+    .news.event ul{max-height:none;overflow:visible}
+    .event li>*{display:flex;align-items:center;gap:12px;min-height:32px;font-size:14px;font-weight:700}
+    /* 日付の横の曜日(NEWS・EVENT・お知らせの詳しい表示で共通)。数字と曜日は、それぞれの行のまんなかでそろえる(ベースラインでそろえると、括弧と漢字が数字より下がって見える) */
+    .news time,.nm-meta time{display:flex;align-items:center}
+    .news time small,.nm-meta time small{margin-left:.35em;font-size:.86em;font-weight:700;line-height:1;color:var(--soft)}
+    .news time small [lang="en"],.nm-meta time small [lang="en"]{display:inline-block;min-width:2.5em}   /* 英語の曜日は幅がまちまちなので、次の項目の位置がそろうように幅を持たせる */
+    .event .t{flex:none;overflow:visible}
+    .event .st{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1.5px solid var(--text);font-size:12px;line-height:1;white-space:nowrap}
+    .event .pl{display:flex;align-items:baseline;gap:.9em;min-width:0;color:var(--muted);font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden}   /* baseline:英語表示で、会場(英字だけ)と時間(「〜」が和文の書体になる)の高さがずれるのを防ぐ */
+    .event .pl span{overflow:hidden;text-overflow:ellipsis}
+    .event .t .bt{margin-left:8px;font-size:12px;font-weight:700;color:var(--soft);white-space:nowrap}   /* 名前の右に添える短い言葉(午後の部、ブース番号など) */
+    .event li a:hover .t{text-decoration:underline}
+    .event .pl .tm{flex:none}   /* 時間は切らない(1行に入りきらないとき「…」になるのは会場だけ) */
+    /* タブレットの幅:1行に入りきらず、会場も時間も「…」で切れていたので、会場と時間は名前の下の行へ(日付の列は左に残す)。
+       英語は会場の書き方が長いので、もう少し広い幅まで2行にする。スマホ(幅520px以下)は下の決まり */
+    @media (min-width:521px) and (max-width:720px){ .news.event li>*{display:grid;grid-template-columns:auto auto auto 1fr auto;column-gap:12px;row-gap:0;align-items:center;min-height:0;padding:7px 0} .news.event li+li>*{border-top:1px solid var(--line)} .event li>*>time{grid-area:1/1} .event .t{grid-area:1/2} .event .st{grid-area:1/3} .event .pl{grid-area:2/2/3/5;display:block;white-space:normal;overflow:visible;line-height:1.5} .event .pl>span{display:inline;overflow:visible} .event .pl>span:not(:last-child){margin-right:.9em} .event .pl .tm{display:inline-block;white-space:nowrap} .event li a::after{grid-area:1/5/3/6;align-self:center} }
+    @media (min-width:721px) and (max-width:880px){ html:has(#lang-en:checked) .news.event li>*{display:grid;grid-template-columns:auto auto auto 1fr auto;column-gap:12px;row-gap:0;align-items:center;min-height:0;padding:7px 0} html:has(#lang-en:checked) .news.event li+li>*{border-top:1px solid var(--line)} html:has(#lang-en:checked) .event li>*>time{grid-area:1/1} html:has(#lang-en:checked) .event .t{grid-area:1/2} html:has(#lang-en:checked) .event .st{grid-area:1/3} html:has(#lang-en:checked) .event .pl{grid-area:2/2/3/5;display:block;white-space:normal;overflow:visible;line-height:1.5} html:has(#lang-en:checked) .event .pl>span{display:inline;overflow:visible} html:has(#lang-en:checked) .event .pl>span:not(:last-child){margin-right:.9em} html:has(#lang-en:checked) .event .pl .tm{display:inline-block;white-space:nowrap} html:has(#lang-en:checked) .event li a::after{grid-area:1/5/3/6;align-self:center} }
     .nscroll{flex-direction:column;justify-content:space-between}
     .nscroll button{width:22px;height:18px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
     .nscroll button::before{content:"";border-style:solid;border-color:transparent}
@@ -182,7 +225,7 @@
     .nm-bg{position:absolute;inset:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
     .nm-box{position:relative;width:min(560px,100%);max-height:min(80svh,640px);overflow-y:auto;padding:26px 26px 24px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);animation:rise .3s ease both}
     .nm-meta{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;font-weight:700}
-    .nm-meta .cat{padding:1px 7px;border:1.5px solid var(--text);font-size:11.5px}
+    .nm-meta .cat{padding:1px 7px;border:1.5px solid var(--text);font-size:12px}
     .nm-meta time{font-variant-numeric:tabular-nums;color:var(--soft)}
     .nm-t{margin:0 30px 0 0;font-size:19px;line-height:1.5}
     .nm-body{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.9;color:var(--soft)}
@@ -214,6 +257,7 @@
     .o-btns{display:flex;gap:8px}
     .o-btns .wb{min-width:0;padding:6px 12px;font-size:12px;border-radius:6px}
     .o-x{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.18) linear-gradient(#fff,#fff) center/12px 2px no-repeat;cursor:pointer}
+    .o-x::after{content:"";position:absolute;inset:-9px}   /* とじる:押せる範囲を広げる(26×26pxだった) */
     .card:has(> .sr:checked){flex-basis:var(--ow)}
     .card:has(> .sr:checked) .c-face{opacity:0;pointer-events:none}
     .card:has(> .sr:checked) .c-open{opacity:1;pointer-events:auto}
@@ -279,7 +323,7 @@
     .o-logo.tool-name{background:none;color:var(--c1);font-size:20px;font-weight:900;line-height:1.3;-webkit-mask:none;mask:none}
 
     /* 6. ABOUT */
-    .dotline{height:4px;margin:44px var(--side) 0;background:radial-gradient(circle,var(--soft) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x;opacity:.7}
+    .dotline{height:0;margin:44px var(--side) 0;border-top:1.5px solid var(--line)}   /* 区切りの線(もとは点線。2026-12-25 から細い罫線) */
     /* ABOUT:上の段=ロゴと紹介文|メンバー、下の段=SNS|お問い合わせ。左右の段の高さをそろえる */
     .about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:36px;row-gap:22px;align-items:center}
     .about .a-intro,.about .a-card{align-self:stretch}
@@ -288,7 +332,8 @@
     .a-logo{display:block;width:min(360px,80%)}
     .a-copy{display:block;width:min(200px,46%);margin-top:30px;opacity:.9}
     .a-copy+.a-text{margin-top:12px}   /* 一言はロゴより文章に寄せる */   /* カタカナロゴに添える「Play, Now Showing.」 */
-    .a-text{margin:20px 0 22px;font-size:15px;line-height:2;color:var(--soft);max-width:34em}
+    .a-text{margin:20px 0 22px;font-size:15px;line-height:2;color:var(--soft);max-width:40em}
+    .kw{word-break:keep-all;overflow-wrap:anywhere}   /* 日本語:文節の切れ目(<wbr>)でだけ折り返す */
     .socials{display:flex;flex-wrap:wrap;gap:10px}
     .soc{display:grid;place-items:center;min-width:42px;height:42px;padding:0 11px;border-radius:9px;background:#fff;color:#16181a;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.02em;transition:translate .15s ease}
     .soc.x{background:#000;color:#fff;box-shadow:inset 0 0 0 1.5px #555;font-family:var(--latin,Helvetica,Arial,sans-serif);font-size:18px;font-weight:800}
@@ -316,7 +361,9 @@
     .ava:has(img){border:1px solid var(--line);overflow:hidden}   /* 写真・アイコンのときは細いグレーの線 */
     .ava i{width:34px;height:34px;background:var(--text);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
     .member b{display:block;font-size:22px}
-    .who-n{display:flex;align-items:center;gap:10px;margin:0}
+    .who-n{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:0}
+    .who-n b{white-space:nowrap}   /* 名前は途中で折り返さない(入りきらないときは、Xのアカウントが次の行へ) */
+    .who-n .mx-link{margin-left:0}
     .who-n .soc.mx{height:26px;min-width:26px;padding:0 7px;font-size:13px;border-radius:6px}
     .a-bio{margin:16px 0 0;font-size:13.5px;line-height:1.8;color:var(--soft);text-box:trim-both cap alphabetic}
     .about .a-card{padding-block:26px}
@@ -326,9 +373,11 @@
     .mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
     .mail .addr{font-size:clamp(15px,1.4vw,17px);font-weight:600;word-break:break-all;user-select:all}
     .copy{padding:5px 10px;border:1.5px solid var(--text);border-radius:4px;background:none;font-size:12px;font-weight:800;cursor:pointer}
-    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:48px var(--side) 0;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle,var(--soft) 1.6px,transparent 2px) 0 0/16px 4px repeat-x;font-size:12px;color:var(--soft)}
+    .pkf-box{margin:0 var(--side)}
+    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 var(--side);padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1.5px solid var(--line);font-size:12px;color:var(--soft)}
     .site-footer a{font-family:var(--cond);font-size:14px;letter-spacing:.08em}
-    .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
+    .site-footer .ga-note{display:block;margin-top:4px;font-size:12px;opacity:.7}
+    .site-footer .ga-note .gn{display:inline-block}   /* 狭い画面では「…解析に」のあとで折り返す(最後の1文字だけが次の行に残らないように) */
     .site-footer .ga-note a{font:inherit;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}
 
     @media (max-width:760px){
@@ -337,10 +386,10 @@
       .row{--h:250px}
       .c-open{gap:10px;padding:0 12px 0 10px}
       .o-txt{gap:8px}
-      .o-txt .pill{font-size:10.5px;padding:.2em .7em}
-      .o-genre,.o-intro{font-size:10.5px;line-height:1.5}
+      .o-txt .pill{font-size:12px;padding:.2em .7em}   /* 開いたカードの文字:10.5px → 12px(2026-12-25)。ボタンだけ11.5px:12pxにすると、文字の列が狭いミニシアターの2作品で列からはみ出す */
+      .o-genre,.o-intro{font-size:12px;line-height:1.5}
       .o-btns{gap:6px}
-      .o-btns .wb{padding:5px 8px;font-size:10.5px;border-radius:5px}
+      .o-btns .wb{padding:5px 6px;font-size:11.5px;border-radius:5px}
     }
     @media (max-width:700px){
       .hero{height:calc(clamp(520px,72svh,620px) + 56px + env(safe-area-inset-top,0px));margin-top:calc(-56px - env(safe-area-inset-top,0px))}   /* ヘッダーの下にもぐる(動画のタイトルをヘッダーで隠す) */
@@ -379,11 +428,17 @@
       .nav{font-size:14px;gap:12px}
       .home img{height:26px}
       .news{padding:12px}
-      .news li a{flex-wrap:wrap;gap:3px 8px;padding:7px 0;font-size:13px;line-height:1.5}   /* スマホ:日付とカテゴリの下にタイトル(最後まで見える) */
+      .news li a{flex-wrap:wrap;gap:3px 8px;padding:7px 0;font-size:14px;line-height:1.5}   /* スマホ:日付とカテゴリの下にタイトル(最後まで見える) */
       .news li a .t{flex-basis:100%;white-space:normal;overflow:visible}
       .news li+li a{border-top:1px solid var(--line)}
       .news ul{max-height:calc(3 * 66px)}
-      .news time{font-size:11.5px}
+      .news li a,.event li a{position:relative;padding-right:24px}   /* 押せる行の印は右端に */
+      .news li a::after{position:absolute;right:4px;top:50%;translate:0 -50%}
+      .news time{font-size:12px}
+      .event li>*{flex-wrap:wrap;gap:3px 8px;padding:8px 0;font-size:14px;line-height:1.5}   /* スマホ:日付と印 → 名前 → 会場・時間 */
+      .event li+li>*{border-top:1px solid var(--line)}
+      .event time{order:1}.event .st{order:2;height:18px;font-size:10.5px}.event .t{order:3;flex-basis:100%;white-space:normal}.event .pl{order:4;flex-basis:100%;display:block;white-space:normal;font-size:12.5px}
+      .event .pl>span{display:inline;overflow:visible}.event .pl>span:not(:last-child){margin-right:.9em}.event .pl .tm{display:inline-block;white-space:nowrap}   /* 会場が長くて折り返すとき、時間は続きの行に入る(会場の最後の1語だけが残って、時間がさらに次の行、とならないように。英語で起きる) */
       .trow li{flex-basis:150px}
       .tool{min-height:240px}
       .tl-t{padding:10px}
@@ -407,20 +462,22 @@
     .lang label{display:flex;align-items:center;height:26px;padding:0 9px}
     .nav a{display:flex;align-items:center;height:28px;padding:0}
     .home{display:flex;align-items:center;height:28px}
-    .shuf{line-height:1}
     .bars label,.tri{flex:none}
     @media (max-width:520px){
       .mail .addr{order:-1;flex-basis:100%}
     }
     @media (max-width:700px){
       .wb{height:32px;padding:0 12px;font-size:12px}
-      .o-btns .wb{height:28px;padding:0 9px;font-size:10.5px}
+      .o-btns .wb{height:28px;padding:0 6px;font-size:11.5px}
     }
+    @media (max-width:374px){ .o-txt .pill{font-size:11.5px} .o-btns .wb{font-size:11px} }   /* 幅の狭いスマホ:人数の行とボタンが列に収まる大きさ */
+    @media (min-width:341px) and (max-width:400px){ html:has(#lang-en:checked) .o-txt .pill,html:has(#lang-en:checked) .o-btns .wb{font-size:11px} }   /* 英語は語が長いので、スマホでは11px(12pxだと人数の行が列からはみ出す) */
+    @media (max-width:340px){ .o-txt .pill.pill,.o-genre.o-genre,.o-intro.o-intro,.o-btns.o-btns .wb{font-size:10.5px} .o-btns.o-btns .wb{padding:0 9px} }   /* 幅340px以下:もとの大きさのまま(大きくするとカードからはみ出す) */
 
     /* スマホ:ロゴとJA/ENだけ。カテゴリは右のメニュー(≡)から */
     .navtg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
     .menu-btn{display:none}
-    @media (max-width:650px){
+    @media (max-width:800px){   /* メニューを三本線に畳む幅。項目を足したり名前を長くしたりしたら、800〜900pxで収まるか確かめる */
       .bar{position:relative;gap:10px;min-height:52px}
       .menu-btn{display:grid;place-items:center;order:3;flex:none;width:36px;height:36px;margin-right:-6px;cursor:pointer}
       .menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:20px;height:2px;border-radius:1px;background:#f3f2ee;transition:transform .25s ease,background .2s ease}
@@ -438,6 +495,10 @@
       .lang{order:2}
       .lang label,.lang button{height:22px;padding:0 7px;font-size:13px}
     }
+    @media (max-width:650px){
+      .sp{display:inline}
+      .b-brand .bb-lead{margin-top:-6px;font-size:12.5px;letter-spacing:.04em}
+    }
   </style>
 </head>
 <body>
@@ -446,7 +507,7 @@
   <div class="bar">
     <a class="home" href="#top"><img src="img/{{header_logo}}" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
-    <nav class="nav cond" aria-label="サイト"><a href="#news"><span class="cap">NEWS</span></a><a href="#board"><span class="cap">BOARD GAME</span></a><a href="#movie"><span class="cap">MOVIE</span></a><a href="#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="#about"><span class="cap">ABOUT</span></a></nav>
+    <nav class="nav cond" aria-label="サイト"><a href="#news"><span class="cap">NEWS</span></a><a href="#board"><span class="cap">BOARD GAME</span></a><a href="#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="#movie"><span class="cap">MOVIE</span></a><a href="rules/"><span class="cap">HOW TO PLAY</span></a><a href="#about"><span class="cap">ABOUT</span></a><a class="shop" href="{{booth}}" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang cond" role="group" aria-label="言語 / Language"><label for="lang-ja"><span class="cap">JA</span></label><label for="lang-en"><span class="cap">EN</span></label></div>
     <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
   </div>
@@ -460,36 +521,38 @@
   </section>
 
   <section class="news" id="news" aria-labelledby="news-title" style="--catw:{{catw}}">
-    <h2 class="cond" id="news-title">NEWS</h2>
+    <h2 class="cond" id="news-title"><span class="cap">NEWS</span><small class="jl" lang="ja">新着情報</small></h2>
     <ul id="newslist">
 {{news}}
     </ul>
-  </section>
+{{news_more}}  </section>
 
+{{event}}
   <section class="sec" id="board" aria-labelledby="board-title">
-    <div class="sec-h"><h2 class="cond" id="board-title">BOARD GAME</h2></div>
+    <div class="sec-h"><h2 class="cond" id="board-title"><span class="cap">BOARD GAME</span><small class="jl" lang="ja">ボードゲーム</small></h2></div>
     <input class="sr" type="radio" name="board" id="board-x" aria-label="とじる">
     <ul class="row" id="boardrow">
 {{cards}}
     </ul>
     <div class="pager js-only" data-for="boardrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pd"></div><button class="tri next" type="button" aria-label="次へ"></button></div>
-  </section>
-
-  <section class="sec" id="movie" aria-labelledby="movie-title">
-    <div class="sec-h"><h2 class="cond" id="movie-title">MOVIE</h2><label class="shuf js-only"{{shuf_hidden}}><input type="checkbox" id="shuffle"><i aria-hidden="true"></i>{{L:シャッフル再生|Shuffle play}}</label></div>
-    <ul class="vrow" id="vrow">
-{{vids}}
-    </ul>
-    <div class="pager js-only" data-for="vrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pd"></div><button class="tri next" type="button" aria-label="次へ"></button></div>
+    <a class="guide" href="rules/"><span class="guide-t">{{L:遊びかた説明書(WEB版)|How to Play (Web edition)}}</span><span class="guide-s"><span lang="ja" class="kw">各ゲームの<wbr>ルールを、<wbr>日本語と<wbr>英語で<wbr>読めます。</span><span lang="en">Game rules in English and Japanese.</span></span><b aria-hidden="true">→</b></a>
   </section>
 
   <section class="sec" id="tools" aria-labelledby="tools-title">
-    <div class="sec-h"><h2 class="cond" id="tools-title">PLAY&amp;TOOLS</h2></div>
+    <div class="sec-h"><h2 class="cond" id="tools-title"><span class="cap">PLAY&amp;TOOLS</span><small class="jl" lang="ja">プレイ&amp;ツールズ</small></h2></div>
     <input class="sr" type="radio" name="tools" id="tools-x" aria-label="とじる">
     <ul class="row" id="toolrow">
 {{tools}}
     </ul>
     <div class="pager js-only" data-for="toolrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pd"></div><button class="tri next" type="button" aria-label="次へ"></button></div>
+  </section>
+
+  <section class="sec" id="movie" aria-labelledby="movie-title">
+    <div class="sec-h"><h2 class="cond" id="movie-title"><span class="cap">MOVIE</span><small class="jl" lang="ja">動画</small></h2></div>
+    <ul class="vrow" id="vrow">
+{{vids}}
+    </ul>
+    <div class="pager js-only" data-for="vrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pd"></div><button class="tri next" type="button" aria-label="次へ"></button></div>
   </section>
 
   <div class="dotline" aria-hidden="true"></div>
@@ -512,7 +575,12 @@
 </main>
 {{modals}}
 
-<footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note">{{L:このサイトはアクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています|This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a>}}</small></span><a href="#top"><span class="cap">BACK TO TOP ↑</span></a></footer>
+<!-- 共通フッターの案内(中身は build/parts.py。全ページ同じ) -->
+<div class="dotline" aria-hidden="true"></div>
+<div class="pkf-box">
+{{footer_nav}}
+</div>
+<footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note">{{L:<span class="gn">このサイトはアクセス解析に</span><span class="gn"><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</span>|This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a>}}</small></span><a href="#top"><span class="cap">BACK TO TOP ↑</span></a></footer>
 
 <script>
 (function(){
@@ -539,12 +607,21 @@
   hero.addEventListener("touchend",function(e){ if(tx===null) return; var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40) show(cur+(dx<0?1:-1)); tx=null });
   if(n<2) $(".b-ui",hero).style.setProperty("display","none","important");
   show(0);
+  /* EVENT:日付(日本時間)を過ぎたものは隠す。1つも残らなければ欄ごと隠す */
+  var ev=$("#event"); if(ev){ var td=new Date(Date.now()+9*36e5).toISOString().slice(0,10), left=0; $$("#eventlist li[data-d]").forEach(function(li){ if(li.getAttribute("data-d")<td) li.hidden=true; else left++ }); if(!left) ev.hidden=true }
   /* ニュースのポップアップ */
   var nmOpen=null;
   function nmClose(){ if(!nmOpen) return; nmOpen.classList.remove("open"); root.classList.remove("nm-on"); nmOpen=null }
   $$("#newslist a[data-nm]").forEach(function(a){ a.addEventListener("click",function(e){ e.preventDefault(); nmClose(); nmOpen=document.getElementById(a.getAttribute("data-nm")); nmOpen.classList.add("open"); root.classList.add("nm-on"); $(".nm-x",nmOpen).focus() }) });
   $$(".nm-bg,.nm-x").forEach(function(x){ x.addEventListener("click",function(e){ e.preventDefault(); nmClose() }) });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape") nmClose() });
+  /* NEWS:隠れているお知らせがあるときの「ほか◯件 ▾」 */
+  (function(){ var ul=document.getElementById("newslist"), b=document.getElementById("newsmore"); if(!ul||!b) return;
+    function fit(){ var li=ul.children; ul.style.maxHeight=li.length>3?(li[2].offsetTop+li[2].offsetHeight-li[0].offsetTop)+"px":""; st() }   /* ちょうど3件ぶんの高さ(行の高さは、画面の幅やタイトルの長さで変わる) */
+    function st(){ b.hidden=ul.scrollHeight<=ul.clientHeight+2; b.classList.toggle("end",ul.scrollTop+ul.clientHeight>=ul.scrollHeight-2) }
+    b.addEventListener("click",function(){ ul.scrollTo({top:b.classList.contains("end")?0:ul.scrollTop+ul.clientHeight,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}) });
+    ul.addEventListener("scroll",st,{passive:true}); addEventListener("resize",fit); $$('input[name="lang"]').forEach(function(i){ i.addEventListener("change",function(){ setTimeout(fit,0) }) });
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); fit() })();
   /* 列の ◀ ● ▶ */
   $$(".pager").forEach(function(pg){ var row=document.getElementById(pg.getAttribute("data-for")), pd=$(".pd",pg), prev=$(".prev",pg), next=$(".next",pg), items=[].slice.call(row.children), at=0;
     function go(k){ k=Math.max(0,Math.min(items.length-1,k)); row.scrollTo({left:items[k].offsetLeft,behavior:"smooth"}) }
@@ -552,24 +629,26 @@
     function sync(){ var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4; at=0; items.forEach(function(it,k){ if(it.offsetLeft<=row.scrollLeft+8) at=k }); if(end && row.scrollLeft>4) at=items.length-1;
       $$("button",pd).forEach(function(b,k){ b.setAttribute("aria-current",k===at?"true":"false") }); prev.disabled=row.scrollLeft<4; next.disabled=end;
       pg.style.visibility=row.scrollWidth>row.clientWidth+4?"visible":"hidden" }
-    prev.addEventListener("click",function(){ go(at-1) }); next.addEventListener("click",function(){ go(at+1) });
+    /* ◀ ▶:いまの位置から見て、手前(先)にあるいちばん近いカードへ送る。「いま何枚目か」から1つ引く(足す)だけだと、列の終わりで ◀ が効かなかった(送り先が列の終わりより先になるため) */
+    function lf(it){ return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft }
+    prev.addEventListener("click",function(){ var x=row.scrollLeft,k=0; items.forEach(function(it,i){ if(lf(it)<x-Math.min(40,it.offsetWidth/4)) k=i }); go(k) });
+    next.addEventListener("click",function(){ var x=row.scrollLeft,k=items.length-1; for(var i=0;i<items.length;i++){ if(lf(items[i])>x+4){ k=i; break } } go(k) });
     row.addEventListener("scroll",function(){ requestAnimationFrame(sync) },{passive:true}); window.addEventListener("resize",sync);
     row.addEventListener("transitionend",function(e){ if(e.propertyName==="flex-basis") sync() });
     sync() });
-  /* カード:開いたら見える位置へ */
-  $$(".row .card .sr").forEach(function(r){ r.addEventListener("change",function(){ var c=r.parentNode, brow=c.parentNode; setTimeout(function(){ var a=c.getBoundingClientRect(), b=brow.getBoundingClientRect(); if(a.left<b.left||a.right>b.right) brow.scrollBy({left:a.left-b.left}) },470) }) });
-  /* MOVIE:サムネを押すと再生。シャッフルでランダムに */
+  /* PC:カーソルを乗せて開いたカードが、列の右(左)はしからはみ出すとき、全体が見える位置まで列を送る。
+     はみ出したぶんだけ送るので、カードはカーソルの下にとどまる(左はしを列の左にそろえると、カードがカーソルから外れて閉じてしまう) */
+  if(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches) $$(".row").forEach(function(brow){ brow.addEventListener("transitionend",function(e){ var c=e.target; if(e.propertyName!=="flex-basis"||!c.classList||!c.classList.contains("card")||!c.matches(":hover")) return;
+    var a=c.getBoundingClientRect(), b=brow.getBoundingClientRect(); if(a.right>b.right+2) brow.scrollBy({left:a.right-b.right}); else if(a.left<b.left-2) brow.scrollBy({left:a.left-b.left}) }) });
+  /* カード:開いたら見える位置へ(開く動きが終わってから。PC は動きが 0.55 秒なので、0.47 秒だと右はしが数px切れたまま止まっていた) */
+  var fine=!!(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches);
+  $$(".row .card .sr").forEach(function(r){ r.addEventListener("change",function(){ var c=r.parentNode, brow=c.parentNode; setTimeout(function(){ var a=c.getBoundingClientRect(), b=brow.getBoundingClientRect(); if(a.left<b.left||a.right>b.right) brow.scrollBy({left:a.left-b.left}) },fine?600:470) }) });
+  /* MOVIE:サムネを押すと再生 */
   var vids=$$(".vid"), last=-1;
   function play(v){ var yt=(v.getAttribute("data-yt")||"").trim(); if(!yt){ v.classList.remove("shake"); void v.offsetWidth; v.classList.add("shake"); return }
     if($("iframe",v)) return; var f=document.createElement("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+yt+"?autoplay=1&rel=0"; f.allow="autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen=true; v.appendChild(f);
     /* アクセス解析:動画の再生を記録 */ if(window.gtag) gtag("event","video_start",{video_title:v.getAttribute("aria-label")||"",video_url:"https://www.youtube.com/watch?v="+yt,video_provider:"youtube",video_place:"top"}) }
   vids.forEach(function(v){ v.addEventListener("click",function(){ play(v) }) });
-  /* シャッフル再生:オンで並びをランダムにして先頭から再生、オフで元の並びへ */
-  var vrow=$("#vrow"), order=$$("li",vrow);
-  $("#shuffle").addEventListener("change",function(){ var li=order.slice();
-    if(this.checked){ for(var i=li.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=li[i]; li[i]=li[j]; li[j]=t } }
-    li.forEach(function(x){ vrow.appendChild(x) }); vrow.scrollTo({left:0});
-    if(this.checked) setTimeout(function(){ play($(".vid",li[0])) },350) });
   /* バナーの「詳しく見る」(ミニシアター):カードを開いて見える位置へ */
   $$("label.wb[for^='c-']",hero).forEach(function(b){ b.addEventListener("click",function(){ setTimeout(function(){ $("#board").scrollIntoView({behavior:"smooth"}) },30) }) });
   /* メールのコピー */

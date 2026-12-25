@@ -37,6 +37,7 @@
   .chara b{font-size:18px;font-weight:900}
   .chara p{font-size:14px;font-weight:700;line-height:1.7}
   @media (max-width:700px){ .charas{grid-template-columns:minmax(0,1fr)} .chara img{height:170px} }
+  @container (max-width:639px){ .charas{grid-template-columns:minmax(0,1fr)} }   /* 本文の箱がせまいとき(幅701〜727pxと900〜960px)も1列に。2列のままだと文の列が110pxほどになり、「スピードファイタ/ー。」と切れていた */
 
   /* ゲームの準備:説明書と同じ黒い四角の番号 */
   .sq{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;counter-reset:sq}

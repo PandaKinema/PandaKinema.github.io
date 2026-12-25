@@ -31,7 +31,7 @@
   .burst.sm{width:54px;height:54px;font-size:16px}
   .burst.wide{width:auto;height:auto;min-width:104px;padding:26px 24px;font-size:17px}
   .burst.big{min-width:150px;padding:34px 30px;font-size:19px;line-height:1.25}
-  .burst small{display:block;margin-top:2px;font-size:11px}
+  .burst small{display:block;margin-top:2px;font-size:12px}
   .goal{padding:8px;background:none}
   /* カードの種類によるリアクション */
   .rxs{display:flex;flex-direction:column;gap:12px;padding:14px}
@@ -50,7 +50,7 @@
   .rxg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .rxr.shout{justify-content:center}
   .tl{display:flex;flex-direction:column;gap:4px;margin:0;padding-left:1.2em;font-size:14px;line-height:1.7}
-  @media (max-width:560px){ .rxg{grid-template-columns:minmax(0,1fr)} .rxr.top{flex-direction:column} }
+  @media (max-width:560px){ .rxg{grid-template-columns:minmax(0,1fr)} .rxr.top{flex-direction:column} .rxr.col-sm{flex-direction:column;align-items:flex-start;gap:8px} }   /* col-sm:カードが3枚ならぶ行は、スマホでは文をカードの下に(横だと文の列が細すぎて「サルベージ/!」と切れていた) */
   /* 囲み */
   .box.sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   @media (max-width:620px){ .box.sp{grid-template-columns:minmax(0,1fr)} }
@@ -81,6 +81,8 @@
   .stk img:nth-child(2){left:6px;top:6px;rotate:4deg}
   .stk img:nth-child(3){left:10px;top:10px;rotate:-5deg}
   .stk.faded img{opacity:.4}
+  /* 「ミス!」+重ねたカード:ひとまとまり(スマホで図を縦に積むとき、この2つは横に並べたままにする)。PCでは今までと同じ並び */
+  .miss-from{display:flex;align-self:stretch;align-items:flex-end;justify-content:center;gap:22px}
   .mid-row{align-items:center}
   .say{max-width:120px;font-size:12.5px;font-weight:800;line-height:1.5}
   .say b{display:block;color:var(--hl);font-size:16px}
@@ -91,6 +93,7 @@
   .place{align-items:flex-start;gap:18px 26px}
   .slot{display:flex;flex-direction:column;align-items:center;gap:6px}
   .pts>.row{gap:8px;align-items:flex-end}
+  @media (max-width:359px){ .pts .card{--cw:min(52px,calc((100vw - 128px) / 4))} }   /* 小さいスマホ:カード4枚と点線の枠が、図の箱の内側に収まる大きさに(幅320pxで52→48px) */
   .aside{align-self:flex-end}
   /* ソロ:得点の例 */
   .ex{flex-direction:column;align-items:center;gap:16px;flex-wrap:nowrap}
@@ -98,7 +101,9 @@
   .panel .ex .card,.panel .bonus .card{--cw:40px}
   .brk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;border:2px solid var(--head);border-radius:6px}
   .brk .row{gap:4px}
-  .bl{font-size:11.5px;font-weight:800;color:var(--head);white-space:nowrap}
+  /* 得点の例(カード5枚の列):せまいスマホでは、箱の内側の余白に食いこまない大きさまでカードを小さくする(幅375pxで52→49px。幅388px以上は52pxのまま) */
+  @media (max-width:420px){ .row.r5 .card{--cw:min(52px,calc((100vw - 128px) / 5))} }
+  .bl{font-size:12px;font-weight:800;color:var(--head);white-space:nowrap}
   .brk.minus{border-color:var(--hl)}
   .brk.minus .bl{color:var(--hl)}
   .tally{display:flex;align-items:center;gap:10px;margin-left:6px}

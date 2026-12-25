@@ -1,4 +1,4 @@
-# 遊び方説明書(WEB版)を作る
+# 遊びかた説明書(WEB版)を作る
 #   content/rules/<key>/meta.yml  … 色・ロゴ・人数・表紙の文(表紙と目次の材料)
 #   content/rules/<key>/body.html … 章(<section class="panel" id="...">)を並べたもの。動画・更新履歴・目次は自動
 #   content/rules/<key>/extra.css … その作品の図だけで使う見た目
@@ -17,6 +17,9 @@
 #   python build/rules.py --preview DIR   → 確認用(画像ごと DIR に書き出す)
 import hashlib, html as H, os, re, shutil, sys
 import yaml
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import media   # 画像の置き場(名前だけで書いた画像も見つける)
+import parts   # 共通パーツ(フッターの案内)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = 'https://pandakinema.com/'
@@ -34,8 +37,8 @@ except ImportError:
 JA = re.compile(r'[぀-ヿ㐀-鿿]')
 TAG = re.compile(r'<(/?)([a-zA-Z0-9]+)\b[^>]*?(/?)>')
 VOID = {'br', 'img', 'wbr', 'meta', 'link', 'input', 'hr', 'source'}
-NOBREAK = ['遊び方', '捨て札', '手札', '山札', '場札', 'ダミー山札', 'ダミープレイヤー', '天罰マーク', '順位処理', '数字カード', 'トゥーパ トークン',
-           '遊び方説明書', 'ラウンド勝利マーカー', 'リードプレイヤー', 'トリコマーカー', 'リードプレイヤーマーカー', '仮想プレイヤー']
+NOBREAK = ['こいこいのぼり', 'こいのぼり', '鯉のぼり', 'ややこしく', '遊び方', '遊びかた', '捨て札', '手札', '山札', '場札', 'ダミー山札', 'ダミープレイヤー', '天罰マーク', '順位処理', '数字カード', 'トゥーパ トークン',
+           '遊びかた説明書', 'ラウンド勝利マーカー', 'リードプレイヤー', 'トリコマーカー', 'リードプレイヤーマーカー', '仮想プレイヤー']
 WARN_ICON = ('<svg viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.2 21 18.8H1z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
              '<path d="M11 6.6v6.2" stroke="var(--head)" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="15.6" r="1.4" fill="var(--head)"/></svg>')
 MARKS = {'rule': ('ルール変更', 'Rule change'), 'errata': ('訂正', 'Correction')}
@@ -80,9 +83,9 @@ def phrase(inner, nobreak):
 
 
 def phrase_all(src, nobreak):
-    """class="ja" の要素(と ul.ja / ol.ja / dl.ja の中)の中身に <wbr> を入れる。目次は除く"""
+    """class="ja" の要素(と ul.ja / ol.ja / dl.ja の中)の中身に <wbr> を入れる。
+    目次も入れる(PC幅の左の目次で、長い項目が「…によるボー/ナス」と語の途中で折り返していた。スマホの目次は1行なので変わらない)"""
     start = src.index('<body>')
-    toc0 = src.find('<nav class="toc"'); toc1 = src.find('</nav>', toc0) if toc0 >= 0 else -1
     spans = []
     for m in TAG.finditer(src, start):
         if m.group(1) or m.group(3):
@@ -91,7 +94,7 @@ def phrase_all(src, nobreak):
         if name in ('script', 'style'):
             continue
         cls = re.search(r'class="([^"]*)"', m.group(0))
-        if not cls or 'ja' not in cls.group(1).split() or (toc0 >= 0 and toc0 <= m.start() <= toc1):
+        if not cls or 'ja' not in cls.group(1).split():
             continue
         c0, _ = close_of(src, name, m.end())
         if name in ('ul', 'ol', 'dl'):
@@ -148,14 +151,14 @@ def localize(p, lang, key, info):
     """日英を並べたページ p から、その言語だけのページを作る(頭の部分の文言・URL・言語の切り替えも)"""
     ja, en = info['url_ja'], info['url_en']
     head = {
-        'ja': dict(head_title='%s 遊び方説明書(WEB版) | パンダキネマ' % info['title_ja'],
-                   head_desc='%sの遊び方説明書(WEB版)。%s。英語版もあります。' % (info['title_ja'], info['toc_ja']),
-                   og_desc='%sの遊び方説明書(WEB版)。英語版もあります。' % info['title_ja'],
+        'ja': dict(head_title='%s 遊びかた説明書(WEB版) | パンダキネマ' % info['title_ja'],
+                   head_desc='%sの遊びかた説明書(WEB版)。%s。英語版もあります。' % (info['title_ja'], info['toc_ja']),
+                   og_desc='%sの遊びかた説明書(WEB版)。英語版もあります。' % info['title_ja'],
                    page_url=ja, og_locale='ja_JP', og_locale_alt='en_US',
                    href_ja='./', href_en='en/', cur_ja=' aria-current="page"', cur_en=''),
-        'en': dict(head_title='%s Rulebook (Web edition) | Panda Kinema' % info['title_en'],
-                   head_desc='The rulebook (Web edition) for %s: %s. Also available in Japanese.' % (info['title_en'], info['toc_en']),
-                   og_desc='The rulebook (Web edition) for %s. Also available in Japanese.' % info['title_en'],
+        'en': dict(head_title='%s How to Play (Web edition) | Panda Kinema' % info['title_en'],
+                   head_desc='How to play %s (Web edition): %s. Also available in Japanese.' % (info['title_en'], info['toc_en']),
+                   og_desc='How to play %s (Web edition). Also available in Japanese.' % info['title_en'],
                    page_url=en, og_locale='en_US', og_locale_alt='ja_JP',
                    href_ja='../', href_en='./', cur_ja='', cur_en=' aria-current="page"'),
     }[lang]
@@ -214,13 +217,27 @@ def history_of(key, meta):
     return rows
 
 
+WD_JA = '月火水木金土日'; WD_EN = ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')
+def date_wd(date, lang=None):
+    """日付+曜日(トップの NEWS・EVENT と同じ形。2026-12-24 本人の指示)。'2026.12.07' → 2026.12.07(月) / 英語は 2026.12.07 Mon。
+    lang を渡すとその言語だけ、渡さなければ日英の両方を入れる(版を分けるときに片方が残る)"""
+    import datetime
+    try:
+        d = datetime.date.fromisoformat(str(date).replace('.', '-'))
+    except ValueError:
+        return str(date)
+    ja, en = '(%s)' % WD_JA[d.weekday()], ' ' + WD_EN[d.weekday()]
+    w = ja if lang == 'ja' else en if lang == 'en' else '<span class="ja">%s</span><span class="en">%s</span>' % (ja, en)
+    return '<span class="dw"><span class="dn">%s</span><small class="wd">%s</small></span>' % (date, w)
+
+
 def history_html(rows):
     out = []
     for h in rows:
         mk = MARKS.get(h['mark'])
         badge = '<span class="chg"><span class="ja">%s</span><span class="en">%s</span></span>' % mk if mk else ''
         out.append('          <li><time datetime="%s">%s</time><span>%s<span class="ja">%s</span><span class="en">%s</span></span></li>' % (
-            h['date'].replace('.', '-'), h['date'], badge, H.escape(h['ja']), H.escape(h['en'] or h['ja'])))
+            h['date'].replace('.', '-'), date_wd(h['date']), badge, H.escape(h['ja']), H.escape(h['en'] or h['ja'])))
     return '\n'.join(out)
 
 
@@ -273,6 +290,13 @@ def build_page(key):
     common = read(os.path.join(TPL, 'common.css'))
     page_yml = load(os.path.join(ROOT, 'content', 'pages', key + '.yml')) if os.path.isfile(os.path.join(ROOT, 'content', 'pages', key + '.yml')) else {}
 
+    # 注意(印刷した説明書と同じ内容):本文の <div class="cautions">…</div> を、更新履歴のあと(いちばん最後)に出す。目次には出さない
+    cautions = ''
+    cm = re.search(r'\n[ \t]*(?:<!--[^\n]*-->\n[ \t]*)?<div class="cautions">.*?\n[ \t]*</div>\n', body, flags=re.S)
+    if cm:
+        cautions = cm.group(0).lstrip('\n')
+        body = body[:cm.start()] + '\n' + body[cm.end():]
+
     toc_items, toc_plain, toc_plain_en = make_toc(body)
     toc_items.append('        <li><a href="#history"><span class="ja">更新履歴</span><span class="en">Updates</span></a></li>')
     hist = history_of(key, meta)
@@ -284,7 +308,7 @@ def build_page(key):
         toc_items.insert(0, '        <li><a href="#video"><span class="ja">動画で見る</span><span class="en">Video</span></a></li>')
         video = ('      <section class="panel" id="video" aria-labelledby="h-video">\n'
                  '        <h2 id="h-video"><span class="ja">動画で見る</span><span class="en">Watch the Video</span></h2>\n'
-                 '        <div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s 遊び方動画" title-en="%s how-to-play video" '
+                 '        <div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s 遊びかた動画" title-en="%s how-to-play video" '
                  'allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy" style="position:absolute;inset:0;width:100%%;height:100%%;border:0"></iframe></div>\n'
                  '      </section>\n') % (H.escape(yt), H.escape(meta['title_ja']), H.escape(meta['title_en']))
 
@@ -312,13 +336,15 @@ def build_page(key):
     rep = {
         'common_css': common, 'theme': theme, 'extra_css': extra, 'fonts': fonts,
         'toc': '\n'.join(toc_items),
-        'body': body, 'video': video, 'history': history_html(hist), 'credits': credits,
-        'updated': max((h['date'] for h in hist), default=''),
+        'body': body, 'video': video, 'history': history_html(hist), 'credits': credits, 'cautions': cautions,
+        'updated_ja': date_wd(max((h['date'] for h in hist), default=''), 'ja'), 'updated_en': date_wd(max((h['date'] for h in hist), default=''), 'en'),
         'logo': '{{img:%s}}' % meta['logo'],
         'logo_alt_en': H.escape(str(meta.get('logo_alt_en') or meta['title_en'])),
         'series': series_band(meta),
         'og_image': og,
         'generated_note': GENERATED % key,
+        'contents': parts.contents('{{root}}', 'class', key),
+        'footer_nav': parts.footer_nav('{{root}}', 'class'),
     }
     for k in ('title_ja', 'title_en', 'logo_alt', 'players_ja', 'players_en', 'time_ja', 'time_en', 'age_ja', 'age_en',
               'printed_ja', 'printed_en', 'catch_ja', 'catch_en', 'story_ja', 'story_en', 'booth'):
@@ -337,12 +363,16 @@ def build_page(key):
     info = dict(title_ja=meta['title_ja'], title_en=meta['title_en'],
                 url_ja=SITE_URL + 'games/%s/rules/' % key, url_en=SITE_URL + 'games/%s/rules/en/' % key,
                 toc_ja='、'.join(H.unescape(t) for t in ['内容物'] + [t for t in toc_plain if t != '内容物'][:6] + ['更新履歴']),
-                toc_en=', '.join(['Contents'] + [t for t in toc_plain_en if t != 'Contents'][:6] + ['Update History']))
+                toc_en=', '.join(['Components'] + [t for t in toc_plain_en if t != 'Components'][:6] + ['Update History']))
     return meta, hist, {lang: localize(p, lang, key, info) for lang in ('ja', 'en')}
 
 
+def shop_url():   # ナビの SHOP:サークルのBOOTH(content/site.yml の booth)
+    return H.escape(str((load(os.path.join(ROOT, 'content', 'site.yml')) or {}).get('booth') or 'https://pandakinema.booth.pm/'))
+
+
 def finish(p, root, game_page, rules_index, img_prefix, used, preview=False):
-    p = p.replace('{{root}}', root).replace('{{game_page}}', game_page).replace('{{rules_index}}', rules_index)
+    p = p.replace('{{root}}', root).replace('{{game_page}}', game_page).replace('{{rules_index}}', rules_index).replace('{{shop}}', shop_url())
     if not preview:
         p = p.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
     p = fill_imgs(p, img_prefix, used)
@@ -364,12 +394,12 @@ def index_page(items, root, link, img_prefix, used, preview=False):
         cards.append(   # 行き先は表示中の言語の版(英語表示なら data-href-en。切り替えは下の script)
             '      <li><a class="rb" href="%s" data-href-en="%s">\n        <span class="face">%s</span>\n'
             '        <span class="meta"><span class="nm"><span class="ja">%s</span><span class="en">%s</span></span><span class="up"><span class="ja">最終更新 %s</span><span class="en">Updated %s</span></span>%s</span>\n      </a></li>' % (
-                link(key), re.sub(r'(index\.html)?$', r'en/\1', link(key), count=1), face, H.escape(meta['title_ja']), H.escape(meta['title_en']), upd, upd,
+                link(key), re.sub(r'(index\.html)?$', r'en/\1', link(key), count=1), face, H.escape(meta['title_ja']), H.escape(meta['title_en']), date_wd(upd, 'ja'), date_wd(upd, 'en'),
                 '<span class="fix"><span class="ja">説明書の訂正あり</span><span class="en">Includes corrections</span></span>' if fix else ''))
     site = load(os.path.join(ROOT, 'content', 'site.yml'))
     og = str(site.get('ogp_image') or '')
     og = (SITE_URL + 'img/' + og.split('img/', 1)[-1]) if og else ''
-    p = t.replace('{{cards}}', '\n'.join(cards)).replace('{{root}}', root).replace('{{og_image}}', og)
+    p = t.replace('{{cards}}', '\n'.join(cards)).replace('{{footer_nav}}', parts.footer_nav('{{root}}', 'class')).replace('{{root}}', root).replace('{{og_image}}', og).replace('{{shop}}', shop_url())
     if not og:
         p = re.sub(r'<meta property="og:image"[^>]*>\n', '', p)
     p = phrase_all(p, NOBREAK)

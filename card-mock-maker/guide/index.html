@@ -31,11 +31,12 @@
     img{display:block;max-width:100%;height:auto}
     a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
     .wrap{width:min(1100px,calc(100% - 40px));margin-inline:auto}
+    .tail .wrap{width:auto;margin-inline:max(16px,min(3vw,42px),calc((100vw - 1380px) / 2))}   /* CONTENTS とフッターの左右の余白は、ヘッダーと同じ決まり(どのページも同じ位置) */
 
     /* ヘッダー:トップページと同じ形 */
     .site-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:#000;transition:background .3s ease}
-    .site-header.scrolled{background:rgba(27,34,40,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-    .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:56px;padding-inline:max(16px,3vw)}
+    .site-header.scrolled{background:rgba(27,34,40,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+    .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:56px;padding-inline:max(16px,min(3vw,42px),calc((100vw - 1380px) / 2))}   /* ヘッダーの左右の余白は、どのページもトップと同じ決まり(ページを移ってもロゴとメニューが動かない。2026-12-25) */
     .brand{flex:none;display:flex;align-items:center;height:28px}
     .brand img{height:30px;width:auto}
     .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);overflow-x:auto;scrollbar-width:none;color:#f3f2ee;font-family:var(--cond);font-size:clamp(14px,1.6vw,19px);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
@@ -50,7 +51,7 @@
     /* スマホ:ロゴとJA/ENだけ。カテゴリは右のメニュー(≡)から */
     .navtg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
     .menu-btn{display:none}
-    @media (max-width:650px){
+    @media (max-width:800px){
       .site-header .bar{position:relative;gap:10px;min-height:52px}
       .menu-btn{display:grid;place-items:center;order:3;flex:none;width:36px;height:36px;margin-right:-6px;cursor:pointer}
       .menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:20px;height:2px;border-radius:1px;background:#f3f2ee;transition:transform .25s ease,background .2s ease}
@@ -74,7 +75,7 @@
 
     /* ===== 使い方ページ ===== */
     main.guide{max-width:1440px;margin-inline:auto;background:var(--paper);color:var(--ink);overflow-x:clip}
-    .en{margin:0;font-size:11px;font-weight:800;letter-spacing:.34em;opacity:.72}
+    .en{margin:0;font-size:12px;font-weight:800;letter-spacing:.34em;opacity:.72}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:.2em;min-height:46px;padding:0 22px;border:1.5px solid currentColor;border-radius:999px;font-weight:800;font-size:15px;letter-spacing:.03em;transition:translate .2s ease,background .2s ease}
     .btn:hover{translate:0 -2px}
     .btn.primary{background:#fff;border-color:#fff;color:var(--key)}
@@ -118,6 +119,9 @@
     .pill{display:inline-block;margin:0;padding:.42em 1.15em .46em;border-radius:999px;background:var(--key);color:#fff;font-size:clamp(17px,1.9vw,21px);font-weight:800;line-height:1.25;letter-spacing:.03em}
     .g-main h3{display:flex;align-items:center;gap:10px;margin:40px 0 14px;font-size:18px;line-height:1.45;letter-spacing:.02em}
     .g-main h3::before{content:"";flex:none;width:5px;height:1.1em;border-radius:3px;background:var(--accent)}
+    .g-main ol.legend li{max-width:46em}
+    .g-main p,.g-main ul:not([class]),.g-main ol.steps,.g-main dl.defs,.g-sec>.note{max-width:44em}   /* 横いっぱいの文は、1行が44字ぶんほどで止まる(PCで1行57字ほどになっていた。2026-12-25)。図や表、2列の組は幅いっぱいのまま */
+    p,li,dd,td,summary{text-wrap:pretty}   /* 最後の行に1〜2文字だけ残りにくくする(対応していないブラウザーでは今までどおり) */
     .ui{display:inline-block;margin:0 .15em;padding:0 .4em;border-radius:5px;background:#dfe5e8;font-weight:700;font-size:.94em;line-height:1.6;white-space:nowrap}
 
     /* 図(画面の写真) */
@@ -206,7 +210,7 @@
 
     /* 下部(黒):サイト共通 */
     .tail{background:var(--bg);color:#f4f4f0;padding-top:28px}
-    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 0/16px 4px repeat-x;font-size:12px;color:#cdd2d4}
+    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1.5px solid #3a464f;font-size:12px;color:#cdd2d4}
     .site-footer a{font-family:var(--cond);font-size:14px;letter-spacing:.08em}
 
     @media(max-width:1100px){
@@ -253,7 +257,7 @@
   <div class="bar">
     <a class="brand" href="/"><img src="/img/site/logo_icon.png" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
-    <nav class="site-nav" aria-label="サイト"><a href="/#news"><span class="cap">NEWS</span></a><a href="/#board"><span class="cap">BOARD GAME</span></a><a href="/#movie"><span class="cap">MOVIE</span></a><a href="/#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="/#about"><span class="cap">ABOUT</span></a></nav>
+    <nav class="site-nav" aria-label="サイト"><a href="/#news"><span class="cap">NEWS</span></a><a href="/#board"><span class="cap">BOARD GAME</span></a><a href="/#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="/#movie"><span class="cap">MOVIE</span></a><a href="/rules/"><span class="cap">HOW TO PLAY</span></a><a href="/#about"><span class="cap">ABOUT</span></a><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true" style="margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75">↗</i></span></a></nav>
     <div class="lang" role="group" aria-label="言語 / Language" hidden><button type="button" data-l="ja" aria-pressed="true"><span class="cap">JA</span></button><button type="button" data-l="en" aria-pressed="false"><span class="cap">EN</span></button></div>
     <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
   </div>
@@ -289,13 +293,13 @@
   <li><b><span lang="ja">何を作るか選ぶ</span><span lang="en">Choose what to make</span></b><p lang="ja">最初の画面で、<b class="ui">カードの大きさ</b>と、作りたいカード（トランプ・トレカ・ワードゲーム・無地）を選びます。</p><p lang="en">On the first screen, pick the <b class="ui">Card size</b> and the kind of card (playing card, trading card, word game or blank).</p></li>
   <li><b><span lang="ja">カードを作る</span><span lang="en">Make the cards</span></b><p lang="ja">カードの文字はダブルクリックでその場で直せます。画像はカードにドラッグ。細かい設定は右のパネルで。</p><p lang="en">Double-click text on a card to edit it right there, and drag images onto cards. Fine-tune in the panel on the right.</p></li>
   <li><b><span lang="ja">印刷する</span><span lang="en">Print</span></b><p lang="ja"><b class="ui">印刷</b>を押して、倍率を「実際のサイズ（100%）」にして印刷します。</p><p lang="en">Press <b class="ui">Print</b> and print at “Actual size (100%)”.</p></li>
-  <li><b><span lang="ja">とっておく</span><span lang="en">Keep it</span></b><p lang="ja">作品は自動で保存されます。別の端末で続けるときや控えには<b class="ui">PDF保存</b>。</p><p lang="en">Your project saves itself. To continue on another device, or for a backup, use <b class="ui">Save PDF</b>.</p></li>
+  <li><b><span lang="ja">とっておく</span><span lang="en">Keep it</span></b><p lang="ja">作品は自動で保存されます。別の端末で続けるときや控えには<b class="ui">PDF保存</b>&#8288;。</p><p lang="en">Your project saves itself. To continue on another device, or for a backup, use <b class="ui">Save PDF</b>.</p></li>
 </ol>
 <div class="split">
   <div>
-    <p lang="ja">はじめて開くと<b class="ui">何を作る？</b>の画面が出ます。カードの種類を選ぶと、1ページぶんのカードが並びます。表計算ソフトにカードのリストがあるなら<b class="ui">表から作る</b>、できあがりの例を触りたいなら<b class="ui">見本を見る</b>。</p><p lang="en">The first time you open it you’ll see <b class="ui">What will you make?</b>. Pick a kind of card and a page of them is laid out for you. Have a card list in a spreadsheet? Choose <b class="ui">From a table</b>. Want to play with a finished example? Choose <b class="ui">See a sample</b>.</p>
+    <p lang="ja">はじめて開くと<b class="ui">何を作る？</b>の画面が出ます。カードの種類を選ぶと、1ページぶんのカードが並びます。表計算ソフトにカードのリストがあるなら<b class="ui">表から作る</b>&#8288;、できあがりの例を触りたいなら<b class="ui">見本を見る</b>&#8288;。</p><p lang="en">The first time you open it you’ll see <b class="ui">What will you make?</b>. Pick a kind of card and a page of them is laid out for you. Have a card list in a spreadsheet? Choose <b class="ui">From a table</b>. Want to play with a finished example? Choose <b class="ui">See a sample</b>.</p>
     <p lang="ja">前に保存したPDFの続きは<b class="ui">保存したPDFを開く</b>から（以前の版のPDFも開けます→<a href="#changes">変わったところ</a>）。</p><p lang="en">To continue from a saved PDF, choose <b class="ui">Open a saved PDF</b> (PDFs from the earlier version open too; see <a href="#changes">what changed</a>).</p>
-    <p lang="ja"><b class="ui">あとで決める</b>を押すと、白紙から始まります。見本・一括作成・新しい作品は、右上の<b class="ui">•••</b>（スマホは<b class="ui">メニュー</b>）からいつでも開けます。この使い方は、右上の<b class="ui">?</b>ボタンでいつでも開けます。</p><p lang="en"><b class="ui">Decide later</b> starts you on a blank sheet. The sample, table import and new projects are always in the <b class="ui">•••</b> menu at the top right (<b class="ui">Menu</b> on a phone). This guide opens any time from the <b class="ui">?</b> button at the top right.</p>
+    <p lang="ja"><b class="ui">あとで決める</b>を押すと、白紙から始まります。見本・一括作成・新しい作品は、右上の<b class="ui">•••</b>（スマホは<b class="ui">メニュー</b>&#8288;）からいつでも開けます。この使い方は、右上の<b class="ui">?</b>ボタンでいつでも開けます。</p><p lang="en"><b class="ui">Decide later</b> starts you on a blank sheet. The sample, table import and new projects are always in the <b class="ui">•••</b> menu at the top right (<b class="ui">Menu</b> on a phone). This guide opens any time from the <b class="ui">?</b> button at the top right.</p>
   </div>
   <figure class="shot "><img lang="ja" src="img/start-ja.webp?v=20261105" width="1600" height="870" alt="最初の画面「何を作る？」" loading="lazy" decoding="async"><img lang="en" src="img/start-en.webp?v=20261105" width="1600" height="861" alt="The first screen: “What will you make?”" loading="lazy" decoding="async"><figcaption><span lang="ja">最初の画面「何を作る？」</span><span lang="en">The first screen: “What will you make?”</span></figcaption></figure>
 </div>
@@ -387,7 +391,7 @@
     <h3><span lang="ja">色の選び方</span><span lang="en">Choosing colours</span></h3>
     <ul lang="ja"><li>色の四角を押すと「カラー」の画面が開きます。四角の中と虹色のバーで色を選びます。</li><li>CMYK・RGB の数値や、カラーコード（例：#D94A4A）でも指定できます。</li><li>「なし」で色を消せます（透明・線なし）。</li><li>「基本の色」と、いまの作品で「使われている色」から選ぶこともできます。</li></ul><ul lang="en"><li>Press a colour square to open the Color panel. Pick the colour in the square and on the rainbow bar.</li><li>You can also type CMYK or RGB values, or a colour code such as #D94A4A.</li><li>“None” removes the colour (transparent / no line).</li><li>Or choose from Basic colors and the Colors in use in this project.</li></ul>
     <h3><span lang="ja">同じ面をほかのカードにも</span><span lang="en">Reusing a face</span></h3>
-    <ul lang="ja"><li>パネルの下の<b class="ui">コピー・テンプレート保存</b>を開きます。</li><li><b class="ui">面をコピー</b> → 別の面を選んで <b class="ui">面をペースト</b>。</li><li><b class="ui">このページのウラ全部にコピー</b>・<b class="ui">全ページのウラ全部にコピー</b>は、ウラを全部同じにしたいときに便利です（オモテを選んでいるときはオモテ、片面のときはカード全部が対象）。</li><li>読み込んだ画像は、自動で長辺2400pxまで小さくして保存します（ポーカーサイズの全面でも十分な細かさです）。</li></ul><ul lang="en"><li>Open <b class="ui">Copy & save as template</b> at the bottom of the panel.</li><li><b class="ui">Copy face</b>, select another face, then <b class="ui">Paste face</b>.</li><li><b class="ui">Copy to every back on this page</b> / <b class="ui">…on all pages</b> are handy for giving every card the same back (with a front selected they copy to fronts; on single-sided sheets, to every card).</li><li>Images are automatically reduced to 2400 px on the long side, which is still plenty for a full poker-size card.</li></ul>
+    <ul lang="ja"><li>パネルの下の<b class="ui">コピー・テンプレート保存</b>を開きます。</li><li><b class="ui">面をコピー</b> → 別の面を選んで <b class="ui">面をペースト</b>&#8288;。</li><li><b class="ui">このページのウラ全部にコピー</b>&#8288;・<b class="ui">全ページのウラ全部にコピー</b>は、ウラを全部同じにしたいときに便利です（オモテを選んでいるときはオモテ、片面のときはカード全部が対象）。</li><li>読み込んだ画像は、自動で長辺2400pxまで小さくして保存します（ポーカーサイズの全面でも十分な細かさです）。</li></ul><ul lang="en"><li>Open <b class="ui">Copy & save as template</b> at the bottom of the panel.</li><li><b class="ui">Copy face</b>, select another face, then <b class="ui">Paste face</b>.</li><li><b class="ui">Copy to every back on this page</b> / <b class="ui">…on all pages</b> are handy for giving every card the same back (with a front selected they copy to fronts; on single-sided sheets, to every card).</li><li>Images are automatically reduced to 2400 px on the long side, which is still plenty for a full poker-size card.</li></ul>
   </div>
   <figure class="shot "><img style="max-width:320px" lang="ja" src="img/color-ja.webp?v=20261105" width="640" height="800" alt="色を選ぶ画面" loading="lazy" decoding="async"><img style="max-width:320px" lang="en" src="img/color-en.webp?v=20261105" width="640" height="792" alt="The colour panel" loading="lazy" decoding="async"><figcaption><span lang="ja">色を選ぶ画面</span><span lang="en">The colour panel</span></figcaption></figure>
 </div>
@@ -396,7 +400,7 @@
 <section class="g-sec" id="template" aria-labelledby="template-h">
   <header class="sec-head"><p class="en" aria-hidden="true">TEMPLATES</p><div class="sec-row"><h2 class="pill" id="template-h"><span lang="ja">テンプレート</span><span lang="en">Templates</span></h2></div></header>
   
-<p lang="ja"><b class="ui">面の種類</b>で<b class="ui">トランプ</b>・<b class="ui">トレカ</b>・<b class="ui">ワードゲーム</b>を選ぶと、その型になります。見本の左から、トランプ・トレカ・ワードゲームです。文字はカードの上でダブルクリックしても直せます。</p><p lang="en">Choose <b class="ui">Playing card</b>, <b class="ui">Trading card</b> or <b class="ui">Word game</b> as the <b class="ui">Face type</b> to use that layout. In the sample, from the left: Playing card, Trading card and Word game. You can also double-click the text on the card to edit it.</p>
+<p lang="ja"><b class="ui">面の種類</b>で<b class="ui">トランプ</b>&#8288;・<b class="ui">トレカ</b>&#8288;・<b class="ui">ワードゲーム</b>を選ぶと、その型になります。見本の左から、トランプ・トレカ・ワードゲームです。文字はカードの上でダブルクリックしても直せます。</p><p lang="en">Choose <b class="ui">Playing card</b>, <b class="ui">Trading card</b> or <b class="ui">Word game</b> as the <b class="ui">Face type</b> to use that layout. In the sample, from the left: Playing card, Trading card and Word game. You can also double-click the text on the card to edit it.</p>
 <figure class="shot wide-md"><img lang="ja" src="img/sheet-ja.webp?v=20261105" width="1200" height="848" alt="見本のカード（両面（折り））" loading="lazy" decoding="async"><img lang="en" src="img/sheet-en.webp?v=20261105" width="1200" height="848" alt="The sample cards (Front &amp; back (fold))" loading="lazy" decoding="async"><figcaption><span lang="ja">見本のカード（両面（折り））</span><span lang="en">The sample cards (Front & back (fold))</span></figcaption></figure>
 <div class="tpl-grid">
   <div class="tpl-card">
@@ -497,7 +501,7 @@
   <figure class="shot "><img style="max-width:360px" lang="ja" src="img/single-ja.webp?v=20261105" width="900" height="1270" alt="片面：オモテだけが並ぶ" loading="lazy" decoding="async"><img style="max-width:360px" lang="en" src="img/single-en.webp?v=20261105" width="900" height="1270" alt="Single-sided: fronts only" loading="lazy" decoding="async"><figcaption><span lang="ja">片面：オモテだけが並ぶ</span><span lang="en">Single-sided: fronts only</span></figcaption></figure>
   <div>
     <h3 id="duplex"><span lang="ja">両面印刷を使うとき</span><span lang="en">If you use duplex printing</span></h3>
-    <ol class="steps" lang="ja"><li><b class="ui">並べ方</b>を<b class="ui">両面印刷</b>にします。用紙の上の<b class="ui">オモテ面</b>・<b class="ui">ウラ面</b>で、印刷される並びを確かめられます。</li><li><b class="ui">プリンタの両面設定</b>を、プリンタ側と同じ<b class="ui">長辺とじ</b>か<b class="ui">短辺とじ</b>にします。</li><li>1ページ分だけ試し刷りして、ずれていたら<b class="ui">ウラ面のずれ補正</b>で合わせます（X はプラスで右、Y はプラスで下）。</li></ol><ol class="steps" lang="en"><li>Set <b class="ui">Layout</b> to <b class="ui">Duplex printing</b>. Use <b class="ui">Front</b> / <b class="ui">Back</b> above the sheet to check how each side will print.</li><li>Set <b class="ui">Printer duplex setting</b> to match your printer: <b class="ui">Flip on long edge</b> or <b class="ui">Flip on short edge</b>.</li><li>Print one test sheet. If it’s off, adjust <b class="ui">Back offset</b> (positive X moves the backs right, positive Y moves them down).</li></ol>
+    <ol class="steps" lang="ja"><li><b class="ui">並べ方</b>を<b class="ui">両面印刷</b>にします。用紙の上の<b class="ui">オモテ面</b>&#8288;・<b class="ui">ウラ面</b>で、印刷される並びを確かめられます。</li><li><b class="ui">プリンタの両面設定</b>を、プリンタ側と同じ<b class="ui">長辺とじ</b>か<b class="ui">短辺とじ</b>にします。</li><li>1ページ分だけ試し刷りして、ずれていたら<b class="ui">ウラ面のずれ補正</b>で合わせます（X はプラスで右、Y はプラスで下）。</li></ol><ol class="steps" lang="en"><li>Set <b class="ui">Layout</b> to <b class="ui">Duplex printing</b>. Use <b class="ui">Front</b> / <b class="ui">Back</b> above the sheet to check how each side will print.</li><li>Set <b class="ui">Printer duplex setting</b> to match your printer: <b class="ui">Flip on long edge</b> or <b class="ui">Flip on short edge</b>.</li><li>Print one test sheet. If it’s off, adjust <b class="ui">Back offset</b> (positive X moves the backs right, positive Y moves them down).</li></ol>
     <div class="note warn"><b class="note-l"><span lang="ja">注意</span><span lang="en">Note</span></b><p lang="ja">ぴったり合わないときは、「両面（折り）」に切り替えるのがいちばん確実です。</p><p lang="en">If you can’t get it to line up, switching to “Front & back (fold)” is the surest fix.</p></div>
     <h3><span lang="ja">スマホでは</span><span lang="en">On a phone</span></h3>
     <p lang="ja"><b class="ui">用紙</b>タブの<b class="ui">並べ方</b>で選びます。</p><p lang="en">Choose it under <b class="ui">Layout</b> in the <b class="ui">Paper</b> tab.</p>
@@ -511,7 +515,7 @@
 <p lang="ja">スプレッドシートやExcelにまとめたカードのリストから、カードをまとめて作れます。1行が1枚のカードになります。</p><p lang="en">Turn a card list from a spreadsheet or Excel into cards in one go. Each row becomes one card.</p>
 <div class="split">
   <div>
-    <ol class="steps" lang="ja"><li>最初の画面の<b class="ui">表から作る</b>か、<b class="ui">•••</b>（スマホは<b class="ui">メニュー</b>）の<b class="ui">表から一括作成</b>を開きます。</li><li>テンプレートを選びます：トランプ・トレカ・ワードゲーム・★マイテンプレート・選んでいるカード。表を貼り付けると、見出しから合いそうなものが自動で選ばれます。</li><li>表の範囲をコピーして貼り付けます。<b class="ui">CSVファイルを読み込む</b>でも入れられます。書き方がわからないときは<b class="ui">例を入れる</b>。Excelやスプレッドシートで一から書くなら、<b class="ui">表のひな形をダウンロード</b>で、選んでいるテンプレートに合った見出しの表（CSV）が手に入ります。</li><li><b class="ui">どの列をどこに入れるか</b>を確かめます。見出しの名前で自動で決まり、変えることもできます。「テンプレートのまま」にした場所は、テンプレートの文字が残ります。</li><li><b class="ui">確認</b>で最初の数枚を見て、<b class="ui">作る</b>を押します。</li></ol><ol class="steps" lang="en"><li>Choose <b class="ui">From a table</b> on the first screen, or open <b class="ui">Create from a table</b> from <b class="ui">•••</b> (<b class="ui">Menu</b> on a phone).</li><li>Choose a template: Playing card, Trading card, Word game, ★ one of your templates, or the Selected card. When you paste a table, a matching one is picked from the headings automatically.</li><li>Copy the range and paste it, or use <b class="ui">Load a CSV file</b>. Not sure of the format? Try <b class="ui">Fill in an example</b>. To start in Excel or a spreadsheet, <b class="ui">Download a table template</b> gives you a CSV with the right headings for the selected template.</li><li>Check <b class="ui">Which column goes where</b>. It’s set from the headings and you can change it. Anything left as “Keep the template’s text” keeps the template’s text.</li><li>Look over the first few cards under <b class="ui">Check</b>, then press <b class="ui">Create</b>.</li></ol>
+    <ol class="steps" lang="ja"><li>最初の画面の<b class="ui">表から作る</b>か、<b class="ui">•••</b>（スマホは<b class="ui">メニュー</b>&#8288;）の<b class="ui">表から一括作成</b>を開きます。</li><li>テンプレートを選びます：トランプ・トレカ・ワードゲーム・★マイテンプレート・選んでいるカード。表を貼り付けると、見出しから合いそうなものが自動で選ばれます。</li><li>表の範囲をコピーして貼り付けます。<b class="ui">CSVファイルを読み込む</b>でも入れられます。書き方がわからないときは<b class="ui">例を入れる</b>&#8288;。Excelやスプレッドシートで一から書くなら、<b class="ui">表のひな形をダウンロード</b>で、選んでいるテンプレートに合った見出しの表（CSV）が手に入ります。</li><li><b class="ui">どの列をどこに入れるか</b>を確かめます。見出しの名前で自動で決まり、変えることもできます。「テンプレートのまま」にした場所は、テンプレートの文字が残ります。</li><li><b class="ui">確認</b>で最初の数枚を見て、<b class="ui">作る</b>を押します。</li></ol><ol class="steps" lang="en"><li>Choose <b class="ui">From a table</b> on the first screen, or open <b class="ui">Create from a table</b> from <b class="ui">•••</b> (<b class="ui">Menu</b> on a phone).</li><li>Choose a template: Playing card, Trading card, Word game, ★ one of your templates, or the Selected card. When you paste a table, a matching one is picked from the headings automatically.</li><li>Copy the range and paste it, or use <b class="ui">Load a CSV file</b>. Not sure of the format? Try <b class="ui">Fill in an example</b>. To start in Excel or a spreadsheet, <b class="ui">Download a table template</b> gives you a CSV with the right headings for the selected template.</li><li>Check <b class="ui">Which column goes where</b>. It’s set from the headings and you can change it. Anything left as “Keep the template’s text” keeps the template’s text.</li><li>Look over the first few cards under <b class="ui">Check</b>, then press <b class="ui">Create</b>.</li></ol>
   </div>
   <figure class="shot "><img lang="ja" src="img/bulk-ja.webp?v=20261105" width="1100" height="1149" alt="表から一括作成" loading="lazy" decoding="async"><img lang="en" src="img/bulk-en.webp?v=20261105" width="1100" height="1146" alt="Create from a table" loading="lazy" decoding="async"><figcaption><span lang="ja">表から一括作成</span><span lang="en">Create from a table</span></figcaption></figure>
 </div>
@@ -562,14 +566,14 @@
     <p lang="ja">同じテンプレートを使っているカードは、どれか1枚で見た目を変えると全部に反映されます。カード名や説明などの文字と、トレカの中段の画像（位置と大きさも）はカードごとのままです。面の種類には「トレカ」などの種類が出て、その下に、どのテンプレートでつながっているかが出ます。</p><p lang="en">Cards using the same template are linked: change the look on any one of them and they all change. The text (names, descriptions…) and the trading card’s middle image (and its position) stay per card. The face type shows the kind, such as Trading card, with the linked template named just below.</p>
   </div>
 </div>
-<ul lang="ja"><li>1枚だけ特別にしたいときは<b class="ui">テンプレートから外す</b>を押します。面の種類を変えたカードも、自動で外れます。</li><li><b class="ui">•••</b>の<b class="ui">マイテンプレート</b>で一覧を開き、名前の変更・<b class="ui">選んでいるカードに使う</b>・<b class="ui">ブラウザにも保存</b>・<b class="ui">削除</b>ができます。</li><li>テンプレートは作品と一緒に保存されます（PDF保存にも入ります）。このブラウザにも保存され、ほかの作品でも使えます。</li><li>別のパソコンやスマホでも、そのPDFを読み込むと、テンプレートがそのブラウザにも追加されます。</li></ul><ul lang="en"><li>To make one card special, press <b class="ui">Unlink from template</b>. Changing a card’s face type unlinks it too.</li><li><b class="ui">My templates</b> in the <b class="ui">•••</b> menu lists them all: rename, <b class="ui">Use on selected card</b>, <b class="ui">Save to browser</b> or <b class="ui">Delete</b>.</li><li>Templates are saved with the project (and inside saved PDFs), and also in this browser so your other projects can use them.</li><li>Open that PDF on another computer or phone and its templates are added to that browser as well.</li></ul>
+<ul lang="ja"><li>1枚だけ特別にしたいときは<b class="ui">テンプレートから外す</b>を押します。面の種類を変えたカードも、自動で外れます。</li><li><b class="ui">•••</b>の<b class="ui">マイテンプレート</b>で一覧を開き、名前の変更・<b class="ui">選んでいるカードに使う</b>&#8288;・<b class="ui">ブラウザにも保存</b>&#8288;・<b class="ui">削除</b>ができます。</li><li>テンプレートは作品と一緒に保存されます（PDF保存にも入ります）。このブラウザにも保存され、ほかの作品でも使えます。</li><li>別のパソコンやスマホでも、そのPDFを読み込むと、テンプレートがそのブラウザにも追加されます。</li></ul><ul lang="en"><li>To make one card special, press <b class="ui">Unlink from template</b>. Changing a card’s face type unlinks it too.</li><li><b class="ui">My templates</b> in the <b class="ui">•••</b> menu lists them all: rename, <b class="ui">Use on selected card</b>, <b class="ui">Save to browser</b> or <b class="ui">Delete</b>.</li><li>Templates are saved with the project (and inside saved PDFs), and also in this browser so your other projects can use them.</li><li>Open that PDF on another computer or phone and its templates are added to that browser as well.</li></ul>
 <figure class="shot "><img style="max-width:520px" lang="ja" src="img/mytpl-manager-ja.webp?v=20261105" width="1000" height="435" alt="メニューの「マイテンプレート」" loading="lazy" decoding="async"><img style="max-width:520px" lang="en" src="img/mytpl-manager-en.webp?v=20261105" width="1000" height="429" alt="My templates in the menu" loading="lazy" decoding="async"><figcaption><span lang="ja">メニューの「マイテンプレート」</span><span lang="en">My templates in the menu</span></figcaption></figure>
 
 </section>
 <section class="g-sec" id="print" aria-labelledby="print-h">
   <header class="sec-head"><p class="en" aria-hidden="true">PRINTING</p><div class="sec-row"><h2 class="pill" id="print-h"><span lang="ja">印刷</span><span lang="en">Printing</span></h2></div></header>
   
-<ol class="steps" lang="ja"><li><b class="ui">印刷</b>を押します（スマホは<b class="ui">メニュー</b>の<b class="ui">印刷</b>）。ブラウザの印刷画面が開きます。</li><li>用紙サイズを、ツールで選んだもの（A4・A3）に合わせます。</li><li>倍率は「実際のサイズ」「100%」にします。「用紙に合わせる」だと、カードが小さく印刷されます。</li><li>両面印刷のときは、プリンタの両面印刷をオンにして、とじ方をツールの設定と同じにします。</li></ol><ol class="steps" lang="en"><li>Press <b class="ui">Print</b> (<b class="ui">Print</b> in the <b class="ui">Menu</b> on a phone). Your browser’s print dialog opens.</li><li>Set the paper size to the one you chose in the tool (A4 or A3).</li><li>Set the scale to “Actual size” / 100%. “Fit to page” prints the cards smaller.</li><li>For duplex printing, turn on two-sided printing and use the same flip edge as in the tool.</li></ol>
+<ol class="steps" lang="ja"><li><b class="ui">印刷</b>を押します（スマホは<b class="ui">メニュー</b>の<b class="ui">印刷</b>&#8288;）。ブラウザの印刷画面が開きます。</li><li>用紙サイズを、ツールで選んだもの（A4・A3）に合わせます。</li><li>倍率は「実際のサイズ」「100%」にします。「用紙に合わせる」だと、カードが小さく印刷されます。</li><li>両面印刷のときは、プリンタの両面印刷をオンにして、とじ方をツールの設定と同じにします。</li></ol><ol class="steps" lang="en"><li>Press <b class="ui">Print</b> (<b class="ui">Print</b> in the <b class="ui">Menu</b> on a phone). Your browser’s print dialog opens.</li><li>Set the paper size to the one you chose in the tool (A4 or A3).</li><li>Set the scale to “Actual size” / 100%. “Fit to page” prints the cards smaller.</li><li>For duplex printing, turn on two-sided printing and use the same flip edge as in the tool.</li></ol>
 <ul lang="ja"><li>カードのまわりには、切り取り用の細い線が印刷されます。</li><li>用紙の下に「A4横に63×88 mmのカードが4枚（余白 …）」のように、入る枚数と余白が出ます。</li><li>タイトルは用紙の左上に小さく印刷されます（両面印刷のウラには入りません）。</li></ul><ul lang="en"><li>A thin cutting line is printed around each card.</li><li>Below the sheet you’ll see how many cards fit and the margins.</li><li>The title is printed small at the top left (not on the back pages in duplex printing).</li></ul>
 <div class="note warn"><b class="note-l"><span lang="ja">注意</span><span lang="en">Note</span></b><p lang="ja">このツールは試作（モック）用です。印刷所に入稿するための塗り足しなどの設定はありません。</p><p lang="en">This tool is for prototypes. It has no bleed or other settings for sending files to a print shop.</p></div>
 
@@ -608,7 +612,7 @@
 </div>
 <h3><span lang="ja">1枚ずつ</span><span lang="en">One by one</span></h3>
 <p lang="ja">カードを1枚ずつPNG画像にします。ほかのツールで使ったり、紹介画像にしたりできます。</p><p lang="en">Each card becomes a PNG image, for other tools or for showing off your cards.</p>
-<ul lang="ja"><li><b class="ui">書き出す面</b>：<b class="ui">オモテ面</b>・<b class="ui">ウラ面</b>・<b class="ui">オモテ面とウラ面</b>から選べます（片面のときはオモテ面だけ）。</li><li><b class="ui">解像度</b>：150 dpi か 300 dpi。印刷に使うなら300 dpiがおすすめです。</li><li>同じカードは1つにまとめ、ファイル名に「_x3」のように枚数が入ります。空のカードは書き出しません。</li></ul><ul lang="en"><li><b class="ui">Sides</b>: <b class="ui">Front</b>, <b class="ui">Back</b> or <b class="ui">Front and back</b> (front only for single-sided).</li><li><b class="ui">Resolution</b>: 150 or 300 dpi. Use 300 dpi if you'll print them.</li><li>Copies are exported once, with the count in the file name, like “_x3”. Empty cards are skipped.</li></ul>
+<ul lang="ja"><li><b class="ui">書き出す面</b>：<b class="ui">オモテ面</b>&#8288;・<b class="ui">ウラ面</b>&#8288;・<b class="ui">オモテ面とウラ面</b>から選べます（片面のときはオモテ面だけ）。</li><li><b class="ui">解像度</b>：150 dpi か 300 dpi。印刷に使うなら300 dpiがおすすめです。</li><li>同じカードは1つにまとめ、ファイル名に「_x3」のように枚数が入ります。空のカードは書き出しません。</li></ul><ul lang="en"><li><b class="ui">Sides</b>: <b class="ui">Front</b>, <b class="ui">Back</b> or <b class="ui">Front and back</b> (front only for single-sided).</li><li><b class="ui">Resolution</b>: 150 or 300 dpi. Use 300 dpi if you'll print them.</li><li>Copies are exported once, with the count in the file name, like “_x3”. Empty cards are skipped.</li></ul>
 <h3><span lang="ja">山札</span><span lang="en">Deck</span></h3>
 <p lang="ja">枚数ぶんのカードを、オモテ・ウラの画像つきの山札データにまとめて書き出します。分け方や画像の大きさは、書き出す画面で選べます。</p><p lang="en">Exports all your cards, copies included, as deck data with front and back images. Choose how to split the decks and the image size on the export screen.</p>
 
@@ -621,7 +625,7 @@
   <figure class="shot "><img style="max-width:240px" lang="ja" src="img/phone-parts-ja.webp?v=20261105" width="520" height="1125" alt="パーツに触れると、下にボタンが出る" loading="lazy" decoding="async"><img style="max-width:240px" lang="en" src="img/phone-parts-en.webp?v=20261105" width="520" height="1125" alt="Touch a part to get its buttons" loading="lazy" decoding="async"><figcaption><span lang="ja">パーツに触れると、下にボタンが出る</span><span lang="en">Touch a part to get its buttons</span></figcaption></figure>
   <figure class="shot "><img style="max-width:240px" lang="ja" src="img/phone-face-ja.webp?v=20261105" width="520" height="1125" alt="「面」を押したところ" loading="lazy" decoding="async"><img style="max-width:240px" lang="en" src="img/phone-face-en.webp?v=20261105" width="520" height="1125" alt="The Face tab" loading="lazy" decoding="async"><figcaption><span lang="ja">「面」を押したところ</span><span lang="en">The Face tab</span></figcaption></figure>
 </div>
-<ul lang="ja"><li>下のバーに<b class="ui">面</b>・<b class="ui">テンプレ</b>・<b class="ui">パーツ</b>・<b class="ui">用紙</b>・<b class="ui">メニュー</b>が並びます。パソコンの右のパネルと同じことができます。</li><li>選んだカードの文字をタップすると、画面の上に大きな入力欄が出ます。打った文字はすぐカードに映ります。</li><li>選んでいる面を画面いっぱいに大きく表示します。カードの下の「オモテ」「ウラ」で面を切り替えます。</li><li>カードを左右にスワイプすると、前後のカードへ移ります（← → でも移れます）。最後のカードで → を押すと、ページが増えます。</li><li>カードの上のパーツに触れると、下に「小さく」「大きく」「中央へ」「複製」「削除」が出ます。指でドラッグして動かし、右下の丸で大きさも変えられます。</li><li>パネルの上の取っ手を下に引くと閉じ、上に引くと画面いっぱいに広がります。数字の欄は − ＋ で変えられます。</li><li><b class="ui">ページ全体</b>で用紙全体を見られます。カードを押すと、そのカードの編集に戻ります。</li><li><b class="ui">用紙</b>では、用紙・カード・並べ方・タイトル・フォント・単位を変えます。</li><li>PDF保存・印刷・画像の書き出し・見本・表から一括作成・マイテンプレート・作品の一覧・ページの操作・言語は<b class="ui">メニュー</b>にあります。</li><li><b class="ui">メニュー</b>の<b class="ui">ホーム画面に追加</b>で、アプリのように開けます（iPhoneはSafariの共有ボタンから）。</li></ul><ul lang="en"><li>The bar at the bottom has <b class="ui">Face</b>, <b class="ui">Template</b>, <b class="ui">Parts</b>, <b class="ui">Paper</b> and <b class="ui">Menu</b>: the same as the panel on the right on a computer.</li><li>Tap text on the selected card and a large text field appears at the top; the card updates as you type.</li><li>The selected face is shown as large as the screen allows. Switch sides with Front / Back below the card.</li><li>Swipe the card left or right to move to the previous or next card (← → work too). Pressing → on the last card adds a page.</li><li>Touch a part on the card to get Smaller, Bigger, Center, Duplicate and Delete below it. Drag it with your finger, and resize it with the round handle at the bottom right.</li><li>Pull a panel’s handle down to close it, or up to expand it to full screen. Number fields have − and + buttons.</li><li><b class="ui">Whole page</b> shows the whole sheet. Tap a card to go back to editing it.</li><li><b class="ui">Paper</b> has the paper, card size, layout, title, font and units.</li><li>Save PDF, Print, Export images, the sample, Create from a table, My templates, My projects, page tools and language are in the <b class="ui">Menu</b>.</li><li><b class="ui">Add to Home Screen</b> in the <b class="ui">Menu</b> lets you open it like an app (on iPhone, use Safari’s Share button).</li></ul>
+<ul lang="ja"><li>下のバーに<b class="ui">面</b>&#8288;・<b class="ui">テンプレ</b>&#8288;・<b class="ui">パーツ</b>&#8288;・<b class="ui">用紙</b>&#8288;・<b class="ui">メニュー</b>が並びます。パソコンの右のパネルと同じことができます。</li><li>選んだカードの文字をタップすると、画面の上に大きな入力欄が出ます。打った文字はすぐカードに映ります。</li><li>選んでいる面を画面いっぱいに大きく表示します。カードの下の「オモテ」「ウラ」で面を切り替えます。</li><li>カードを左右にスワイプすると、前後のカードへ移ります（← → でも移れます）。最後のカードで → を押すと、ページが増えます。</li><li>カードの上のパーツに触れると、下に「小さく」「大きく」「中央へ」「複製」「削除」が出ます。指でドラッグして動かし、右下の丸で大きさも変えられます。</li><li>パネルの上の取っ手を下に引くと閉じ、上に引くと画面いっぱいに広がります。数字の欄は − ＋ で変えられます。</li><li><b class="ui">ページ全体</b>で用紙全体を見られます。カードを押すと、そのカードの編集に戻ります。</li><li><b class="ui">用紙</b>では、用紙・カード・並べ方・タイトル・フォント・単位を変えます。</li><li>PDF保存・印刷・画像の書き出し・見本・表から一括作成・マイテンプレート・作品の一覧・ページの操作・言語は<b class="ui">メニュー</b>にあります。</li><li><b class="ui">メニュー</b>の<b class="ui">ホーム画面に追加</b>で、アプリのように開けます（iPhoneはSafariの共有ボタンから）。</li></ul><ul lang="en"><li>The bar at the bottom has <b class="ui">Face</b>, <b class="ui">Template</b>, <b class="ui">Parts</b>, <b class="ui">Paper</b> and <b class="ui">Menu</b>: the same as the panel on the right on a computer.</li><li>Tap text on the selected card and a large text field appears at the top; the card updates as you type.</li><li>The selected face is shown as large as the screen allows. Switch sides with Front / Back below the card.</li><li>Swipe the card left or right to move to the previous or next card (← → work too). Pressing → on the last card adds a page.</li><li>Touch a part on the card to get Smaller, Bigger, Center, Duplicate and Delete below it. Drag it with your finger, and resize it with the round handle at the bottom right.</li><li>Pull a panel’s handle down to close it, or up to expand it to full screen. Number fields have − and + buttons.</li><li><b class="ui">Whole page</b> shows the whole sheet. Tap a card to go back to editing it.</li><li><b class="ui">Paper</b> has the paper, card size, layout, title, font and units.</li><li>Save PDF, Print, Export images, the sample, Create from a table, My templates, My projects, page tools and language are in the <b class="ui">Menu</b>.</li><li><b class="ui">Add to Home Screen</b> in the <b class="ui">Menu</b> lets you open it like an app (on iPhone, use Safari’s Share button).</li></ul>
 
 </section>
 <section class="g-sec" id="settings" aria-labelledby="settings-h">
@@ -702,6 +706,106 @@
 
 <section class="tail">
   <div class="wrap">
+<!-- pkc:start CONTENTS(中身は build/parts.py。build/sync_parts.py が入れるので、この間は手で直さない) -->
+<style>
+  /* CONTENTS:カードの列(build/parts.py)。横に送れる。スマホでは少し小さく。カードの幅と高さは数字で決める(縦横比 560:790 → 163×230 / 128×180) */
+  .pkc-h{display:flex;align-items:center;gap:10px;min-height:1em;margin:0 0 14px;font-family:var(--cond);font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1;letter-spacing:.01em;text-transform:uppercase;text-align:left;color:#f3f2ee}
+  .pkc-ht{display:block;line-height:1;text-box:trim-both cap alphabetic}   /* 英字は大文字の高さに切りつめて、横の日本語名と高さのまんなかでそろえる(トップの見出しと同じ) */
+  .pkc-h small{font-family:var(--sans);font-size:12px;font-weight:700;line-height:1.2;letter-spacing:.08em;color:#cdd2d4;text-transform:none}   /* 見出しに添える日本語名「コンテンツ」。トップの見出し(.cond .jl)と同じ見た目。英語表示では出ない */
+  .pkc-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
+  .pkc-row::-webkit-scrollbar{display:none}
+  .pkc-row li{flex:none;margin:0;padding:0}
+  /* 列の下の ◀ ● ● ▶(トップの列と同じ形。2026-12-25 本人の指示「将来のことも考えて矢印つける」)。列が入りきらないときだけ出る。スクリプトが動かないときは出ない */
+  .pkc-pg{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px 0 0}
+  .pkc-pg[hidden]{display:none}
+  .pkc-pd{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .pkc-pd button{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:background .2s,scale .2s}
+  .pkc-pd button::after{content:"";position:absolute;inset:-12px -6px}
+  .pkc-pd button[aria-current="true"]{background:#fff;scale:1.3}
+  .pkc-tri{position:relative;display:grid;place-items:center;flex:none;width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer}
+  .pkc-tri::after{content:"";position:absolute;inset:-12px 0 -12px -18px}.pkc-tri.next::after{inset:-12px -18px -12px 0}
+  .pkc-tri::before{content:"";border-style:solid;border-color:transparent}
+  .pkc-tri.prev::before{border-width:5px 7px 5px 0;border-right-color:#fff}
+  .pkc-tri.next::before{border-width:5px 0 5px 7px;border-left-color:#fff}
+  .pkc-tri[disabled]{opacity:.25;cursor:default}
+  .pkc-card{position:relative;display:block;width:163px;height:230px;border-radius:10px;overflow:hidden;text-decoration:none;transition:translate .2s ease}
+  .pkc-card:hover{translate:0 -4px}
+  .pkc-card>img{display:block;width:100%;height:100%;object-fit:cover}
+  .pkc-tool{display:flex;flex-direction:column}
+  .pkc-tool .pkc-shot{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+  .pkc-tupa{position:relative;display:block;width:52%;aspect-ratio:1164/1562;margin:16% auto 4%}
+  .pkc-tupa .tb{position:absolute;left:0;bottom:0;width:100%}
+  .pkc-tupa .to{position:absolute;left:50%;top:0;width:30.4%;translate:-50% 0;filter:drop-shadow(0 0 6px rgba(27,185,238,.7))}
+  .pkc-name{display:flex;align-items:center;justify-content:center;flex:1;padding:8px 10px;font-size:13px;font-weight:900;line-height:1.35;text-align:center}
+  .pkc-name img{display:block;width:100%;height:auto}
+  .pkc-new{position:absolute;left:50%;top:8px;translate:-50% 0;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;background:#e8343d;color:#fff;font:700 16px/1 var(--cond);letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  @media (max-width:650px){
+    .pkc-card{width:128px;height:180px}
+  }
+</style>
+<p class="pkc-h" id="contents-title" role="heading" aria-level="2"><span class="pkc-ht">CONTENTS</span><small lang="ja">コンテンツ</small></p>
+<ul class="pkc-row" aria-labelledby="contents-title">
+    <li><a class="pkc-card" href="/games/bibilu/"><img src="/img/card/bibilu_bdg.webp" alt="ビビルの塔" loading="lazy"></a></li>
+    <li><a class="pkc-card" href="/games/trico/"><img src="/img/card/trico_bdg.png" alt="TRICO!" loading="lazy"></a></li>
+    <li><a class="pkc-card" href="/games/ikatako/"><img src="/img/card/ikatako_bdg.webp" alt="イカタコ" loading="lazy"></a></li>
+    <li><a class="pkc-card" href="/games/moko/"><img src="/img/card/mocochaka_bdg.png" alt="モコチャカ" loading="lazy"></a></li>
+    <li><a class="pkc-card" href="/games/koikoi/"><img src="/img/card/koikoi_bdg.webp" alt="こいこいのぼり 真打" loading="lazy"></a></li>
+    <li><a class="pkc-card" href="/games/bash/"><img src="/img/card/bash_bdg.webp" alt="BASH&amp;SMASH!" loading="lazy"></a></li>
+    <li><a class="pkc-card pkc-tool" href="https://pandakinema.com/bibilu-moji/" target="_blank" rel="noopener" style="background:#163f53;color:#ffffff"><span class="pkc-tupa"><img class="tb" src="/img/chara/b_tupa_body.webp" alt=""><img class="to" src="/img/chara/b_tupa_orb.webp" alt=""></span><span class="pkc-name"><img src="/img/logo/moji_title.png" alt="ビビル文字ジェネレータ" loading="lazy"></span></a></li>
+</ul>
+<div class="pkc-pg" hidden><button class="pkc-tri prev" type="button" aria-label="前へ"></button><div class="pkc-pd"></div><button class="pkc-tri next" type="button" aria-label="次へ"></button></div>
+<script>(function(){var pg=document.currentScript.previousElementSibling,row=pg&&pg.previousElementSibling;if(!row||!pg)return;
+  var pd=pg.querySelector(".pkc-pd"),prev=pg.querySelector(".prev"),next=pg.querySelector(".next"),items=[].slice.call(row.children),at=0;
+  function left(it){return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft}
+  function go(k){k=Math.max(0,Math.min(items.length-1,k));row.scrollTo({left:left(items[k]),behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+  items.forEach(function(it,k){var b=document.createElement("button");b.type="button";b.addEventListener("click",function(){go(k)});pd.appendChild(b)});
+  function lab(){var en=/^en/i.test(document.documentElement.lang||"");prev.setAttribute("aria-label",en?"Previous":"前へ");next.setAttribute("aria-label",en?"Next":"次へ");[].forEach.call(pd.children,function(b,k){b.setAttribute("aria-label",en?"Item "+(k+1):(k+1)+"番目")})}   /* 読み上げ用の言葉は、表示の言語に合わせる */
+  lab();if(window.MutationObserver)new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  function sync(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;at=0;items.forEach(function(it,k){if(left(it)<=row.scrollLeft+8)at=k});if(end&&row.scrollLeft>4)at=items.length-1;
+    [].forEach.call(pd.children,function(b,k){b.setAttribute("aria-current",k===at?"true":"false")});prev.disabled=row.scrollLeft<4;next.disabled=end;pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
+  prev.addEventListener("click",function(){var x=row.scrollLeft,k=0;items.forEach(function(it,i){if(left(it)<x-Math.min(40,it.offsetWidth/4))k=i});go(k)});
+  next.addEventListener("click",function(){var x=row.scrollLeft,k=items.length-1;for(var i=0;i<items.length;i++){if(left(items[i])>x+4){k=i;break}}go(k)});
+  row.addEventListener("scroll",function(){requestAnimationFrame(sync)},{passive:true});window.addEventListener("resize",sync);window.addEventListener("load",sync);sync()})();</script>
+<!-- pkc:end -->
+<div class="pk-rule" aria-hidden="true" style="margin-top:44px"></div>
+<!-- pkf:start 共通フッターの案内(中身は build/parts.py。build/sync_parts.py が入れるので、この間は手で直さない) -->
+<style>
+  /* 共通フッターの案内(build/parts.py)。2列(ご利用案内 / パンダキネマ)。PCは左寄せ、スマホは横いっぱいを半分ずつ */
+  .pkf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;max-width:480px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
+  .pkf-h{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
+  .pkf ul{margin:0;padding:0;list-style:none}
+  .pkf li{margin:0;padding:0}
+  .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:600;text-decoration:none}
+  .pkf a:hover{text-decoration:underline;text-underline-offset:4px}
+  .pkf i{margin-left:.35em;font-style:normal;font-size:.85em;opacity:.65}
+  @media (max-width:650px){
+    .pkf{gap:22px 16px;max-width:none;padding:28px 0 26px}
+    .pkf a{padding:7px 0}
+  }
+  /* いちばん下の行(© ・ アクセス解析の注記 ・ BACK TO TOP)。置き場所と余白は各ページの .site-footer のまま、文字の見た目と押せる大きさだけ、ここで全ページそろえる。
+     この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
+  .site-footer{color:#cdd2d4;font-size:12px}
+  /* CONTENTS・フッターまわりの区切りの線:細い罫線。色と太さは、どのページもここで決める(2026-12-25 本人「フッターは罫線の方がスッキリ見せられそう」。
+     それまでは点線で、濃さと、画面の端まで届くかどうかがページごとに違った)。色と太さは、トップの NEWS・EVENT の枠の線と同じ(1.5px。本人「イベントとかの罫線に合わせよう」) */
+  .pk-rule{display:block;height:0;margin:0;border:0;border-top:1.5px solid #3a464f}
+  /* ヘッダーの小さい押しどころ(ロゴ 26×28px、JA/EN 高さ22px):見た目はそのまま、押せる範囲だけ広げる。全ページ共通(2026-12-24) */
+  .site-header .home,.site-header .brand,.site-header .lang>*{position:relative}
+  .site-header .home::after,.site-header .brand::after{content:"";position:absolute;inset:-10px -8px}
+  .site-header .lang>*::after{content:"";position:absolute;inset:-12px 0}
+  /* 日本語の禁則をきびしめに:行の頭に「ー」や小さい「ッ」「ャ」が来ないようにする(Safari は指定がないと来る)。全ページ共通 */
+  body{line-break:strict}
+  .site-footer>a{display:inline-flex;align-items:center;font-family:var(--cond);font-size:14px;font-weight:400;letter-spacing:.08em;color:inherit;text-decoration:none}
+  @media (max-width:650px){
+    .site-footer{flex-direction:column;gap:2px;text-align:center;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+    .site-footer>a{min-height:44px;padding:0 20px}   /* 指で押せる高さにする。文字だけだと高さ10pxほどで、すぐ上の注記のリンクとの間も10pxしかなかった */
+  }
+</style>
+
+<nav class="pkf" aria-label="フッターの案内">
+  <div class="pkf-g"><p class="pkf-h"><span lang="ja">ご利用案内</span><span lang="en">Support</span></p><ul><li><a href="/rules/"><span lang="ja">遊びかた説明書</span><span lang="en">How to Play</span></a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span lang="ja">公式通販(BOOTH)</span><span lang="en">Shop (BOOTH)</span><i aria-hidden="true">↗</i></a></li><li><a href="mailto:pandak11415@gmail.com"><span lang="ja">お問い合わせ</span><span lang="en">Contact</span></a></li></ul></div>
+  <div class="pkf-g"><p class="pkf-h"><span lang="ja">パンダキネマ</span><span lang="en">Panda Kinema</span></p><ul><li><a href="/#about"><span lang="ja">パンダキネマについて</span><span lang="en">About</span></a></li><li><a href="/#news"><span lang="ja">新着情報</span><span lang="en">News</span></a></li><li><a href="/#event"><span lang="ja">出展情報</span><span lang="en">Events</span></a></li></ul></div>
+</nav>
+<!-- pkf:end -->
     <footer class="site-footer"><span>©2015-2026 Panda Kinema</span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer>
   </div>
 </section>

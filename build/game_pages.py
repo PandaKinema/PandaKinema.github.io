@@ -54,17 +54,35 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import media
+import parts   # 共通パーツ(フッターの案内)
 WEB = TOP_IMG = media.IMG   # 画像はすべて img(作品ごとのフォルダ)
-MANUAL_JA = '#'   # 遊び方説明書(日本語)のURLが決まったら差し替え
+MANUAL_JA = '#'   # 遊びかた説明書(日本語)のURLが決まったら差し替え
 MANUAL_EN = '#'   # 英語版のURL
 BOOTH = 'https://pandakinema.booth.pm/'   # 商品ページのURLが決まったら差し替え
 # 売り切れのとき、購入欄の価格の代わりに出す文(<wbr> は折り返してよい位置)
-SOLDOUT_NOTE = ('<p class="soldout"><b>SOLD OUT</b>{{L:'
-                '現在は<wbr>在庫切れです。<br>再販が<wbr>決まり次第<wbr>お知らせします。<br>'
-                'BOOTHで<wbr>「入荷お知らせメール」に<wbr>登録すると、<wbr>再入荷のときに<wbr>メールが<wbr>届きます。'
-                '|'
-                'Currently out of stock. We’ll announce when it’s back.<br>Sign up on BOOTH to get an email when it’s restocked.'
-                '}}</p>')
+try:   # 日本語の折り返し位置(BudouX)。入っていなければ句読点のあとで折り返す
+    import budoux as _budoux
+    _BX = _budoux.load_default_japanese_parser()
+except ImportError:
+    _BX = None
+def wbr(t):
+    t = str(t or '').strip()
+    if _BX:
+        out = '<wbr>'.join(H.escape(c) for c in _BX.parse(t))
+        for w in ('決まり次第',):   # 途中で折り返さない言葉(そのあとでは折り返してよい)
+            out = re.sub('(?:<wbr>)?'.join(map(re.escape, w)) + '(?:<wbr>)?(?=.)', w + '<wbr>', out)
+        return out
+    return re.sub(r'([、。])(?=.)', r'\1<wbr>', H.escape(t))
+def soldout_note(ja=None, en=None):
+    """売り切れのとき、購入欄の価格の代わりに出す文。2行目(再販の予定)は、ボードゲーム(カード)の「再販の予定」に入れた文に変えられる"""
+    mid_ja = wbr(ja) if ja else '再販が<wbr>決まり次第<wbr>お知らせします。'
+    mid_en = H.escape(str(en or '').strip()) or ('We’ll announce when it’s back.' if not ja else '')
+    return ('<p class="soldout"><b>SOLD OUT</b>{{L:'
+            '現在は<wbr>在庫切れです。<br>' + mid_ja + '<br>'
+            'BOOTHで<wbr>「入荷お知らせメール」に<wbr>登録すると、<wbr>再入荷のときに<wbr>メールが<wbr>届きます。'
+            '|'
+            'Currently out of stock.' + (' ' + mid_en if mid_en else '') + '<br>Sign up on BOOTH to get an email when it’s restocked.'
+            '}}</p>')
 
 def L(ja, en):   # 日本語/英語。切替ボタンで表示が変わる
     return '{{L:%s|%s}}' % (ja, en)
@@ -344,6 +362,8 @@ def apply(key):
         g['spec'] = [(L('人数', 'Players'), L('%s人' % t['players'], str(t['players']).replace('〜', '–'))), (L('時間', 'Time'), L('%s分' % t['time'], '%s min' % str(t['time']).replace('〜', '–'))), (L('年齢', 'Age'), L('%s歳から' % t['age'], '%s+' % t['age']))]
     g['booth'] = d.get('booth') or (t or {}).get('booth') or site.get('booth') or BOOTH
     g['soldout'] = bool((t or {}).get('soldout'))   # ボードゲーム(カード)の「売り切れ」
+    g['restock'] = ((t or {}).get('restock_ja'), (t or {}).get('restock_en'))   # 売り切れのお知らせの2行目(再販の予定)
+    g['shop'] = site.get('booth') or BOOTH   # ナビの SHOP(サークルのBOOTH)
     # Xでシェア:『作品名』+キャッチ+ページのURL+ハッシュタグ(#パンダキネマ と作品名。カードの「ハッシュタグ」で変えられる)
     import urllib.parse as _up
     _nm = str((t or {}).get('name') or d.get('title') or key)
@@ -351,8 +371,8 @@ def apply(key):
     _text = '『%s』%s' % (_nm, str(d.get('catch_ja') or '').strip())
     g['share_url'] = 'https://x.com/intent/post?' + _up.urlencode({'text': _text, 'url': 'https://pandakinema.com/games/%s/' % key, 'hashtags': ','.join(['パンダキネマ'] + _tags)})
     has_rules = os.path.isfile(os.path.join(ROOT, 'content', 'rules', key, 'body.html'))
-    g['manual_ja'] = d.get('manual_ja') or ('rules/' if has_rules else '#')   # 空なら遊び方説明書(WEB版)
-    # 英語:空なら英語版の遊び方説明書(rules/en/)。日本語のURLだけ自分で入れたときは、それと同じ
+    g['manual_ja'] = d.get('manual_ja') or ('rules/' if has_rules else '#')   # 空なら遊びかた説明書(WEB版)
+    # 英語:空なら英語版の遊びかた説明書(rules/en/)。日本語のURLだけ自分で入れたときは、それと同じ
     g['manual_en'] = d.get('manual_en') or (g['manual_ja'] if d.get('manual_ja') or not has_rules else 'rules/en/')
     g['site'] = site
     g['games'] = games
@@ -600,7 +620,7 @@ GAMES['trico'] = dict(
     /* 1コマ目:P3(リード)が表で出す → P1・P2が裏で出す → せーの!で表に。リードプレイヤーマーカーはカードの横に横向きで */
     .tpl{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:12px;padding:24px 0 6px}
     .tpl figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
-    .tlab{padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10px;font-weight:800}
+    .tlab{padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800}
     .tpl .lf{--card-w:48px}
     .tpl .tcd{width:48px}
     .tlead{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -711,12 +731,12 @@ GAMES['trico'] = dict(
                '<span class="t4c" style="--k:0">' + tcard('r27') + '</span><span class="t4c" style="--k:1">' + tcard('y21') + '</span><span class="t4c" style="--k:2">' + tcard('p9') + '</span>'
                '<span class="t4say"><b class="t4n">' + L('ニコ!', 'Nico!') + '</b><b class="t4t">' + L('トリコ!', 'Trico!') + '</b></span></div></div>'),
     ],
-    gallery=[('tg_manual1.webp', '遊び方説明書(表)', 'Rulebook (front)', 'wide'), ('trico_pkg_lg.webp', 'パッケージ', 'Box', ''),
-             ('tg_summary.webp', 'サマリー', 'Summary card', ''), ('tg_manual2.webp', '遊び方説明書(裏)', 'Rulebook (back)', 'wide')],
+    gallery=[('tg_manual1.webp', '遊びかた説明書(表)', 'Rulebook (front)', 'wide'), ('trico_pkg_lg.webp', 'パッケージ', 'Box', ''),
+             ('tg_summary.webp', 'サマリー', 'Summary card', ''), ('tg_manual2.webp', '遊びかた説明書(裏)', 'Rulebook (back)', 'wide')],
     gallery_todo=[],
     fab_pkg='trico_pkg.webp',
     pkg='trico_pkg_lg.webp', pkg_size=(567, 900),
-    contents=L('ゲームカード30枚(各色10枚)、リードプレイヤーマーカー1枚、サマリー1枚、トリコマーカー3個、遊び方説明書1枚',
+    contents=L('ゲームカード30枚(各色10枚)、リードプレイヤーマーカー1枚、サマリー1枚、トリコマーカー3個、遊びかた説明書1枚',
                '30 game cards (10 per color), lead player marker, summary card, 3 Trico markers, rulebook'),
     price='',
     credits=[(L('デザイン・アートワーク', 'Design & Artwork'), L('ゐするぎ', 'Isurugi')), (L('印刷', 'Printing'), 'グラフィック'),
@@ -764,7 +784,7 @@ GAMES['bibilu'] = dict(
     gallery=[('g_rule.webp', '説明シート「ビビルの塔はこんなゲーム!」', 'Rules summary sheet', 'wide'), ('g_pkg_front.webp', 'パッケージ(表)', 'Box (front)', ''), ('g_pkg_back.webp', 'パッケージ(裏)', 'Box (back)', '')],
     gallery_todo=[('プレイ中の写真', 'Gameplay photos'), ('内容物の写真', 'Components photo')],
     pkg='b_pkg.webp', pkg_size=(498, 760),
-    contents=L('カード40枚(1〜10が4セット)、トゥーパ トークン5個、遊び方説明書(JA/EN)各1枚', '40 cards (1–10 ×4), 5 Tupa tokens, rulebook (JA/EN)'),
+    contents=L('カード40枚(1〜10が4セット)、トゥーパ トークン5個、遊びかた説明書(JA/EN)各1枚', '40 cards (1–10 ×4), 5 Tupa tokens, rulebook (JA/EN)'),
     price=L('3,300円', '¥3,300'),
     credits=[(L('ゲームデザイン・アートワーク', 'Game Design & Artwork'), L('ゐするぎ', 'Isurugi')), (L('印刷', 'Printing'), L('萬印堂 様', '萬印堂')), (L('トークン製造', 'Tokens'), L('Sui Works 様', 'Sui Works')), ('Special Thanks', L('テストプレイをしてくれた皆さん', 'Everyone who playtested')), (L('発行', 'Published'), L('2026年10月', 'October 2026'))],
 )
@@ -833,7 +853,7 @@ GAMES['moko'] = dict(
     .mkdeck{position:absolute;left:0;top:62px;width:46px;height:68px;z-index:5}
     .mkdeck .mkc{position:absolute;left:0;top:0}
     .mkdeck .mkc:nth-child(2){top:-3px}.mkdeck .mkc:nth-child(3){top:-6px}
-    .mkcap{position:absolute;left:23px;top:36px;translate:-50% 0;padding:1px 9px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10.5px;font-weight:800;white-space:nowrap;z-index:6}
+    .mkcap{position:absolute;left:23px;top:34px;translate:-50% 0;padding:1px 9px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;z-index:6}
     .mkmv{position:absolute;left:calc(var(--cx) - 23px);top:calc(var(--cy) - 32px);width:46px;height:64px;z-index:6}
     .mkmv .mkc{position:absolute;left:0;top:0}
     .mkbub{position:absolute;padding:3px 11px;border-radius:999px;background:#e8467a;color:#fff;font-size:13px;font-weight:900;white-space:nowrap;letter-spacing:.04em;z-index:7}
@@ -849,13 +869,13 @@ GAMES['moko'] = dict(
     /* 4コマ目:4人の手札。ガブは消える */
     .mk4{display:grid;grid-template-columns:1fr 1fr;gap:10px 6px;width:100%;padding-top:10px}
     .mk4 .pl{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0}
-    .mk4 .lab{position:relative;display:flex;gap:6px;align-items:center;font-size:10.5px;font-weight:800}
+    .mk4 .lab{position:relative;display:flex;gap:6px;align-items:center;font-size:12px;font-weight:800}
     .mk4 .lab b{padding:0 7px;border-radius:999px;background:var(--p-ink);color:#fff}
     .mk4 .hand{display:flex;justify-content:center;height:48px;align-items:flex-end;width:100%}
     .mk4 .hand .mkc{width:32px;margin-left:-14px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
     .mk4 .hand .mkc:first-child{margin-left:0}
-    .mk4 .zero{display:grid;place-items:center;width:32px;height:44px;border:2px dashed color-mix(in srgb,var(--p-ink) 40%,transparent);border-radius:4px;font-size:10px;font-weight:800}
-    .mk4 .win{position:absolute;left:50%;bottom:calc(100% + 2px);translate:-50% 0;padding:0 7px;white-space:nowrap;border-radius:999px;background:#e8467a;color:#fff;font-size:11px;font-weight:900}
+    .mk4 .zero{display:grid;place-items:center;width:32px;height:44px;border:2px dashed color-mix(in srgb,var(--p-ink) 40%,transparent);border-radius:4px;font-size:12px;font-weight:800}
+    .mk4 .win{position:absolute;left:50%;bottom:calc(100% + 2px);translate:-50% 0;padding:0 7px;white-space:nowrap;border-radius:999px;background:#e8467a;color:#fff;font-size:12px;font-weight:900}
     .mk4 .n{min-width:0}
     @media all{
       /* 1:手札からめくりながら左下の山へ */
@@ -936,7 +956,7 @@ GAMES['moko'] = dict(
     gallery=[], gallery_todo=[],
     fab_pkg='pkg_moko.webp',
     pkg='pkg_moko.webp', pkg_size=(520, 825),
-    contents=L('カード32枚(モコ10枚、パカ10枚、ポメ6枚、ガブ6枚)、アクリルトークン1個、遊び方説明書1枚', '32 cards (Moko 10, Paka 10, Pome 6, Gabu 6), acrylic token, rulebook'),
+    contents=L('カード32枚(モコ10枚、パカ10枚、ポメ6枚、ガブ6枚)、アクリルトークン1個、遊びかた説明書1枚', '32 cards (Moko 10, Paka 10, Pome 6, Gabu 6), acrylic token, rulebook'),
     price='',
     credits=[(L('ゲームデザイン・アートワーク', 'Game Design & Artwork'), L('ゐするぎ', 'Isurugi'))],
 )
@@ -987,18 +1007,19 @@ GAMES['ikatako'] = dict(
     .idg{display:flex;gap:10px;align-items:flex-start;justify-content:center}
     .idg figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
     .idg .icd{width:56px}
-    .idg figcaption{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;line-height:1.2;text-align:center;white-space:nowrap}
-    .idg figcaption b{padding:2px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:11px}
+    .idg figcaption{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:800;line-height:1.2;text-align:center;white-space:nowrap}
+    .idg figcaption b{padding:2px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px}
     .idg figcaption em{font-style:normal;color:#e8343d;font-size:13px;font-weight:900}
     .irow{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:5px}
     .irow .icd{width:40px}
-    .ilabel{position:absolute;left:50%;bottom:-2px;translate:-50% 0;font-size:10px;font-weight:800;opacity:.7;white-space:nowrap}
+    .ilabel{position:absolute;left:50%;bottom:-5px;translate:-50% 0;font-size:12px;line-height:1;font-weight:800;opacity:.7;white-space:nowrap}
     .itake{position:absolute;left:99px;top:4px;width:42px}
     .itake .icd{width:42px}
+    .s3 .irow{bottom:12px}   /* 下に「得点」のラベルが入る高さを空ける(取ったカードの行き先 itake も同じだけ上げてある) */
     .s3 .burst{left:150px;top:0;width:52px;height:52px;font-size:17px;--bc:#0a4fa0}
     .iflip{display:block;transform-origin:50% 50%}
     .s4 .burst{left:8px;top:6px;width:64px;height:64px;font-size:15px}
-    .itag{position:absolute;left:50%;top:-22px;translate:-50% 0;padding:1px 8px;border-radius:999px;background:#e8343d;color:#fff;font-size:11px;font-weight:800;white-space:nowrap}
+    .itag{position:absolute;left:50%;top:-24px;translate:-50% 0;padding:1px 8px;border-radius:999px;background:#e8343d;color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
     .s4 .irow{bottom:30px}
     .s4 .irow .icd{width:48px}
     /* 協力・ソロ */
@@ -1008,13 +1029,13 @@ GAMES['ikatako'] = dict(
     .ipc2{display:block}
     .q1 .burst,.q2 .burst,.q3 .burst{position:absolute;width:54px;height:54px;font-size:16px;--bc:#0a4fa0}
     .q3 .burst{--bc:#e8343d;font-size:13px}
-    .iplus{position:absolute;left:118px;top:126px;padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:11px;font-weight:800}
+    .iplus{position:absolute;left:118px;top:126px;padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800}
     .imiss{position:absolute;left:0;right:0;top:66px;display:flex;justify-content:center;gap:16px}
     .ipile{position:relative;display:block;width:40px;height:58px}
     .ipile .icd{position:absolute;left:0;top:0;width:40px}.ipile .icd+.icd{left:5px;top:5px;rotate:6deg}
-    .ilab{position:absolute;left:50%;top:138px;translate:-50% 0;font-size:11px;font-weight:800}
+    .ilab{position:absolute;left:50%;top:138px;translate:-50% 0;font-size:12px;font-weight:800}
     .ito{left:50%;top:auto;bottom:4px;translate:-50% 0}
-    .ilab2{position:absolute;padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10.5px;font-weight:800;white-space:nowrap}
+    .ilab2{position:absolute;padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
     .iempty{display:block;width:40px;aspect-ratio:300/420;border:2px dashed color-mix(in srgb,var(--p-ink) 40%,transparent);border-radius:4px}
     .burst.ibig{position:relative;width:86px;height:86px;font-size:15px}
     .q4 .isum b,.o4 .isum b{font-size:16px}
@@ -1040,7 +1061,7 @@ GAMES['ikatako'] = dict(
       .idg figcaption{animation:icap 7s ease infinite;animation-delay:calc(var(--i) * .5s)}
       @keyframes icap{0%,12%{opacity:0;scale:.4}17%{opacity:1;scale:1.12}20%,84%{opacity:1;scale:1}92%,100%{opacity:0}}
       .itake{animation:itake 6s cubic-bezier(.5,0,.3,1) infinite}
-      @keyframes itake{0%{opacity:0;translate:0 -16px}8%,40%{opacity:1;translate:0 0}62%,86%{opacity:1;translate:46px 114px}94%,100%{opacity:0;translate:46px 114px}}
+      @keyframes itake{0%{opacity:0;translate:0 -16px}8%,40%{opacity:1;translate:0 0}62%,86%{opacity:1;translate:46px 108px}94%,100%{opacity:0;translate:46px 108px}}
       .s3 .burst{animation:lmark 6s ease infinite;animation-delay:-1.3s}
       .s4 .burst{animation:lmark 6s ease infinite;animation-delay:-1.5s}
       .iflip{animation:iflip 6s cubic-bezier(.4,1.5,.5,1) infinite}
@@ -1056,18 +1077,18 @@ GAMES['ikatako'] = dict(
     .io .imv{position:absolute;width:38px;height:53px;z-index:2}
     .io .imv .icd{position:absolute;left:0;top:0}
     .io .ilab2{z-index:3}
-    .itg{position:absolute;padding:1px 8px;border-radius:999px;background:#e8343d;color:#fff;font-size:11px;font-weight:900;white-space:nowrap;z-index:4;translate:-50% 0}
+    .itg{position:absolute;padding:1px 8px;border-radius:999px;background:#e8343d;color:#fff;font-size:12px;font-weight:900;white-space:nowrap;z-index:4;translate:-50% 0}
     .iyaku{display:flex;flex-direction:column;gap:8px}
-    .iyaku .row{display:flex;align-items:center;gap:10px}
-    .iyaku .cs{display:flex;width:112px}
-    .iyaku .icd{width:30px;margin-right:-3px;border-radius:3px}
-    .iyaku p{margin:0;display:flex;flex-direction:column;font-size:10.5px;font-weight:800;line-height:1.3;color:var(--p-ink)}
-    .iyaku p b{align-self:flex-start;padding:1px 9px;border-radius:999px;background:#e8343d;color:#fff;font-size:11.5px;font-weight:900}
-    .ititle{display:flex;align-items:center;gap:12px}
+    .iyaku .row{display:flex;align-items:center;gap:8px}
+    .iyaku .cs{display:flex;width:106px}
+    .iyaku .icd{width:30px;margin-right:-5px;border-radius:3px}
+    .iyaku p{margin:0;display:flex;flex-direction:column;font-size:12px;font-weight:800;line-height:1.3;color:var(--p-ink)}
+    .iyaku p b{align-self:flex-start;padding:1px 9px;border-radius:999px;background:#e8343d;color:#fff;font-size:12px;font-weight:900}
+    .ititle{display:flex;align-items:center;gap:10px}
     .ititle .burst.ibig{width:78px;height:78px;flex:none}
     .ititle ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
     .ititle li{display:flex;align-items:center;gap:6px;padding:2px 10px 2px 4px;border-radius:999px;font-size:12px;font-weight:900;color:var(--p-ink);white-space:nowrap}
-    .ititle li i{font-style:normal;min-width:52px;padding:1px 6px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10px;text-align:center}
+    .ititle li i{font-style:normal;min-width:58px;padding:1px 6px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;text-align:center}
     @media all{
       /* 1コマ目(16秒):右へ 0-22% / 左へ 24-46% / 差し込み 48-72% / トラブル 74-94% */
       .io .imv{animation:none}
@@ -1200,14 +1221,15 @@ GAMES['koikoi'] = dict(
     ''',
     hero_css='''
 
-    .buy-box.buy-box{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px}   /* 横長のパッケージ:パッケージをロゴより大きく */
+    .buy-box.buy-box{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}   /* 横長のパッケージ(ミニシアター):左右を半分ずつ。パッケージは小さめ(2026-12-25 本人「ひとまわりからふたまわり小さく」。それまでは幅590px・スマホ286px) */
+    .buy-box.buy-box .pkg{width:min(440px,100%);margin-inline:auto}
     .buy-box.buy-box .buy-logo{width:min(220px,100%)}
     @media (max-width:650px){ .buy-box.buy-box{grid-template-columns:1fr} }
-    @media (max-width:650px){ .buy-box.buy-box .pkg{width:min(340px,92%)} .buy-box .buy-logo{width:min(200px,70%)} }
+    @media (max-width:650px){ .buy-box.buy-box .pkg{width:min(220px,92%)} .buy-box .buy-logo{width:min(200px,70%)} }   /* スマホ:パッケージの幅をロゴ(220px)とそろえる */
     .snum.snum{width:68px;height:40px;font-size:22px}   /* 番号の下のおさかな:横長なので大きく */
     /* ===== こいこいのぼり:遊び方の図 ===== */
     .kcd{display:block;width:38px;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-    .kcap{position:absolute;padding:1px 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10px;font-weight:800;white-space:nowrap}
+    .kcap{position:absolute;padding:1px 6px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
     .kbub{position:absolute;padding:2px 10px;border-radius:999px;background:#e8343d;color:#fff;font-size:12px;font-weight:900;white-space:nowrap;z-index:3}
     /* 1:手札と山札からペア */
     .ka{position:relative;flex:none;width:240px;height:182px}
@@ -1216,21 +1238,21 @@ GAMES['koikoi'] = dict(
     .ka .kmv .kcd{position:absolute;left:0;top:0}
     /* 2:役の一覧 */
     .kyaku{display:flex;flex-direction:column;gap:9px}
-    .kyaku .row{display:flex;align-items:center;gap:10px}
-    .kyaku .cs{display:flex;width:128px}
+    .kyaku .row{display:flex;align-items:center;gap:8px}
+    .kyaku .cs{display:flex;width:124px}
     .kyaku .kcd{width:28px;margin-right:-4px}
-    .kyaku p{margin:0;padding:2px 10px;border-radius:999px;background:#e8343d;color:#fff;font-size:11px;font-weight:900;white-space:nowrap}
+    .kyaku p{margin:0;padding:2px 8px;border-radius:999px;background:#e8343d;color:#fff;font-size:12px;font-weight:900;white-space:nowrap}
     /* 3・4:そらカードとおさかなトークン */
     .ksk{position:relative;flex:none;width:234px;display:flex;flex-direction:column;align-items:center;gap:8px}
     .ksora{position:relative;display:flex;gap:2px}
     .ksora>img{width:116px;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
     .ksora>img.kfish{position:absolute;left:var(--fx,100px);top:24px;width:34px;border-radius:0;box-shadow:none;z-index:2;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.4))}
     .kside{display:flex;justify-content:space-between;width:100%;margin-top:-4px}
-    .kside span{padding:0 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:10px;font-weight:800}
+    .kside span{padding:0 8px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:800}
     .kchoice{display:flex;gap:8px}
     .kchoice b{padding:3px 12px;border-radius:999px;background:#fff;color:var(--p-ink);border:2px solid var(--p-ink);font-size:13px;font-weight:900}
     .kmsg{position:relative;width:100%;height:34px}
-    .kmsg p{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:800;line-height:1.35;color:var(--p-ink);text-align:center}
+    .kmsg p{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:800;line-height:1.35;color:var(--p-ink);text-align:center}
     .kmsg p em{font-style:normal;color:#e8343d}
     .kround{position:relative;height:22px;width:100%}
     .kround b{position:absolute;left:50%;translate:-50% 0;padding:2px 12px;border-radius:999px;background:var(--p-ink);color:#fff;font-size:12px;font-weight:900;white-space:nowrap}
@@ -1287,7 +1309,7 @@ GAMES['koikoi'] = dict(
     steps=[
         dict(cls='s1', b=L('手札から1枚選び、場に出します。続けて山札を上から1枚めくります。どちらも[[場に同じ色があれば、ペアで獲得します。]]', 'Play 1 card from your hand, then flip the top card of the deck. Either way, [[if the table has the same color, take them as a pair.]]'),
              v='<div class="ka">' + kcd('b1', '', 'left:35px;top:0') + kcd('g3', '', 'left:79px;top:0') + kcd('r1', '', 'left:123px;top:0') + kcd('k5', '', 'left:167px;top:0')
-               + '<span class="kcap" style="left:0;top:24px">' + L('場札', 'Table') + '</span>'
+               + '<span class="kcap" style="right:204px;top:23px">' + L('場札', 'Table') + '</span>'
                + kcd('b5', '', 'left:50px;top:98px') + kcd('k3', '', 'left:80px;top:98px')
                + '<span class="kmv h" style="left:20px;top:98px;--dx:117px;--dy:-78px;width:38px;height:63px">' + kcd('r3') + '</span>'
                + kcd('ura', '', 'left:184px;top:104px') + kcd('ura', '', 'left:184px;top:101px')
@@ -1333,10 +1355,11 @@ GAMES['bash'] = dict(
     ''',
     hero_css=BURST_CSS + '''
 
-    .buy-box.buy-box{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px}   /* 横長のパッケージ:パッケージをロゴより大きく */
+    .buy-box.buy-box{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}   /* 横長のパッケージ(ミニシアター):左右を半分ずつ。パッケージは小さめ(2026-12-25 本人「ひとまわりからふたまわり小さく」。それまでは幅590px・スマホ286px) */
+    .buy-box.buy-box .pkg{width:min(440px,100%);margin-inline:auto}
     .buy-box.buy-box .buy-logo{width:min(220px,100%)}
     @media (max-width:650px){ .buy-box.buy-box{grid-template-columns:1fr} }
-    @media (max-width:650px){ .buy-box.buy-box .pkg{width:min(340px,92%)} .buy-box .buy-logo{width:min(200px,70%)} }
+    @media (max-width:650px){ .buy-box.buy-box .pkg{width:min(220px,92%)} .buy-box .buy-logo{width:min(200px,70%)} }   /* スマホ:パッケージの幅をロゴ(220px)とそろえる */
     /* ===== BASH&SMASH:遊び方の図 ===== */
     .scd{display:block;width:56px;border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,.22)}
     .sduel{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;padding-top:18px}
@@ -1426,17 +1449,19 @@ TEMPLATE = r'''<!doctype html>
     img{display:block;max-width:100%;height:auto}
     a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
     .wrap{width:min(1100px,calc(100% - 40px));margin-inline:auto}
+    .wrap.tailw{width:auto;margin-inline:max(16px,min(3vw,42px),calc((100vw - 1380px) / 2))}   /* CONTENTS とフッターの左右の余白は、ヘッダーと同じ決まり(どのページも同じ位置。中身は最大1380px) */
 
     /* ヘッダー:トップページと同じ形 */
     .site-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:#000;transition:background .3s ease}
-    .site-header.scrolled{background:rgba(27,34,40,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-    .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:56px;padding-inline:max(16px,3vw)}
+    .site-header.scrolled{background:rgba(27,34,40,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+    .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:56px;padding-inline:max(16px,min(3vw,42px),calc((100vw - 1380px) / 2))}   /* ヘッダーの左右の余白は、どのページもトップと同じ決まり(ページを移ってもロゴとメニューが動かない。2026-12-25) */
     .brand{flex:none;display:flex;align-items:center;height:28px}
     .brand img{height:30px;width:auto}
     .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);overflow-x:auto;scrollbar-width:none;color:#f3f2ee;font-family:var(--cond);font-size:clamp(14px,1.6vw,19px);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
     .site-nav::-webkit-scrollbar{display:none}
     .site-nav a{display:flex;align-items:center;height:28px;white-space:nowrap;opacity:.9}
     .site-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+    .site-nav .shop i{margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75}
     .lang{display:flex;margin-left:auto;border:1.5px solid #f3f2ee;border-radius:2px}
     .lang[hidden]{display:none}
     .lang button{display:flex;align-items:center;height:26px;padding:0 9px;border:0;border-radius:0;background:none;color:#9aa3a9;font:700 16px var(--cond);cursor:pointer}
@@ -1447,7 +1472,7 @@ TEMPLATE = r'''<!doctype html>
     /* スマホ:ロゴとJA/ENだけ。カテゴリは右のメニュー(≡)から */
     .navtg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
     .menu-btn{display:none}
-    @media (max-width:650px){
+    @media (max-width:800px){
       .site-header .bar{position:relative;gap:10px;min-height:52px}
       .menu-btn{display:grid;place-items:center;order:3;flex:none;width:36px;height:36px;margin-right:-6px;cursor:pointer}
       .menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:20px;height:2px;border-radius:1px;background:#f3f2ee;transition:transform .25s ease,background .2s ease}
@@ -1478,7 +1503,7 @@ TEMPLATE = r'''<!doctype html>
     .pan-h{background:var(--pan-bg);color:var(--pan-ink);font-size:16px}
     /* 見出し:英字ラベル+ピル。左右の飾りだけ作品ごとに差し替え */
     .sec-head{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 24px;text-align:center}
-    .en{margin:0;font-size:11px;font-weight:800;letter-spacing:.34em;opacity:.72}
+    .en{margin:0;font-size:12px;font-weight:800;letter-spacing:.34em;opacity:.72}
     .sec-head .en{padding-left:.34em}
     .sec-row{display:flex;align-items:center;gap:16px}
     .sec-row::before,.sec-row::after{display:var(--orn-d,block);content:"";flex:none;width:26px;height:26px;background:var(--orn-c,currentColor);
@@ -1497,6 +1522,10 @@ TEMPLATE = r'''<!doctype html>
     .spec div{display:flex;align-items:baseline;gap:7px}
     .spec dt{font-size:12px;opacity:.75}
     .spec dd{margin:0;font-size:17px;font-weight:800}
+    /* スマホ:3つが「2つと1つ」に割れないように、項目の間だけ詰める(文字の大きさはそのまま。2026-12-24)。
+       下の白い箱は幅がせまいので420px以下で、メインビジュアルの下は375pxなら元の間隔で入るので374px以下でだけ */
+    @media (max-width:420px){ .buy-box .spec{column-gap:16px;margin-inline:-10px} }
+    @media (max-width:374px){ .spec,.buy-box .spec{column-gap:14px} }
 
     /* ===== 1. メインビジュアル(パッケージの絵をそのまま大きく) ===== */
     .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:clamp(600px,calc(100vh - 56px),1200px);min-height:clamp(600px,calc(100svh - 56px),1200px);overflow:hidden}
@@ -1580,7 +1609,7 @@ TEMPLATE = r'''<!doctype html>
     .vplay{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.94);color:#111;font-size:24px;padding-left:4px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:scale .2s ease}
     .vposter:not([disabled]):hover .vplay{scale:1.08}
     .vposter[disabled] .vplay{opacity:.5}
-    .vmeta{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.66);color:#fff;font-size:13px;font-weight:800}
+    .vmeta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 動画の種類(遊び方動画/PV)。画面には出さない:同じ名前が下の切り替えボタンにある(2026-12-24)。読み上げ用に文字だけ残す */
     /* 準備中の動画: ポスターを暗くして、真ん中に「準備中」 */
     .vsoon{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:.5em 1.25em .55em calc(1.25em + .24em);border:2px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:clamp(15px,2.2vw,26px);font-weight:800;letter-spacing:.24em;line-height:1;white-space:nowrap}
     .vslide.soon .vposter img,.js .cinema.on .vslide.soon .vposter img{filter:brightness(.4) saturate(.85)}
@@ -1668,7 +1697,7 @@ TEMPLATE = r'''<!doctype html>
     .duo img{animation:lhop2 3.6s cubic-bezier(.3,.6,.4,1) infinite}
     .duo figure+figure img{animation-delay:-1.8s}
     .duo img{display:block;width:auto;max-width:100%;max-height:calc(100% - 26px);min-height:0}
-    .vlab{font-size:11px;font-weight:900;letter-spacing:.3em;padding-left:.3em;opacity:.85}
+    .vlab{font-size:12px;font-weight:900;letter-spacing:.3em;padding-left:.3em;opacity:.85}
     .chara-name{display:inline-block;padding:.32em 1.3em .36em;border-radius:999px;background:var(--b2-ink);color:var(--b2-bg);font-size:20px;font-weight:900;letter-spacing:.12em}
     .chara h2{margin:0 0 20px;font-size:clamp(24px,3.1vw,34px);font-weight:900;letter-spacing:.02em;line-height:1.35}
     .story>p:not(.en){margin:0;font-size:15.5px;line-height:2.05;max-width:34em;font-weight:500;word-break:auto-phrase}
@@ -1752,7 +1781,7 @@ TEMPLATE = r'''<!doctype html>
     .lb img{max-width:92vw;max-height:88vh;width:auto;height:auto;border-radius:8px}
     .lb-x{position:absolute;top:-16px;right:-16px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#111;font-size:22px;cursor:pointer}
     .lnotes{position:relative;width:118px;align-self:stretch}
-    .lnotes p{position:absolute;left:0;right:0;margin:0;font-size:11.5px;font-weight:800;line-height:1.45;text-align:left}
+    .lnotes p{position:absolute;left:0;right:0;margin:0;font-size:12px;font-weight:800;line-height:1.45;text-align:left}
     .lnotes em{font-style:normal;color:#d4242b}
     .lnotes .n1{top:4px}
     .lnotes .n2{top:62px;font-size:16px;line-height:1.25}
@@ -1859,7 +1888,7 @@ TEMPLATE = r'''<!doctype html>
     .bg-link>.bl-img{height:auto;flex:none}
     .bl-t{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:12px 14px 14px}
     .bl-t b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px;line-height:1.55}
-    .bl-t small{font-size:11.5px;font-weight:700;opacity:.55}
+    .bl-t small{font-size:12px;font-weight:700;opacity:.55}
     /* 関連コンテンツの作品・ツール:開いたカードの中身を、リンクのカードと同じ形に */
     .rel-row .bg-card,.rel-row .bg-link{height:auto;min-height:260px;aspect-ratio:auto}
     .rel-row li{display:flex}   /* 横に並ぶカードの高さをそろえる */
@@ -1880,7 +1909,9 @@ TEMPLATE = r'''<!doctype html>
     .buy-box>div{text-align:center}
     .buy-logo{width:min(300px,100%);margin:0 auto 16px}
     .buy-box .spec{justify-content:center}
-    .contents{margin:10px 0 0;font-size:13px;opacity:.8}
+    .contents{margin:10px 0 0;font-size:13px;opacity:.8;text-wrap:balance}
+    .bx{word-break:keep-all;overflow-wrap:anywhere}   /* 日本語:文節の切れ目(<wbr>)でだけ折り返す。phrase_ja が入れる。Safari でも効く */
+    .contents .it{display:inline-block}   /* 内容物は「、」のあとでだけ折り返す(語の途中で切らない。行の頭に「ー」が来たり、「1枚」だけ残ったりしていた) */
     .price{margin:12px 0 0;font-size:22px;font-weight:800}
     .price small{margin-left:.5em;font-size:12px;font-weight:400;opacity:.7}
     .soldout{margin:14px 0 0;font-size:13.5px;line-height:1.75;text-wrap:balance}   /* 売り切れのお知らせ(価格の代わり) */
@@ -1893,13 +1924,13 @@ TEMPLATE = r'''<!doctype html>
     .credits-logo{width:min(300px,64vw);margin:0 auto 52px}
     .roll{display:grid;gap:18px;margin:0 auto;max-width:640px}
     .roll div{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:baseline}
-    .roll dt{text-align:right;font-size:11px;letter-spacing:.14em;color:var(--muted)}
+    .roll dt{text-align:right;font-size:12px;letter-spacing:.14em;color:var(--muted)}
     .roll dd{margin:0;text-align:left;font-size:15px;font-weight:700}
 
     /* ===== 6. ほかの作品 ===== */
     .dotline{height:4px;margin-top:56px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
+    .wrap.tailw>.pk-rule{margin-top:56px}   /* CONTENTS の上と、フッターの案内の上の線(見た目は build/parts.py の .pk-rule) */
     .lineup-sec{padding-top:34px}
-    .lineup-h{margin:0 0 14px;font-family:var(--cond);font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:.01em;text-transform:uppercase}
     .bg-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
     .bg-row::-webkit-scrollbar{display:none}
     .bg-row li{flex:none}
@@ -1915,9 +1946,10 @@ TEMPLATE = r'''<!doctype html>
     .bt-title{width:100%;height:auto}
     .bg-new{position:absolute;left:50%;top:8px;translate:-50% 0;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;background:#e8343d;color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
     .bg-new{height:24px;padding:0 10px;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.08em}
-    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:56px;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 0/16px 4px repeat-x;font-size:12px;color:#cdd2d4}
+    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:0;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1.5px solid #3a464f;font-size:12px;color:#cdd2d4}
     .site-footer a{font-family:var(--cond);font-size:14px;letter-spacing:.08em}
-    .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
+    .site-footer .ga-note{display:block;margin-top:4px;font-size:12px;opacity:.7}
+    .site-footer .ga-note .gn{display:inline-block}   /* 狭い画面では「…解析に」のあとで折り返す(最後の1文字だけが次の行に残らないように) */
     .site-footer .ga-note a{font:inherit;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}
 
     /* ===== 追従するBOOTHボタン(メインビジュアルと購入欄が見えていない間だけ) ===== */
@@ -2050,7 +2082,6 @@ TEMPLATE = r'''<!doctype html>
       .gnav{top:calc(min(56vh,420px) / 2);width:38px;height:38px}
       .gnav.prev{left:6px}.gnav.next{right:6px}
       .vplay{width:56px;height:56px;font-size:19px}
-      .vmeta{right:10px;top:10px;font-size:12px;padding:5px 11px}
       .cinema{padding:62px 0 62px}
       .band{padding:50px 0 54px}
       .band.tex{padding:66px 0 70px}
@@ -2105,7 +2136,7 @@ TEMPLATE = r'''<!doctype html>
   <div class="bar">
     <a class="brand" href="../../"><img src="../../img/{{header_logo}}" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
-    <nav class="site-nav" aria-label="サイト"><a href="../../#news"><span class="cap">NEWS</span></a><a href="../../#board"><span class="cap">BOARD GAME</span></a><a href="../../#movie"><span class="cap">MOVIE</span></a><a href="../../#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="../../#about"><span class="cap">ABOUT</span></a></nav>
+    <nav class="site-nav" aria-label="サイト"><a href="../../#news"><span class="cap">NEWS</span></a><a href="../../#board"><span class="cap">BOARD GAME</span></a><a href="../../#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="../../#movie"><span class="cap">MOVIE</span></a><a href="../../rules/"><span class="cap">HOW TO PLAY</span></a><a href="../../#about"><span class="cap">ABOUT</span></a><a class="shop" href="{{shop}}" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang" role="group" aria-label="言語 / Language" hidden><button type="button" data-l="ja" aria-pressed="true"><span class="cap">JA</span></button><button type="button" data-l="en" aria-pressed="false"><span class="cap">EN</span></button></div>
     <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
   </div>
@@ -2154,7 +2185,7 @@ TEMPLATE = r'''<!doctype html>
       <div class="story reveal">
         <p class="en" aria-hidden="true">STORY</p>
         <h2 id="intro-title">{{catch}}</h2>
-        <p>{{intro}}</p>
+        <p class="story-t">{{intro}}</p>
       </div>
       <figure class="chara-fig reveal-chara">
         {{chara_html}}
@@ -2173,7 +2204,7 @@ TEMPLATE = r'''<!doctype html>
 {{steps_html}}
         <div class="flow-ui" hidden><button class="fnav prev" type="button" aria-label="前のカード">‹</button><div class="flow-bar" aria-hidden="true"><span></span></div><button class="fnav next" type="button" aria-label="次のカード">›</button></div>
       </div>
-      <div class="manual-link reveal"><p>{{L:くわしいルールは遊び方説明書で|Full rules are in the rulebook}}</p><a class="btn" lang="ja" href="{{manual_ja}}"{{manual_tgt}}>遊び方説明書を読む <span aria-hidden="true">{{manual_ar}}</span></a><a class="btn" lang="en" href="{{manual_en}}"{{manual_tgt}}>Read the rulebook <span aria-hidden="true">{{manual_ar}}</span></a></div>
+      <div class="manual-link reveal"><p>{{L:くわしいルールは遊びかた説明書で|Full rules are in How to Play}}</p><a class="btn" lang="ja" href="{{manual_ja}}"{{manual_tgt}}>遊びかた説明書を読む <span aria-hidden="true">{{manual_ar}}</span></a><a class="btn" lang="en" href="{{manual_en}}"{{manual_tgt}}>Read How to Play <span aria-hidden="true">{{manual_ar}}</span></a></div>
     </div>
   </section>
 
@@ -2223,18 +2254,18 @@ TEMPLATE = r'''<!doctype html>
   </dl>
 </section>
 
-<!-- 6. CONTENTS:ほかのボードゲーム → ツール(トップと同じカード・少し小さめ) -->
-<div class="wrap"><div class="dotline" aria-hidden="true"></div></div>
-<section class="lineup-sec" id="lineup" aria-labelledby="lineup-title">
-  <div class="wrap">
-    <h2 class="lineup-h" id="lineup-title"><span class="cap">CONTENTS</span></h2>
-    <ul class="bg-row">
-{{lineup_html}}
-    </ul>
+<!-- 6. CONTENTS:ほかのボードゲーム → ツール(トップと同じカード・少し小さめ)。中身は build/parts.py(全ページ同じ) -->
+<div class="wrap tailw"><div class="pk-rule" aria-hidden="true"></div></div>
+<section class="lineup-sec" id="lineup" aria-labelledby="contents-title">
+  <div class="wrap tailw">
+{{pk_contents}}
   </div>
 </section>
 
-<div class="wrap"><footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note">{{L:このサイトはアクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています|This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a>}}</small></span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer></div>
+<!-- 共通フッターの案内(中身は build/parts.py。全ページ同じ) -->
+<div class="wrap tailw"><div class="pk-rule" aria-hidden="true"></div>
+{{footer_nav}}
+<footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note">{{L:<span class="gn">このサイトはアクセス解析に</span><span class="gn"><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</span>|This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a>}}</small></span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer></div>
 
 <script>
 (function(){
@@ -2409,6 +2440,48 @@ def rich(t):
     t = re.sub(r'\*\*(.+?)\*\*|__(.+?)__|\[\[(.+?)\]\]', lambda m: '<em>%s</em>' % (m.group(1) or m.group(2) or m.group(3)), t, flags=re.S)
     t = re.sub(r'\x00(\d+)\x01', lambda m: chr(int(m.group(1))), t)
     return re.sub(r'\n+', '<br>', t)
+def keep_items(s):   # 内容物の行。日本語を「、」ごとのかたまりにして、かたまりの途中では折り返さないようにする
+    m = re.fullmatch(r'\{\{L:(.*?)\|(.*)\}\}', s, flags=re.S)
+    if not m or not m.group(1):
+        return s
+    ja = ''.join('<span class="it">%s</span>' % x for x in re.findall(r'[^、]+、?', m.group(1)))
+    return '{{L:%s|%s}}' % (ja, m.group(2))
+
+
+def phrase_ja(s, key):
+    """日本語の文を、文節の切れ目でだけ折り返すようにする(<wbr> を入れて、.bx の keep-all で語の途中では折り返さない)。
+    それまでは CSS の word-break:auto-phrase に任せていたが、Safari(iPhone)は対応しておらず、まんなか揃えの文が
+    語の途中で切れたり、行の頭に「ー」「ッ」が来たり、最後の行に1〜2文字だけ残ったりしていた(2026-12-24)。
+    対象:物語(.story-t)、概要(.summary)、手順の文(.step-lead)、キャラクターの紹介(.chara-note)、ミニシアターの説明(.sr-lead / .sr-pt)。
+    道具と「途中で折り返さない言葉」は、遊びかた説明書(build/rules.py と content/rules/<作品>/meta.yml の nobreak)と同じものを使う"""
+    import rules
+    mp = os.path.join(ROOT, 'content', 'rules', key, 'meta.yml')
+    nb = list(rules.NOBREAK) + list((rules.load(mp).get('nobreak') if os.path.isfile(mp) else None) or [])
+    def ja_parts(inner):
+        out, pos = [], 0
+        for m in re.finditer(r'<span lang="ja">', inner):
+            if m.start() < pos:
+                continue
+            a = m.end(); b, _ = rules.close_of(inner, 'span', a)
+            out.append(inner[pos:a]); out.append(rules.phrase(inner[a:b], nb)); pos = b
+        if not out:   # 言語の切り替えがない、日本語だけの文
+            return inner if '<span lang="en">' in inner else rules.phrase(inner, nb)
+        out.append(inner[pos:]); return ''.join(out)
+    res, pos = [], 0
+    for m in re.finditer(r'<(p|span)\b[^>]*\bclass="(?:[^"]* )?(?:story-t|summary|step-lead|chara-note|sr-lead|sr-pt)(?: [^"]*)?"[^>]*>', s):
+        if m.start() < pos:
+            continue
+        a = m.end(); b, _ = rules.close_of(s, m.group(1), a)
+        res.append(s[pos:a]); res.append(ja_parts(s[a:b])); pos = b
+    res.append(s[pos:]); return ''.join(res)
+
+
+def phrase_title(t):
+    """関連コンテンツのカードの題:文節の切れ目でだけ折り返す(「デザイ/ナーズノート」のように語の途中で切れていた)"""
+    import rules
+    return rules.phrase(t, rules.NOBREAK)
+
+
 def rich_L(s):   # {{L:日本語|英語}} の両方を rich に
     s = str(s or '')
     m = re.fullmatch(r'\{\{L:(.*?)\|(.*)\}\}', s, flags=re.S)
@@ -2427,11 +2500,6 @@ def tool_art(t):   # ツールの絵(トップの PLAY&TOOLS と同じもの)。
     if t['key'] == 'moji':
         return '<span class="bt-tupa"><img class="tb" src="../../img/b_tupa_body.webp" alt=""><img class="to" src="../../img/b_tupa_orb.webp" alt=""></span>'
     return ''
-def tool_title(t):
-    if t.get('title_image'):
-        return '<img class="bt-title" src="../../img/%s" alt="%s" loading="lazy">' % (imgname(t['title_image']), H.escape(t['name']))
-    return H.escape(t['name'])
-
 def card_href(x):   # トップのカードのリンク先を、作品ページから見た場所に
     u = str(x.get('page') or '')
     if u.startswith('http'):
@@ -2440,23 +2508,6 @@ def card_href(x):   # トップのカードのリンク先を、作品ページ�
         return '../' + u[len('games/'):]
     return u or '../../#board'
 
-def game_card(x):   # トップと同じボードゲームのカード
-    e = H.escape
-    return '      <li><a class="bg-card" href="%s"%s><img src="../../img/%s" alt="%s" loading="lazy">%s</a></li>' % (
-        card_href(x), ' target="_blank" rel="noopener"' if str(x.get('page') or '').startswith('http') else '', imgname(x['front']), e(x['name']),
-        '<span class="bg-new"><span class="cap">NEW</span></span>' if x.get('new') else '')
-def tool_card(t):   # トップと同じツールのカード(閉じたカードの画像があればそれ、なければ 絵+タイトル。背景=メインカラー、文字=アクセントカラー)
-    e = H.escape
-    new = '<span class="bg-new"><span class="cap">NEW</span></span>' if t.get('new') else ''
-    c = {'main': t.get('main') or '#163f53', 'accent': t.get('accent') or '#ffffff', 'white': '#ffffff', 'black': '#000000'}
-    sel = str(t.get('bg') or 'main')
-    cbg = c.get(sel, c['main'])
-    cfg = c['accent'] if sel == 'main' else (c['main'] if sel == 'accent' else max((c['main'], c['accent']), key=lambda x: contrast(x, cbg)))
-    tgt = ' target="_blank" rel="noopener"' if str(t['url']).startswith('http') else ''   # サイトの中のページ(/rules/ など)は同じタブで
-    if t.get('front'):
-        return '      <li><a class="bg-card" href="%s"%s><img src="../../img/%s" alt="%s" loading="lazy">%s</a></li>' % (e(t['url']), tgt, imgname(t['front']), e(t['name']), new)
-    return '      <li><a class="bg-card bg-tool" href="%s"%s style="background:%s;color:%s">%s<span class="bt-name">%s</span>%s</a></li>' % (
-        e(t['url']), tgt, e(cbg), e(cfg), tool_art(t), tool_title(t), new)
 OGP_CACHE = None
 def link_card(x):   # リンク(note の記事など):ページのOGPからタイトル・画像・サイト名を読んでカードに
     global OGP_CACHE
@@ -2467,6 +2518,8 @@ def link_card(x):   # リンク(note の記事など):ページのOGPからタ�
     url = str(x['url']).strip()
     info = ogp.get(url, OGP_CACHE) or {}
     title = str(x.get('title') or info.get('title') or url)
+    if not x.get('title') and 'note.com/' in url:   # note の題は「記事の題｜書いた人」。カードがせまく、名前の途中で折り返していたので、記事の題だけにする
+        title = re.sub(r'\s*[｜|][^｜|]*$', '', title) or title
     pic = imgname(x['image']) if x.get('image') else ''
     if pic:
         src = '../../img/' + pic
@@ -2475,7 +2528,7 @@ def link_card(x):   # リンク(note の記事など):ページのOGPからタ�
         src = ('../../img/' + im) if im.startswith('links/') else im
     site = info.get('site') or re.sub(r'^www\.', '', url.split('/')[2] if '//' in url else url)
     return '      <li><a class="bg-card bg-link" href="%s" target="_blank" rel="noopener">%s<span class="bl-t"><b>%s</b><small>%s ↗</small></span></a></li>' % (
-        e(url), ('<img class="bl-img" src="%s" alt="" loading="lazy">' % e(src)) if src else '<span class="bl-img bl-none"></span>', e(title), e(site))
+        e(url), ('<img class="bl-img" src="%s" alt="" loading="lazy">' % e(src)) if src else '<span class="bl-img bl-none"></span>', phrase_title(e(title)), e(site))
 
 def card_colors(x):   # カードの(背景, 文字):「背景の色」がメインならアクセント、アクセントならメイン、白・黒なら読みやすい方
     c = {'main': x.get('main') or '#163f53', 'accent': x.get('accent') or '#ffffff', 'white': '#ffffff', 'black': '#000000'}
@@ -2512,7 +2565,9 @@ def open_card(x, tool=False):
     intro = L(e(str(intro)).replace('\n', ''), e(str(x.get('intro_en') or intro)).replace('\n', ' '))
     return ('      <li><a class="bg-card bg-link rel-open" href="%s"%s><span class="ro-vis%s" style="background:%s;color:%s">%s%s</span>'
             '<span class="bl-t"><b>%s</b><span class="ro-intro">%s</span><small>%s</small></span></a></li>') % (
-        e(href), extra, ' ro-tool' if tool else '', e(bg), e(fg), art, lg, e(x['name']), intro, label)
+        e(href), extra, ' ro-tool' if tool else '', e(bg), e(fg), art, lg,
+        L(e(x['name']), e(str(x.get('name_en') or (x['name'] if tool else parts._title_en(str(x.get('key')), x['name']))))),   # 英語表示では英語の名前(ツールは name_en、作品は説明書の英語名)
+        intro, label)
 
 def related_html(g, key):   # 関連コンテンツ:選んだ作品・ツールのカード。なければ何も出さない
     tools = {t['key']: t for t in g['tools']}
@@ -2573,7 +2628,7 @@ def render(key):
             <div class="step-head"><span class="snum" aria-label="ステップ%d"><b>%d</b></span><p class="step-lead"><span>%s</span></p></div>
             <div class="viz">%s</div>
           </li>''' % (st.get('cls', ''), n + 1, n + 1, rich_L(st['b']), st['v'])
-    steps = '\n'.join('        <ol class="steps" tabindex="0" aria-label="遊び方の流れ(横にスクロール)"%s>\n%s\n        </ol>' % (
+    steps = '\n'.join('        <ol class="steps" tabindex="0" aria-label="遊びかたの流れ(横にスクロール)"%s>\n%s\n        </ol>' % (
         '' if k == 0 else ' hidden', '\n'.join(li(n, st) for n, st in enumerate(g['steps'][a:b]))) for k, (_, _, a, b) in enumerate(groups))
     tabs_html = ''
     if g.get('tabs'):   # 遊び方が複数あるとき:タブで切り替え
@@ -2581,6 +2636,7 @@ def render(key):
             '<button type="button" role="tab" aria-selected="%s">%s</button>' % ('true' if k == 0 else 'false', lab) for k, (lab, _, _, _) in enumerate(groups))
     credits = '\n'.join('    <div style="--i:%d"><dt>%s</dt><dd>%s</dd></div>' % (i, e(a), e(b)) for i, (a, b) in enumerate(g['credits']))
     v = dict(
+        footer_nav=parts.footer_nav('../../', 'lang'),
         header_logo=imgname(g['site'].get('header_logo') or 'brand.png'),
         title=e(g['title']), description=e(g['description']), theme=g['theme'], booth=e(g['booth']), share_url=e(g.get('share_url') or ''), seats=SEATS,
         hero_cls=g['hero_cls'], hero_art=g['hero_art'], hero_visual=g['hero_visual'], hero_css=g['hero_css'], hero_style=g['hero_style'], h1_cls=g['h1_cls'],
@@ -2593,11 +2649,11 @@ def render(key):
         gallery_html='\n'.join(['          <figure class="gslide"><button class="gitem" type="button" aria-label="%sを大きく見る"><img src="{{img:%s}}" alt="%s" loading="lazy"></button><figcaption>{{L:%s|%s}}</figcaption></figure>' % (e(t), f, e(t), e(t), e(te)) for f, t, te, c in g.get('gallery', [])]
                                 + ['          <figure class="gslide"><div class="gph">{{L:%s(準備中)|%s (coming soon)}}</div></figure>' % (e(t), e(te)) for t, te in g.get('gallery_todo', [])]),
         gdots_html=''.join('<button type="button" aria-label="%d枚目"%s></button>' % (i + 1, ' aria-current="true"' if i == 0 else '') for i in range(len(g.get('gallery', [])) + len(g.get('gallery_todo', [])))),
-        pkg=g['pkg'], pkg_w=g['pkg_size'][0], pkg_h=g['pkg_size'][1], contents=br(e(g['contents'])),
-        price_html=SOLDOUT_NOTE if g.get('soldout') else ('<p class="price">%s<small>{{L:BOOTH価格|on BOOTH}}</small></p>' % e(g['price'])) if g['price'] else '',
+        pkg=g['pkg'], pkg_w=g['pkg_size'][0], pkg_h=g['pkg_size'][1], contents=keep_items(br(e(g['contents']))),
+        price_html=soldout_note(*g.get('restock', (None, None))) if g.get('soldout') else ('<p class="price">%s<small>{{L:BOOTH価格|on BOOTH}}</small></p>' % e(g['price'])) if g['price'] else '',
         buy_label=L('入荷お知らせを受け取る(BOOTH)', 'Get restock alerts on BOOTH') if g.get('soldout') else L('BOOTHで購入', 'Buy on BOOTH'),
         buy_cls=' restock' if g.get('soldout') else '',
-        credits_html=credits,
+        credits_html=credits, shop=e(g['shop']),
         chara_html=g.get('chara_html') or ('<div class="chara-slides"><div class="chara-slide cur"><div class="fig-wrap">%s</div><figcaption><span class="chara-name">%s</span><span class="chara-note">%s</span></figcaption></div></div>' % (g.get('chara_fig', ''), e(g.get('chara_name', '')), e(g.get('chara_note', '')).replace('\n', '<br>'))),
         piece_img=g.get('piece_img', ''), piece_alt=e(g.get('piece_alt', '')),
         chara_note=e(g.get('chara_note', '')).replace('\n', '<br>'),
@@ -2607,7 +2663,7 @@ def render(key):
             '' if v.get('youtube') else ' soon', ' data-poster' if v.get('poster') else '', e(yt(v.get('youtube'))), e(str(v.get('kind_ja') or '')), ('../../img/' + imgname(v['poster'])) if v.get('poster') else uri(g['poster']),
             '<span class="vplay" aria-hidden="true">▶</span>' if v.get('youtube') else '<span class="vsoon">{{L:準備中|Coming soon}}</span>', LL(v, 'kind')) for v in g['videos']),
         vdots_html=''.join('<button type="button"%s>%s</button>' % (' aria-current="true"' if i == 0 else '', LL(v, 'kind')) for i, v in enumerate(g['videos'])),
-        lineup_html='\n'.join([game_card(x) for x in g['games'].values() if x['key'] != key] + [tool_card(t) for t in g['tools']]),
+        pk_contents=parts.contents('../../', 'lang', key),   # いちばん下の CONTENTS(共通パーツ)。「contents」は内容物の欄で使っている
         related_html=series_html(g, key) + related_html(g, key),
         video_hidden='' if g['videos'] else ' hidden',
         video_tex=' tex' if g.get('video_tex') else '',
@@ -2617,6 +2673,7 @@ def render(key):
     for _ in range(3):
         s = re.sub(r'\{\{(?!img:)(\w+)\}\}', lambda m: str(v[m.group(1)]), s)
     s = re.sub(r'\{\{L:(.*?)\|(.*?)\}\}', r'<span lang="ja">\1</span><span lang="en">\2</span>', s)
+    s = phrase_ja(s, key)
     s = re.sub(r'\{\{img:([\w.\-/]+)\}\}', lambda m: uri(m.group(1)), s)
     s = re.sub(r'\.\./\.\./img/([\w.\-/]+\.(?:png|webp|jpg|jpeg|gif|svg|mp4))', lambda m: '../../img/' + media.path(m.group(1)), s)   # 名前だけで書いた画像をフォルダの中の場所に
     assert '{{' not in s, re.findall(r'\{\{[^}]*\}\}', s)[:5]
