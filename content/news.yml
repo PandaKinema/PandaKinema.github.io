@@ -24,8 +24,14 @@
 - date: 2026-10-19
   cat_ja: お知らせ
   cat_en: News
-  text_ja: 『ビビルの塔』は完売しました
+  text_ja: 『ビビルの塔』完売のお知らせ
   text_en: The Tower of Bibilu has sold out
-  body_ja: 『ビビルの塔』は完売しました。たくさんの方に手に取っていただき、ありがとうございました。再販も検討しています。BOOTHで「入荷お知らせメール」に登録すると、再入荷のときにメールが届きます。
-  body_en: The Tower of Bibilu has sold out. Thank you to everyone who picked up a copy! We’re considering a reprint. Sign up on BOOTH to get an email when it’s back in stock.
+  body_ja: |-
+    『ビビルの塔』は完売しました。
+    手に取ってくださった皆さま、本当にありがとうございます。
+    再販も検討しております。BOOTHの「入荷お知らせメール」にご登録いただくと、再入荷の際にメールでお知らせします。よろしければ、ぜひご登録ください。
+  body_en: |-
+    The Tower of Bibilu has sold out.
+    Thank you so much to everyone who picked up a copy.
+    We’re also considering a reprint. If you sign up for restock alerts on BOOTH, you’ll get an email when it’s back in stock. Please sign up if you’re interested.
   link: games/bibilu/

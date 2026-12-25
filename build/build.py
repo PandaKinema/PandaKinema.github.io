@@ -34,7 +34,7 @@ try:   # 日本語の折り返し位置(BudouX)。入っていなければ、ふ
     _BX = _budoux.load_default_japanese_parser()
 except ImportError:
     _BX = None
-KEEP = ('作品として',)   # 途中で折り返さない言葉
+KEEP = ('作品として', 'ビビルの塔')   # 途中で折り返さない言葉
 def TW(ja, en):
     """T と同じ(改行はそのまま反映)。日本語は文節の切れ目でだけ折り返す:スマホで言葉の途中で改行しない"""
     def w(line):
@@ -357,7 +357,7 @@ def render():
         '  <div class="nm" id="n%d" role="dialog" aria-modal="true" aria-labelledby="n%dt"><a class="nm-bg" href="#news" aria-label="とじる"></a><div class="nm-box">'
         '<p class="nm-meta"><span class="cat">%s</span><time>%s</time></p><h3 class="nm-t" id="n%dt">%s</h3>%s%s<a class="nm-x" href="#news" aria-label="とじる"></a></div></div>' % (
             k + 1, k + 1, T(x.get('cat_ja'), CAT_EN.get(x.get('cat_ja')) or x.get('cat_en')), date_wd(x['date']), k + 1, T(x.get('text_ja'), x.get('text_en')),
-            '<div class="nm-body">%s</div>' % T(x.get('body_ja'), x.get('body_en')) if x.get('body_ja') else '',
+            '<div class="nm-body">%s</div>' % TW(x.get('body_ja'), x.get('body_en')) if x.get('body_ja') else '',   # 本文は文節の切れ目でだけ折り返す(「ありがと/うございます」のように言葉の途中で切れていた)
             '<p class="nm-link"><a class="wb" href="%s"%s>%s%s</a></p>' % (e(x['link']), ext(x['link']), AR, L('リンクを開く', 'Open link')) if x.get('link') else '')
         for k, x in enumerate(NEWS))
     cards = [card(g) for g in GAMES]
