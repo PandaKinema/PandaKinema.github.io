@@ -210,7 +210,7 @@
 
     /* 下部(黒):サイト共通 */
     .tail{background:var(--bg);color:#f4f4f0;padding-top:28px}
-    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 0/16px 4px repeat-x;font-size:12px;color:#cdd2d4}
+    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid #3a464f;font-size:12px;color:#cdd2d4}
     .site-footer a{font-family:var(--cond);font-size:14px;letter-spacing:.08em}
 
     @media(max-width:1100px){
@@ -767,7 +767,7 @@
   next.addEventListener("click",function(){var x=row.scrollLeft,k=items.length-1;for(var i=0;i<items.length;i++){if(left(items[i])>x+4){k=i;break}}go(k)});
   row.addEventListener("scroll",function(){requestAnimationFrame(sync)},{passive:true});window.addEventListener("resize",sync);window.addEventListener("load",sync);sync()})();</script>
 <!-- pkc:end -->
-<div aria-hidden="true" style="height:4px;margin-top:44px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x"></div>
+<div class="pk-rule" aria-hidden="true" style="margin-top:44px"></div>
 <!-- pkf:start 共通フッターの案内(中身は build/parts.py。build/sync_parts.py が入れるので、この間は手で直さない) -->
 <style>
   /* 共通フッターの案内(build/parts.py)。2列(ご利用案内 / パンダキネマ)。PCは左寄せ、スマホは横いっぱいを半分ずつ */
@@ -785,6 +785,9 @@
   /* いちばん下の行(© ・ アクセス解析の注記 ・ BACK TO TOP)。置き場所と余白は各ページの .site-footer のまま、文字の見た目と押せる大きさだけ、ここで全ページそろえる。
      この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
   .site-footer{color:#cdd2d4;font-size:12px}
+  /* CONTENTS・フッターまわりの区切りの線:細い罫線。色と太さは、どのページもここで決める(2026-12-25 本人「フッターは罫線の方がスッキリ見せられそう」。
+     それまでは点線で、濃さと、画面の端まで届くかどうかがページごとに違った)。色はトップの NEWS の枠の線と同じ */
+  .pk-rule{display:block;height:0;margin:0;border:0;border-top:1px solid #3a464f}
   /* ヘッダーの小さい押しどころ(ロゴ 26×28px、JA/EN 高さ22px):見た目はそのまま、押せる範囲だけ広げる。全ページ共通(2026-12-24) */
   .site-header .home,.site-header .brand,.site-header .lang>*{position:relative}
   .site-header .home::after,.site-header .brand::after{content:"";position:absolute;inset:-10px -8px}

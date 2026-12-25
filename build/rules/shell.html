@@ -121,6 +121,8 @@
 
 <script>
 (function(){
+  /* ヘッダー:スクロールしたら曇りガラスに(トップ・作品ページと同じ) */
+  (function(){ var shd=document.querySelector(".site-header"); if(!shd) return; function shs(){ shd.classList.toggle("scrolled",(window.scrollY||window.pageYOffset)>4) } addEventListener("scroll",shs,{passive:true}); shs() })();
   /* 言語:このページの言語を、サイトのほかのページと共通の設定として覚えておく */
   try{ localStorage.setItem('pk-lang','{{lang}}') }catch(e){}
   [].forEach.call(document.querySelectorAll('.site-nav a'),function(a){ a.addEventListener('click',function(){ document.getElementById('navtg').checked=false }) });

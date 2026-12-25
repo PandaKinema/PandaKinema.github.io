@@ -35,7 +35,8 @@
   .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
   /* ===== ヘッダー(サイト共通) ===== */
-  .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar)}
+  .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar);transition:background .3s ease}
+  .site-header.scrolled{background:rgba(27,34,40,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* いちばん上=真っ黒、スクロールして下に重なったら曇りガラス(トップ・作品ページと同じ。2026-12-25 に全ページでそろえた) */
   .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:var(--bar-h)}
   .brand img{height:30px;width:auto}
   .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);min-width:0;overflow-x:auto;scrollbar-width:none;color:#f3f2ee;font:700 clamp(14px,1.6vw,19px) var(--cond);text-transform:uppercase;letter-spacing:.01em}   /* 字間はほかのページのメニューと同じ(無いとメニューの位置が最大9pxずれる) */
@@ -301,7 +302,7 @@
 
   /* CONTENTS:ほかのボードゲーム → ツール(作品ページのいちばん下と同じ見た目。黒い帯の上に、トップと同じカードを少し小さめで) */
   .lineup-sec{padding-top:34px;background:var(--foot);color:#f3f2ee}
-  .lineup-sec .dotline,.pkf-box .dotline{height:4px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
+  .lineup-sec .dotline,.pkf-box .dotline{height:0;border-top:1px solid #3a464f}   /* 区切りの線(もとは点線。2026-12-25 から細い罫線。ほかのページの .pk-rule と同じ見た目) */
   .lineup-sec .dotline{margin-top:50px}
 
   .pkf-box{background:var(--foot)}

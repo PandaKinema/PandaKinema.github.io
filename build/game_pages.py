@@ -1929,6 +1929,7 @@ TEMPLATE = r'''<!doctype html>
 
     /* ===== 6. ほかの作品 ===== */
     .dotline{height:4px;margin-top:56px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
+    .wrap.tailw>.pk-rule{margin-top:56px}   /* CONTENTS の上と、フッターの案内の上の線(見た目は build/parts.py の .pk-rule) */
     .lineup-sec{padding-top:34px}
     .bg-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
     .bg-row::-webkit-scrollbar{display:none}
@@ -1945,7 +1946,7 @@ TEMPLATE = r'''<!doctype html>
     .bt-title{width:100%;height:auto}
     .bg-new{position:absolute;left:50%;top:8px;translate:-50% 0;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;background:#e8343d;color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
     .bg-new{height:24px;padding:0 10px;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.08em}
-    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:0;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 0/16px 4px repeat-x;font-size:12px;color:#cdd2d4}
+    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:0;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid #3a464f;font-size:12px;color:#cdd2d4}
     .site-footer a{font-family:var(--cond);font-size:14px;letter-spacing:.08em}
     .site-footer .ga-note{display:block;margin-top:4px;font-size:12px;opacity:.7}
     .site-footer .ga-note .gn{display:inline-block}   /* 狭い画面では「…解析に」のあとで折り返す(最後の1文字だけが次の行に残らないように) */
@@ -2254,7 +2255,7 @@ TEMPLATE = r'''<!doctype html>
 </section>
 
 <!-- 6. CONTENTS:ほかのボードゲーム → ツール(トップと同じカード・少し小さめ)。中身は build/parts.py(全ページ同じ) -->
-<div class="wrap tailw"><div class="dotline" aria-hidden="true"></div></div>
+<div class="wrap tailw"><div class="pk-rule" aria-hidden="true"></div></div>
 <section class="lineup-sec" id="lineup" aria-labelledby="contents-title">
   <div class="wrap tailw">
 {{pk_contents}}
@@ -2262,7 +2263,7 @@ TEMPLATE = r'''<!doctype html>
 </section>
 
 <!-- 共通フッターの案内(中身は build/parts.py。全ページ同じ) -->
-<div class="wrap tailw"><div class="dotline" aria-hidden="true"></div>
+<div class="wrap tailw"><div class="pk-rule" aria-hidden="true"></div>
 {{footer_nav}}
 <footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note">{{L:<span class="gn">このサイトはアクセス解析に</span><span class="gn"><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</span>|This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a>}}</small></span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer></div>
 
