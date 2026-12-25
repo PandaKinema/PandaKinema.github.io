@@ -87,7 +87,7 @@
   .things{--tw:76px}
   .warn{--warn-bg:color-mix(in srgb,var(--accent) 38%,#fff)}
   .namecards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:440px;margin-inline:auto}
-  .namecards .grp b{font-size:18px;font-weight:900}
+  .namecards .grp b{font-size:min(18px,5vw);font-weight:900}   /* 幅360px未満:英語の名前(Moko など)がカードの列より広くなって、となりの名前に寄り、箱の内側の余白に入っていた。320pxで16px */
   .namecards .card{--cw:100%;width:100%;max-width:90px}
 
   /* かんたんルール(サマリーの表面):最初の方にまとめて。小見出しはピンクの帯 */

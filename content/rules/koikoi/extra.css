@@ -40,7 +40,12 @@
   .olsq li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
   .olsq p{line-height:1.85}
   .sqn{display:inline-grid;place-items:center;width:22px;height:22px;margin-top:.3em;border-radius:3px;background:var(--head);color:var(--on-head);font:var(--num-weight) 14px/1 var(--num)}
-  .lbl .sqn{width:18px;height:18px;margin:0 6px 0 0;font-size:12px;vertical-align:-3px}
+  /* 図のラベルの四角い数字:文字と高さのまんなかでそろえる。前は vertical-align:-3px で下げていて、数字の箱が文字より3〜4px下に見えていた。
+     文字の箱を大文字の高さに切りつめてから、まんなかでそろえる(更新履歴の日付と曜日 .dw と同じ考え方。書体が変わっても同じ結果になる)。
+     切りつめに対応していないブラウザでは、行の箱どうしをまんなかでそろえる */
+  .lbl.sq{display:flex;justify-content:center;align-items:center;gap:6px}
+  .lbl.sq .sqn{flex:none;width:18px;height:18px;margin:0;font-size:12px}
+  .lbl.sq>.ja,.lbl.sq>.en{text-box:trim-both cap alphabetic}
   .viz.setup{gap:20px 26px}
 
   /* そらカードとおさかなトークン */
