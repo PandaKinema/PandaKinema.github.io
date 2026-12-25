@@ -71,8 +71,8 @@ FOOTER_CSS = '''<style>
      この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
   .site-footer{color:#cdd2d4;font-size:12px}
   /* CONTENTS・フッターまわりの区切りの線:細い罫線。色と太さは、どのページもここで決める(2026-12-25 本人「フッターは罫線の方がスッキリ見せられそう」。
-     それまでは点線で、濃さと、画面の端まで届くかどうかがページごとに違った)。色はトップの NEWS の枠の線と同じ */
-  .pk-rule{display:block;height:0;margin:0;border:0;border-top:1px solid #3a464f}
+     それまでは点線で、濃さと、画面の端まで届くかどうかがページごとに違った)。色と太さは、トップの NEWS・EVENT の枠の線と同じ(1.5px。本人「イベントとかの罫線に合わせよう」) */
+  .pk-rule{display:block;height:0;margin:0;border:0;border-top:1.5px solid #3a464f}
   /* ヘッダーの小さい押しどころ(ロゴ 26×28px、JA/EN 高さ22px):見た目はそのまま、押せる範囲だけ広げる。全ページ共通(2026-12-24) */
   .site-header .home,.site-header .brand,.site-header .lang>*{position:relative}
   .site-header .home::after,.site-header .brand::after{content:"";position:absolute;inset:-10px -8px}

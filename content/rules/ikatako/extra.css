@@ -93,6 +93,7 @@
   .place{align-items:flex-start;gap:18px 26px}
   .slot{display:flex;flex-direction:column;align-items:center;gap:6px}
   .pts>.row{gap:8px;align-items:flex-end}
+  @media (max-width:359px){ .pts .card{--cw:min(52px,calc((100vw - 128px) / 4))} }   /* 小さいスマホ:カード4枚と点線の枠が、図の箱の内側に収まる大きさに(幅320pxで52→48px) */
   .aside{align-self:flex-end}
   /* ソロ:得点の例 */
   .ex{flex-direction:column;align-items:center;gap:16px;flex-wrap:nowrap}

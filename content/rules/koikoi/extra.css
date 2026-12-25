@@ -57,6 +57,11 @@
   .movar::after{content:"";position:absolute;right:-4px;top:-6px;border-block:8px solid transparent;border-left:12px solid var(--hl)}
   .sides{display:flex;justify-content:space-between;width:var(--sw,236px)}
   .sides .tag{font-size:12px}
+  /* 幅359px以下の小さいスマホ:そらカードと手札の列が、図の箱の内側に収まる大きさまで小さくなる(文字は変えない。100vw - 96px が箱の内側の幅) */
+  @media (max-width:359px){
+    .sky,.sides{max-width:100%}
+    .hands .card{--cw:min(44px,calc((100vw - 110px) / 5.84))}
+  }
 
   /* 自分の手番にすること */
   .turn{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 18px;padding:14px 16px;border-radius:12px;background:var(--soft)}

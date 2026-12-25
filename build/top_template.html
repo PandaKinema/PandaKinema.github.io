@@ -50,7 +50,7 @@
     /* ヘッダー */
     /* ヘッダー:バナーの上に透けて重なる。下へ進むと半透明の板になる */
     .site-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:#000;transition:background .3s ease}
-    .site-header.scrolled{background:rgba(27,34,40,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* いちばん上=真っ黒、スクロールして下に重なったら曇りガラス */
+    .site-header.scrolled{background:rgba(27,34,40,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* いちばん上=真っ黒、スクロールして下に重なったら曇りガラス */
     /* ヘッダーは作品ページと同じく、いつも地の色(バナーの上には重ねない) */
     .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:56px;padding-inline:var(--side)}
     .home{flex:none;display:block}
@@ -323,7 +323,7 @@
     .o-logo.tool-name{background:none;color:var(--c1);font-size:20px;font-weight:900;line-height:1.3;-webkit-mask:none;mask:none}
 
     /* 6. ABOUT */
-    .dotline{height:0;margin:44px var(--side) 0;border-top:1px solid var(--line)}   /* 区切りの線(もとは点線。2026-12-25 から細い罫線) */
+    .dotline{height:0;margin:44px var(--side) 0;border-top:1.5px solid var(--line)}   /* 区切りの線(もとは点線。2026-12-25 から細い罫線) */
     /* ABOUT:上の段=ロゴと紹介文|メンバー、下の段=SNS|お問い合わせ。左右の段の高さをそろえる */
     .about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:36px;row-gap:22px;align-items:center}
     .about .a-intro,.about .a-card{align-self:stretch}
@@ -374,7 +374,7 @@
     .mail .addr{font-size:clamp(15px,1.4vw,17px);font-weight:600;word-break:break-all;user-select:all}
     .copy{padding:5px 10px;border:1.5px solid var(--text);border-radius:4px;background:none;font-size:12px;font-weight:800;cursor:pointer}
     .pkf-box{margin:0 var(--side)}
-    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 var(--side);padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:12px;color:var(--soft)}
+    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 var(--side);padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1.5px solid var(--line);font-size:12px;color:var(--soft)}
     .site-footer a{font-family:var(--cond);font-size:14px;letter-spacing:.08em}
     .site-footer .ga-note{display:block;margin-top:4px;font-size:12px;opacity:.7}
     .site-footer .ga-note .gn{display:inline-block}   /* 狭い画面では「…解析に」のあとで折り返す(最後の1文字だけが次の行に残らないように) */

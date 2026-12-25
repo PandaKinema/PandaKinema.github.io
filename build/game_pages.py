@@ -1453,7 +1453,7 @@ TEMPLATE = r'''<!doctype html>
 
     /* ヘッダー:トップページと同じ形 */
     .site-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:#000;transition:background .3s ease}
-    .site-header.scrolled{background:rgba(27,34,40,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+    .site-header.scrolled{background:rgba(27,34,40,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
     .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:56px;padding-inline:max(16px,min(3vw,42px),calc((100vw - 1380px) / 2))}   /* ヘッダーの左右の余白は、どのページもトップと同じ決まり(ページを移ってもロゴとメニューが動かない。2026-12-25) */
     .brand{flex:none;display:flex;align-items:center;height:28px}
     .brand img{height:30px;width:auto}
@@ -1946,7 +1946,7 @@ TEMPLATE = r'''<!doctype html>
     .bt-title{width:100%;height:auto}
     .bg-new{position:absolute;left:50%;top:8px;translate:-50% 0;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;background:#e8343d;color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
     .bg-new{height:24px;padding:0 10px;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.08em}
-    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:0;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid #3a464f;font-size:12px;color:#cdd2d4}
+    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:0;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1.5px solid #3a464f;font-size:12px;color:#cdd2d4}
     .site-footer a{font-family:var(--cond);font-size:14px;letter-spacing:.08em}
     .site-footer .ga-note{display:block;margin-top:4px;font-size:12px;opacity:.7}
     .site-footer .ga-note .gn{display:inline-block}   /* 狭い画面では「…解析に」のあとで折り返す(最後の1文字だけが次の行に残らないように) */

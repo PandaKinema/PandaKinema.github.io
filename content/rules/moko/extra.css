@@ -41,6 +41,7 @@
   @media (max-width:374px){ .fwrap:not(.sm){--fs:min(8.4px,calc((100vw - 96px) / 33.5))} }   /* 準備の例(4人)の図:せまいスマホでは、箱の内側の余白に食いこまない大きさまで図を小さくする(文字は12pxのまま) */
   .fwrap.sm{--fs:8.6px}
   @media (max-width:560px){ .fwrap.sm{--fs:8.4px} }
+  @media (max-width:359px){ .fwrap.sm{--fs:min(8.4px,calc((100vw - 96px) / 29.8))} }   /* 小さいスマホ:図が箱の内側に収まる大きさに(文字は12pxのまま) */
   .fld{position:relative;flex:none;width:calc(21 * var(--fs));height:calc(19.5 * var(--fs))}
   .fld .pc{position:absolute;left:calc((var(--x) - 2) * var(--fs));top:calc((var(--y) - 2.8) * var(--fs));width:calc(4 * var(--fs));rotate:var(--r,0deg);z-index:var(--z,1)}
   .fld .pc img{width:100%;border-radius:.35em;box-shadow:0 .15em .45em rgba(0,0,0,.28)}

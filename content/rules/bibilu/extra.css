@@ -11,6 +11,7 @@
   .stack{position:relative;width:var(--cw);height:calc(var(--ch) + (var(--n) - 1) * var(--st))}
   .stack img{position:absolute;left:0;bottom:calc(var(--i) * var(--st));width:var(--cw);border-radius:3px;box-shadow:0 -2px 4px rgba(0,0,0,.28)}
   .tag.sky{background:var(--sky);color:#fff}
+  @media (max-width:339px){ html[data-lang="en"] .tag.sky{padding-inline:5px;letter-spacing:-.01em} }   /* 英語の「The top 2 cards remain」が、幅320〜330pxで図の箱の内側の余白に入っていた */
   .callout.wide{max-width:230px;text-align:center}
   .big8{position:relative;width:78px}
   .big8 img{width:100%;border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,.25)}

@@ -36,7 +36,7 @@
 
   /* ===== ヘッダー(サイト共通) ===== */
   .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar);transition:background .3s ease}
-  .site-header.scrolled{background:rgba(27,34,40,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* いちばん上=真っ黒、スクロールして下に重なったら曇りガラス(トップ・作品ページと同じ。2026-12-25 に全ページでそろえた) */
+  .site-header.scrolled{background:rgba(27,34,40,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* いちばん上=真っ黒、スクロールして下に重なったら曇りガラス(トップ・作品ページと同じ。2026-12-25 に全ページでそろえた) */
   .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:var(--bar-h)}
   .brand img{height:30px;width:auto}
   .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);min-width:0;overflow-x:auto;scrollbar-width:none;color:#f3f2ee;font:700 clamp(14px,1.6vw,19px) var(--cond);text-transform:uppercase;letter-spacing:.01em}   /* 字間はほかのページのメニューと同じ(無いとメニューの位置が最大9pxずれる) */
@@ -221,6 +221,12 @@
   .card.sel img{outline:3px solid var(--hl);outline-offset:2px}
   .card.dim img{opacity:.35}
   .arrow{align-self:center;flex:none;width:0;height:0;border-left:13px solid var(--head);border-block:9px solid transparent;opacity:.85}
+  /* 幅359px以下の小さいスマホ:カードの列が図の箱の内側より広いときは、収まるところまでカードの絵を小さくする(文字の大きさは変えない)。
+     それまでは箱の内側の余白にはみ出して、図だけ少し横に動かせる状態だった。幅360px以上は、どの図も収まっているので何も変わらない(2026-12-25) */
+  @media (max-width:359px){
+    .viz .grp,.viz .row{max-width:100%;min-width:0}
+    .viz .row>.card{flex:0 1 var(--cw,52px);min-width:0}
+  }
   /* 横に並びきらない図は、縦に積んで矢印を下向きに(そのまま折り返すと、矢印だけが行き先と別の行に残る)。
      stack-sm = 幅560px以下で積む / stack-xs = 幅374px以下(小さめのスマホ)でだけ積む。図を足すときは、幅320〜430pxで矢印の先が同じ行にあるか確かめる */
   @media (max-width:560px){ .viz.stack-sm{flex-direction:column;align-items:center} .viz.stack-sm>.arrow{transform:rotate(90deg)} }
@@ -302,7 +308,7 @@
 
   /* CONTENTS:ほかのボードゲーム → ツール(作品ページのいちばん下と同じ見た目。黒い帯の上に、トップと同じカードを少し小さめで) */
   .lineup-sec{padding-top:34px;background:var(--foot);color:#f3f2ee}
-  .lineup-sec .dotline,.pkf-box .dotline{height:0;border-top:1px solid #3a464f}   /* 区切りの線(もとは点線。2026-12-25 から細い罫線。ほかのページの .pk-rule と同じ見た目) */
+  .lineup-sec .dotline,.pkf-box .dotline{height:0;border-top:1.5px solid #3a464f}   /* 区切りの線(もとは点線。2026-12-25 から細い罫線。ほかのページの .pk-rule と同じ見た目) */
   .lineup-sec .dotline{margin-top:50px}
 
   .pkf-box{background:var(--foot)}
