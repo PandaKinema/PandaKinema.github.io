@@ -1457,7 +1457,7 @@ TEMPLATE = r'''<!doctype html>
     .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);overflow-x:auto;scrollbar-width:none;color:#f3f2ee;font-family:var(--cond);font-size:clamp(14px,1.6vw,19px);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
     .site-nav::-webkit-scrollbar{display:none}
     .site-nav a{display:flex;align-items:center;height:28px;white-space:nowrap;opacity:.9}
-    .site-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+    @media (hover:hover){.site-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}}
     .site-nav .shop i{margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75}
     .lang{display:flex;margin-left:auto;border:1.5px solid #f3f2ee;border-radius:2px}
     .lang[hidden]{display:none}
@@ -1508,7 +1508,7 @@ TEMPLATE = r'''<!doctype html>
     .sec-row::after{-webkit-mask-image:var(--orn-r,var(--orn));mask-image:var(--orn-r,var(--orn))}   /* 右側だけ別の飾りも */
     .sec-head .sec-h{margin:0}
     .btn{display:inline-flex;align-items:center;gap:.6em;padding:13px 26px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:800;letter-spacing:.04em;transition:translate .15s ease,box-shadow .15s ease}
-    .btn:hover{translate:0 -2px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+    @media (hover:hover){.btn:hover{translate:0 -2px;box-shadow:0 6px 16px rgba(0,0,0,.18)}}
     .panel{background:#fff;color:var(--p-ink);border-radius:20px;padding:28px 30px}
     .panel .btn{background:var(--p-ink);color:#fff}
     /* BOOTHで購入:土台がメインカラー、文字がアクセントカラー。枠線はメインビジュアルの上のときだけ */
@@ -1597,14 +1597,14 @@ TEMPLATE = r'''<!doctype html>
     .vplayer{position:relative;max-width:860px;margin-inline:auto}
     .vtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000;box-shadow:0 0 0 0 rgba(var(--glow),0);transition:box-shadow .8s ease}
     /* 触れたときだけスクリーンが光る(ホバー・キーボードのフォーカス・再生中) */
-    .vplayer:hover .vtrack,.vtrack:focus-within,.vtrack.playing{box-shadow:0 0 50px 2px rgba(255,255,255,.22)}
+    .vtrack:focus-within,.vtrack.playing{box-shadow:0 0 50px 2px rgba(255,255,255,.22)}@media (hover:hover){.vplayer:hover .vtrack{box-shadow:0 0 50px 2px rgba(255,255,255,.22)}}
     .vtrack::-webkit-scrollbar{display:none}
     .vslide{flex:0 0 100%;scroll-snap-align:center;margin:0;position:relative;aspect-ratio:16/9;overflow:hidden}
     .vposter{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
     .vposter[disabled]{cursor:default}
     .vposter img{width:100%;height:100%;object-fit:cover}
     .vplay{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.94);color:#111;font-size:24px;padding-left:4px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:scale .2s ease}
-    .vposter:not([disabled]):hover .vplay{scale:1.08}
+    @media (hover:hover){.vposter:not([disabled]):hover .vplay{scale:1.08}}
     .vposter[disabled] .vplay{opacity:.5}
     .vmeta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 動画の種類(遊び方動画/PV)。画面には出さない:同じ名前が下の切り替えボタンにある(2026-12-24)。読み上げ用に文字だけ残す */
     /* 準備中の動画: ポスターを暗くして、真ん中に「準備中」 */
@@ -1683,7 +1683,7 @@ TEMPLATE = r'''<!doctype html>
     .cnav.prev{left:0}.cnav.next{right:0}
     .cnav.prev::before{border-width:7px 10px 7px 0;border-right-color:var(--b2-bg);margin-right:3px}
     .cnav.next::before{border-width:7px 0 7px 10px;border-left-color:var(--b2-bg);margin-left:3px}
-    .cnav:hover{scale:1.08}
+    @media (hover:hover){.cnav:hover{scale:1.08}}
     .cdots{display:flex;justify-content:center;gap:7px;margin-top:14px}
     .cdots i{width:7px;height:7px;border-radius:50%;background:var(--b2-ink);opacity:.3}
     .cdots i.on{opacity:1}
@@ -1773,7 +1773,7 @@ TEMPLATE = r'''<!doctype html>
     .gnav.prev::before{border-width:8px 12px 8px 0;border-right-color:var(--b2-bg);margin-right:3px}
     .gnav.next::before{border-width:8px 0 8px 12px;border-left-color:var(--b2-bg);margin-left:3px}
     .gnav[disabled]{opacity:0;pointer-events:none}
-    .gnav:hover{scale:1.06}
+    @media (hover:hover){.gnav:hover{scale:1.06}}
     .gdots{display:flex;justify-content:center;gap:8px;margin-top:16px}
     .gdots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:var(--b2-ink);opacity:.3;cursor:pointer}
     .gdots button[aria-current="true"]{opacity:1}
@@ -1875,6 +1875,9 @@ TEMPLATE = r'''<!doctype html>
     .btn.xshare{background:#000;color:#fff;gap:.5em}   /* Xでシェア:Xの黒 */
     .btn.xshare img{width:14px;height:14px}
     .hshare{gap:.55em}   /* トップはXでシェアだけ(購入は右下の浮いているBOOTH) */
+    /* 最初の画面のボタンの並び:[遊びかた説明書][Xでシェア]。説明書のほうは線だけのボタンで、色はメインビジュアルの文字の色(currentColor)。作品ごとの設定はいらない */
+    .hbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+    .hero .btn.hrule{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
     .xi{width:14px;height:14px;background:currentColor;-webkit-mask:url(../../img/site/icon_x_mark.svg) center/contain no-repeat;mask:url(../../img/site/icon_x_mark.svg) center/contain no-repeat}
     .buy-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}   /* BOOTHとXを横並び */
     .buy-box .buy-btns .btn{margin-top:0}
@@ -1937,7 +1940,7 @@ TEMPLATE = r'''<!doctype html>
     .bg-row::-webkit-scrollbar{display:none}
     .bg-row li{flex:none}
     .bg-card{position:relative;display:block;height:230px;aspect-ratio:560/790;border-radius:10px;overflow:hidden;transition:translate .2s ease}
-    .bg-card:hover{translate:0 -4px}
+    @media (hover:hover){.bg-card:hover{translate:0 -4px}}
     .bg-card>img{width:100%;height:100%;object-fit:cover}
     .bg-tool{display:flex;flex-direction:column}
     .bg-tool .bt-shot{width:100%;aspect-ratio:1;object-fit:cover}
@@ -1961,7 +1964,7 @@ TEMPLATE = r'''<!doctype html>
       opacity:0;translate:0 18px;visibility:hidden;transition:opacity .2s ease,translate .25s ease,visibility 0s linear .25s}
     .fab.show{opacity:1;translate:0 0;visibility:visible;transition:opacity .25s ease,translate .45s cubic-bezier(.3,1.6,.5,1),visibility 0s}
     .fab img{position:absolute;left:14px;bottom:7px;width:44px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));transition:rotate .2s ease,translate .2s ease}
-    .fab:hover img{translate:0 -4px}
+    @media (hover:hover){.fab:hover img{translate:0 -4px}}
 
     /* ===== スクロールの演出(見えたら再生、画面の外に出たら元に戻る) ===== */
     @media all{  /* 端末の「動きを減らす」設定に関係なく再生(パララックスと模様の横流れだけは設定に従う) */
@@ -2078,6 +2081,8 @@ TEMPLATE = r'''<!doctype html>
       .hero.hero-stage .hero-main{margin-block:36px 0}
       .billing{flex-direction:column;gap:14px;width:100%}
       .billing .btn{width:100%;justify-content:center}
+      .hbtns{width:100%}
+      .billing .hbtns .btn{flex:1 1 auto;width:auto;min-width:max-content;padding-inline:10px;white-space:nowrap}   /* 2つを横に。入りきらない幅では、縮めずに次の行へ */
       .screen-band{padding:14px 0}
       .cinema .vplayer{width:100%}
       .gitem,.gph{height:min(56vh,420px);padding:12px}
@@ -2155,7 +2160,7 @@ TEMPLATE = r'''<!doctype html>
           <dl class="spec">
 {{spec_html}}
           </dl>
-          <a class="btn buy hshare" href="{{share_url}}" target="_blank" rel="noopener"><span class="xi" aria-hidden="true"></span>{{L:Xでシェア|Share on X}}</a>
+          <div class="hbtns">{{hero_manual}}<a class="btn buy hshare" href="{{share_url}}" target="_blank" rel="noopener"><span class="xi" aria-hidden="true"></span>{{L:Xでシェア|Share on X}}</a></div>
         </div>
       </div>
     </div>
@@ -2623,6 +2628,11 @@ def series_html(g, key):   # シリーズの共通欄(ミニシアターなど):
 def render(key):
     g = apply(key); e = H.escape
     br = lambda t: t.replace('\n', '<br>')
+    # 最初の画面:説明書へのボタン(「Xでシェア」の左。2026-12-26 本人「取説だけ入れようか」)。説明書が無い作品では出さない
+    _ext = g['manual_ja'].startswith('http'); _tgt = ' target="_blank" rel="noopener"' if _ext else ''; _ar = '↗' if _ext else '→'
+    hero_manual = '' if g['manual_ja'] == '#' else (
+        '<a class="btn hrule" lang="ja" href="%s"%s>遊びかた説明書 <span aria-hidden="true">%s</span></a>'
+        '<a class="btn hrule" lang="en" href="%s"%s>How to Play <span aria-hidden="true">%s</span></a>') % (e(g['manual_ja']), _tgt, _ar, e(g['manual_en']), _tgt, _ar)
     groups = g.get('tabs') or [('', '', 0, len(g['steps']))]
     def li(n, st):
         return '''          <li class="step %s">
@@ -2653,7 +2663,7 @@ def render(key):
         catch=br(e(g['catch'])), intro=rich_L(g['intro']), intro_img=g['intro_img'][0], intro_alt=e(g['intro_img'][1]), intro_cls=g['intro_img'][2],
         summary=rich_L(g['summary']),
         spec_html='\n'.join('            <div><dt>%s</dt><dd>%s</dd></div>' % (e(a), e(b)) for a, b in g['spec']),
-        steps_html=steps, tabs_html=tabs_html, **{'st_' + k: sec_st.get(k, '') for k in ('video', 'story', 'rules', 'photo', 'buy')}, tex_open=tex_open, tex_close='\n  </div>' if tex_run else '', manual_ja=e(g['manual_ja']), manual_en=e(g['manual_en']), manual_tgt=(' target="_blank" rel="noopener"' if g['manual_ja'].startswith('http') else ''), manual_ar=('↗' if g['manual_ja'].startswith('http') else '→'),
+        steps_html=steps, tabs_html=tabs_html, **{'st_' + k: sec_st.get(k, '') for k in ('video', 'story', 'rules', 'photo', 'buy')}, tex_open=tex_open, tex_close='\n  </div>' if tex_run else '', manual_ja=e(g['manual_ja']), manual_en=e(g['manual_en']), manual_tgt=(' target="_blank" rel="noopener"' if g['manual_ja'].startswith('http') else ''), manual_ar=('↗' if g['manual_ja'].startswith('http') else '→'), hero_manual=hero_manual,
         gallery_html='\n'.join(['          <figure class="gslide"><button class="gitem" type="button" aria-label="%sを大きく見る"><img src="{{img:%s}}" alt="%s" loading="lazy"></button><figcaption>{{L:%s|%s}}</figcaption></figure>' % (e(t), f, e(t), e(t), e(te)) for f, t, te, c in g.get('gallery', [])]
                                 + ['          <figure class="gslide"><div class="gph">{{L:%s(準備中)|%s (coming soon)}}</div></figure>' % (e(t), e(te)) for t, te in g.get('gallery_todo', [])]),
         gdots_html=''.join('<button type="button" aria-label="%d枚目"%s></button>' % (i + 1, ' aria-current="true"' if i == 0 else '') for i in range(len(g.get('gallery', [])) + len(g.get('gallery_todo', [])))),

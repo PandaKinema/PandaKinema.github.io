@@ -73,7 +73,7 @@
   .turn-t{padding:10px 16px;border-radius:10px;background:var(--main);color:#fff;font-size:17px;font-weight:900;line-height:1.35;text-align:center}
   .turn ol{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none;font-size:16px;font-weight:800;line-height:1.6}
   .turn a{text-decoration:none}
-  .turn a:hover{text-decoration:underline;text-underline-offset:3px}
+  @media (hover:hover){.turn a:hover{text-decoration:underline;text-underline-offset:3px}}
   @media (max-width:520px){ .turn{grid-template-columns:minmax(0,1fr)} .turn-t{justify-self:start} }
 
   /* 役の一覧(説明書の赤い枠) */

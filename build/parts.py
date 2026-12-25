@@ -61,7 +61,7 @@ FOOTER_CSS = '''<style>
   .pkf ul{margin:0;padding:0;list-style:none}
   .pkf li{margin:0;padding:0}
   .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:600;text-decoration:none}
-  .pkf a:hover{text-decoration:underline;text-underline-offset:4px}
+  @media (hover:hover){.pkf a:hover{text-decoration:underline;text-underline-offset:4px}}
   .pkf i{margin-left:.35em;font-style:normal;font-size:.85em;opacity:.65}
   @media (max-width:650px){
     .pkf{gap:22px 16px;max-width:none;padding:28px 0 26px}
@@ -84,7 +84,17 @@ FOOTER_CSS = '''<style>
     .site-footer{flex-direction:column;gap:2px;text-align:center;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
     .site-footer>a{min-height:44px;padding:0 20px}   /* 指で押せる高さにする。文字だけだと高さ10pxほどで、すぐ上の注記のリンクとの間も10pxしかなかった */
   }
+  /* ===== 押したときの反応(全ページ共通。2026-12 の監査から)=====
+     ボタンは少し縮めて暗く、カードや動画の枠は縮みを小さく、文字のリンクは薄く。端末を問わず出る。
+     ホバーの見た目は、各ページで @media (hover:hover) の中(マウスの端末だけ)。スマホで押したあとに浮いたまま残らないように。
+     すぐ下の <script> は、iPhone で押している間の見た目(:active)がすぐ出るようにするための空の受け口 */
+  .btn,.wb,.fab,.boxbtn,.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter,.cnav,.gnav,.soc,.c-face,.tri,.pkc-tri,.menu-btn{-webkit-tap-highlight-color:transparent}
+  /* :active は、押せないただの箱にも付く(押している間、その箱と親がすべて当てはまる)。だから a と button に限る。.guide は使い方ガイドの <main> にも使っているクラス */
+  :is(a,button):is(.btn,.wb,.fab,.boxbtn,.cnav,.gnav,.soc,.tri,.pkc-tri):active:not([disabled],.off){scale:.97;filter:brightness(.93);transition:scale .08s ease,filter .08s ease}
+  :is(a,button):is(.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter):active:not([disabled]),.card:has(> .c-face:active){scale:.98;filter:brightness(.93);transition:scale .08s ease,filter .08s ease}
+  :is(.site-nav a,.nav a,.news li a,.event li a,.news-more,.toc a,.pkf a,.mx-link,.rnote a):active{opacity:.6}
 </style>
+<script>document.addEventListener("touchstart",function(){},{passive:true})</script>
 '''
 
 
@@ -125,17 +135,16 @@ def footer_nav(root, mode='lang'):
     return '\n'.join(out)
 
 
-# CONTENTS の列を送る ◀ ● ● ▶(トップの列と同じ動き)。列のすぐあとに置く。スクリプトは自分の前の2つ(列と、この箱)を見る
-CONTENTS_PAGER = '''<div class="pkc-pg" hidden><button class="pkc-tri prev" type="button" aria-label="前へ"></button><div class="pkc-pd"></div><button class="pkc-tri next" type="button" aria-label="次へ"></button></div>
+# CONTENTS の列を送る ◀ ▬ ▶(トップの列と同じ動き。まんなかは位置を示すバー)。列のすぐあとに置く。スクリプトは自分の前の2つ(列と、この箱)を見る
+CONTENTS_PAGER = '''<div class="pkc-pg" hidden><button class="pkc-tri prev" type="button" aria-label="前へ"></button><div class="pkc-pb" aria-hidden="true"><span></span></div><button class="pkc-tri next" type="button" aria-label="次へ"></button></div>
 <script>(function(){var pg=document.currentScript.previousElementSibling,row=pg&&pg.previousElementSibling;if(!row||!pg)return;
-  var pd=pg.querySelector(".pkc-pd"),prev=pg.querySelector(".prev"),next=pg.querySelector(".next"),items=[].slice.call(row.children),at=0;
+  var pb=pg.querySelector(".pkc-pb span"),prev=pg.querySelector(".prev"),next=pg.querySelector(".next"),items=[].slice.call(row.children);
   function left(it){return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft}
   function go(k){k=Math.max(0,Math.min(items.length-1,k));row.scrollTo({left:left(items[k]),behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
-  items.forEach(function(it,k){var b=document.createElement("button");b.type="button";b.addEventListener("click",function(){go(k)});pd.appendChild(b)});
-  function lab(){var en=/^en/i.test(document.documentElement.lang||"");prev.setAttribute("aria-label",en?"Previous":"前へ");next.setAttribute("aria-label",en?"Next":"次へ");[].forEach.call(pd.children,function(b,k){b.setAttribute("aria-label",en?"Item "+(k+1):(k+1)+"番目")})}   /* 読み上げ用の言葉は、表示の言語に合わせる */
+  function lab(){var en=/^en/i.test(document.documentElement.lang||"");prev.setAttribute("aria-label",en?"Previous":"前へ");next.setAttribute("aria-label",en?"Next":"次へ")}   /* 読み上げ用の言葉は、表示の言語に合わせる */
   lab();if(window.MutationObserver)new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-  function sync(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;at=0;items.forEach(function(it,k){if(left(it)<=row.scrollLeft+8)at=k});if(end&&row.scrollLeft>4)at=items.length-1;
-    [].forEach.call(pd.children,function(b,k){b.setAttribute("aria-current",k===at?"true":"false")});prev.disabled=row.scrollLeft<4;next.disabled=end;pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
+  function sync(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;
+    pb.style.setProperty("--w",(row.clientWidth/row.scrollWidth*100)+"%");pb.style.setProperty("--l",(row.scrollLeft/row.scrollWidth*100)+"%");prev.disabled=row.scrollLeft<4;next.disabled=end;pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
   prev.addEventListener("click",function(){var x=row.scrollLeft,k=0;items.forEach(function(it,i){if(left(it)<x-Math.min(40,it.offsetWidth/4))k=i});go(k)});
   next.addEventListener("click",function(){var x=row.scrollLeft,k=items.length-1;for(var i=0;i<items.length;i++){if(left(items[i])>x+4){k=i;break}}go(k)});
   row.addEventListener("scroll",function(){requestAnimationFrame(sync)},{passive:true});window.addEventListener("resize",sync);window.addEventListener("load",sync);sync()})();</script>'''
@@ -150,13 +159,11 @@ CONTENTS_CSS = '''<style>
   .pkc-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
   .pkc-row::-webkit-scrollbar{display:none}
   .pkc-row li{flex:none;margin:0;padding:0}
-  /* 列の下の ◀ ● ● ▶(トップの列と同じ形。2026-12-25 本人の指示「将来のことも考えて矢印つける」)。列が入りきらないときだけ出る。スクリプトが動かないときは出ない */
-  .pkc-pg{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px 0 0}
+  /* 列の下の ◀ ▬ ▶(トップの列と同じ形。2026-12-25 本人の指示「将来のことも考えて矢印つける」)。列が入りきらないときだけ出る。スクリプトが動かないときは出ない */
+  .pkc-pg{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0 0}
   .pkc-pg[hidden]{display:none}
-  .pkc-pd{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-  .pkc-pd button{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:background .2s,scale .2s}
-  .pkc-pd button::after{content:"";position:absolute;inset:-12px -6px}
-  .pkc-pd button[aria-current="true"]{background:#fff;scale:1.3}
+  .pkc-pb{position:relative;width:min(220px,40vw);height:4px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}   /* 列の位置を示すバー(トップの列、作品ページの .flow-bar と同じ形) */
+  .pkc-pb span{position:absolute;top:0;bottom:0;left:var(--l,0%);width:var(--w,40%);border-radius:4px;background:#fff}
   .pkc-tri{position:relative;display:grid;place-items:center;flex:none;width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer}
   .pkc-tri::after{content:"";position:absolute;inset:-12px 0 -12px -18px}.pkc-tri.next::after{inset:-12px -18px -12px 0}
   .pkc-tri::before{content:"";border-style:solid;border-color:transparent}
@@ -164,7 +171,7 @@ CONTENTS_CSS = '''<style>
   .pkc-tri.next::before{border-width:5px 0 5px 7px;border-left-color:#fff}
   .pkc-tri[disabled]{opacity:.25;cursor:default}
   .pkc-card{position:relative;display:block;width:163px;height:230px;border-radius:10px;overflow:hidden;text-decoration:none;transition:translate .2s ease}
-  .pkc-card:hover{translate:0 -4px}
+  @media (hover:hover){.pkc-card:hover{translate:0 -4px}}
   .pkc-card>img{display:block;width:100%;height:100%;object-fit:cover}
   .pkc-tool{display:flex;flex-direction:column}
   .pkc-tool .pkc-shot{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}

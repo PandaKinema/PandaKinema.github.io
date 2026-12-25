@@ -331,7 +331,7 @@ def render():
     for i, b in enumerate(BANNERS):
         if b.get('key') == 'brand':   # 看板バナー:パンダキネマの英字ロゴ
             copy = T(SITE.get('brand_copy_ja') or str(SITE.get('about_ja') or '').split('\n')[0], SITE.get('brand_copy_en') or str(SITE.get('about_en') or '').split('\n')[0])
-            slides.append('      <article class="slide s%d b-brand" style="--d:%ds"><h1 class="bb-h1"><img class="bb-logo" src="img/%s" alt="パンダキネマ PANDA KINEMA"%s></h1>%s%s<div class="bb-btns"><a class="wb" href="#board"><b class="ar" aria-hidden="true">▶︎</b>%s</a><a class="wb" href="#about"><b class="ar" aria-hidden="true">▶︎</b>%s</a></div></article>' % (
+            slides.append('      <article class="slide s%d b-brand" style="--d:%ds"><h1 class="bb-h1"><img class="bb-logo" src="img/%s" alt="パンダキネマ PANDA KINEMA" fetchpriority="high"%s></h1>%s%s<div class="bb-btns"><a class="wb" href="#board"><b class="ar" aria-hidden="true">▶︎</b>%s</a><a class="wb" href="#about"><b class="ar" aria-hidden="true">▶︎</b>%s</a></div></article>' % (
                 i + 1, i * slide, img(SITE.get('brand_logo') or 'logo_en.png'), '' if i == 0 else ' loading="lazy"',
                 ('<img class="bb-copyimg" src="img/%s" alt="%s">' % (img(SITE['brand_copy_image']), e(str(SITE.get('brand_copy_ja') or '')))) if SITE.get('brand_copy_image') else '<p class="bb-copy">%s</p>' % copy,
                 ('<p class="bb-lead">%s</p>' % lead(SITE.get('brand_lead_ja'), SITE.get('brand_lead_en'))) if SITE.get('brand_lead_ja') else '',
