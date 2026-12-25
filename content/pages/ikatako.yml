@@ -13,10 +13,6 @@ hero:
   fit: cover
   art_pos: 50% 0%
 bg2_image: img/page/i_bg_tex2.webp
-band_image: img/page/i_band.png
-band_image_color: white
-heading_icon: img/page/i_ika.png
-heading_icon_r: img/page/i_tako.png
 step_icon: img/page/i_ika.png
 catch_ja: 反射神経で生還せよ
 catch_en: Survive on your reflexes

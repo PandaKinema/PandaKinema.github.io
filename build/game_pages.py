@@ -1619,7 +1619,7 @@ TEMPLATE = r'''<!doctype html>
     .vnav[disabled]{opacity:0;pointer-events:none}
     .vdots{display:flex;justify-content:center;gap:8px;margin-top:18px}
     /* 画面幅いっぱいの黒帯=スクリーン */
-    .cinema{padding-top:80px;padding-bottom:76px}
+    .cinema{padding-top:68px;padding-bottom:72px}   /* ほかの項目(.band)と同じ余白。帯の模様を全作品で外したので、その分(上下に約18px)を詰めた(2026-12-25) */
     .cinema .sec-head{margin-bottom:28px}
     .screen-band{background:#070707;padding:34px 0}
     .cinema .vplayer{max-width:none;width:min(1400px,calc(100% - 120px));margin-inline:auto}
@@ -1632,8 +1632,7 @@ TEMPLATE = r'''<!doctype html>
     }
 
     /* ===== 帯:背景の色と帯・見出しの色を交互に ===== */
-    .band{position:relative;padding:68px 0 72px}
-    .band.tex{padding:86px 0 90px}
+    .band{position:relative;padding:68px 0 72px}   /* 模様のある項目(.tex)も同じ余白。帯の模様の分の上乗せ(18px)は、帯を全作品で外したのでやめた(2026-12-25) */
     .band>.wrap{position:relative;z-index:1}
     .band-c{z-index:2;background:var(--b2-bg);color:var(--b2-ink);--orn-c:currentColor;
       --sec-bg:var(--b2-ink);--sec-ink:var(--b2-bg);--accent:var(--b2-ink);--on-accent:var(--b2-bg)}
@@ -1644,6 +1643,9 @@ TEMPLATE = r'''<!doctype html>
     .gband.top{top:18px}
     .gband.bottom{bottom:18px;-webkit-mask-position:calc(var(--sx,0) * -1px) 0;mask-position:calc(var(--sx,0) * -1px) 0}
     .tex{background-image:var(--tex-c);background-size:var(--tex-size)}
+    /* 「どんなゲーム?」と購入がとなり合うときは、2つを1つの箱(.texrun)で包んで、模様をその箱に1枚で敷く。
+       項目ごとに敷くと、項目の高さが模様の高さの倍数にならないので、境目で模様が切れて見える(2026-12-25) */
+    .texrun>.tex{background-image:none}
     .band-c{background-image:var(--b2-img,none);background-size:var(--b2-size,auto)}
     .gband{display:var(--band-d,block)}
     .cast{display:flex;align-items:flex-end;justify-content:center;gap:4px;width:min(520px,90vw)}
@@ -2082,9 +2084,8 @@ TEMPLATE = r'''<!doctype html>
       .gnav{top:calc(min(56vh,420px) / 2);width:38px;height:38px}
       .gnav.prev{left:6px}.gnav.next{right:6px}
       .vplay{width:56px;height:56px;font-size:19px}
-      .cinema{padding:62px 0 62px}
+      .cinema{padding:50px 0 54px}
       .band{padding:50px 0 54px}
-      .band.tex{padding:66px 0 70px}
       .gband.top{top:14px}.gband.bottom{bottom:14px}
       .panel{padding:20px 16px;border-radius:16px}
       .chara-in{gap:28px}
@@ -2194,10 +2195,10 @@ TEMPLATE = r'''<!doctype html>
   </section>
 
   <!-- 4. どんなゲーム?(目的の要約+図) -->
-  <section class="band tex" id="rules" aria-labelledby="rules-title"{{st_rules}}>
+{{tex_open}}  <section class="band tex" id="rules" aria-labelledby="rules-title"{{st_rules}}>
     <div class="gband top" aria-hidden="true"></div><div class="gband bottom" aria-hidden="true"></div>
     <div class="wrap">
-      <header class="sec-head reveal"><p class="en" aria-hidden="true">HOW TO PLAY</p><div class="sec-row"><h2 class="pill sec-h" id="rules-title">{{L:どんなゲーム?|What kind of game?}}</h2></div></header>
+      <header class="sec-head reveal"><p class="en" aria-hidden="true">OVERVIEW</p><div class="sec-row"><h2 class="pill sec-h" id="rules-title">{{L:どんなゲーム?|What kind of game?}}</h2></div></header>
       <p class="summary">{{summary}}</p>
 {{tabs_html}}
       <div class="flow reveal-flow">
@@ -2237,7 +2238,7 @@ TEMPLATE = r'''<!doctype html>
       </div>
     </div>
     </div>
-  </section>
+  </section>{{tex_close}}
 
   <!-- 関連コンテンツ(編集画面の「関連コンテンツ」で選んだものだけ。なければ出ない) -->
 {{related_html}}
@@ -2635,6 +2636,13 @@ def render(key):
         tabs_html = '      <div class="ptabs reveal" role="tablist">%s</div>' % ''.join(
             '<button type="button" role="tab" aria-selected="%s">%s</button>' % ('true' if k == 0 else 'false', lab) for k, (lab, _, _, _) in enumerate(groups))
     credits = '\n'.join('    <div style="--i:%d"><dt>%s</dt><dd>%s</dd></div>' % (i, e(a), e(b)) for i, (a, b) in enumerate(g['credits']))
+    # 背景の模様のつなぎ目:「どんなゲーム?」と購入がとなり合い(ギャラリーを出していない)、背景の色も同じなら、2つを1つの箱で包んで模様を1枚で敷く。
+    # 項目ごとの色(編集画面「背景の色(項目ごと)」)は箱のほうに付ける(中の項目は透明)
+    sec_st = dict(g.get('sec_style', {}))
+    tex_run = not g.get('gallery_show') and sec_st.get('rules', '') == sec_st.get('buy', '')
+    tex_open = ('  <div class="tex texrun"%s>\n' % sec_st.get('rules', '')) if tex_run else ''
+    if tex_run:
+        sec_st.pop('rules', None); sec_st.pop('buy', None)
     v = dict(
         footer_nav=parts.footer_nav('../../', 'lang'),
         header_logo=imgname(g['site'].get('header_logo') or 'brand.png'),
@@ -2645,7 +2653,7 @@ def render(key):
         catch=br(e(g['catch'])), intro=rich_L(g['intro']), intro_img=g['intro_img'][0], intro_alt=e(g['intro_img'][1]), intro_cls=g['intro_img'][2],
         summary=rich_L(g['summary']),
         spec_html='\n'.join('            <div><dt>%s</dt><dd>%s</dd></div>' % (e(a), e(b)) for a, b in g['spec']),
-        steps_html=steps, tabs_html=tabs_html, **{'st_' + k: g.get('sec_style', {}).get(k, '') for k in ('video', 'story', 'rules', 'photo', 'buy')}, manual_ja=e(g['manual_ja']), manual_en=e(g['manual_en']), manual_tgt=(' target="_blank" rel="noopener"' if g['manual_ja'].startswith('http') else ''), manual_ar=('↗' if g['manual_ja'].startswith('http') else '→'),
+        steps_html=steps, tabs_html=tabs_html, **{'st_' + k: sec_st.get(k, '') for k in ('video', 'story', 'rules', 'photo', 'buy')}, tex_open=tex_open, tex_close='\n  </div>' if tex_run else '', manual_ja=e(g['manual_ja']), manual_en=e(g['manual_en']), manual_tgt=(' target="_blank" rel="noopener"' if g['manual_ja'].startswith('http') else ''), manual_ar=('↗' if g['manual_ja'].startswith('http') else '→'),
         gallery_html='\n'.join(['          <figure class="gslide"><button class="gitem" type="button" aria-label="%sを大きく見る"><img src="{{img:%s}}" alt="%s" loading="lazy"></button><figcaption>{{L:%s|%s}}</figcaption></figure>' % (e(t), f, e(t), e(t), e(te)) for f, t, te, c in g.get('gallery', [])]
                                 + ['          <figure class="gslide"><div class="gph">{{L:%s(準備中)|%s (coming soon)}}</div></figure>' % (e(t), e(te)) for t, te in g.get('gallery_todo', [])]),
         gdots_html=''.join('<button type="button" aria-label="%d枚目"%s></button>' % (i + 1, ' aria-current="true"' if i == 0 else '') for i in range(len(g.get('gallery', [])) + len(g.get('gallery_todo', [])))),
