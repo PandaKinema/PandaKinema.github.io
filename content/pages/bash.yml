@@ -6,6 +6,7 @@ logo_alt: BASH&SMASH! バッシュ&スマッシュ
 logo_buy: img/logo/bashlogo_4C.png
 logo_credits: img/logo/bashlogo_4C.png
 bg_color: main
+color3: "#0a0c0c"
 accent_color: black
 hero:
   art: img/page/bash_top.webp
@@ -127,7 +128,7 @@ credits:
     name_en: May 2026
 prefer_white: false
 sections:
-  video_bg: black
+  video_bg: third
   story_bg: main
   rules_bg: black
   photo_bg: main
