@@ -703,7 +703,7 @@
     .fab img{position:absolute;left:14px;bottom:7px;width:44px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));transition:rotate .2s ease,translate .2s ease}
     @media (hover:hover){.fab:hover img{translate:0 -4px}}
 
-    /* ===== スクロールの演出(見えたら再生、画面の外に出たら元に戻る) ===== */
+    /* ===== スクロールの演出(見えたら現れる。一度出したら出したまま) ===== */
     @media all{  /* 端末の「動きを減らす」設定に関係なく再生(パララックスと模様の横流れだけは設定に従う) */
       @keyframes float{to{translate:0 calc(var(--s,24px) * -.45)}}
       /* 遊び方の図:くり返し(1・2コマ=6秒、3コマ=8秒、4コマ=6秒)。スクリプトもスクロールもいらない */
@@ -1170,21 +1170,17 @@
   if(!left) lit(); else hero.forEach(function(i){ if(!i.complete){ i.addEventListener("load",function(){ if(--left<=0) lit() }); i.addEventListener("error",lit) } });
   setTimeout(lit,1500);
 
-  /* スクロール:見えたら再生、画面の外に出たら戻す(戻ってきたらもう一度) */
+  /* スクロール:見えたら現れる。一度出したら出したまま(2026-12-26 本人が決定。それまでは、画面の外に出たら戻して、戻ってきたらもう一度動かしていた) */
   var els=[].slice.call(document.querySelectorAll(".reveal,.reveal-credits,.reveal-cinema,.reveal-chara,.reveal-flow"));
   if("IntersectionObserver" in window){
-    /* 【プレビューの間だけの切り替え】アドレスの末尾に ?again=1 を付けると、前の動き(画面の外に出たら戻して、戻ってきたらもう一度)で見られる。
-       付けないときは、一度出したら出したまま。どちらにするか本人が決めたら、この切り替えは消す(2026-12-26) */
-    var again=/[?&]again=1(&|$)/.test(location.search);
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){
       var t=e.target;
       if(e.isIntersecting && e.intersectionRatio>=.06){   /* 6%見えたら出す(18%だと、背の高い箱は100pxほど入るまで空白だった) */
         if(t.classList.contains("reveal-flow")){   /* 遊び方のカード:まとめて左から順に(横にスクロールしても揺れない) */
           [].forEach.call(t.querySelectorAll(".step"),function(c,i){ clearTimeout(c._t); c._t=setTimeout(function(){ c.classList.add("on") },i*60) });
         } else t.classList.add("on");
-        if(!again) io.unobserve(t);
-      } else if(again && !e.isIntersecting){ clearTimeout(t._t); t.classList.remove("on");
-        if(t.classList.contains("reveal-flow")) [].forEach.call(t.querySelectorAll(".step"),function(c){ clearTimeout(c._t); c.classList.remove("on") }) }
+        io.unobserve(t);   /* 一度出したら、もう見張らない */
+      }
     }) },{threshold:[0,.06]});
     els.forEach(function(el){ io.observe(el) });
   } else els.forEach(function(el){ el.classList.add("on") });
