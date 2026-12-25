@@ -1447,6 +1447,7 @@ TEMPLATE = r'''<!doctype html>
     img{display:block;max-width:100%;height:auto}
     a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
     .wrap{width:min(1100px,calc(100% - 40px));margin-inline:auto}
+    .wrap.tailw{width:auto;margin-inline:max(16px,min(3vw,42px),calc((100vw - 1380px) / 2))}   /* CONTENTS とフッターの左右の余白は、ヘッダーと同じ決まり(どのページも同じ位置。中身は最大1380px) */
 
     /* ヘッダー:トップページと同じ形 */
     .site-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:#000;transition:background .3s ease}
@@ -2251,15 +2252,15 @@ TEMPLATE = r'''<!doctype html>
 </section>
 
 <!-- 6. CONTENTS:ほかのボードゲーム → ツール(トップと同じカード・少し小さめ)。中身は build/parts.py(全ページ同じ) -->
-<div class="wrap"><div class="dotline" aria-hidden="true"></div></div>
+<div class="wrap tailw"><div class="dotline" aria-hidden="true"></div></div>
 <section class="lineup-sec" id="lineup" aria-labelledby="contents-title">
-  <div class="wrap">
+  <div class="wrap tailw">
 {{pk_contents}}
   </div>
 </section>
 
 <!-- 共通フッターの案内(中身は build/parts.py。全ページ同じ) -->
-<div class="wrap"><div class="dotline" aria-hidden="true"></div>
+<div class="wrap tailw"><div class="dotline" aria-hidden="true"></div>
 {{footer_nav}}
 <footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note">{{L:<span class="gn">このサイトはアクセス解析に</span><span class="gn"><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</span>|This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a>}}</small></span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer></div>
 

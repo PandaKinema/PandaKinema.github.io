@@ -305,8 +305,8 @@
   .lineup-sec .dotline{margin-top:50px}
 
   .pkf-box{background:var(--foot)}
-  /* 広い画面:ヘッダー・CONTENTS・フッターの中身を、本文の紙(幅1100px)の左右にそろえる。背景は画面いっぱいのまま */
-  .lineup-sec.gut,.pkf-box.gut,.site-footer.gut{padding-left:max(16px,env(safe-area-inset-left,0px),calc(50% - 550px));padding-right:max(16px,env(safe-area-inset-right,0px),calc(50% - 550px))}
+  /* ヘッダー・CONTENTS・フッターの左右の余白は、どのページもトップと同じ決まり(中身は最大1380px)。本文の紙(幅1100px)だけが内側に入る。背景は画面いっぱいのまま */
+  .lineup-sec.gut,.pkf-box.gut,.site-footer.gut{padding-left:max(16px,env(safe-area-inset-left,0px),min(3vw,42px),calc((100vw - 1380px) / 2));padding-right:max(16px,env(safe-area-inset-right,0px),min(3vw,42px),calc((100vw - 1380px) / 2))}
   .site-header .bar.gut{padding-left:max(16px,env(safe-area-inset-left,0px),min(3vw,42px),calc((100vw - 1380px) / 2));padding-right:max(16px,env(safe-area-inset-right,0px),min(3vw,42px),calc((100vw - 1380px) / 2))}   /* ヘッダーの左右の余白は、どのページもトップと同じ決まり(ページを移ってもロゴとメニューが動かない。2026-12-25) */
   .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));background:var(--foot);color:#cdd2d4;font-size:12px}
   .site-footer a{color:inherit;font:400 14px var(--cond);letter-spacing:.08em;text-decoration:none}
