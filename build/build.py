@@ -320,7 +320,7 @@ def card(x, tool=False):
     return ('        <li class="card" style="--c1:%s;--c2:%s"><input class="sr" type="radio" name="%s" id="%s">'
             '<label class="c-face" for="%s">%s%s</label>'
             '<div class="c-open">%s<div class="o-txt">%s%s<div class="o-btns">%s</div></div>'
-            '<label class="o-x" for="%s-x" aria-label="とじる"></label></div></li>') % (
+            '<label class="o-x" for="%s-x"></label></div></li>') % (
         ACC(x), MAIN(x), group, cid, cid, face, new, art, tlogo(lg, 'o-logo'), info, bt, group)
 
 def render():
@@ -349,7 +349,7 @@ def render():
         durs[i] = clip(b, b.get('youtube'), b.get('video')) or clip_of(b['key'])
         slides.append('      <article class="slide s%d %s%s" style="--d:%ds;%s%s">%s<div class="b-art">%s</div><div class="b-in">%s<div class="b-btns">%s</div></div></article>' % (
             i + 1, cls, ' has-vid' if vd else '', i * slide, e(bg), (';--dur:%gs' % durs[i]) if durs[i] else '', vd, art, txt, bt))
-    bars = ''.join('<label for="br%d" style="--d:%ds%s" aria-label="%d枚目"><i></i></label>' % (i + 1, i * slide, (';--dur:%gs' % durs[i]) if durs.get(i) else '', i + 1) for i in range(n))
+    bars = ''.join('<label for="br%d" style="--d:%ds%s"><i></i></label>' % (i + 1, i * slide, (';--dur:%gs' % durs[i]) if durs.get(i) else '') for i in range(n))
     w = 100.0 / n; fd = 0.8 / total * 100
     cyc = ('    @keyframes cyc{0%%{opacity:0;visibility:hidden;z-index:1}%.3f%%{opacity:1;visibility:visible;z-index:2}%.3f%%{opacity:1;visibility:visible;z-index:2}%.3f%%{opacity:0;visibility:hidden;z-index:1}100%%{opacity:0;visibility:hidden;z-index:1}}\n'
            '    @keyframes fill{0%%{width:0}%.3f%%{width:100%%}%.3f%%,100%%{width:0}}\n'
@@ -377,7 +377,7 @@ def render():
     def vname(v):   # 動画のカードの作品名。英語表示では、その作品の遊びかた説明書の英語名(日本語のままだった)
         ja = GAME_NAME.get(v.get('work')) or v.get('title') or ''
         return T(ja, parts._title_en(str(v.get('work')), ja) if v.get('work') else ja)
-    vids = '\n'.join('        <li><button class="vid" type="button" data-yt="%s" aria-label="%s"><img %s alt="" loading="lazy"><span class="v-play" aria-hidden="true">▶</span><span class="v-t"><b>%s</b><small>%s</small></span>%s</button></li>'
+    vids = '\n'.join('        <li><button class="vid" type="button" data-yt="%s" data-title="%s"><img %s alt="" loading="lazy"><span class="v-play" aria-hidden="true">▶</span><span class="v-t"><b>%s</b><small>%s</small></span>%s</button></li>'
                      % (e(yt_id(v.get('youtube'))), e(GAME_NAME.get(v.get('work')) or v.get('title') or ''), vposter(v), vname(v), T(v.get('kind_ja'), v.get('kind_en')),
                         '' if v.get('youtube') else '<span class="v-soon">%s</span>' % L('準備中', 'Coming soon')) for v in VIDEOS if v.get('youtube'))   # 準備中(YouTubeのURLがない)ものは出さない
     tools = '\n'.join(card(t, tool=True) for t in TOOLS)

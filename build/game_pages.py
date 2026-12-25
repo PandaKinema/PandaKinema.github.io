@@ -544,7 +544,7 @@ def tower(nums, fall=0):
 def lflip(n, i):
     return '<span class="lf" style="--i:%d"><img class="c back" src="{{img:bc_ura.webp}}" alt=""><img class="c front" src="{{img:bc_%d.webp}}" alt="%dのカード"></span>' % (i, n, n)
 def pick(n, i, mark=''):
-    mk = '' if not mark else ('<b class="star" aria-label="バッティング"></b>' if mark == 'star' else '<b class="crown" aria-label="%s位">%s</b>' % (mark, mark))
+    mk = '' if not mark else ('<b class="star" role="img" aria-label="バッティング"></b>' if mark == 'star' else '<b class="crown" aria-label="%s位">%s</b>' % (mark, mark))
     return '<span class="pk%s" style="--i:%d">%s%s</span>' % (' sel' if mark else '', i, lflip(n, i), mk)
 def ltower(nums, fall=0, ruler=5):
     cs = ''.join('<img class="lt%s" style="--i:%d" src="{{img:bc_%d.webp}}" alt="%dのカード">' % ((' fall' if k < fall else (' stay' if fall else '')), k, n, n) for k, n in enumerate(nums))
@@ -2134,21 +2134,25 @@ TEMPLATE = r'''<!doctype html>
       .rel-row .bg-link{width:min(260px,72vw)}
       .site-footer{flex-direction:column;gap:8px;text-align:center}
     }
-  </style>
+      /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
+    .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
+    .skip:focus{top:8px}
+</style>
   <script>document.documentElement.className+=" js"</script>
 </head>
 <body>
+<a class="skip" href="#main"><span class="ja" lang="ja">本文へ移動</span><span class="en" lang="en">Skip to content</span></a>
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="../../"><img src="../../img/{{header_logo}}" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
     <nav class="site-nav" aria-label="サイト"><a href="../../#news"><span class="cap">NEWS</span></a><a href="../../#board"><span class="cap">BOARD GAME</span></a><a href="../../#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="../../#movie"><span class="cap">MOVIE</span></a><a href="../../rules/"><span class="cap">HOW TO PLAY</span></a><a href="../../#about"><span class="cap">ABOUT</span></a><a class="shop" href="{{shop}}" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang" role="group" aria-label="言語 / Language" hidden><button type="button" data-l="ja" aria-pressed="true"><span class="cap">JA</span></button><button type="button" data-l="en" aria-pressed="false"><span class="cap">EN</span></button></div>
-    <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
+    <label class="menu-btn" for="navtg"><i></i></label>
   </div>
 </header>
 
-<main class="key">
+<main id="main" class="key">
   <!-- 1. メインビジュアル:パッケージの絵をそのまま大きく -->
   <section class="hero {{hero_cls}}" style="{{hero_style}}" aria-labelledby="title">
     {{hero_art}}
@@ -2684,7 +2688,7 @@ def render(key):
         pk_contents=parts.contents('../../', 'lang', key),   # いちばん下の CONTENTS(共通パーツ)。「contents」は内容物の欄で使っている
         related_html=series_html(g, key) + related_html(g, key),
         video_hidden='' if g['videos'] else ' hidden',
-        ogp_meta=('  <meta property="og:url" content="https://pandakinema.com/games/%s/">\n  <meta property="og:image" content="https://pandakinema.com/img/%s">' % (key, imgname(g['ogp_image']))) if g.get('ogp_image') else '',
+        ogp_meta=('  <link rel="canonical" href="https://pandakinema.com/games/%s/">' % key) + (('\n  <meta property="og:url" content="https://pandakinema.com/games/%s/">\n  <meta property="og:image" content="https://pandakinema.com/img/%s">' % (key, imgname(g['ogp_image']))) if g.get('ogp_image') else ''),
     )
     s = TEMPLATE
     for _ in range(3):
