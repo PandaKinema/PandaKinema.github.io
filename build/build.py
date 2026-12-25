@@ -377,9 +377,15 @@ def render():
     def vname(v):   # 動画のカードの作品名。英語表示では、その作品の遊びかた説明書の英語名(日本語のままだった)
         ja = GAME_NAME.get(v.get('work')) or v.get('title') or ''
         return T(ja, parts._title_en(str(v.get('work')), ja) if v.get('work') else ja)
-    vids = '\n'.join('        <li><button class="vid" type="button" data-yt="%s" data-title="%s"><img %s alt="" loading="lazy"><span class="v-play" aria-hidden="true">▶</span><span class="v-t"><b>%s</b><small>%s</small></span>%s</button></li>'
+    GAME_PAGE = {g['key']: g.get('page') for g in GAMES}
+    def vmore(v):   # サムネイルの下:その作品の作品ページへ。再生中も見えるように、サムネイルの外に置く。作品ページがない動画には出さない
+        pg = GAME_PAGE.get(v.get('work'))
+        if not pg:
+            return ''
+        return '<a class="v-more" href="%s"%s>%s<span aria-hidden="true">→</span></a>' % (e(pg), ext(pg), L('作品ページへ', 'Game page'))
+    vids = '\n'.join('        <li><button class="vid" type="button" data-yt="%s" data-title="%s"><img %s alt="" loading="lazy"><span class="v-play" aria-hidden="true">▶</span><span class="v-t"><b>%s</b><small>%s</small></span>%s</button>%s</li>'
                      % (e(yt_id(v.get('youtube'))), e(GAME_NAME.get(v.get('work')) or v.get('title') or ''), vposter(v), vname(v), T(v.get('kind_ja'), v.get('kind_en')),
-                        '' if v.get('youtube') else '<span class="v-soon">%s</span>' % L('準備中', 'Coming soon')) for v in VIDEOS if v.get('youtube'))   # 準備中(YouTubeのURLがない)ものは出さない
+                        '' if v.get('youtube') else '<span class="v-soon">%s</span>' % L('準備中', 'Coming soon'), vmore(v)) for v in VIDEOS if v.get('youtube'))   # 準備中(YouTubeのURLがない)ものは出さない
     tools = '\n'.join(card(t, tool=True) for t in TOOLS)
     tools += '\n        <li class="card soon"><span>COMING SOON</span></li>'
 
