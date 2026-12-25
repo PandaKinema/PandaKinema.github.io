@@ -505,9 +505,13 @@
   .rating dt{font-size:16px;font-weight:900;line-height:1.5}
   .rating dd{margin:2px 0 0;font-size:14px;line-height:1.75}
 
+    /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
+    .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
+    .skip:focus{top:8px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main"><span class="en" lang="en">Skip to content</span></a>
 <header class="site-header">
   <div class="bar gut">
     <a class="brand" href="../../../../" aria-label="PANDA KINEMA home"><img src="../../../../img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA" width="240" height="240"></a>
@@ -515,7 +519,7 @@
     <nav class="site-nav" aria-label="Site"><a href="../../../../#news">NEWS</a><a href="../../../../#board">BOARD GAME</a><a href="../../../../#tools">PLAY&amp;TOOLS</a><a href="../../../../#movie">MOVIE</a><a href="../../../../rules/">HOW TO PLAY</a><a href="../../../../#about">ABOUT</a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener">SHOP<i aria-hidden="true">↗</i></a></nav>
     <!-- 言語:日本語版と英語版は別のURL。押すと、いま読んでいる章の位置のままもう一方へ -->
     <nav class="lang" aria-label="Language"><a href="../" hreflang="ja" lang="ja" data-l="ja">JA</a><a href="./" hreflang="en" lang="en" data-l="en" aria-current="page">EN</a></nav>
-    <label class="menu-btn" for="navtg" aria-label="Menu"><i></i></label>
+    <label class="menu-btn" for="navtg"><i></i></label>
   </div>
 </header>
 
@@ -524,7 +528,7 @@
   <div class="cover">
     <div class="inner gut">
       <div class="title-block">
-        <h1 class="h1"><img src="../../../../img/logo/logo_ikatako.png?v=02d95a4c" alt="IKATAKO"></h1>
+        <h1 class="h1"><img src="../../../../img/logo/logo_ikatako.png?v=02d95a4c" width="1270" height="340" alt="IKATAKO"></h1>
         <p class="doc-name"><span class="en">How to Play (Web edition)</span></p>
         <dl class="spec">
           <div><dt><span class="en">Players</span></dt><dd><span class="en">1–6</span></dd></div>
@@ -558,7 +562,7 @@
       </ol>
     </nav>
 
-    <main class="content">
+    <main id="main" class="content">
 
       <!-- 動画(作品の meta.yml に youtube があるときだけ) -->
 

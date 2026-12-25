@@ -15,6 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:description" content="イカタコ:めくられたカードに正しく反応し、できるだけ多くの得点を集めて生還を目指す潜水系リアクションゲーム。1〜6人。パンダキネマ。">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pandakinema.com/games/ikatako/">
   <meta property="og:url" content="https://pandakinema.com/games/ikatako/">
   <meta property="og:image" content="https://pandakinema.com/img/share/ogp_ikatako_ticket.png">
   <style>
@@ -873,21 +874,25 @@
       .rel-row .bg-link{width:min(260px,72vw)}
       .site-footer{flex-direction:column;gap:8px;text-align:center}
     }
-  </style>
+      /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
+    .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
+    .skip:focus{top:8px}
+</style>
   <script>document.documentElement.className+=" js"</script>
 </head>
 <body>
+<a class="skip" href="#main"><span class="ja" lang="ja">本文へ移動</span><span class="en" lang="en">Skip to content</span></a>
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="../../"><img src="../../img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
     <nav class="site-nav" aria-label="サイト"><a href="../../#news"><span class="cap">NEWS</span></a><a href="../../#board"><span class="cap">BOARD GAME</span></a><a href="../../#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="../../#movie"><span class="cap">MOVIE</span></a><a href="../../rules/"><span class="cap">HOW TO PLAY</span></a><a href="../../#about"><span class="cap">ABOUT</span></a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang" role="group" aria-label="言語 / Language" hidden><button type="button" data-l="ja" aria-pressed="true"><span class="cap">JA</span></button><button type="button" data-l="en" aria-pressed="false"><span class="cap">EN</span></button></div>
-    <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
+    <label class="menu-btn" for="navtg"><i></i></label>
   </div>
 </header>
 
-<main class="key">
+<main id="main" class="key">
   <!-- 1. メインビジュアル:パッケージの絵をそのまま大きく -->
   <section class="hero hero-cover light" style="--lw:600px;--lar:3.7353;--hero-bg:#0d3b72;--hero-ink:#ffffff;--hero-ink:#ffffff;--art-pos:50% 0%" aria-labelledby="title">
     <div class="hero-art"><div class="art-wrap" style="--ar:1.4283;--fx:0.5"><div class="art-fill edge" style="--edge-l:linear-gradient(#014174 0.0%,#0d3b72 8.3%,#0a3970 16.7%,#0d3a6e 25.0%,#0d3d76 33.3%,#123269 41.7%,#0467b5 50.0%,#0569b7 58.3%,#025fad 66.7%,#045daa 75.0%,#0055a5 83.3%,#0557a4 91.7%,#02529b 100.0%);--edge-r:linear-gradient(#06427a 0.0%,#0f3871 8.3%,#0d396e 16.7%,#0a3c71 25.0%,#113468 33.3%,#04427e 41.7%,#0556a5 50.0%,#004e9d 58.3%,#014fa0 66.7%,#044696 75.0%,#054293 83.3%,#053d89 91.7%,#013f88 100.0%)"></div><div class="art-box"><img class="art-bg" src="../../img/page/ikatako_top.webp?v=97284767" alt="" fetchpriority="high"></div></div></div>

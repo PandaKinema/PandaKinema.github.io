@@ -15,6 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:description" content="モコチャカ:場に見えている3枚のカードの動物を数えて、素早く名前を呼ぶ2〜4人用のカードゲーム。パンダキネマ。">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pandakinema.com/games/moko/">
   <meta property="og:url" content="https://pandakinema.com/games/moko/">
   <meta property="og:image" content="https://pandakinema.com/img/share/ogp_mokochaka_ticket.png">
   <style>
@@ -810,21 +811,25 @@
       .rel-row .bg-link{width:min(260px,72vw)}
       .site-footer{flex-direction:column;gap:8px;text-align:center}
     }
-  </style>
+      /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
+    .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
+    .skip:focus{top:8px}
+</style>
   <script>document.documentElement.className+=" js"</script>
 </head>
 <body>
+<a class="skip" href="#main"><span class="ja" lang="ja">本文へ移動</span><span class="en" lang="en">Skip to content</span></a>
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="../../"><img src="../../img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
     <nav class="site-nav" aria-label="サイト"><a href="../../#news"><span class="cap">NEWS</span></a><a href="../../#board"><span class="cap">BOARD GAME</span></a><a href="../../#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="../../#movie"><span class="cap">MOVIE</span></a><a href="../../rules/"><span class="cap">HOW TO PLAY</span></a><a href="../../#about"><span class="cap">ABOUT</span></a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang" role="group" aria-label="言語 / Language" hidden><button type="button" data-l="ja" aria-pressed="true"><span class="cap">JA</span></button><button type="button" data-l="en" aria-pressed="false"><span class="cap">EN</span></button></div>
-    <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
+    <label class="menu-btn" for="navtg"><i></i></label>
   </div>
 </header>
 
-<main class="key">
+<main id="main" class="key">
   <!-- 1. メインビジュアル:パッケージの絵をそのまま大きく -->
   <section class="hero hero-cover light" style="--lw:600px;--lar:5.3417;--hero-bg:#f4b4cb;--hero-ink:#39278b;--hero-ink:#39278b;--art-pos:50% 0%" aria-labelledby="title">
     <div class="hero-art"><div class="art-wrap" style="--ar:1.4283;--fx:0.5"><div class="art-fill" style="background-image:url(../../img/page/moko_side.png?v=5f2ad908)"></div><div class="art-box"><img class="art-bg" src="../../img/page/moko_top_bg.png?v=56745f57" alt="" fetchpriority="high"><img class="aly m-spin" style="--x:30.585%;--y:8.683%;--w:11.356%;--r:0deg;--dl:0.20s;--sp:26s" src="../../img/page/moko_top_p0.png?v=bb244ef3" alt=""><img class="aly m-spin-r" style="--x:43.927%;--y:7.709%;--w:12.134%;--r:0deg;--dl:0.32s;--sp:31s" src="../../img/page/moko_top_p1.png?v=618b82bb" alt=""><img class="aly m-spin" style="--x:58.059%;--y:8.683%;--w:11.356%;--r:0deg;--dl:0.44s;--sp:36s" src="../../img/page/moko_top_p2.png?v=dfd1f77b" alt=""><img class="aly m-spin" style="--x:30.585%;--y:27.757%;--w:11.356%;--r:0deg;--dl:0.56s;--sp:26s" src="../../img/page/moko_top_p3.png?v=13846864" alt=""><img class="aly m-spin" style="--x:44.298%;--y:27.757%;--w:11.404%;--r:0deg;--dl:0.68s;--sp:31s" src="../../img/page/moko_top_p4.png?v=ddc40760" alt=""><img class="aly m-spin" style="--x:58.059%;--y:27.757%;--w:11.356%;--r:0deg;--dl:0.80s;--sp:36s" src="../../img/page/moko_top_p5.png?v=957a7f33" alt=""><img class="aly m-spin" style="--x:30.585%;--y:46.728%;--w:11.356%;--r:0deg;--dl:0.92s;--sp:26s" src="../../img/page/moko_top_p6.png?v=8ab6564d" alt=""><img class="aly m-spin-r" style="--x:43.927%;--y:45.685%;--w:12.134%;--r:0deg;--dl:1.04s;--sp:31s" src="../../img/page/moko_top_p7.png?v=3d6ae1f6" alt=""><img class="aly m-spin" style="--x:58.059%;--y:46.728%;--w:11.356%;--r:0deg;--dl:1.16s;--sp:36s" src="../../img/page/moko_top_p8.png?v=c4739aad" alt=""></div></div></div>

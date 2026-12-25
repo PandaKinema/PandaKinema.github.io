@@ -498,9 +498,13 @@
   .wcard{width:min(220px,100%);box-shadow:0 2px 6px rgba(0,0,0,.25)}
   .youwin{width:min(230px,100%)}
 
+    /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
+    .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
+    .skip:focus{top:8px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main"><span class="ja" lang="ja"><span class="bx">本文へ<wbr>移動</span></span></a>
 <header class="site-header">
   <div class="bar gut">
     <a class="brand" href="../../../" aria-label="PANDA KINEMA トップへ"><img src="../../../img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA" width="240" height="240"></a>
@@ -508,7 +512,7 @@
     <nav class="site-nav" aria-label="サイト"><a href="../../../#news">NEWS</a><a href="../../../#board">BOARD GAME</a><a href="../../../#tools">PLAY&amp;TOOLS</a><a href="../../../#movie">MOVIE</a><a href="../../../rules/">HOW TO PLAY</a><a href="../../../#about">ABOUT</a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener">SHOP<i aria-hidden="true">↗</i></a></nav>
     <!-- 言語:日本語版と英語版は別のURL。押すと、いま読んでいる章の位置のままもう一方へ -->
     <nav class="lang" aria-label="言語 / Language"><a href="./" hreflang="ja" lang="ja" data-l="ja" aria-current="page">JA</a><a href="en/" hreflang="en" lang="en" data-l="en">EN</a></nav>
-    <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
+    <label class="menu-btn" for="navtg"><i></i></label>
   </div>
 </header>
 
@@ -518,7 +522,7 @@
     <div class="inner gut">
       <div class="title-block">
         <p class="series"><img src="../../../img/site/mini_theatre_logo_02.png?v=bc721aad" alt="MINI THEATRE SERIES 02"></p>
-        <h1 class="h1"><img src="../../../img/logo/bashlogo_4C.png?v=05a46cc7" alt="BASH&SMASH! バッシュ&スマッシュ"></h1>
+        <h1 class="h1"><img src="../../../img/logo/bashlogo_4C.png?v=05a46cc7" width="620" height="490" alt="BASH&SMASH! バッシュ&スマッシュ"></h1>
         <p class="doc-name"><span class="ja"><span class="bx">遊びかた説明書(WEB版)</span></span></p>
         <dl class="spec">
           <div><dt><span class="ja"><span class="bx">人数</span></span></dt><dd><span class="ja"><span class="bx">2人</span></span></dd></div>
@@ -552,7 +556,7 @@
       </ol>
     </nav>
 
-    <main class="content">
+    <main id="main" class="content">
 
       <!-- 動画(作品の meta.yml に youtube があるときだけ) -->
 

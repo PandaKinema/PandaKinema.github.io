@@ -15,6 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:description" content="BASH&amp;SMASH!(バッシュ&amp;スマッシュ):手札から1枚出すだけの、格闘ゲーム風の読み合いゲーム。2人用。パンダキネマ。">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pandakinema.com/games/bash/">
   <meta property="og:url" content="https://pandakinema.com/games/bash/">
   <meta property="og:image" content="https://pandakinema.com/img/share/ogp_bash_ticket.png">
   <style>
@@ -767,21 +768,25 @@
       .rel-row .bg-link{width:min(260px,72vw)}
       .site-footer{flex-direction:column;gap:8px;text-align:center}
     }
-  </style>
+      /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
+    .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
+    .skip:focus{top:8px}
+</style>
   <script>document.documentElement.className+=" js"</script>
 </head>
 <body>
+<a class="skip" href="#main"><span class="ja" lang="ja">本文へ移動</span><span class="en" lang="en">Skip to content</span></a>
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="../../"><img src="../../img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
     <nav class="site-nav" aria-label="サイト"><a href="../../#news"><span class="cap">NEWS</span></a><a href="../../#board"><span class="cap">BOARD GAME</span></a><a href="../../#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="../../#movie"><span class="cap">MOVIE</span></a><a href="../../rules/"><span class="cap">HOW TO PLAY</span></a><a href="../../#about"><span class="cap">ABOUT</span></a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang" role="group" aria-label="言語 / Language" hidden><button type="button" data-l="ja" aria-pressed="true"><span class="cap">JA</span></button><button type="button" data-l="en" aria-pressed="false"><span class="cap">EN</span></button></div>
-    <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
+    <label class="menu-btn" for="navtg"><i></i></label>
   </div>
 </header>
 
-<main class="key">
+<main id="main" class="key">
   <!-- 1. メインビジュアル:パッケージの絵をそのまま大きく -->
   <section class="hero hero-cover light" style="--lw:213px;--lar:1.2653;--hero-bg:#090303;--hero-ink:#ffffff;--hero-ink:#ffffff;--art-pos:50% 0%" aria-labelledby="title">
     <div class="hero-art"><div class="art-wrap" style="--ar:1.4283;--fx:0.5"><div class="art-fill" style="background-image:url(../../img/page/bash_side.webp?v=de96447e)"></div><div class="art-box"><img class="art-bg" src="../../img/page/bash_top.webp?v=7b00ee81" alt="" fetchpriority="high"></div></div></div>

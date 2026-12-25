@@ -479,9 +479,13 @@
   /* よくある質問:説明書と同じく質問は赤 */
   .qa dt{color:var(--hl)}
 
+    /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
+    .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
+    .skip:focus{top:8px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main"><span class="ja" lang="ja"><span class="bx">本文へ<wbr>移動</span></span></a>
 <header class="site-header">
   <div class="bar gut">
     <a class="brand" href="../../../" aria-label="PANDA KINEMA トップへ"><img src="../../../img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA" width="240" height="240"></a>
@@ -489,7 +493,7 @@
     <nav class="site-nav" aria-label="サイト"><a href="../../../#news">NEWS</a><a href="../../../#board">BOARD GAME</a><a href="../../../#tools">PLAY&amp;TOOLS</a><a href="../../../#movie">MOVIE</a><a href="../../../rules/">HOW TO PLAY</a><a href="../../../#about">ABOUT</a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener">SHOP<i aria-hidden="true">↗</i></a></nav>
     <!-- 言語:日本語版と英語版は別のURL。押すと、いま読んでいる章の位置のままもう一方へ -->
     <nav class="lang" aria-label="言語 / Language"><a href="./" hreflang="ja" lang="ja" data-l="ja" aria-current="page">JA</a><a href="en/" hreflang="en" lang="en" data-l="en">EN</a></nav>
-    <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
+    <label class="menu-btn" for="navtg"><i></i></label>
   </div>
 </header>
 
@@ -498,7 +502,7 @@
   <div class="cover">
     <div class="inner gut">
       <div class="title-block">
-        <h1 class="h1"><img src="../../../img/logo/trico_logo_purple.png?v=5670a940" alt="TRICO!(トリコ)"></h1>
+        <h1 class="h1"><img src="../../../img/logo/trico_logo_purple.png?v=5670a940" width="1021" height="382" alt="TRICO!(トリコ)"></h1>
         <p class="doc-name"><span class="ja"><span class="bx">遊びかた説明書(WEB版)</span></span></p>
         <dl class="spec">
           <div><dt><span class="ja"><span class="bx">人数</span></span></dt><dd><span class="ja"><span class="bx">2〜3人</span></span></dd></div>
@@ -536,7 +540,7 @@
       </ol>
     </nav>
 
-    <main class="content">
+    <main id="main" class="content">
 
       <!-- 動画(作品の meta.yml に youtube があるときだけ) -->
 
@@ -689,8 +693,8 @@
           <p class="ja"><span class="bx">獲得した<wbr>カードが<wbr>3色に<wbr>なったら、<em><wbr>「トリコ!」</em>と<wbr>宣言します。<br>宣言した<wbr>プレイヤーは<wbr>ラウンドの<wbr>勝者と<wbr>なり、<b><wbr>トリコマーカーを<wbr>1つ<wbr>獲得します。</b><br>また、<em><wbr>トリコに<wbr>なった<wbr>3枚の<wbr>カードが<wbr>いずれも<wbr>同じ<wbr>数字だった<wbr>場合は<wbr>トリコマーカーを<wbr>2つ<wbr>獲得し、<wbr>ゲームの<wbr>勝者と<wbr>なります。</em></span></p>
           
           <div class="viz split" role="img" aria-label="3色になったら「トリコ!」でトリコマーカーを1つ獲得。3枚がいずれも同じ数字ならトリコマーカーを2つ獲得">
-            <div class="grp"><span class="tag hl"><span class="ja"><span class="bx">「トリコ!」</span></span></span><div class="row"><span class="card"><img src="../../../img/parts/tcr_p24.webp?v=8bfd167e" alt=""></span><span class="card"><img src="../../../img/parts/tcr_y6.webp?v=664a919d" alt=""></span><span class="card"><img src="../../../img/parts/tcr_r15.webp?v=a36c45bf" alt=""></span></div><span class="tc-marks" aria-label="トリコマーカー1つ"><img src="../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span></div>
-            <div class="grp"><span class="tag hl"><span class="ja"><span class="bx">いずれも<wbr>同じ<wbr>数字</span></span></span><div class="row"><span class="card"><img src="../../../img/parts/tcr_p12.webp?v=4b717c55" alt=""></span><span class="card"><img src="../../../img/parts/tcr_y12.webp?v=e090c5c6" alt=""></span><span class="card"><img src="../../../img/parts/tcr_r12.webp?v=d2f8ea0f" alt=""></span></div><span class="tc-marks" aria-label="トリコマーカー2つ"><img src="../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span></div>
+            <div class="grp"><span class="tag hl"><span class="ja"><span class="bx">「トリコ!」</span></span></span><div class="row"><span class="card"><img src="../../../img/parts/tcr_p24.webp?v=8bfd167e" alt=""></span><span class="card"><img src="../../../img/parts/tcr_y6.webp?v=664a919d" alt=""></span><span class="card"><img src="../../../img/parts/tcr_r15.webp?v=a36c45bf" alt=""></span></div><span class="tc-marks" role="img" aria-label="トリコマーカー1つ"><img src="../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span></div>
+            <div class="grp"><span class="tag hl"><span class="ja"><span class="bx">いずれも<wbr>同じ<wbr>数字</span></span></span><div class="row"><span class="card"><img src="../../../img/parts/tcr_p12.webp?v=4b717c55" alt=""></span><span class="card"><img src="../../../img/parts/tcr_y12.webp?v=e090c5c6" alt=""></span><span class="card"><img src="../../../img/parts/tcr_r12.webp?v=d2f8ea0f" alt=""></span></div><span class="tc-marks" role="img" aria-label="トリコマーカー2つ"><img src="../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span></div>
           </div>
           <div class="box">
             <h4><span class="ja"><span class="bx">誰も<wbr>トリコに<wbr>ならなかった<wbr>時</span></span></h4>

@@ -10,6 +10,7 @@
 <meta property="og:site_name" content="パンダキネマ">
 <meta property="og:type" content="website">
 <meta property="og:description" content="パンダキネマのボードゲームの遊びかた説明書(WEB版)。日本語と英語で読めます。">
+<link rel="canonical" href="https://pandakinema.com/rules/">
 <meta property="og:url" content="https://pandakinema.com/rules/">
 <meta property="og:image" content="https://pandakinema.com/img/share/ogp_top_ticket.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -112,20 +113,24 @@
   .site-footer .ga-note a{font:inherit;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}
   @media (max-width:650px){ .site-footer{flex-direction:column;gap:8px;text-align:center} }
   @media (prefers-reduced-motion:reduce){ .face{transition:none} }
+    /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
+    .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
+    .skip:focus{top:8px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main"><span class="ja" lang="ja"><span class="bx">本文へ<wbr>移動</span></span><span class="en" lang="en">Skip to content</span></a>
 <header class="site-header">
   <div class="bar gut">
     <a class="brand" href="../" aria-label="PANDA KINEMA トップへ"><img src="../img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA" width="240" height="240"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
     <nav class="site-nav" aria-label="サイト"><a href="../#news">NEWS</a><a href="../#board">BOARD GAME</a><a href="../#tools">PLAY&amp;TOOLS</a><a href="../#movie">MOVIE</a><a href="../rules/">HOW TO PLAY</a><a href="../#about">ABOUT</a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener">SHOP<i aria-hidden="true">↗</i></a></nav>
     <div class="lang" role="group" aria-label="言語 / Language"><button type="button" data-l="ja" aria-pressed="true">JA</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
-    <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
+    <label class="menu-btn" for="navtg"><i></i></label>
   </div>
 </header>
 
-<main class="gut">
+<main id="main" class="gut">
   <div class="head">
     <h1>How to Play</h1>
     <p class="sub"><span class="ja"><span class="bx">遊びかた説明書(WEB版)</span></span><span class="en">Web edition</span></p>   <!-- 英語は見出しが How to Play なので、ここは「Web edition」だけ(同じ言葉が2回続いていた) -->
@@ -205,7 +210,7 @@
 </style>
 <script>document.addEventListener("touchstart",function(){},{passive:true})</script>
 
-<nav class="pkf" aria-label="フッターの案内" aria-label-en="Footer">
+<nav class="pkf" aria-label="フッターの案内">
   <div class="pkf-g"><p class="pkf-h"><span class="ja"><span class="bx">ご利用案内</span></span><span class="en">Support</span></p><ul><li><a href="../rules/"><span class="ja"><span class="bx">遊びかた説明書</span></span><span class="en">How to Play</span></a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="ja"><span class="bx">公式通販(BOOTH)</span></span><span class="en">Shop (BOOTH)</span><i aria-hidden="true">↗</i></a></li><li><a href="mailto:pandak11415@gmail.com"><span class="ja"><span class="bx">お問い合わせ</span></span><span class="en">Contact</span></a></li></ul></div>
   <div class="pkf-g"><p class="pkf-h"><span class="ja"><span class="bx">パンダキネマ</span></span><span class="en">Panda Kinema</span></p><ul><li><a href="../#about"><span class="ja"><span class="bx">パンダキネマに<wbr>ついて</span></span><span class="en">About</span></a></li><li><a href="../#news"><span class="ja"><span class="bx">新着情報</span></span><span class="en">News</span></a></li><li><a href="../#event"><span class="ja"><span class="bx">出展情報</span></span><span class="en">Events</span></a></li></ul></div>
 </nav>

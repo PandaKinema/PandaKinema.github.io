@@ -15,6 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:description" content="TRICO!(トリコ):カードを出し合い、場に出た色の数で勝敗が決まる「アピール」をくり返して3色をそろえる、2〜3人用のカードゲーム。パンダキネマ。">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pandakinema.com/games/trico/">
   <meta property="og:url" content="https://pandakinema.com/games/trico/">
   <meta property="og:image" content="https://pandakinema.com/img/share/ogp_trico_ticket.png">
   <style>
@@ -842,21 +843,25 @@
       .rel-row .bg-link{width:min(260px,72vw)}
       .site-footer{flex-direction:column;gap:8px;text-align:center}
     }
-  </style>
+      /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
+    .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
+    .skip:focus{top:8px}
+</style>
   <script>document.documentElement.className+=" js"</script>
 </head>
 <body>
+<a class="skip" href="#main"><span class="ja" lang="ja">本文へ移動</span><span class="en" lang="en">Skip to content</span></a>
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="../../"><img src="../../img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
     <nav class="site-nav" aria-label="サイト"><a href="../../#news"><span class="cap">NEWS</span></a><a href="../../#board"><span class="cap">BOARD GAME</span></a><a href="../../#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="../../#movie"><span class="cap">MOVIE</span></a><a href="../../rules/"><span class="cap">HOW TO PLAY</span></a><a href="../../#about"><span class="cap">ABOUT</span></a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang" role="group" aria-label="言語 / Language" hidden><button type="button" data-l="ja" aria-pressed="true"><span class="cap">JA</span></button><button type="button" data-l="en" aria-pressed="false"><span class="cap">EN</span></button></div>
-    <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
+    <label class="menu-btn" for="navtg"><i></i></label>
   </div>
 </header>
 
-<main class="key">
+<main id="main" class="key">
   <!-- 1. メインビジュアル:パッケージの絵をそのまま大きく -->
   <section class="hero hero-cover light" style="--lw:449px;--lar:2.6728;--hero-bg:#fdd000;--hero-ink:#664498;--hero-ink:#664498;--art-pos:50% 0%" aria-labelledby="title">
     <div class="hero-art"><div class="art-wrap" style="--ar:1.4283;--fx:0.5"><div class="art-fill" style="background-image:url(../../img/page/trico_side.png?v=bc48b3c1)"></div><div class="art-box"><img class="art-bg" src="../../img/page/trico_top_bg.png?v=1773f796" alt="" fetchpriority="high"><img class="aly m-pop" style="--x:31.734%;--y:6.709%;--w:7.996%;--r:0deg;--dl:0.20s;--sp:26s" src="../../img/page/trico_top_p0.png?v=d67937a9" alt=""><img class="aly m-pop" style="--x:58.521%;--y:6.781%;--w:10.545%;--r:0deg;--dl:0.32s;--sp:31s" src="../../img/page/trico_top_p1.png?v=acd3a400" alt=""><img class="aly m-hop" style="--x:34.183%;--y:19.201%;--w:32.984%;--r:0deg;--dl:0.44s;--sp:36s" src="../../img/page/trico_top_p2.png?v=520db485" alt=""><img class="aly m-pop" style="--x:31.884%;--y:46.181%;--w:8.846%;--r:0deg;--dl:0.56s;--sp:26s" src="../../img/page/trico_top_p3.png?v=26f19fcd" alt=""></div></div></div>

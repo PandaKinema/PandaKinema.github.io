@@ -15,6 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:description" content="ビビルの塔:数字カードを同時に出し、高い塔を建てて得点を競う2〜4人用のカードゲーム。パンダキネマ。">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pandakinema.com/games/bibilu/">
   <meta property="og:url" content="https://pandakinema.com/games/bibilu/">
   <meta property="og:image" content="https://pandakinema.com/img/share/ogp_bibilu_ticket.png">
   <style>
@@ -728,21 +729,25 @@
       .rel-row .bg-link{width:min(260px,72vw)}
       .site-footer{flex-direction:column;gap:8px;text-align:center}
     }
-  </style>
+      /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
+    .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
+    .skip:focus{top:8px}
+</style>
   <script>document.documentElement.className+=" js"</script>
 </head>
 <body>
+<a class="skip" href="#main"><span class="ja" lang="ja">本文へ移動</span><span class="en" lang="en">Skip to content</span></a>
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="../../"><img src="../../img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
     <nav class="site-nav" aria-label="サイト"><a href="../../#news"><span class="cap">NEWS</span></a><a href="../../#board"><span class="cap">BOARD GAME</span></a><a href="../../#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="../../#movie"><span class="cap">MOVIE</span></a><a href="../../rules/"><span class="cap">HOW TO PLAY</span></a><a href="../../#about"><span class="cap">ABOUT</span></a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang" role="group" aria-label="言語 / Language" hidden><button type="button" data-l="ja" aria-pressed="true"><span class="cap">JA</span></button><button type="button" data-l="en" aria-pressed="false"><span class="cap">EN</span></button></div>
-    <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
+    <label class="menu-btn" for="navtg"><i></i></label>
   </div>
 </header>
 
-<main class="key">
+<main id="main" class="key">
   <!-- 1. メインビジュアル:パッケージの絵をそのまま大きく -->
   <section class="hero hero-cover light" style="--lw:600px;--lar:3.6066;--hero-bg:#5ba497;--hero-ink:#000000;--hero-ink:#fff5d7;--art-pos:50% 0%" aria-labelledby="title">
     <div class="hero-art"><div class="art-wrap" style="--ar:1.4283;--fx:0.5"><div class="art-fill edge" style="--edge-l:linear-gradient(#469891 0.0%,#649e90 8.3%,#75aa94 16.7%,#7aa589 25.0%,#779468 33.3%,#d6c34b 41.7%,#9c8525 50.0%,#d5bf45 58.3%,#766b2d 66.7%,#583e33 75.0%,#5b4132 83.3%,#543d31 91.7%,#553e34 100.0%);--edge-r:linear-gradient(#aecaab 0.0%,#6fb08c 8.3%,#7bb38b 16.7%,#79ad7a 25.0%,#8ca471 33.3%,#8d742f 41.7%,#e3c135 50.0%,#ecd247 58.3%,#6f4a32 66.7%,#c0741c 75.0%,#cf8620 83.3%,#cc8725 91.7%,#cb851b 100.0%)"></div><div class="art-box"><img class="art-bg" src="../../img/page/bibilu_top.webp?v=7ac6d500" alt="" fetchpriority="high"></div></div></div>
@@ -812,7 +817,7 @@
           </li>
           <li class="step s2">
             <div class="step-head"><span class="snum" aria-label="ステップ2"><b>2</b></span><p class="step-lead"><span><span lang="ja"><span class="bx">もし<wbr>同じ<wbr>数字を<wbr>出した<wbr>人が<wbr>いたら<em><wbr>バッティング。<wbr>バッティングした<wbr>人だけが<wbr>塔を<wbr>建てる!</em></span></span><span lang="en">If anyone played the same number, it is a <em>clash.</em> <em>Only the clashing players build!</em></span></span></p></div>
-            <div class="viz"><div class="picks"><span class="pk sel" style="--i:0"><span class="lf" style="--i:0"><img class="c back" src="../../img/parts/bc_ura.webp?v=8d52340d" alt=""><img class="c front" src="../../img/parts/bc_3.webp?v=cdaa3531" alt="3のカード"></span><b class="star" aria-label="バッティング"></b></span><span class="pk sel" style="--i:1"><span class="lf" style="--i:1"><img class="c back" src="../../img/parts/bc_ura.webp?v=8d52340d" alt=""><img class="c front" src="../../img/parts/bc_3.webp?v=cdaa3531" alt="3のカード"></span><b class="star" aria-label="バッティング"></b></span><span class="pk" style="--i:2"><span class="lf" style="--i:2"><img class="c back" src="../../img/parts/bc_ura.webp?v=8d52340d" alt=""><img class="c front" src="../../img/parts/bc_10.webp?v=0edc613f" alt="10のカード"></span></span><span class="pk" style="--i:3"><span class="lf" style="--i:3"><img class="c back" src="../../img/parts/bc_ura.webp?v=8d52340d" alt=""><img class="c front" src="../../img/parts/bc_2.webp?v=0b5747b7" alt="2のカード"></span></span></div></div>
+            <div class="viz"><div class="picks"><span class="pk sel" style="--i:0"><span class="lf" style="--i:0"><img class="c back" src="../../img/parts/bc_ura.webp?v=8d52340d" alt=""><img class="c front" src="../../img/parts/bc_3.webp?v=cdaa3531" alt="3のカード"></span><b class="star" role="img" aria-label="バッティング"></b></span><span class="pk sel" style="--i:1"><span class="lf" style="--i:1"><img class="c back" src="../../img/parts/bc_ura.webp?v=8d52340d" alt=""><img class="c front" src="../../img/parts/bc_3.webp?v=cdaa3531" alt="3のカード"></span><b class="star" role="img" aria-label="バッティング"></b></span><span class="pk" style="--i:2"><span class="lf" style="--i:2"><img class="c back" src="../../img/parts/bc_ura.webp?v=8d52340d" alt=""><img class="c front" src="../../img/parts/bc_10.webp?v=0edc613f" alt="10のカード"></span></span><span class="pk" style="--i:3"><span class="lf" style="--i:3"><img class="c back" src="../../img/parts/bc_ura.webp?v=8d52340d" alt=""><img class="c front" src="../../img/parts/bc_2.webp?v=0b5747b7" alt="2のカード"></span></span></div></div>
           </li>
           <li class="step s3">
             <div class="step-head"><span class="snum" aria-label="ステップ3"><b>3</b></span><p class="step-lead"><span><span lang="ja"><span class="bx">塔は<wbr>どんどん<wbr>上に<wbr>重ねていく。<wbr>ただし、<wbr>6枚に<wbr>なると、<em><wbr>天罰マークの<wbr>数だけ<wbr>下から<wbr>崩れる!</em></span></span><span lang="en">Towers keep growing upward. But at 6 cards, <em>they crumble from the bottom by the number of punishment marks!</em></span></span></p></div>
