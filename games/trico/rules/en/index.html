@@ -6,16 +6,16 @@
 <script>/* 以前の ?lang=ja / ?lang=en 付きのリンクは、その言語のページへ */(function(m){ if(m&&m[1]!=="en") location.replace((m[1]==="en"?"./":"../")+location.hash) })(location.search.match(/[?&]lang=(ja|en)(?:&|$)/))</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b2228">
-<title>TRICO! Rulebook (Web edition) | Panda Kinema</title>
-<meta name="description" content="The rulebook (Web edition) for TRICO!: Contents, Object of the Game, Game Setup, The Appeal, Nico!, Trico!, End of Round &amp; Game, Update History. Also available in Japanese.">
+<title>TRICO! How to Play (Web edition) | Panda Kinema</title>
+<meta name="description" content="How to play TRICO! (Web edition): Components, Object of the Game, Game Setup, The Appeal, Nico!, Trico!, End of Round &amp; Game, Update History. Also available in Japanese.">
 <link rel="canonical" href="https://pandakinema.com/games/trico/rules/en/">
 <link rel="alternate" hreflang="ja" href="https://pandakinema.com/games/trico/rules/">
 <link rel="alternate" hreflang="en" href="https://pandakinema.com/games/trico/rules/en/">
 <link rel="alternate" hreflang="x-default" href="https://pandakinema.com/games/trico/rules/en/">
-<meta property="og:title" content="TRICO! Rulebook (Web edition) | Panda Kinema">
+<meta property="og:title" content="TRICO! How to Play (Web edition) | Panda Kinema">
 <meta property="og:site_name" content="パンダキネマ">
 <meta property="og:type" content="website">
-<meta property="og:description" content="The rulebook (Web edition) for TRICO!. Also available in Japanese.">
+<meta property="og:description" content="How to play TRICO! (Web edition). Also available in Japanese.">
 <meta property="og:url" content="https://pandakinema.com/games/trico/rules/en/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
@@ -29,13 +29,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&amp;display=swap">
 <style>
-  /* ===== パンダキネマ 遊び方説明書(WEB版) 共通 =====
+  /* ===== パンダキネマ 遊びかた説明書(WEB版) 共通 =====
      作品ごとに変えるのは :root の色・書体・アイコンだけ(build.py が meta.yml から差し込む)。
      紙の説明書と同じ組み:上は表紙(ロゴと物語)、本文に章ごとの白い座布団。強調は赤。
      背景・帯は作品ページと同じ:表紙=作品ページのSTORYの欄、本文=「どんなゲーム?」の欄、帯は本文の内側(上下)に */
   :root{
     --site:#1b2228;        /* サイトの下地 */
     --bar:#000000;         /* ヘッダー */
+    --foot:#1b2228;        /* CONTENTS から下(フッター)。トップや作品ページと同じ色 */
     --paper:#ffffff;       /* 白い座布団 */
     --red:#d4242b;         /* 説明書の赤字(強調の基本) */
     --soft:color-mix(in srgb,var(--ink) 10%,transparent);    /* 図の下地(作品ページの --soft で上書き) */
@@ -65,13 +66,15 @@
   .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
   /* ===== ヘッダー(サイト共通) ===== */
-  .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar)}
+  .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar);transition:background .3s ease}
+  .site-header.scrolled{background:rgba(27,34,40,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* いちばん上=真っ黒、スクロールして下に重なったら曇りガラス(トップ・作品ページと同じ。2026-12-25 に全ページでそろえた) */
   .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:var(--bar-h)}
   .brand img{height:30px;width:auto}
-  .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);min-width:0;overflow-x:auto;scrollbar-width:none;color:#f3f2ee;font:700 clamp(14px,1.6vw,19px) var(--cond);text-transform:uppercase}
+  .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);min-width:0;overflow-x:auto;scrollbar-width:none;color:#f3f2ee;font:700 clamp(14px,1.6vw,19px) var(--cond);text-transform:uppercase;letter-spacing:.01em}   /* 字間はほかのページのメニューと同じ(無いとメニューの位置が最大9pxずれる) */
   .site-nav::-webkit-scrollbar{display:none}
   .site-nav a{display:flex;align-items:center;height:28px;white-space:nowrap;text-decoration:none;opacity:.9}
   .site-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+  .site-nav .shop i{margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75}
   .lang{display:flex;flex:none;margin-left:auto;border:1.5px solid #f3f2ee;border-radius:2px}
   .lang button{height:26px;padding:0 9px;border:0;background:none;color:#9aa3a9;font:700 16px var(--cond);cursor:pointer}
   .lang button[aria-pressed="true"]{background:#f3f2ee;color:#000}
@@ -81,7 +84,7 @@
   /* スマホ:ロゴとJA/ENだけ。カテゴリは右のメニュー(≡)から(サイトのほかのページと同じ) */
   .navtg{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
   .menu-btn{display:none}
-  @media (max-width:650px){
+  @media (max-width:800px){
     :root{--bar-h:52px}
     .site-header .bar{position:relative;gap:10px}
     .brand img{height:26px}
@@ -120,10 +123,11 @@
   .doc-name{margin:0;padding:.38em 1.2em .42em;border-radius:999px;background:var(--on-cover);color:var(--cover);font-size:clamp(16px,2.2vw,19px);font-weight:800;letter-spacing:.04em}
   .spec{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0;font-size:15px;font-weight:800}
   .spec div{display:flex;align-items:baseline;gap:6px}
-  .spec dt{font-size:11px;opacity:.72}
+  .spec dt{font-size:12px;opacity:.72}
   .spec dd{margin:0}
   .cover-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:0;font-size:12.5px;font-weight:700;opacity:.75}
-  .cover-meta a{text-underline-offset:3px}
+  .cover-meta a{position:relative;text-decoration:none;background:linear-gradient(currentColor,currentColor) left calc(100% - 1px)/100% 1px no-repeat}   /* 下線は線を引いて出す:日付と曜日は箱(inline-flex)なので、文字の下線だと「最終更新」の下にしか付かない */
+  .cover-meta a::after{content:"";position:absolute;inset:-12px 0}   /* 「最終更新」:押せる範囲を上下に広げる(文字だけだと高さ19px) */
   .story{display:flex;flex-direction:column;gap:10px;padding-left:40px;border-left:2px solid color-mix(in srgb,var(--on-cover) 22%,transparent)}
   .catch{margin:0;font-size:clamp(24px,3.4vw,32px);font-weight:900;line-height:1.25;text-wrap:balance}
   .story p{margin:0}
@@ -203,6 +207,7 @@
   .cards img{width:100%;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
   .things{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
   .things img{width:var(--tw,46px)}
+  .things.fit{flex-wrap:nowrap} .things.fit img{flex:0 1 var(--tw,46px);min-width:0}   /* fit = 折り返さず、入りきらないときは少し小さくして1行に(トークン5個が「4個+1個」になる幅があった) */
   .sheet-icon{display:flex;gap:6px}
   .sheet-icon span{display:grid;place-items:center;width:40px;height:54px;border-radius:3px;background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.25);font:700 14px var(--cond);letter-spacing:.06em}
   .sheet-icon span:last-child{background:var(--head);color:var(--on-head)}
@@ -247,7 +252,21 @@
   .card.sel img{outline:3px solid var(--hl);outline-offset:2px}
   .card.dim img{opacity:.35}
   .arrow{align-self:center;flex:none;width:0;height:0;border-left:13px solid var(--head);border-block:9px solid transparent;opacity:.85}
+  /* 幅359px以下の小さいスマホ:カードの列が図の箱の内側より広いときは、収まるところまでカードの絵を小さくする(文字の大きさは変えない)。
+     それまでは箱の内側の余白にはみ出して、図だけ少し横に動かせる状態だった。幅360px以上は、どの図も収まっているので何も変わらない(2026-12-25) */
+  @media (max-width:359px){
+    .viz .grp,.viz .row{max-width:100%;min-width:0}
+    .viz .row>.card{flex:0 1 var(--cw,52px);min-width:0}
+  }
+  /* 横に並びきらない図は、縦に積んで矢印を下向きに(そのまま折り返すと、矢印だけが行き先と別の行に残る)。
+     stack-sm = 幅560px以下で積む / stack-xs = 幅374px以下(小さめのスマホ)でだけ積む。図を足すときは、幅320〜430pxで矢印の先が同じ行にあるか確かめる */
   @media (max-width:560px){ .viz.stack-sm{flex-direction:column;align-items:center} .viz.stack-sm>.arrow{transform:rotate(90deg)} }
+  @media (max-width:374px){ .viz.stack-xs{flex-direction:column;align-items:center} .viz.stack-xs>.arrow{transform:rotate(90deg)} }
+  /* stack-md = 本文の箱(.panel)の中の幅が640px未満のとき積む。画面の幅ではなく箱の幅で決めるので、左に目次が出て本文がせまくなる幅(900〜960px)でも効く。
+     stack-sm だけの図は、幅561〜720pxと900〜960pxで、矢印だけが行き先と別の行に残るものがあった(ビビルの塔の手順1と天罰、こいこいのぼりの手順1と2)。
+     箱の幅で決める書き方(コンテナクエリ)に対応していない古いブラウザでは、stack-sm の動きのまま */
+  .panel{container-type:inline-size}
+  @container (max-width:639px){ .viz.stack-md{flex-direction:column;align-items:center} .viz.stack-md>.arrow{transform:rotate(90deg)} }
   /* 2つ以上を見くらべる図:点線で区切る */
   .viz.split{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));align-items:start;gap:0;padding-inline:0}
   .viz.split>.grp{padding-inline:12px}
@@ -289,14 +308,28 @@
 
   /* 更新履歴 */
   .log{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border-top:1.5px solid var(--line)}
-  .log li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 4px;border-bottom:1.5px solid var(--line);font-size:15px;line-height:1.7}
+  /* 日付の横の曜日(トップの NEWS・EVENT と同じ形)。数字も曜日も、箱を大文字の高さに切りつめてから、まんなかでそろえる。
+     下(ベースライン)でそろえると、漢字が数字より下がって見える。書体や大きさが変わっても同じ結果になる(見出しの .cap と同じ考え方)。
+     切りつめに対応していないブラウザでは、1文字ぶんの高さの箱どうしをまんなかでそろえる */
+  .dw{display:inline-flex;align-items:center;white-space:nowrap}
+  .dn,.wd{display:block;line-height:1;text-box:trim-both cap alphabetic}
+  .wd{margin-left:.3em;font-size:max(12px,.86em);font-weight:700;letter-spacing:0;opacity:.8}
+  .log li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:16px;padding:14px 4px;border-bottom:1.5px solid var(--line);font-size:15px;line-height:1.7}
   .log time{font:700 18px/1.5 var(--cond);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  @media (max-width:560px){ .log li{grid-template-columns:minmax(0,1fr);gap:0} }   /* スマホ:日付の下に文を置く(横に並べると文の列が1行11字ほどになり、短い文でも何行にもなっていた) */
   .log .chg{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:4px;background:var(--hl);color:#fff;font-size:12px;font-weight:800;vertical-align:2px}
   .legend{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+  .legend .nw{white-space:nowrap}   /* 印と、すぐあとの「、」を離さない(Safari で「、」が行の頭に来ていた) */
   /* クレジット(奥付にあたるところ。meta.yml の credits_ja / credits_en) */
   .credits{margin:0;padding-top:14px;border-top:1.5px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink-soft)}
   .credits+.credits{padding-top:0;border-top:0}
-  .legend .chg{display:inline-block;padding:0 7px;border-radius:4px;background:var(--hl);color:#fff;font-size:11.5px;font-weight:800}
+  .legend .chg{display:inline-block;padding:0 7px;border-radius:4px;background:var(--hl);color:#fff;font-size:12px;font-weight:800}
+
+  /* 注意:印刷した説明書と同じ内容を、囲いなしの文字だけで(更新履歴のあと。目次には出さない) */
+  .cautions{padding:4px 6px 0;color:var(--on-body);font-size:12.5px;line-height:1.75}
+  .cautions-t{margin:0 0 4px;font-weight:800}
+  .cautions ul{margin:0;padding-left:1.3em}
+  .cautions li+li{margin-top:2px}
 
   /* 作品ページへ */
   .back{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding-top:12px}
@@ -304,9 +337,19 @@
   .btn:hover{translate:0 -2px}
   .btn.ghost{background:none;color:var(--on-body);box-shadow:inset 0 0 0 2px var(--on-body)}
 
-  .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));background:var(--bar);color:#9aa3a9;font-size:12px}
-  .site-footer a{color:#f3f2ee;font:700 15px var(--cond);text-decoration:none}
-  .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
+  /* CONTENTS:ほかのボードゲーム → ツール(作品ページのいちばん下と同じ見た目。黒い帯の上に、トップと同じカードを少し小さめで) */
+  .lineup-sec{padding-top:34px;background:var(--foot);color:#f3f2ee}
+  .lineup-sec .dotline,.pkf-box .dotline{height:0;border-top:1.5px solid #3a464f}   /* 区切りの線(もとは点線。2026-12-25 から細い罫線。ほかのページの .pk-rule と同じ見た目) */
+  .lineup-sec .dotline{margin-top:50px}
+
+  .pkf-box{background:var(--foot)}
+  /* ヘッダー・CONTENTS・フッターの左右の余白は、どのページもトップと同じ決まり(中身は最大1380px)。本文の紙(幅1100px)だけが内側に入る。背景は画面いっぱいのまま */
+  .lineup-sec.gut,.pkf-box.gut,.site-footer.gut{padding-left:max(16px,env(safe-area-inset-left,0px),min(3vw,42px),calc((100vw - 1380px) / 2));padding-right:max(16px,env(safe-area-inset-right,0px),min(3vw,42px),calc((100vw - 1380px) / 2))}
+  .site-header .bar.gut{padding-left:max(16px,env(safe-area-inset-left,0px),min(3vw,42px),calc((100vw - 1380px) / 2));padding-right:max(16px,env(safe-area-inset-right,0px),min(3vw,42px),calc((100vw - 1380px) / 2))}   /* ヘッダーの左右の余白は、どのページもトップと同じ決まり(ページを移ってもロゴとメニューが動かない。2026-12-25) */
+  .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));background:var(--foot);color:#cdd2d4;font-size:12px}
+  .site-footer a{color:inherit;font:400 14px var(--cond);letter-spacing:.08em;text-decoration:none}
+  .site-footer .ga-note{display:block;margin-top:4px;font-size:12px;opacity:.7}
+  .site-footer .ga-note .gn{display:inline-block}   /* 狭い画面では「…解析に」のあとで折り返す(最後の1文字だけが次の行に残らないように) */
   .site-footer .ga-note a{font:inherit;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}
   @media (max-width:650px){ .site-footer{flex-direction:column;gap:8px;text-align:center} }
 
@@ -346,8 +389,8 @@
   .snum{width:52px;height:40px}
   .snum b{font-size:19px}
   /* 手順に見出しがない(説明書どおり)ので、番号の横に本文を置く。番号は本文の高さの真ん中に */
-  .tc-head{align-items:center;gap:14px}
-  .tc-txt{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+  .tc-head{align-items:flex-start;gap:14px}   /* 番号は文の1行目に置く(まんなかだと、文が5〜7行になるスマホで読みはじめの行から離れる。2026-12-24) */
+  .tc-txt{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;padding-top:6px}   /* 上の余白:番号の高さ(40px)と1行目(約29px)のまんなかを合わせる */
   .tc-txt p{font-size:15.5px;line-height:1.85}
   .step{gap:16px}
 
@@ -360,6 +403,7 @@
   .viz.tc-top{align-items:flex-start}
   .viz.tc-top>.arrow{align-self:flex-start;margin-top:calc(var(--cw,52px) * .7 - 9px)}
   @media (min-width:900px){ .viz.tc-top>.arrow{margin-top:33px} }
+  @media (max-width:374px){ .viz.tc-top.stack-xs{align-items:center} .viz.tc-top.stack-xs>.arrow{align-self:center;margin-top:0} }   /* 縦に積むときは、矢印を真ん中に */
 
   /* 内容物:説明書と同じく、カード30枚を6列に。右に小物 */
   .tc-contents{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:24px 28px;align-items:start}
@@ -370,6 +414,9 @@
   .tc-item .clbl{flex:1;min-width:0}
   .tc-one{width:52px;border-radius:4.2%/3%;box-shadow:0 1px 4px rgba(0,0,0,.2)}
   .tc-one.tc-lh{width:76px;border-radius:3%/4.2%}
+  /* サマリー:横置き(紙の説明書と同じ。リードプレイヤーマーカーと同じ大きさ)。画像は縦向きに入っているので、箱を横長に取って中で90度回す。影は回したあとで下に落ちる向きにする */
+  .tc-turn{position:relative;display:block;width:76px;height:54.3px}
+  .tc-turn .tc-one{position:absolute;left:50%;top:50%;width:54.3px;max-width:none;translate:-50% -50%;rotate:90deg;box-shadow:1px 0 4px rgba(0,0,0,.2)}
   /* リードプレイヤーマーカーは横向きが正しい向き。図ではカードと同じ高さに */
   .card.tc-lh{width:calc(var(--cw,52px) * 1.957)}
   .card.tc-lh img{border-radius:3%/4.2%}
@@ -384,7 +431,7 @@
     .tc-pic{width:96px}
     .tc-pic .tc-marks img{width:28px}
   }
-  @media (max-width:560px){ .tc-head{gap:10px} .snum{width:46px;height:36px} .snum b{font-size:17px} .tc-txt{padding-top:5px} }
+  @media (max-width:560px){ .tc-head{gap:10px} .snum{width:46px;height:36px} .snum b{font-size:17px} .tc-txt{padding-top:4px} }
 
   /* アピールの勝利条件:サマリーと同じ黄色の帯。カードは帯からはみ出すくらい大きく、傾けて */
   .tc-cond{display:flex;flex-direction:column;gap:16px;padding:6px 0 2px;color:var(--main);font-family:var(--num)}
@@ -402,17 +449,22 @@
   .tc-to{width:30px;height:28px;background:var(--hl);clip-path:polygon(0 30%,52% 30%,52% 0,100% 50%,52% 100%,52% 70%,0 70%)}
   .tc-note{margin:0;color:var(--hl);font-size:14px;font-weight:800;line-height:1.6;text-align:center}
   html[data-lang="en"] .tc-c{font-size:.92em}
+  /* PC:色カードは左の文字のすぐ右に置き、ひと組を帯のまんなかに寄せる(2026-12-25 本人の了承。スマホと同じ考え方。前は色カードだけ帯のまんなかで、文字と離れていた)。3行で列の位置がそろうように、結果の列は幅を決める */
   @media (min-width:561px){ html[data-lang="en"] .tc-row{grid-template-columns:minmax(0,1.3fr) auto auto minmax(0,1fr)} }
+  @media (min-width:600px){ html:not([data-lang="en"]) .tc-row{grid-template-columns:max-content auto auto 10em;justify-content:center;gap:0 18px} }
+  @media (min-width:720px){ html[data-lang="en"] .tc-row{grid-template-columns:max-content auto auto 11em;justify-content:center;gap:0 18px} }   /* 英語は語が長いので、帯に収まる幅から(それより狭い幅は前の並びのまま) */
   @media (max-width:560px){
     .tc-cond{gap:12px}
-    .tc-row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"c chips" "r r";gap:10px 10px;padding:12px 16px 10px;border-radius:22px;font-size:16px}
-    .tc-c{grid-area:c}.chips{grid-area:chips;justify-self:end;margin-block:-4px 0}.chips i{width:24px;height:32px;border-width:2.5px;border-radius:5px;box-shadow:0 0 0 2px var(--main)}
+    /* 色カードは、左の文字のすぐ右に置く(2026-12-24 本人の指定。前は帯の右はし)。文字の列は「文字の幅ぶん」だけ取り、帯に入りきらない幅のときは文字が折り返す(94px = カード3枚 82px + すき間 12px) */
+    .tc-row{grid-template-columns:fit-content(calc(100% - 94px)) minmax(0,1fr);grid-template-areas:"c chips" "r r";gap:10px 12px;padding:12px 16px 10px;border-radius:22px;font-size:16px}
+    .tc-c{grid-area:c}.chips{grid-area:chips;justify-self:start;margin-block:-4px 0}.chips i{width:24px;height:32px;border-width:2.5px;border-radius:5px;box-shadow:0 0 0 2px var(--main)}
     .tc-to{display:none}
     .tc-r{grid-area:r;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.55)}
     .tc-r::before{content:"";flex:none;width:22px;height:20px;background:var(--hl);clip-path:polygon(0 30%,52% 30%,52% 0,100% 50%,52% 100%,52% 70%,0 70%)}
     .tc-r.sm{font-size:.9em}
     .tc-note{font-size:13px;text-align:left}
   }
+  @media (max-width:400px){ html[data-lang="en"] .tc-c{font-size:.84em} }   /* 英語:幅375pxで3行とも条件が1行に収まるように */
 
   /* 場のカードの WIN:赤い札をカードの上に */
   .tc-win-row{padding-top:16px}
@@ -434,7 +486,7 @@
   <div class="bar gut">
     <a class="brand" href="../../../../" aria-label="PANDA KINEMA home"><img src="../../../../img/site/logo_icon.png?v=76f2abc4" alt="PANDA KINEMA" width="240" height="240"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="Open menu">
-    <nav class="site-nav" aria-label="Site"><a href="../../../../#news">NEWS</a><a href="../../../../#board">BOARD GAME</a><a href="../../../../#movie">MOVIE</a><a href="../../../../#tools">PLAY&amp;TOOLS</a><a href="../../../../#about">ABOUT</a></nav>
+    <nav class="site-nav" aria-label="Site"><a href="../../../../#news">NEWS</a><a href="../../../../#board">BOARD GAME</a><a href="../../../../#tools">PLAY&amp;TOOLS</a><a href="../../../../#movie">MOVIE</a><a href="../../../../rules/">HOW TO PLAY</a><a href="../../../../#about">ABOUT</a><a class="shop" href="https://pandakinema.booth.pm/" target="_blank" rel="noopener">SHOP<i aria-hidden="true">↗</i></a></nav>
     <!-- 言語:日本語版と英語版は別のURL。押すと、いま読んでいる章の位置のままもう一方へ -->
     <nav class="lang" aria-label="Language"><a href="../" hreflang="ja" lang="ja" data-l="ja">JA</a><a href="./" hreflang="en" lang="en" data-l="en" aria-current="page">EN</a></nav>
     <label class="menu-btn" for="navtg" aria-label="Menu"><i></i></label>
@@ -447,13 +499,13 @@
     <div class="inner gut">
       <div class="title-block">
         <h1 class="h1"><img src="../../../../img/logo/trico_logo_purple.png?v=5670a940" alt="TRICO!"></h1>
-        <p class="doc-name"><span class="en">Rulebook (Web edition)</span></p>
+        <p class="doc-name"><span class="en">How to Play (Web edition)</span></p>
         <dl class="spec">
           <div><dt><span class="en">Players</span></dt><dd><span class="en">2–3</span></dd></div>
           <div><dt><span class="en">Time</span></dt><dd><span class="en">10–15 min</span></dd></div>
           <div><dt><span class="en">Age</span></dt><dd><span class="en">6+</span></dd></div>
         </dl>
-        <p class="cover-meta"><a href="#history"><span class="en">Last updated 2026.12.07</span></a><span><span class="en">Matches the printed rulebook (November 2025)</span></span></p>
+        <p class="cover-meta"><a href="#history"><span class="en">Last updated <span class="dw"><span class="dn">2026.12.07</span><small class="wd"> Mon</small></span></span></a><span><span class="en">Matches the printed rulebook (November 2025)</span></span></p>
       </div>
       <div class="story">
         <p class="catch"><span class="en">To Win Her Heart</span></p>
@@ -466,10 +518,10 @@
 
   <div class="body">
   <div class="layout gut">
-    <nav class="toc" aria-label="Contents">
-      <p>Contents</p>
+    <nav class="toc" aria-label="Index">
+      <p>Index</p>
       <ol>
-        <li><a href="#contents"><span class="en">Contents</span></a></li>
+        <li><a href="#contents"><span class="en">Components</span></a></li>
         <li><a href="#overview"><span class="en">Object of the Game</span></a></li>
         <li><a href="#setup"><span class="en">Game Setup</span></a></li>
         <li><a href="#flow"><span class="en">The Appeal</span></a>
@@ -490,7 +542,7 @@
 
       <!-- 内容物 -->
       <section class="panel" id="contents" aria-labelledby="h-contents">
-        <h2 id="h-contents"><span class="en">Contents</span></h2>
+        <h2 id="h-contents"><span class="en">Components</span></h2>
         <div class="tc-contents">
           <div class="crow">
             <p class="clbl"><span class="en">Game cards: 30 (10 of each color)</span></p>
@@ -504,7 +556,7 @@
           </div>
           <div class="tc-items">
             <div class="tc-item"><span class="tc-pic"><img class="tc-one tc-lh" src="../../../../img/parts/tcr_lead.webp?v=389b5e34" alt=""></span><p class="clbl"><span class="en">Lead player marker: 1</span></p></div>
-            <div class="tc-item"><span class="tc-pic"><img class="tc-one" src="../../../../img/parts/tcr_sum.webp?v=31b5f47c" alt=""></span><p class="clbl"><span class="en">Summary card: 1</span></p></div>
+            <div class="tc-item"><span class="tc-pic"><span class="tc-turn"><img class="tc-one" src="../../../../img/parts/tcr_sum.webp?v=31b5f47c" alt=""></span></span><p class="clbl"><span class="en">Summary card: 1</span></p></div>
             <div class="tc-item"><span class="tc-pic"><img class="tc-man" src="../../../../img/parts/tc_manual_sm.webp?v=191b726d" alt=""></span><p class="clbl"><span class="en">Rulebook: 1</span></p></div>
             <div class="tc-item"><span class="tc-pic"><span class="tc-marks" aria-hidden="true"><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span></span><p class="clbl"><span class="en">Trico markers: 3</span></p></div>
           </div>
@@ -526,7 +578,7 @@
         <div class="prose">
           <p class="rnote"><a href="#two"><span class="en">These are the rules for 3 players. For 2 players, see “2-Player Rules” below.</span></a></p>
           
-          <p class="en">Shuffle the cards well and deal them all out. Each player gets a hand of 10 cards.<br>Choose a <em>lead player</em> in any way you like. That player takes the lead player marker and places it in front of them. <em>The winner of each round takes a Trico marker.</em> To start, place the markers where everyone can reach them.</p>
+          <p class="en">Shuffle the cards well and deal them all out. Each player gets a hand of 10 cards.<br>Choose a <b>lead player</b> in any way you like. That player takes the lead player marker and places it in front of them. <b>The winner of each round takes a Trico marker.</b> To start, place the markers where everyone can reach them.</p>
           <div class="viz" role="img" aria-label="Deal 10 cards to each of the 3 players. The lead player takes the lead player marker. Place the Trico markers where everyone can reach them">
             <div class="grp"><span class="tag"><span class="en">Lead player</span></span><div class="row" style="align-items:center"><div class="deck"><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span></div><span class="card tc-lh"><img src="../../../../img/parts/tcr_lead.webp?v=389b5e34" alt=""></span></div><span class="lbl"><span class="en">10 cards</span></span></div>
             <div class="grp"><span class="tag"><span class="en">Player</span></span><div class="deck"><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span></div><span class="lbl"><span class="en">10 cards</span></span></div>
@@ -548,7 +600,7 @@
           <li class="step" id="step1">
             <div class="step-head tc-head"><span class="snum" aria-hidden="true"><b>1</b></span>
               <div class="tc-txt"><p class="en">The lead player plays one card from their hand face up.</p></div></div>
-            <div class="viz tc-top" role="img" aria-label="The lead player plays red 21 face up">
+            <div class="viz tc-top stack-xs" role="img" aria-label="The lead player plays red 21 face up">
               <div class="grp"><span class="card tc-lh"><img src="../../../../img/parts/tcr_lead.webp?v=389b5e34" alt=""></span><span class="lbl"><span class="en">Lead player</span></span></div>
               <span class="arrow" aria-hidden="true"></span>
               <div class="grp"><span class="card"><img src="../../../../img/parts/tcr_r21.webp?v=c45572cb" alt=""></span><span class="lbl"><span class="en">Face up</span></span></div>
@@ -617,7 +669,7 @@
         <div class="prose">
           
           <p class="en">When the cards you have taken show 2 colors, declare <em>“Nico!”</em></p>
-          <div class="viz" role="img" aria-label="When the cards you have taken show 2 colors, purple and yellow, declare “Nico!”">
+          <div class="viz stack-xs" role="img" aria-label="When the cards you have taken show 2 colors, purple and yellow, declare “Nico!”">
             <div class="grp"><div class="row"><span class="card"><img src="../../../../img/parts/tcr_p24.webp?v=8bfd167e" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_y6.webp?v=664a919d" alt=""></span></div><span class="lbl"><span class="en">2 colors</span></span></div>
             <span class="arrow" aria-hidden="true"></span>
             <div class="grp tc-call"><img class="tc-chara" src="../../../../img/chara/t_nico.webp?v=c1b4542c" alt=""><span class="tag hl"><span class="en">“Nico!”</span></span></div>
@@ -658,7 +710,7 @@
           <h3 class="tc-band"><span class="en">End of the Game</span></h3>
           
           <p class="en">The game ends when someone has 2 Trico markers. That player has won Nico’s heart and the game.</p>
-          <div class="viz" role="img" aria-label="Whoever has 2 Trico markers wins the game">
+          <div class="viz stack-sm" role="img" aria-label="Whoever has 2 Trico markers wins the game">
             <div class="grp"><span class="tc-marks" aria-hidden="true"><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""><img src="../../../../img/parts/t_marker.webp?v=5ae7ebe2" alt=""></span><span class="lbl"><span class="en">2 Trico markers</span></span></div>
             <span class="arrow" aria-hidden="true"></span>
             <img class="tc-pair" src="../../../../img/chara/t_pair.webp?v=ba0fb92e" alt="">
@@ -674,14 +726,14 @@
           <p class="en">When playing TRICO with 2 players, the rules change slightly. The 10 leftover cards act as a <b>virtual player</b>, which <b>always takes the role of lead player.</b> If the virtual player wins, the Appeal is void and the cards are discarded. The two players must outwit each other while keeping the virtual player from winning.</p>
           <h3 class="tc-band"><span class="en">Game Setup</span></h3>
           
-          <p class="en">Shuffle the cards well and deal 10 cards to each player.<br>Stack the 10 remaining cards as a deck. This deck is the <em>virtual player</em>.<br><em>The lead player marker is not used in the 2-player rules. The virtual player is always the lead player.</em> The winner of each round takes a Trico marker. To start, place the markers where everyone can reach them.</p>
+          <p class="en">Shuffle the cards well and deal 10 cards to each player.<br>Stack the 10 remaining cards as a deck. This deck is the <em>virtual player</em>.<br><em>The lead player marker is not used in the 2-player rules. The virtual player is always the lead player.</em> <b>The winner of each round takes a Trico marker.</b> To start, place the markers where everyone can reach them.</p>
           <h3 class="tc-band"><span class="en">The Appeal</span></h3>
         </div>
         <ol class="flow">
           <li class="step" id="two1">
             <div class="step-head tc-head"><span class="snum" aria-hidden="true"><b>1</b></span>
               <div class="tc-txt"><p class="en">Reveal the top card of the virtual player’s deck face up.</p></div></div>
-            <div class="viz" role="img" aria-label="The top card of the virtual player’s deck, yellow 18, is revealed face up">
+            <div class="viz stack-xs" role="img" aria-label="The top card of the virtual player’s deck, yellow 18, is revealed face up">
               <div class="grp"><span class="tag"><span class="en">Virtual player (deck)</span></span><div class="deck" aria-hidden="true"><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span><span class="card"><img src="../../../../img/parts/tcr_ura.webp?v=77e4165d" alt=""></span></div></div>
               <span class="arrow" aria-hidden="true"></span>
               <div class="grp"><span class="card"><img src="../../../../img/parts/tcr_y18.webp?v=8652d0fa" alt=""></span><span class="lbl"><span class="en">Face up</span></span></div>
@@ -726,31 +778,147 @@
       </section>
 
 
+
       <!-- 更新履歴 -->
       <section class="panel" id="history" aria-labelledby="h-history">
         <h2 id="h-history"><span class="en">Update History</span></h2>
         <ol class="log">
-          <li><time datetime="2026-12-07">2026.12.07</time><span><span class="en">Added “going clockwise from the lead player” to step ❷ of the Appeal, which was missing from the Web edition, to match the printed rulebook.</span></span></li>
-          <li><time datetime="2026-11-01">2026.11.01</time><span><span class="en">Web edition published.</span></span></li>
+          <li><time datetime="2026-12-07"><span class="dw"><span class="dn">2026.12.07</span><small class="wd"><span class="en"> Mon</span></small></span></time><span><span class="en">Added “going clockwise from the lead player” to step ❷ of the Appeal, which was missing from the Web edition, to match the printed rulebook.</span></span></li>
+          <li><time datetime="2026-11-01"><span class="dw"><span class="dn">2026.11.01</span><small class="wd"><span class="en"> Sun</span></small></span></time><span><span class="en">Web edition published.</span></span></li>
         </ol>
-        <p class="legend"><span class="en">Updates that change the rules are marked <span class="chg">Rule change</span>, and fixes to errors in the printed rulebook are marked <span class="chg">Correction</span>.</span></p>
+        <p class="legend"><span class="en">Updates that change the rules are marked <span class="nw"><span class="chg">Rule change</span>,</span> and fixes to errors in the printed rulebook are marked <span class="chg">Correction</span>.</span></p>
         <p class="credits en">English translation support: Nathan Trimmer (@kidsplinter)</p>
       </section>
+
+      <!-- 注意:TRICO! の印刷した説明書(2025年11月)には注意の欄がない。WEB版には、こいこいのぼり 真打・BASH&SMASH! と同じ1文を入れる(トリコマーカーが小部品。2026-12-24 本人の了承)。囲いなしの文字だけにして、更新履歴のあと(いちばん最後)に出す。目次には出さない -->
+      <div class="cautions">
+        <p class="cautions-t"><span class="en">WARNINGS</span></p>
+        
+        <ul class="en">
+          <li><b>WARNING: CHOKING HAZARD — Small parts. Not for children under 3 years.</b></li>
+        </ul>
+      </div>
 
       <div class="back">
         <a class="btn" href="../../"><span class="en">Back to TRICO!</span></a>
         <a class="btn ghost" href="https://pandakinema.booth.pm/items/7555824" target="_blank" rel="noopener"><span class="en">Buy on BOOTH</span> <span aria-hidden="true">↗</span></a>
-        <a class="btn ghost" href="../../../../rules/"><span class="en">All rulebooks</span></a>
+        <a class="btn ghost" href="../../../../rules/"><span class="en">How to Play for all games</span></a>
       </div>
     </main>
   </div>
   </div>
 </div>
 
+<!-- CONTENTS:ほかのボードゲーム → ツール(作品ページのいちばん下と同じ) -->
+<section class="lineup-sec gut" id="lineup" aria-labelledby="contents-title">
+<style>
+  /* CONTENTS:カードの列(build/parts.py)。横に送れる。スマホでは少し小さく。カードの幅と高さは数字で決める(縦横比 560:790 → 163×230 / 128×180) */
+  .pkc-h{display:flex;align-items:center;gap:10px;min-height:1em;margin:0 0 14px;font-family:var(--cond);font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1;letter-spacing:.01em;text-transform:uppercase;text-align:left;color:#f3f2ee}
+  .pkc-ht{display:block;line-height:1;text-box:trim-both cap alphabetic}   /* 英字は大文字の高さに切りつめて、横の日本語名と高さのまんなかでそろえる(トップの見出しと同じ) */
+  .pkc-h small{font-family:var(--sans);font-size:12px;font-weight:700;line-height:1.2;letter-spacing:.08em;color:#cdd2d4;text-transform:none}   /* 見出しに添える日本語名「コンテンツ」。トップの見出し(.cond .jl)と同じ見た目。英語表示では出ない */
+  .pkc-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
+  .pkc-row::-webkit-scrollbar{display:none}
+  .pkc-row li{flex:none;margin:0;padding:0}
+  /* 列の下の ◀ ● ● ▶(トップの列と同じ形。2026-12-25 本人の指示「将来のことも考えて矢印つける」)。列が入りきらないときだけ出る。スクリプトが動かないときは出ない */
+  .pkc-pg{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px 0 0}
+  .pkc-pg[hidden]{display:none}
+  .pkc-pd{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .pkc-pd button{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:background .2s,scale .2s}
+  .pkc-pd button::after{content:"";position:absolute;inset:-12px -6px}
+  .pkc-pd button[aria-current="true"]{background:#fff;scale:1.3}
+  .pkc-tri{position:relative;display:grid;place-items:center;flex:none;width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer}
+  .pkc-tri::after{content:"";position:absolute;inset:-12px 0 -12px -18px}.pkc-tri.next::after{inset:-12px -18px -12px 0}
+  .pkc-tri::before{content:"";border-style:solid;border-color:transparent}
+  .pkc-tri.prev::before{border-width:5px 7px 5px 0;border-right-color:#fff}
+  .pkc-tri.next::before{border-width:5px 0 5px 7px;border-left-color:#fff}
+  .pkc-tri[disabled]{opacity:.25;cursor:default}
+  .pkc-card{position:relative;display:block;width:163px;height:230px;border-radius:10px;overflow:hidden;text-decoration:none;transition:translate .2s ease}
+  .pkc-card:hover{translate:0 -4px}
+  .pkc-card>img{display:block;width:100%;height:100%;object-fit:cover}
+  .pkc-tool{display:flex;flex-direction:column}
+  .pkc-tool .pkc-shot{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+  .pkc-tupa{position:relative;display:block;width:52%;aspect-ratio:1164/1562;margin:16% auto 4%}
+  .pkc-tupa .tb{position:absolute;left:0;bottom:0;width:100%}
+  .pkc-tupa .to{position:absolute;left:50%;top:0;width:30.4%;translate:-50% 0;filter:drop-shadow(0 0 6px rgba(27,185,238,.7))}
+  .pkc-name{display:flex;align-items:center;justify-content:center;flex:1;padding:8px 10px;font-size:13px;font-weight:900;line-height:1.35;text-align:center}
+  .pkc-name img{display:block;width:100%;height:auto}
+  .pkc-new{position:absolute;left:50%;top:8px;translate:-50% 0;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;background:#e8343d;color:#fff;font:700 16px/1 var(--cond);letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  @media (max-width:650px){
+    .pkc-card{width:128px;height:180px}
+  }
+</style>
+<p class="pkc-h" id="contents-title" role="heading" aria-level="2"><span class="pkc-ht">CONTENTS</span></p>
+<ul class="pkc-row" aria-labelledby="contents-title">
+    <li><a class="pkc-card" href="../../../../games/bibilu/"><img src="../../../../img/card/bibilu_bdg.webp" alt="The Tower of BIBILU" loading="lazy"></a></li>
+    <li><a class="pkc-card" href="../../../../games/ikatako/"><img src="../../../../img/card/ikatako_bdg.webp" alt="IKATAKO" loading="lazy"></a></li>
+    <li><a class="pkc-card" href="../../../../games/moko/"><img src="../../../../img/card/mocochaka_bdg.png" alt="Mokochaka" loading="lazy"></a></li>
+    <li><a class="pkc-card" href="../../../../games/koikoi/"><img src="../../../../img/card/koikoi_bdg.webp" alt="KOIKOINOBORI SHINUCHI" loading="lazy"></a></li>
+    <li><a class="pkc-card" href="../../../../games/bash/"><img src="../../../../img/card/bash_bdg.webp" alt="BASH&amp;SMASH!" loading="lazy"></a></li>
+    <li><a class="pkc-card pkc-tool" href="https://pandakinema.com/bibilu-moji/" target="_blank" rel="noopener" style="background:#163f53;color:#ffffff"><span class="pkc-tupa"><img class="tb" src="../../../../img/chara/b_tupa_body.webp" alt=""><img class="to" src="../../../../img/chara/b_tupa_orb.webp" alt=""></span><span class="pkc-name"><img src="../../../../img/logo/moji_title.png" alt="Bibilu Script Generator" loading="lazy"></span></a></li>
+    <li><a class="pkc-card" href="https://pandakinema.com/card-mock-maker/" target="_blank" rel="noopener"><img src="../../../../img/tools/tool_cmm_front.webp" alt="Card Mock Maker" loading="lazy"></a></li>
+</ul>
+<div class="pkc-pg" hidden><button class="pkc-tri prev" type="button" aria-label="前へ"></button><div class="pkc-pd"></div><button class="pkc-tri next" type="button" aria-label="次へ"></button></div>
+<script>(function(){var pg=document.currentScript.previousElementSibling,row=pg&&pg.previousElementSibling;if(!row||!pg)return;
+  var pd=pg.querySelector(".pkc-pd"),prev=pg.querySelector(".prev"),next=pg.querySelector(".next"),items=[].slice.call(row.children),at=0;
+  function left(it){return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft}
+  function go(k){k=Math.max(0,Math.min(items.length-1,k));row.scrollTo({left:left(items[k]),behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+  items.forEach(function(it,k){var b=document.createElement("button");b.type="button";b.addEventListener("click",function(){go(k)});pd.appendChild(b)});
+  function lab(){var en=/^en/i.test(document.documentElement.lang||"");prev.setAttribute("aria-label",en?"Previous":"前へ");next.setAttribute("aria-label",en?"Next":"次へ");[].forEach.call(pd.children,function(b,k){b.setAttribute("aria-label",en?"Item "+(k+1):(k+1)+"番目")})}   /* 読み上げ用の言葉は、表示の言語に合わせる */
+  lab();if(window.MutationObserver)new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  function sync(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;at=0;items.forEach(function(it,k){if(left(it)<=row.scrollLeft+8)at=k});if(end&&row.scrollLeft>4)at=items.length-1;
+    [].forEach.call(pd.children,function(b,k){b.setAttribute("aria-current",k===at?"true":"false")});prev.disabled=row.scrollLeft<4;next.disabled=end;pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
+  prev.addEventListener("click",function(){var x=row.scrollLeft,k=0;items.forEach(function(it,i){if(left(it)<x-Math.min(40,it.offsetWidth/4))k=i});go(k)});
+  next.addEventListener("click",function(){var x=row.scrollLeft,k=items.length-1;for(var i=0;i<items.length;i++){if(left(items[i])>x+4){k=i;break}}go(k)});
+  row.addEventListener("scroll",function(){requestAnimationFrame(sync)},{passive:true});window.addEventListener("resize",sync);window.addEventListener("load",sync);sync()})();</script>
+  <div class="dotline" aria-hidden="true"></div>
+</section>
+
+<!-- 共通フッターの案内(中身は build/parts.py。全ページ同じ) -->
+<div class="pkf-box gut">
+<style>
+  /* 共通フッターの案内(build/parts.py)。2列(ご利用案内 / パンダキネマ)。PCは左寄せ、スマホは横いっぱいを半分ずつ */
+  .pkf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;max-width:480px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
+  .pkf-h{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
+  .pkf ul{margin:0;padding:0;list-style:none}
+  .pkf li{margin:0;padding:0}
+  .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:600;text-decoration:none}
+  .pkf a:hover{text-decoration:underline;text-underline-offset:4px}
+  .pkf i{margin-left:.35em;font-style:normal;font-size:.85em;opacity:.65}
+  @media (max-width:650px){
+    .pkf{gap:22px 16px;max-width:none;padding:28px 0 26px}
+    .pkf a{padding:7px 0}
+  }
+  /* いちばん下の行(© ・ アクセス解析の注記 ・ BACK TO TOP)。置き場所と余白は各ページの .site-footer のまま、文字の見た目と押せる大きさだけ、ここで全ページそろえる。
+     この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
+  .site-footer{color:#cdd2d4;font-size:12px}
+  /* CONTENTS・フッターまわりの区切りの線:細い罫線。色と太さは、どのページもここで決める(2026-12-25 本人「フッターは罫線の方がスッキリ見せられそう」。
+     それまでは点線で、濃さと、画面の端まで届くかどうかがページごとに違った)。色と太さは、トップの NEWS・EVENT の枠の線と同じ(1.5px。本人「イベントとかの罫線に合わせよう」) */
+  .pk-rule{display:block;height:0;margin:0;border:0;border-top:1.5px solid #3a464f}
+  /* ヘッダーの小さい押しどころ(ロゴ 26×28px、JA/EN 高さ22px):見た目はそのまま、押せる範囲だけ広げる。全ページ共通(2026-12-24) */
+  .site-header .home,.site-header .brand,.site-header .lang>*{position:relative}
+  .site-header .home::after,.site-header .brand::after{content:"";position:absolute;inset:-10px -8px}
+  .site-header .lang>*::after{content:"";position:absolute;inset:-12px 0}
+  /* 日本語の禁則をきびしめに:行の頭に「ー」や小さい「ッ」「ャ」が来ないようにする(Safari は指定がないと来る)。全ページ共通 */
+  body{line-break:strict}
+  .site-footer>a{display:inline-flex;align-items:center;font-family:var(--cond);font-size:14px;font-weight:400;letter-spacing:.08em;color:inherit;text-decoration:none}
+  @media (max-width:650px){
+    .site-footer{flex-direction:column;gap:2px;text-align:center;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+    .site-footer>a{min-height:44px;padding:0 20px}   /* 指で押せる高さにする。文字だけだと高さ10pxほどで、すぐ上の注記のリンクとの間も10pxしかなかった */
+  }
+</style>
+
+<nav class="pkf" aria-label="Footer">
+  <div class="pkf-g"><p class="pkf-h"><span class="en">Support</span></p><ul><li><a href="../../../../rules/"><span class="en">How to Play</span></a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="en">Shop (BOOTH)</span><i aria-hidden="true">↗</i></a></li><li><a href="mailto:pandak11415@gmail.com"><span class="en">Contact</span></a></li></ul></div>
+  <div class="pkf-g"><p class="pkf-h"><span class="en">Panda Kinema</span></p><ul><li><a href="../../../../#about"><span class="en">About</span></a></li><li><a href="../../../../#news"><span class="en">News</span></a></li><li><a href="../../../../#event"><span class="en">Events</span></a></li></ul></div>
+</nav>
+  <div class="dotline" aria-hidden="true"></div>
+</div>
 <footer class="site-footer gut"><span>©2015-2026 Panda Kinema<small class="ga-note"><span class="en">This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a></span></small></span><a href="#top" id="totop">BACK TO TOP ↑</a></footer>
 
 <script>
 (function(){
+  /* ヘッダー:スクロールしたら曇りガラスに(トップ・作品ページと同じ) */
+  (function(){ var shd=document.querySelector(".site-header"); if(!shd) return; function shs(){ shd.classList.toggle("scrolled",(window.scrollY||window.pageYOffset)>4) } addEventListener("scroll",shs,{passive:true}); shs() })();
   /* 言語:このページの言語を、サイトのほかのページと共通の設定として覚えておく */
   try{ localStorage.setItem('pk-lang','en') }catch(e){}
   [].forEach.call(document.querySelectorAll('.site-nav a'),function(a){ a.addEventListener('click',function(){ document.getElementById('navtg').checked=false }) });
