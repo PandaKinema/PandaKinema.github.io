@@ -126,9 +126,9 @@
     .bars{display:flex;gap:8px}
     .bars label{position:relative;display:block;width:36px;padding:7px 0;cursor:pointer}
     .bars label::before,.bars i{content:"";position:absolute;left:0;top:50%;height:3px;translate:0 -50%;border-radius:1px}
-    .bars label::before{right:0;background:rgba(255,255,255,.35)}
+    .bars label::before{right:0;background:rgba(255,255,255,.35);background:color-mix(in srgb,var(--bar,#fff) 35%,transparent)}   /* --bar:地が明るいスライドでは、そのスライドの文字の色(黄色いスライドでは白い線が見えなかった)。ほかは白 */
     .bars label::after{content:"";position:absolute;inset:-14px 0}   /* 押せる範囲を上下に広げる(線は高さ3px、押しどころは14pxだった) */
-    .bars i{width:0;background:#fff;animation:fill var(--total) linear infinite both;animation-delay:var(--d)}
+    .bars i{width:0;background:var(--bar,#fff);animation:fill var(--total) linear infinite both;animation-delay:var(--d)}
     .hero:has(.br:checked) .slide{animation:none;opacity:0;visibility:hidden}
     .hero:has(.br:checked) .bars i{animation:none;width:0}
 {{pick}}
@@ -597,7 +597,7 @@
   /* バナー:バーが満ちたら次へ。◀▶・バー・スワイプでも動かせる。マウスを乗せている間は止まる */
   var hero=$("#hero"), slides=$$(".slide",hero), bars=$$(".bars label",hero), cur=0, n=slides.length;
   hero.classList.add("jsc");
-  function show(i){ cur=(i+n)%n; slides.forEach(function(s,k){ s.classList.toggle("cur",k===cur); var y=$(".b-yt",s); if(y){ if(k===cur){ if(!$("iframe",y)){ var id=y.getAttribute("data-yt"), st=y.getAttribute("data-start"), en=y.getAttribute("data-end"), f=document.createElement("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1"+(st?"&start="+Math.floor(st):"")+(en?"&end="+Math.ceil(en):""); f.allow="autoplay; encrypted-media"; f.tabIndex=-1; f.title=""; y.appendChild(f) } } else y.innerHTML="" } var v=$("video",s); if(v){ if(k===cur){ v.currentTime=+(v.getAttribute("data-start")||0); var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}) } else v.pause() } }); bars.forEach(function(b){ b.classList.remove("on") }); void hero.offsetWidth; bars[cur].classList.add("on") }
+  function show(i){ cur=(i+n)%n; slides.forEach(function(s,k){ s.classList.toggle("cur",k===cur); var y=$(".b-yt",s); if(y){ if(k===cur){ if(!$("iframe",y)){ var id=y.getAttribute("data-yt"), st=y.getAttribute("data-start"), en=y.getAttribute("data-end"), f=document.createElement("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1"+(st?"&start="+Math.floor(st):"")+(en?"&end="+Math.ceil(en):""); f.allow="autoplay; encrypted-media"; f.tabIndex=-1; f.title=""; y.appendChild(f) } } else y.innerHTML="" } var v=$("video",s); if(v){ if(k===cur){ v.currentTime=+(v.getAttribute("data-start")||0); var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}) } else v.pause() } }); bars.forEach(function(b){ b.classList.remove("on") }); void hero.offsetWidth; bars[cur].classList.add("on"); var fc=getComputedStyle(slides[cur]).color, fm=fc.match(/[\d.]+/g)||[255,255,255]; hero.style.setProperty("--bar",(.2126*fm[0]+.7152*fm[1]+.0722*fm[2])/255<.5?fc:"#fff") }   /* 下の線の色:文字が濃い色のスライド(地が明るい)では文字の色、それ以外は白 */
   /* mp4:終わりの秒が決まっていれば、そこで開始の秒に戻す */
   $$("video[data-end]",hero).forEach(function(v){ v.addEventListener("timeupdate",function(){ if(v.currentTime>=+v.getAttribute("data-end")) v.currentTime=+(v.getAttribute("data-start")||0) }) });
   bars.forEach(function(b,k){ b.addEventListener("click",function(e){ e.preventDefault(); show(k) }); $("i",b).addEventListener("animationend",function(){ if(k===cur && n>1) show(cur+1) }) });
@@ -640,8 +640,9 @@
      はみ出したぶんだけ送るので、カードはカーソルの下にとどまる(左はしを列の左にそろえると、カードがカーソルから外れて閉じてしまう) */
   if(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches) $$(".row").forEach(function(brow){ brow.addEventListener("transitionend",function(e){ var c=e.target; if(e.propertyName!=="flex-basis"||!c.classList||!c.classList.contains("card")||!c.matches(":hover")) return;
     var a=c.getBoundingClientRect(), b=brow.getBoundingClientRect(); if(a.right>b.right+2) brow.scrollBy({left:a.right-b.right}); else if(a.left<b.left-2) brow.scrollBy({left:a.left-b.left}) }) });
-  /* カード:開いたら見える位置へ */
-  $$(".row .card .sr").forEach(function(r){ r.addEventListener("change",function(){ var c=r.parentNode, brow=c.parentNode; setTimeout(function(){ var a=c.getBoundingClientRect(), b=brow.getBoundingClientRect(); if(a.left<b.left||a.right>b.right) brow.scrollBy({left:a.left-b.left}) },470) }) });
+  /* カード:開いたら見える位置へ(開く動きが終わってから。PC は動きが 0.55 秒なので、0.47 秒だと右はしが数px切れたまま止まっていた) */
+  var fine=!!(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches);
+  $$(".row .card .sr").forEach(function(r){ r.addEventListener("change",function(){ var c=r.parentNode, brow=c.parentNode; setTimeout(function(){ var a=c.getBoundingClientRect(), b=brow.getBoundingClientRect(); if(a.left<b.left||a.right>b.right) brow.scrollBy({left:a.left-b.left}) },fine?600:470) }) });
   /* MOVIE:サムネを押すと再生 */
   var vids=$$(".vid"), last=-1;
   function play(v){ var yt=(v.getAttribute("data-yt")||"").trim(); if(!yt){ v.classList.remove("shake"); void v.offsetWidth; v.classList.add("shake"); return }

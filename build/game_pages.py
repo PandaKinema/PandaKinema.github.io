@@ -1221,10 +1221,11 @@ GAMES['koikoi'] = dict(
     ''',
     hero_css='''
 
-    .buy-box.buy-box{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px}   /* 横長のパッケージ:パッケージをロゴより大きく */
+    .buy-box.buy-box{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}   /* 横長のパッケージ(ミニシアター):左右を半分ずつ。パッケージは小さめ(2026-12-25 本人「ひとまわりからふたまわり小さく」。それまでは幅590px・スマホ286px) */
+    .buy-box.buy-box .pkg{width:min(440px,100%);margin-inline:auto}
     .buy-box.buy-box .buy-logo{width:min(220px,100%)}
     @media (max-width:650px){ .buy-box.buy-box{grid-template-columns:1fr} }
-    @media (max-width:650px){ .buy-box.buy-box .pkg{width:min(340px,92%)} .buy-box .buy-logo{width:min(200px,70%)} }
+    @media (max-width:650px){ .buy-box.buy-box .pkg{width:min(220px,92%)} .buy-box .buy-logo{width:min(200px,70%)} }   /* スマホ:パッケージの幅をロゴ(220px)とそろえる */
     .snum.snum{width:68px;height:40px;font-size:22px}   /* 番号の下のおさかな:横長なので大きく */
     /* ===== こいこいのぼり:遊び方の図 ===== */
     .kcd{display:block;width:38px;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
@@ -1354,10 +1355,11 @@ GAMES['bash'] = dict(
     ''',
     hero_css=BURST_CSS + '''
 
-    .buy-box.buy-box{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px}   /* 横長のパッケージ:パッケージをロゴより大きく */
+    .buy-box.buy-box{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}   /* 横長のパッケージ(ミニシアター):左右を半分ずつ。パッケージは小さめ(2026-12-25 本人「ひとまわりからふたまわり小さく」。それまでは幅590px・スマホ286px) */
+    .buy-box.buy-box .pkg{width:min(440px,100%);margin-inline:auto}
     .buy-box.buy-box .buy-logo{width:min(220px,100%)}
     @media (max-width:650px){ .buy-box.buy-box{grid-template-columns:1fr} }
-    @media (max-width:650px){ .buy-box.buy-box .pkg{width:min(340px,92%)} .buy-box .buy-logo{width:min(200px,70%)} }
+    @media (max-width:650px){ .buy-box.buy-box .pkg{width:min(220px,92%)} .buy-box .buy-logo{width:min(200px,70%)} }   /* スマホ:パッケージの幅をロゴ(220px)とそろえる */
     /* ===== BASH&SMASH:遊び方の図 ===== */
     .scd{display:block;width:56px;border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,.22)}
     .sduel{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;padding-top:18px}
