@@ -146,7 +146,7 @@ credits:
   - role_ja: 印刷
     role_en: Printing
     name_ja: グラフィック
-    name_en: グラフィック
+    name_en: gr@phic
   - role_ja: トークン製造
     role_en: Tokens
     name_ja: PROCASE STORE 様
@@ -156,7 +156,7 @@ credits:
     name_ja: テストプレイをしてくれた皆さん
     name_en: Everyone who playtested
   - name_ja: アンザイミユキ(イラスト原案)
-    name_en: アンザイミユキ (original illustration concept)
+    name_en: Anzai Miyuki (original illustration concept)
   - role_ja: 発行
     role_en: Published
     name_ja: 2025年11月
