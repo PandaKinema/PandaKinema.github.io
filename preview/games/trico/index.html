@@ -632,6 +632,7 @@
 
     /* ===== 6. ほかの作品 ===== */
     .dotline{height:4px;margin-top:56px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
+    .wrap.tailw>.pk-rule{margin-top:56px}   /* CONTENTS の上と、フッターの案内の上の線(見た目は build/parts.py の .pk-rule) */
     .lineup-sec{padding-top:34px}
     .bg-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
     .bg-row::-webkit-scrollbar{display:none}
@@ -648,7 +649,7 @@
     .bt-title{width:100%;height:auto}
     .bg-new{position:absolute;left:50%;top:8px;translate:-50% 0;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;background:#e8343d;color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
     .bg-new{height:24px;padding:0 10px;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.08em}
-    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:0;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 0/16px 4px repeat-x;font-size:12px;color:#cdd2d4}
+    .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:0;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid #3a464f;font-size:12px;color:#cdd2d4}
     .site-footer a{font-family:var(--cond);font-size:14px;letter-spacing:.08em}
     .site-footer .ga-note{display:block;margin-top:4px;font-size:12px;opacity:.7}
     .site-footer .ga-note .gn{display:inline-block}   /* 狭い画面では「…解析に」のあとで折り返す(最後の1文字だけが次の行に残らないように) */
@@ -978,7 +979,7 @@
 </section>
 
 <!-- 6. CONTENTS:ほかのボードゲーム → ツール(トップと同じカード・少し小さめ)。中身は build/parts.py(全ページ同じ) -->
-<div class="wrap tailw"><div class="dotline" aria-hidden="true"></div></div>
+<div class="wrap tailw"><div class="pk-rule" aria-hidden="true"></div></div>
 <section class="lineup-sec" id="lineup" aria-labelledby="contents-title">
   <div class="wrap tailw">
 <style>
@@ -1044,7 +1045,7 @@
 </section>
 
 <!-- 共通フッターの案内(中身は build/parts.py。全ページ同じ) -->
-<div class="wrap tailw"><div class="dotline" aria-hidden="true"></div>
+<div class="wrap tailw"><div class="pk-rule" aria-hidden="true"></div>
 <style>
   /* 共通フッターの案内(build/parts.py)。2列(ご利用案内 / パンダキネマ)。PCは左寄せ、スマホは横いっぱいを半分ずつ */
   .pkf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;max-width:480px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
@@ -1061,6 +1062,9 @@
   /* いちばん下の行(© ・ アクセス解析の注記 ・ BACK TO TOP)。置き場所と余白は各ページの .site-footer のまま、文字の見た目と押せる大きさだけ、ここで全ページそろえる。
      この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
   .site-footer{color:#cdd2d4;font-size:12px}
+  /* CONTENTS・フッターまわりの区切りの線:細い罫線。色と太さは、どのページもここで決める(2026-12-25 本人「フッターは罫線の方がスッキリ見せられそう」。
+     それまでは点線で、濃さと、画面の端まで届くかどうかがページごとに違った)。色はトップの NEWS の枠の線と同じ */
+  .pk-rule{display:block;height:0;margin:0;border:0;border-top:1px solid #3a464f}
   /* ヘッダーの小さい押しどころ(ロゴ 26×28px、JA/EN 高さ22px):見た目はそのまま、押せる範囲だけ広げる。全ページ共通(2026-12-24) */
   .site-header .home,.site-header .brand,.site-header .lang>*{position:relative}
   .site-header .home::after,.site-header .brand::after{content:"";position:absolute;inset:-10px -8px}

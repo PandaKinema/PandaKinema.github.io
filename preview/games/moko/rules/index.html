@@ -64,7 +64,8 @@
   .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
   /* ===== ヘッダー(サイト共通) ===== */
-  .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar)}
+  .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar);transition:background .3s ease}
+  .site-header.scrolled{background:rgba(27,34,40,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* いちばん上=真っ黒、スクロールして下に重なったら曇りガラス(トップ・作品ページと同じ。2026-12-25 に全ページでそろえた) */
   .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:var(--bar-h)}
   .brand img{height:30px;width:auto}
   .site-nav{display:flex;gap:clamp(12px,2.2vw,30px);min-width:0;overflow-x:auto;scrollbar-width:none;color:#f3f2ee;font:700 clamp(14px,1.6vw,19px) var(--cond);text-transform:uppercase;letter-spacing:.01em}   /* 字間はほかのページのメニューと同じ(無いとメニューの位置が最大9pxずれる) */
@@ -330,7 +331,7 @@
 
   /* CONTENTS:ほかのボードゲーム → ツール(作品ページのいちばん下と同じ見た目。黒い帯の上に、トップと同じカードを少し小さめで) */
   .lineup-sec{padding-top:34px;background:var(--foot);color:#f3f2ee}
-  .lineup-sec .dotline,.pkf-box .dotline{height:4px;background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 50%/16px 4px repeat-x}
+  .lineup-sec .dotline,.pkf-box .dotline{height:0;border-top:1px solid #3a464f}   /* 区切りの線(もとは点線。2026-12-25 から細い罫線。ほかのページの .pk-rule と同じ見た目) */
   .lineup-sec .dotline{margin-top:50px}
 
   .pkf-box{background:var(--foot)}
@@ -410,6 +411,7 @@
   /* 場の図:トークンを中心に3つの山(大きさは em でまとめて変える) */
   .fwrap{--fs:11px;font-size:var(--fs);line-height:1.3}
   @media (max-width:560px){ .fwrap{--fs:8.4px} }
+  @media (max-width:374px){ .fwrap:not(.sm){--fs:min(8.4px,calc((100vw - 96px) / 33.5))} }   /* 準備の例(4人)の図:せまいスマホでは、箱の内側の余白に食いこまない大きさまで図を小さくする(文字は12pxのまま) */
   .fwrap.sm{--fs:8.6px}
   @media (max-width:560px){ .fwrap.sm{--fs:8.4px} }
   .fld{position:relative;flex:none;width:calc(21 * var(--fs));height:calc(19.5 * var(--fs))}
@@ -848,6 +850,9 @@
   /* いちばん下の行(© ・ アクセス解析の注記 ・ BACK TO TOP)。置き場所と余白は各ページの .site-footer のまま、文字の見た目と押せる大きさだけ、ここで全ページそろえる。
      この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
   .site-footer{color:#cdd2d4;font-size:12px}
+  /* CONTENTS・フッターまわりの区切りの線:細い罫線。色と太さは、どのページもここで決める(2026-12-25 本人「フッターは罫線の方がスッキリ見せられそう」。
+     それまでは点線で、濃さと、画面の端まで届くかどうかがページごとに違った)。色はトップの NEWS の枠の線と同じ */
+  .pk-rule{display:block;height:0;margin:0;border:0;border-top:1px solid #3a464f}
   /* ヘッダーの小さい押しどころ(ロゴ 26×28px、JA/EN 高さ22px):見た目はそのまま、押せる範囲だけ広げる。全ページ共通(2026-12-24) */
   .site-header .home,.site-header .brand,.site-header .lang>*{position:relative}
   .site-header .home::after,.site-header .brand::after{content:"";position:absolute;inset:-10px -8px}
@@ -871,6 +876,8 @@
 
 <script>
 (function(){
+  /* ヘッダー:スクロールしたら曇りガラスに(トップ・作品ページと同じ) */
+  (function(){ var shd=document.querySelector(".site-header"); if(!shd) return; function shs(){ shd.classList.toggle("scrolled",(window.scrollY||window.pageYOffset)>4) } addEventListener("scroll",shs,{passive:true}); shs() })();
   /* 言語:このページの言語を、サイトのほかのページと共通の設定として覚えておく */
   try{ localStorage.setItem('pk-lang','ja') }catch(e){}
   [].forEach.call(document.querySelectorAll('.site-nav a'),function(a){ a.addEventListener('click',function(){ document.getElementById('navtg').checked=false }) });
