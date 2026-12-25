@@ -49,7 +49,7 @@
     /* ヘッダー */
     /* ヘッダー:バナーの上に透けて重なる。下へ進むと半透明の板になる */
     .site-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:#000;transition:background .3s ease}
-    .site-header.scrolled{background:rgba(27,34,40,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* いちばん上=真っ黒、スクロールして下に重なったら曇りガラス */
+    .site-header.scrolled{background:rgba(27,34,40,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* いちばん上=真っ黒、スクロールして下に重なったら曇りガラス */
     /* ヘッダーは作品ページと同じく、いつも地の色(バナーの上には重ねない) */
     .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:56px;padding-inline:var(--side)}
     .home{flex:none;display:block}
@@ -127,9 +127,9 @@
     .bars{display:flex;gap:8px}
     .bars label{position:relative;display:block;width:36px;padding:7px 0;cursor:pointer}
     .bars label::before,.bars i{content:"";position:absolute;left:0;top:50%;height:3px;translate:0 -50%;border-radius:1px}
-    .bars label::before{right:0;background:rgba(255,255,255,.35);background:color-mix(in srgb,var(--bar,#fff) 35%,transparent)}   /* --bar:地が明るいスライドでは、そのスライドの文字の色(黄色いスライドでは白い線が見えなかった)。ほかは白 */
+    .bars label::before{right:0;background:rgba(255,255,255,.35)}
     .bars label::after{content:"";position:absolute;inset:-14px 0}   /* 押せる範囲を上下に広げる(線は高さ3px、押しどころは14pxだった) */
-    .bars i{width:0;background:var(--bar,#fff);animation:fill var(--total) linear infinite both;animation-delay:var(--d)}
+    .bars i{width:0;background:#fff;animation:fill var(--total) linear infinite both;animation-delay:var(--d)}
     .hero:has(.br:checked) .slide{animation:none;opacity:0;visibility:hidden}
     .hero:has(.br:checked) .bars i{animation:none;width:0}
     .hero:has(#br1:checked) .s1{opacity:1;visibility:visible;z-index:2}
@@ -675,7 +675,7 @@
   /* バナー:バーが満ちたら次へ。◀▶・バー・スワイプでも動かせる。マウスを乗せている間は止まる */
   var hero=$("#hero"), slides=$$(".slide",hero), bars=$$(".bars label",hero), cur=0, n=slides.length;
   hero.classList.add("jsc");
-  function show(i){ cur=(i+n)%n; slides.forEach(function(s,k){ s.classList.toggle("cur",k===cur); var y=$(".b-yt",s); if(y){ if(k===cur){ if(!$("iframe",y)){ var id=y.getAttribute("data-yt"), st=y.getAttribute("data-start"), en=y.getAttribute("data-end"), f=document.createElement("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1"+(st?"&start="+Math.floor(st):"")+(en?"&end="+Math.ceil(en):""); f.allow="autoplay; encrypted-media"; f.tabIndex=-1; f.title=""; y.appendChild(f) } } else y.innerHTML="" } var v=$("video",s); if(v){ if(k===cur){ v.currentTime=+(v.getAttribute("data-start")||0); var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}) } else v.pause() } }); bars.forEach(function(b){ b.classList.remove("on") }); void hero.offsetWidth; bars[cur].classList.add("on"); var fc=getComputedStyle(slides[cur]).color, fm=fc.match(/[\d.]+/g)||[255,255,255]; hero.style.setProperty("--bar",(.2126*fm[0]+.7152*fm[1]+.0722*fm[2])/255<.5?fc:"#fff") }   /* 下の線の色:文字が濃い色のスライド(地が明るい)では文字の色、それ以外は白 */
+  function show(i){ cur=(i+n)%n; slides.forEach(function(s,k){ s.classList.toggle("cur",k===cur); var y=$(".b-yt",s); if(y){ if(k===cur){ if(!$("iframe",y)){ var id=y.getAttribute("data-yt"), st=y.getAttribute("data-start"), en=y.getAttribute("data-end"), f=document.createElement("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1"+(st?"&start="+Math.floor(st):"")+(en?"&end="+Math.ceil(en):""); f.allow="autoplay; encrypted-media"; f.tabIndex=-1; f.title=""; y.appendChild(f) } } else y.innerHTML="" } var v=$("video",s); if(v){ if(k===cur){ v.currentTime=+(v.getAttribute("data-start")||0); var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}) } else v.pause() } }); bars.forEach(function(b){ b.classList.remove("on") }); void hero.offsetWidth; bars[cur].classList.add("on") }
   /* mp4:終わりの秒が決まっていれば、そこで開始の秒に戻す */
   $$("video[data-end]",hero).forEach(function(v){ v.addEventListener("timeupdate",function(){ if(v.currentTime>=+v.getAttribute("data-end")) v.currentTime=+(v.getAttribute("data-start")||0) }) });
   bars.forEach(function(b,k){ b.addEventListener("click",function(e){ e.preventDefault(); show(k) }); $("i",b).addEventListener("animationend",function(){ if(k===cur && n>1) show(cur+1) }) });
