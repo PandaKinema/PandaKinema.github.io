@@ -984,7 +984,6 @@ def iring(n=14, r=64):   # ドーナツ状に並べた山札
     return '<div class="iring" aria-hidden="true">%s</div>' % ''.join(out)
 
 GAMES['ikatako'] = dict(
-    video_tex=True,   # 動画の背景にも模様
     title='イカタコ',
     description='イカタコ:めくられたカードに正しく反応し、できるだけ多くの得点を集めて生還を目指す潜水系リアクションゲーム。1〜6人。パンダキネマ。',
     theme='''
@@ -1209,7 +1208,6 @@ def kcd(k, cls='', st=''):
 FISH = '<img class="kfish" src="{{img:k_fish.webp}}" alt="おさかなトークン">'
 SKY = '<img src="{{img:kc_sl.webp}}" alt="そらカード"><img src="{{img:kc_sr.webp}}" alt="そらカード">'
 GAMES['koikoi'] = dict(
-    video_tex=True,   # 動画の背景にも模様
     title='こいこいのぼり 真打',
     description='こいこいのぼり 真打:花札の「こいこい」をもとにした、鯉のぼりのカードゲーム。2人用。パンダキネマ。',
     theme='''
@@ -1343,7 +1341,6 @@ def sduel(a, b, ta='', tb='', extra=''):
     return '<div class="sduel"><span class="sside a">%s%s</span><b class="svs">VS</b><span class="sside b">%s%s</span>%s</div>' % (scd(a), ta, scd(b), tb, extra)
 
 GAMES['bash'] = dict(
-    video_tex=True,   # 動画の背景にも模様
     title='BASH&SMASH!',
     description='BASH&SMASH!(バッシュ&スマッシュ):手札から1枚出すだけの、格闘ゲーム風の読み合いゲーム。2人用。パンダキネマ。',
     theme='''
@@ -1619,6 +1616,7 @@ TEMPLATE = r'''<!doctype html>
     .vnav[disabled]{opacity:0;pointer-events:none}
     .vdots{display:flex;justify-content:center;gap:8px;margin-top:18px}
     /* 画面幅いっぱいの黒帯=スクリーン */
+    /* 動画の所の背景は、どの作品も無地(背景の色だけ)。こいこいのぼりと BASH&SMASH! だけ模様を敷く設定(video_tex)があったが、作品ごとの差をなくすためにやめた(2026-12-25) */
     .cinema{padding-top:68px;padding-bottom:72px}   /* ほかの項目(.band)と同じ余白。帯の模様を全作品で外したので、その分(上下に約18px)を詰めた(2026-12-25) */
     .cinema .sec-head{margin-bottom:28px}
     .screen-band{background:#070707;padding:34px 0}
@@ -2162,7 +2160,7 @@ TEMPLATE = r'''<!doctype html>
   </section>
 
   <!-- 2. 動画:画面幅いっぱいの黒帯をスクリーンに(data-yt に YouTube の動画IDを入れると再生できる) -->
-  <section class="cinema reveal-cinema{{video_tex}}" id="video" aria-labelledby="video-title"{{video_hidden}}{{st_video}}>
+  <section class="cinema reveal-cinema" id="video" aria-labelledby="video-title"{{video_hidden}}{{st_video}}>
     <div class="gband top" aria-hidden="true"></div>
     <div class="wrap">
       <header class="sec-head reveal"><p class="en" aria-hidden="true">MOVIE</p><div class="sec-row"><h2 class="pill sec-h" id="video-title">{{L:紹介動画|Videos}}</h2></div></header>
@@ -2674,7 +2672,6 @@ def render(key):
         pk_contents=parts.contents('../../', 'lang', key),   # いちばん下の CONTENTS(共通パーツ)。「contents」は内容物の欄で使っている
         related_html=series_html(g, key) + related_html(g, key),
         video_hidden='' if g['videos'] else ' hidden',
-        video_tex=' tex' if g.get('video_tex') else '',
         ogp_meta=('  <meta property="og:url" content="https://pandakinema.com/games/%s/">\n  <meta property="og:image" content="https://pandakinema.com/img/%s">' % (key, imgname(g['ogp_image']))) if g.get('ogp_image') else '',
     )
     s = TEMPLATE
