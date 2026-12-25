@@ -249,7 +249,8 @@
     .vnav[disabled]{opacity:0;pointer-events:none}
     .vdots{display:flex;justify-content:center;gap:8px;margin-top:18px}
     /* 画面幅いっぱいの黒帯=スクリーン */
-    .cinema{padding-top:80px;padding-bottom:76px}
+    /* 動画の所の背景は、どの作品も無地(背景の色だけ)。こいこいのぼりと BASH&SMASH! だけ模様を敷く設定(video_tex)があったが、作品ごとの差をなくすためにやめた(2026-12-25) */
+    .cinema{padding-top:68px;padding-bottom:72px}   /* ほかの項目(.band)と同じ余白。帯の模様を全作品で外したので、その分(上下に約18px)を詰めた(2026-12-25) */
     .cinema .sec-head{margin-bottom:28px}
     .screen-band{background:#070707;padding:34px 0}
     .cinema .vplayer{max-width:none;width:min(1400px,calc(100% - 120px));margin-inline:auto}
@@ -262,8 +263,7 @@
     }
 
     /* ===== 帯:背景の色と帯・見出しの色を交互に ===== */
-    .band{position:relative;padding:68px 0 72px}
-    .band.tex{padding:86px 0 90px}
+    .band{position:relative;padding:68px 0 72px}   /* 模様のある項目(.tex)も同じ余白。帯の模様の分の上乗せ(18px)は、帯を全作品で外したのでやめた(2026-12-25) */
     .band>.wrap{position:relative;z-index:1}
     .band-c{z-index:2;background:var(--b2-bg);color:var(--b2-ink);--orn-c:currentColor;
       --sec-bg:var(--b2-ink);--sec-ink:var(--b2-bg);--accent:var(--b2-ink);--on-accent:var(--b2-bg)}
@@ -274,6 +274,9 @@
     .gband.top{top:18px}
     .gband.bottom{bottom:18px;-webkit-mask-position:calc(var(--sx,0) * -1px) 0;mask-position:calc(var(--sx,0) * -1px) 0}
     .tex{background-image:var(--tex-c);background-size:var(--tex-size)}
+    /* 「どんなゲーム?」と購入がとなり合うときは、2つを1つの箱(.texrun)で包んで、模様をその箱に1枚で敷く。
+       項目ごとに敷くと、項目の高さが模様の高さの倍数にならないので、境目で模様が切れて見える(2026-12-25) */
+    .texrun>.tex{background-image:none}
     .band-c{background-image:var(--b2-img,none);background-size:var(--b2-size,auto)}
     .gband{display:var(--band-d,block)}
     .cast{display:flex;align-items:flex-end;justify-content:center;gap:4px;width:min(520px,90vw)}
@@ -712,9 +715,8 @@
       .gnav{top:calc(min(56vh,420px) / 2);width:38px;height:38px}
       .gnav.prev{left:6px}.gnav.next{right:6px}
       .vplay{width:56px;height:56px;font-size:19px}
-      .cinema{padding:62px 0 62px}
+      .cinema{padding:50px 0 54px}
       .band{padding:50px 0 54px}
-      .band.tex{padding:66px 0 70px}
       .gband.top{top:14px}.gband.bottom{bottom:14px}
       .panel{padding:20px 16px;border-radius:16px}
       .chara-in{gap:28px}
@@ -793,7 +795,7 @@
   </section>
 
   <!-- 2. 動画:画面幅いっぱいの黒帯をスクリーンに(data-yt に YouTube の動画IDを入れると再生できる) -->
-  <section class="cinema reveal-cinema tex" id="video" aria-labelledby="video-title" style="background-color:#000000;--k-bg:#000000;--k-ink:#ffffff;--hl:#d4242b;--hl-deco:none;--sec-bg:#e60039;--sec-ink:#ffffff;--accent:#e60039;--on-accent:#ffffff;color:#ffffff;--tex-c:url(../../img/page/s_tex_c_ffffff.png?v=bdc7d7f7)">
+  <section class="cinema reveal-cinema" id="video" aria-labelledby="video-title" style="background-color:#000000;--k-bg:#000000;--k-ink:#ffffff;--hl:#d4242b;--hl-deco:none;--sec-bg:#e60039;--sec-ink:#ffffff;--accent:#e60039;--on-accent:#ffffff;color:#ffffff;--tex-c:url(../../img/page/s_tex_c_ffffff.png?v=bdc7d7f7)">
     <div class="gband top" aria-hidden="true"></div>
     <div class="wrap">
       <header class="sec-head reveal"><p class="en" aria-hidden="true">MOVIE</p><div class="sec-row"><h2 class="pill sec-h" id="video-title"><span lang="ja">紹介動画</span><span lang="en">Videos</span></h2></div></header>
@@ -826,10 +828,11 @@
   </section>
 
   <!-- 4. どんなゲーム?(目的の要約+図) -->
-  <section class="band tex" id="rules" aria-labelledby="rules-title" style="background-color:#000000;--k-bg:#000000;--k-ink:#ffffff;--hl:#d4242b;--hl-deco:none;--sec-bg:#e60039;--sec-ink:#ffffff;--accent:#e60039;--on-accent:#ffffff;color:#ffffff;--tex-c:url(../../img/page/s_tex_c_ffffff.png?v=bdc7d7f7)">
+  <div class="tex texrun" style="background-color:#000000;--k-bg:#000000;--k-ink:#ffffff;--hl:#d4242b;--hl-deco:none;--sec-bg:#e60039;--sec-ink:#ffffff;--accent:#e60039;--on-accent:#ffffff;color:#ffffff;--tex-c:url(../../img/page/s_tex_c_ffffff.png?v=bdc7d7f7)">
+  <section class="band tex" id="rules" aria-labelledby="rules-title">
     <div class="gband top" aria-hidden="true"></div><div class="gband bottom" aria-hidden="true"></div>
     <div class="wrap">
-      <header class="sec-head reveal"><p class="en" aria-hidden="true">HOW TO PLAY</p><div class="sec-row"><h2 class="pill sec-h" id="rules-title"><span lang="ja">どんなゲーム?</span><span lang="en">What kind of game?</span></h2></div></header>
+      <header class="sec-head reveal"><p class="en" aria-hidden="true">OVERVIEW</p><div class="sec-row"><h2 class="pill sec-h" id="rules-title"><span lang="ja">どんなゲーム?</span><span lang="en">What kind of game?</span></h2></div></header>
       <p class="summary"><span lang="ja"><span class="bx">やる<wbr>ことは<wbr>ただ<wbr>1つ。<wbr>手札から<wbr>1枚出すだけ。<br>相手より<wbr>大きい<wbr>数字を<wbr>出せば<wbr>得点ゲット!<br>しかし、<wbr>相手の<wbr>カードが<wbr>裏向きだった<wbr>場合は<em><wbr>「パリィ」</em>が<wbr>発動し、<wbr>得点を<wbr>奪われてしまう。<em><br></em>さらに、<wbr>カードの<wbr>合計が<wbr>10に<wbr>なると<em><wbr>「ラッシュ」</em><wbr>突入!ラッシュ中は<wbr>ルールが<wbr>反転し、<wbr>小さい<wbr>数字が<wbr>勝利する。<br>攻めるか<wbr>受けるか。<wbr>この<wbr>一手を<wbr>見切り、<wbr>勝つのは<wbr>どっちだ!?</span></span><span lang="en">There’s only one thing to do — play one card from your hand. Play a bigger number than your opponent to score! But if their card is face down, a <em>“Parry”</em> triggers and they steal the points. And when the cards add up to 10, it’s a <em>“Rush”</em>! During a Rush the rule flips and the smaller number wins. Attack or defend? Read this one move — who will win!?</span></p>
 
       <div class="flow reveal-flow">
@@ -858,7 +861,7 @@
   </section>
 
 
-  <section class="band tex buy" id="buy" aria-label="購入" style="background-color:#000000;--k-bg:#000000;--k-ink:#ffffff;--hl:#d4242b;--hl-deco:none;--sec-bg:#e60039;--sec-ink:#ffffff;--accent:#e60039;--on-accent:#ffffff;color:#ffffff;--tex-c:url(../../img/page/s_tex_c_ffffff.png?v=bdc7d7f7)">
+  <section class="band tex buy" id="buy" aria-label="購入">
     <div class="gband bottom" aria-hidden="true"></div>
     <div class="wrap">
     <div class="panel buy-box reveal">
@@ -877,6 +880,7 @@
     </div>
     </div>
   </section>
+  </div>
 
   <!-- 関連コンテンツ(編集画面の「関連コンテンツ」で選んだものだけ。なければ出ない) -->
   <section class="sr-sec" id="series" aria-labelledby="series-title">
