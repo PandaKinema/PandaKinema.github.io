@@ -1625,7 +1625,7 @@ TEMPLATE = r'''<!doctype html>
     .vdots button::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
     .vdots button[aria-current="true"]{opacity:1;background:var(--sec-bg);color:var(--sec-ink)}   /* 見出しと同じツートン */
     @media all{  /* 端末の「動きを減らす」設定に関係なく再生(パララックスと模様の横流れだけは設定に従う) */
-      .js .cinema .vposter img{filter:brightness(.35);transition:filter 1.2s ease .5s}
+      .js .cinema .vposter img{filter:brightness(.35);transition:filter .6s ease .15s}
       .js .cinema.on .vposter img{filter:none}
     }
 
@@ -2007,23 +2007,23 @@ TEMPLATE = r'''<!doctype html>
       .js .chara-fig.on .tupa .body{opacity:1;translate:0 0;scale:1;transition:opacity .25s ease .1s,translate .7s cubic-bezier(.3,1.7,.5,1) .1s,scale .7s cubic-bezier(.3,1.7,.5,1) .1s}
       .js .chara-fig .tupa .orb{opacity:0;translate:-50% -40px;scale:.4}
       .js .chara-fig.on .tupa .orb{opacity:1;translate:-50% 0;scale:1;transition:opacity .5s ease .7s,translate .9s cubic-bezier(.2,.9,.2,1) .7s,scale .6s cubic-bezier(.3,1.6,.5,1) .7s}
-      .js .story>*{opacity:0;translate:0 22px}
-      .js .story.on>*{opacity:1;translate:0 0;transition:opacity .6s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
-      .js .story.on>:nth-child(2){transition-delay:.15s}
-      .js .story.on>:nth-child(3){transition-delay:.35s}
+      .js .story>*{opacity:0;translate:0 12px}
+      .js .story.on>*{opacity:1;translate:0 0;transition:opacity .25s ease,translate .3s cubic-bezier(.2,.8,.2,1)}
+      .js .story.on>:nth-child(2){transition-delay:.06s}
+      .js .story.on>:nth-child(3){transition-delay:.12s}
       .js .story.reveal{opacity:1;translate:0 0}
       .js .discard .ptag,.js .discard .loop{scale:0}
       .js .on .discard .ptag{animation:pop .4s cubic-bezier(.3,1.8,.5,1) .2s both}
       .js .on .discard .loop{animation:pop .45s cubic-bezier(.3,1.8,.5,1) 1s both}
       .js .chara-fig .chara-name{scale:0}
-      .js .chara-fig.on .chara-name{scale:1;transition:scale .45s cubic-bezier(.3,1.8,.5,1) 1.05s}
+      .js .chara-fig.on .chara-name{scale:1;transition:scale .45s cubic-bezier(.3,1.8,.5,1) .25s}
       .js .chara-fig .badge{scale:0;rotate:-40deg}
-      .js .chara-fig.on .badge{scale:1;rotate:0deg;transition:scale .5s cubic-bezier(.3,1.7,.5,1) 1.2s,rotate .5s cubic-bezier(.3,1.7,.5,1) 1.2s}
+      .js .chara-fig.on .badge{scale:1;rotate:0deg;transition:scale .5s cubic-bezier(.3,1.7,.5,1) .35s,rotate .5s cubic-bezier(.3,1.7,.5,1) .35s}
       .js .chara-fig .chara-note{opacity:0}
-      .js .chara-fig.on .chara-note{opacity:1;transition:opacity .5s ease 1.3s}
-      .js .step{opacity:0;translate:0 28px;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.8,.2,1)}
+      .js .chara-fig.on .chara-note{opacity:1;transition:opacity .3s ease .3s}
+      .js .step{opacity:0;translate:0 12px;transition:opacity .25s ease,translate .3s cubic-bezier(.2,.8,.2,1)}
       .js .step.on{opacity:1;translate:0 0}
-      .js .reveal{opacity:0;translate:0 28px;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.8,.2,1)}
+      .js .reveal{opacity:0;translate:0 12px;transition:opacity .25s ease,translate .3s cubic-bezier(.2,.8,.2,1)}
       .js .reveal.on{opacity:1;translate:0 0}
       @keyframes deal{from{opacity:0;translate:-40px 16px;rotate:-14deg}to{opacity:1;translate:0 0;rotate:0deg}}
       @keyframes deal-dim{from{opacity:0;translate:-40px 16px;rotate:-14deg}to{opacity:.45;translate:0 0;rotate:0deg}}
@@ -2055,8 +2055,8 @@ TEMPLATE = r'''<!doctype html>
       @keyframes settle{to{opacity:1;translate:0 calc(var(--fall) * var(--step))}}
       .js .on .viz .tlabel{animation:fadein .4s ease 1.7s both}
       .js .on .viz .formula{animation:fadein .4s ease 1.5s both}
-      .js .roll div{opacity:0;translate:0 18px}
-      .js .credits.on .roll div{opacity:1;translate:0 0;transition:opacity .6s ease,translate .7s ease;transition-delay:calc(.15s + var(--i,0) * .16s)}
+      .js .roll div{opacity:0;translate:0 10px}
+      .js .credits.on .roll div{opacity:1;translate:0 0;transition:opacity .25s ease,translate .3s ease;transition-delay:calc(var(--i,0) * .04s)}
     }
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
@@ -2286,15 +2286,19 @@ TEMPLATE = r'''<!doctype html>
   /* スクロール:見えたら再生、画面の外に出たら戻す(戻ってきたらもう一度) */
   var els=[].slice.call(document.querySelectorAll(".reveal,.reveal-credits,.reveal-cinema,.reveal-chara,.reveal-flow"));
   if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){ var k=0; es.forEach(function(e){
+    /* 【プレビューの間だけの切り替え】アドレスの末尾に ?again=1 を付けると、前の動き(画面の外に出たら戻して、戻ってきたらもう一度)で見られる。
+       付けないときは、一度出したら出したまま。どちらにするか本人が決めたら、この切り替えは消す(2026-12-26) */
+    var again=/[?&]again=1(&|$)/.test(location.search);
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){
       var t=e.target;
-      if(e.isIntersecting && e.intersectionRatio>=.18){
+      if(e.isIntersecting && e.intersectionRatio>=.06){   /* 6%見えたら出す(18%だと、背の高い箱は100pxほど入るまで空白だった) */
         if(t.classList.contains("reveal-flow")){   /* 遊び方のカード:まとめて左から順に(横にスクロールしても揺れない) */
-          [].forEach.call(t.querySelectorAll(".step"),function(c,i){ clearTimeout(c._t); c._t=setTimeout(function(){ c.classList.add("on") },i*180) });
+          [].forEach.call(t.querySelectorAll(".step"),function(c,i){ clearTimeout(c._t); c._t=setTimeout(function(){ c.classList.add("on") },i*60) });
         } else t.classList.add("on");
-      } else if(!e.isIntersecting){ clearTimeout(t._t); t.classList.remove("on");
+        if(!again) io.unobserve(t);
+      } else if(again && !e.isIntersecting){ clearTimeout(t._t); t.classList.remove("on");
         if(t.classList.contains("reveal-flow")) [].forEach.call(t.querySelectorAll(".step"),function(c){ clearTimeout(c._t); c.classList.remove("on") }) }
-    }) },{threshold:[0,.18]});
+    }) },{threshold:[0,.06]});
     els.forEach(function(el){ io.observe(el) });
   } else els.forEach(function(el){ el.classList.add("on") });
 
