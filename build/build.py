@@ -110,10 +110,13 @@ def ACC(g):    # 帯・人数〜年齢の下地・文字:背景がメインな�
 
 def spec(g):
     return (str(g.get('players', '')), str(g.get('time', '')), str(g.get('age', '')))
+def dash(v):   # 「2〜4」「13:30〜16:30」は、英語表示では「–」にする(作品ページと説明書の英語と同じ書き方。トップだけ「〜」だった)
+    v = str(v)
+    return '{{L:%s|%s}}' % (v, v.replace('〜', '–').replace('～', '–')) if ('〜' in v or '～' in v) else v
 def spec_pill(s, bg, fg):
-    return '<span class="pill" style="--pc:%s;--pt:%s">%s{{L:人| players}} / %s{{L:分| min}} / %s{{L:歳から|+}}</span>' % (bg, fg, s[0], s[1], s[2])
+    return '<span class="pill" style="--pc:%s;--pt:%s">%s{{L:人| players}} / %s{{L:分| min}} / %s{{L:歳から|+}}</span>' % (bg, fg, dash(s[0]), dash(s[1]), s[2])
 def spec_line(s):
-    return '%s{{L:人| players}} / %s{{L:分| min}} / %s{{L:歳から|+}}' % s
+    return '%s{{L:人| players}} / %s{{L:分| min}} / %s{{L:歳から|+}}' % (dash(s[0]), dash(s[1]), s[2])
 def tlogo(g, cls, lc=None):   # ロゴを好きな色に塗る(マスク)。色が空ならロゴ画像の色のまま
     if not g.get('logo'):   # ロゴがない(ツールでタイトル画像もない)ときは名前を文字で
         return '<span class="%s tool-name">%s</span>' % (cls, e(g['name']))
@@ -139,7 +142,7 @@ def btns(g, card=False):
 def meta(g):   # バナー用:「2〜3人・10〜15分・6歳から」の次の行に「ジャンル:〜」
     s = spec(g)
     return '<span class="m-spec">%s{{L:人| players}}・%s{{L:分| min}}・%s{{L:歳から|+}}</span><span class="m-gen">%s%s</span>' % (
-        s[0], s[1], s[2], L('ジャンル：', 'Genre: '), T(g.get('genre_ja'), g.get('genre_en')))
+        dash(s[0]), dash(s[1]), s[2], L('ジャンル：', 'Genre: '), T(g.get('genre_ja'), g.get('genre_en')))
 def date(v):
     return str(v or '').strip().replace('-', '.').replace('/', '.')
 
@@ -190,7 +193,7 @@ def events_html():
         place = T(x.get('place_ja'), x.get('place_en')) if x.get('place_ja') else ''
         tm = e(str(x.get('time') or '').strip())
         booth = ('<small class="bt">%s</small>' % T(x.get('booth_ja'), x.get('booth_en'))) if x.get('booth_ja') else ''   # 名前のすぐ右に小さく出す(午後の部、ブース番号など)
-        sub = ('<span>%s</span>' % place if place else '') + ('<span class="tm">%s</span>' % tm if tm else '')
+        sub = ('<span>%s</span>' % place if place else '') + ('<span class="tm">%s</span>' % dash(tm) if tm else '')
         inner = '<time datetime="%s">%s<small>%s</small></time><span class="t">%s%s</span>%s%s' % (
             d.isoformat(), d.strftime('%Y.%m.%d'), L('(%s)' % WD_JA[d.weekday()], ' ' + WD_EN[d.weekday()]), T(x.get('name_ja'), x.get('name_en')), booth,
             ('<span class="st">%s</span>' % T(x.get('status_ja'), x.get('status_en'))) if x.get('status_ja') else '',
