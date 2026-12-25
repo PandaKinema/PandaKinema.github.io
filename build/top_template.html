@@ -139,11 +139,10 @@
     .hero.jsc.hold .bars .on i{animation-play-state:paused !important}
     @keyframes jfill{from{width:0}to{width:100%}}
     /* ◀ ● ● ▶(各列。点は並んでいる数だけ出る) */
-    .pager{justify-content:center;align-items:center;gap:8px;margin:10px 0 0}
-    .pager .pd{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-    .pager .pd button{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:background .2s,scale .2s}
-    .pager .pd button::after{content:"";position:absolute;inset:-12px -8px}   /* 点は8px、間16px。押せる範囲は1つ24×32pxで、となりと重ならない(2026-12 の監査:間12pxだと、となりと重なって実際に押せる幅が18pxだった) */
-    .pager .pd button[aria-current="true"]{background:#fff;scale:1.3}
+    .pager{justify-content:center;align-items:center;gap:14px;margin:10px 0 0}
+    /* 列の位置を示すバー(作品ページの「どんなゲーム?」の .flow-bar と同じ形。2026-12-26 本人「点より、バーのタイプがスッキリするかも」)。白い部分が、いま見えている範囲。押す所ではない(送るのは ◀ ▶ と指) */
+    .pager .pb{position:relative;width:min(220px,40vw);height:4px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}
+    .pager .pb span{position:absolute;top:0;bottom:0;left:var(--l,0%);width:var(--w,40%);border-radius:4px;background:#fff}
     .tri{position:relative;display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer}
     .tri::after{content:"";position:absolute;inset:-12px 0 -12px -18px}.tri.next::after{inset:-12px -18px -12px 0}   /* 押せる範囲を広げる(20×20pxだった)。まんなかの点の側には広げない */
     .tri::before{content:"";border-style:solid;border-color:transparent}
@@ -534,7 +533,7 @@
     <ul class="row" id="boardrow">
 {{cards}}
     </ul>
-    <div class="pager js-only" data-for="boardrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pd"></div><button class="tri next" type="button" aria-label="次へ"></button></div>
+    <div class="pager js-only" data-for="boardrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pb" aria-hidden="true"><span></span></div><button class="tri next" type="button" aria-label="次へ"></button></div>
     <a class="guide" href="rules/"><span class="guide-t">{{L:遊びかた説明書(WEB版)|How to Play (Web edition)}}</span><span class="guide-s"><span lang="ja" class="kw">各ゲームの<wbr>ルールを、<wbr>日本語と<wbr>英語で<wbr>読めます。</span><span lang="en">Game rules in English and Japanese.</span></span><b aria-hidden="true">→</b></a>
   </section>
 
@@ -544,7 +543,7 @@
     <ul class="row" id="toolrow">
 {{tools}}
     </ul>
-    <div class="pager js-only" data-for="toolrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pd"></div><button class="tri next" type="button" aria-label="次へ"></button></div>
+    <div class="pager js-only" data-for="toolrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pb" aria-hidden="true"><span></span></div><button class="tri next" type="button" aria-label="次へ"></button></div>
   </section>
 
   <section class="sec" id="movie" aria-labelledby="movie-title">
@@ -552,7 +551,7 @@
     <ul class="vrow" id="vrow">
 {{vids}}
     </ul>
-    <div class="pager js-only" data-for="vrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pd"></div><button class="tri next" type="button" aria-label="次へ"></button></div>
+    <div class="pager js-only" data-for="vrow"><button class="tri prev" type="button" aria-label="前へ"></button><div class="pb" aria-hidden="true"><span></span></div><button class="tri next" type="button" aria-label="次へ"></button></div>
   </section>
 
   <div class="dotline" aria-hidden="true"></div>
@@ -623,11 +622,10 @@
     ul.addEventListener("scroll",st,{passive:true}); addEventListener("resize",fit); $$('input[name="lang"]').forEach(function(i){ i.addEventListener("change",function(){ setTimeout(fit,0) }) });
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); fit() })();
   /* 列の ◀ ● ▶ */
-  $$(".pager").forEach(function(pg){ var row=document.getElementById(pg.getAttribute("data-for")), pd=$(".pd",pg), prev=$(".prev",pg), next=$(".next",pg), items=[].slice.call(row.children), at=0;
+  $$(".pager").forEach(function(pg){ var row=document.getElementById(pg.getAttribute("data-for")), pb=$(".pb span",pg), prev=$(".prev",pg), next=$(".next",pg), items=[].slice.call(row.children);
     function go(k){ k=Math.max(0,Math.min(items.length-1,k)); row.scrollTo({left:items[k].offsetLeft,behavior:"smooth"}) }
-    items.forEach(function(it,k){ var b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label",(k+1)+"番目"); b.addEventListener("click",function(){ go(k) }); pd.appendChild(b) });
-    function sync(){ var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4; at=0; items.forEach(function(it,k){ if(it.offsetLeft<=row.scrollLeft+8) at=k }); if(end && row.scrollLeft>4) at=items.length-1;
-      $$("button",pd).forEach(function(b,k){ b.setAttribute("aria-current",k===at?"true":"false") }); prev.disabled=row.scrollLeft<4; next.disabled=end;
+    function sync(){ var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;
+      pb.style.setProperty("--w",(row.clientWidth/row.scrollWidth*100)+"%"); pb.style.setProperty("--l",(row.scrollLeft/row.scrollWidth*100)+"%"); prev.disabled=row.scrollLeft<4; next.disabled=end;
       pg.style.visibility=row.scrollWidth>row.clientWidth+4?"visible":"hidden" }
     /* ◀ ▶:いまの位置から見て、手前(先)にあるいちばん近いカードへ送る。「いま何枚目か」から1つ引く(足す)だけだと、列の終わりで ◀ が効かなかった(送り先が列の終わりより先になるため) */
     function lf(it){ return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft }

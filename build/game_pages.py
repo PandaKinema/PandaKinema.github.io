@@ -1875,6 +1875,9 @@ TEMPLATE = r'''<!doctype html>
     .btn.xshare{background:#000;color:#fff;gap:.5em}   /* Xでシェア:Xの黒 */
     .btn.xshare img{width:14px;height:14px}
     .hshare{gap:.55em}   /* トップはXでシェアだけ(購入は右下の浮いているBOOTH) */
+    /* 最初の画面のボタンの並び:[遊びかた説明書][Xでシェア]。説明書のほうは線だけのボタンで、色はメインビジュアルの文字の色(currentColor)。作品ごとの設定はいらない */
+    .hbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+    .hero .btn.hrule{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
     .xi{width:14px;height:14px;background:currentColor;-webkit-mask:url(../../img/site/icon_x_mark.svg) center/contain no-repeat;mask:url(../../img/site/icon_x_mark.svg) center/contain no-repeat}
     .buy-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}   /* BOOTHとXを横並び */
     .buy-box .buy-btns .btn{margin-top:0}
@@ -2078,6 +2081,8 @@ TEMPLATE = r'''<!doctype html>
       .hero.hero-stage .hero-main{margin-block:36px 0}
       .billing{flex-direction:column;gap:14px;width:100%}
       .billing .btn{width:100%;justify-content:center}
+      .hbtns{width:100%}
+      .billing .hbtns .btn{flex:1 1 auto;width:auto;min-width:max-content;padding-inline:10px;white-space:nowrap}   /* 2つを横に。入りきらない幅では、縮めずに次の行へ */
       .screen-band{padding:14px 0}
       .cinema .vplayer{width:100%}
       .gitem,.gph{height:min(56vh,420px);padding:12px}
@@ -2155,7 +2160,7 @@ TEMPLATE = r'''<!doctype html>
           <dl class="spec">
 {{spec_html}}
           </dl>
-          <a class="btn buy hshare" href="{{share_url}}" target="_blank" rel="noopener"><span class="xi" aria-hidden="true"></span>{{L:Xでシェア|Share on X}}</a>
+          <div class="hbtns">{{hero_manual}}<a class="btn buy hshare" href="{{share_url}}" target="_blank" rel="noopener"><span class="xi" aria-hidden="true"></span>{{L:Xでシェア|Share on X}}</a></div>
         </div>
       </div>
     </div>
@@ -2623,6 +2628,11 @@ def series_html(g, key):   # シリーズの共通欄(ミニシアターなど):
 def render(key):
     g = apply(key); e = H.escape
     br = lambda t: t.replace('\n', '<br>')
+    # 最初の画面:説明書へのボタン(「Xでシェア」の左。2026-12-26 本人「取説だけ入れようか」)。説明書が無い作品では出さない
+    _ext = g['manual_ja'].startswith('http'); _tgt = ' target="_blank" rel="noopener"' if _ext else ''; _ar = '↗' if _ext else '→'
+    hero_manual = '' if g['manual_ja'] == '#' else (
+        '<a class="btn hrule" lang="ja" href="%s"%s>遊びかた説明書 <span aria-hidden="true">%s</span></a>'
+        '<a class="btn hrule" lang="en" href="%s"%s>How to Play <span aria-hidden="true">%s</span></a>') % (e(g['manual_ja']), _tgt, _ar, e(g['manual_en']), _tgt, _ar)
     groups = g.get('tabs') or [('', '', 0, len(g['steps']))]
     def li(n, st):
         return '''          <li class="step %s">
@@ -2653,7 +2663,7 @@ def render(key):
         catch=br(e(g['catch'])), intro=rich_L(g['intro']), intro_img=g['intro_img'][0], intro_alt=e(g['intro_img'][1]), intro_cls=g['intro_img'][2],
         summary=rich_L(g['summary']),
         spec_html='\n'.join('            <div><dt>%s</dt><dd>%s</dd></div>' % (e(a), e(b)) for a, b in g['spec']),
-        steps_html=steps, tabs_html=tabs_html, **{'st_' + k: sec_st.get(k, '') for k in ('video', 'story', 'rules', 'photo', 'buy')}, tex_open=tex_open, tex_close='\n  </div>' if tex_run else '', manual_ja=e(g['manual_ja']), manual_en=e(g['manual_en']), manual_tgt=(' target="_blank" rel="noopener"' if g['manual_ja'].startswith('http') else ''), manual_ar=('↗' if g['manual_ja'].startswith('http') else '→'),
+        steps_html=steps, tabs_html=tabs_html, **{'st_' + k: sec_st.get(k, '') for k in ('video', 'story', 'rules', 'photo', 'buy')}, tex_open=tex_open, tex_close='\n  </div>' if tex_run else '', manual_ja=e(g['manual_ja']), manual_en=e(g['manual_en']), manual_tgt=(' target="_blank" rel="noopener"' if g['manual_ja'].startswith('http') else ''), manual_ar=('↗' if g['manual_ja'].startswith('http') else '→'), hero_manual=hero_manual,
         gallery_html='\n'.join(['          <figure class="gslide"><button class="gitem" type="button" aria-label="%sを大きく見る"><img src="{{img:%s}}" alt="%s" loading="lazy"></button><figcaption>{{L:%s|%s}}</figcaption></figure>' % (e(t), f, e(t), e(t), e(te)) for f, t, te, c in g.get('gallery', [])]
                                 + ['          <figure class="gslide"><div class="gph">{{L:%s(準備中)|%s (coming soon)}}</div></figure>' % (e(t), e(te)) for t, te in g.get('gallery_todo', [])]),
         gdots_html=''.join('<button type="button" aria-label="%d枚目"%s></button>' % (i + 1, ' aria-current="true"' if i == 0 else '') for i in range(len(g.get('gallery', [])) + len(g.get('gallery_todo', [])))),
