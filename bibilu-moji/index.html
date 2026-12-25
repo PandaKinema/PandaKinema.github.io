@@ -325,14 +325,16 @@ textarea:focus{outline:none;border-color:var(--ink3);box-shadow:0 0 0 3px var(--
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 <!-- ヘッダー:トップ・作品ページと同じ(スマホはメニューボタン) -->
+<!-- pkh:start ヘッダー。中身は build/parts.py(メニューの項目は NAV)。直すときはそちらを直す。build/sync_parts.py がここへ差し込む -->
 <header class="site-header">
- <div class="bar">
-  <a class="brand" href="/"><img src="/img/site/logo_icon.png" alt="PANDA KINEMA"></a>
-  <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
-  <nav class="site-nav" aria-label="サイト"><a href="/#news"><span class="cap">NEWS</span></a><a href="/#board"><span class="cap">BOARD GAME</span></a><a href="/#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="/#movie"><span class="cap">MOVIE</span></a><a href="/rules/"><span class="cap">HOW TO PLAY</span></a><a href="/#about"><span class="cap">ABOUT</span></a><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true" style="margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75">↗</i></span></a></nav>
-  <label class="menu-btn" for="navtg"><i></i></label>
- </div>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/img/site/logo_icon.png" alt="PANDA KINEMA"></a>
+    <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
+    <nav class="site-nav" aria-label="サイト"><a href="/#news"><span class="cap">NEWS</span></a><a href="/#board"><span class="cap">BOARD GAME</span></a><a href="/#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="/#movie"><span class="cap">MOVIE</span></a><a href="/rules/"><span class="cap">HOW TO PLAY</span></a><a href="/#about"><span class="cap">ABOUT</span></a><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true" style="margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75">↗</i></span></a></nav>
+    <label class="menu-btn" for="navtg"><i></i></label>
+  </div>
 </header>
+<!-- pkh:end -->
 
 <div class="paper">
 <header class="hero">
@@ -493,8 +495,6 @@ textarea:focus{outline:none;border-color:var(--ink3);box-shadow:0 0 0 3px var(--
   var pb=pg.querySelector(".pkc-pb span"),prev=pg.querySelector(".prev"),next=pg.querySelector(".next"),items=[].slice.call(row.children);
   function left(it){return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft}
   function go(k){k=Math.max(0,Math.min(items.length-1,k));row.scrollTo({left:left(items[k]),behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
-  function lab(){var en=/^en/i.test(document.documentElement.lang||"");prev.setAttribute("aria-label",en?"Previous":"前へ");next.setAttribute("aria-label",en?"Next":"次へ")}   /* 読み上げ用の言葉は、表示の言語に合わせる */
-  lab();if(window.MutationObserver)new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   function sync(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;
     pb.style.setProperty("--w",(row.clientWidth/row.scrollWidth*100)+"%");pb.style.setProperty("--l",(row.scrollLeft/row.scrollWidth*100)+"%");prev.disabled=row.scrollLeft<4;next.disabled=end;pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
   prev.addEventListener("click",function(){var x=row.scrollLeft,k=0;items.forEach(function(it,i){if(left(it)<x-Math.min(40,it.offsetWidth/4))k=i});go(k)});

@@ -388,6 +388,7 @@ def render():
         ogp = '  <meta property="og:url" content="%s">\n  <meta property="og:image" content="%simg/%s">' % (SITE_URL, SITE_URL, img(SITE['ogp_image']))
     v = dict(catw='%.2f' % catw, total=total, radios=radios, bars=bars, cyc=cyc, pick=pick, slides='\n'.join(slides), slide=slide, news=news, cards='\n'.join(cards), vids=vids, tools=tools,
              site_title=e(SITE.get('site_title') or 'パンダキネマ'), event=events_html(), footer_nav=parts.footer_nav('', 'lang'), news_more=news_more_html(),
+             site_header=parts.site_header('', '{{booth}}', 'img/{{header_logo}}', top=True, lang='radio'),   # ヘッダーは共通パーツ(メニューの項目は build/parts.py の NAV)
              booth=e(SITE['booth']), x=e(SITE['x']), gm=e(SITE['gamemarket']), mail=e(SITE['mail']), note=e(SITE['note']), member_x=e(SITE['member_x']),
              about=TW(SITE.get('about_ja'), SITE.get('about_en')), ogp=ogp, modals=modals,
              site_description=e(''.join(l.strip() for l in str(SITE.get('about_ja') or '').split('\n')) or 'パンダキネマ:世界観から遊びまでを1つの作品として制作する創作サークル。'),
@@ -408,7 +409,7 @@ def render():
     missing = sorted({m for m in re.findall(r'img/([\w.\-/]+\.(?:png|webp|jpg|jpeg|gif|svg))', s) if not os.path.exists(os.path.join(IMG_DIR, m))})
     if missing:
         sys.exit('見つからない画像があります: ' + ', '.join(missing))
-    return s
+    return parts.label_attrs(s, 'live', 'トップ')   # 読み上げ用の言葉の英語(data-en-〜)。入れかえは parts.LABEL_JS
 
 def colors():
     """色見本:編集画面では色コードしか見えないので、今の設定の色を並べたページを作る(colors.html)"""

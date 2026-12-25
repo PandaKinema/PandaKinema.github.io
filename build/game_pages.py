@@ -493,6 +493,8 @@ def apply(key):
             with Image.open(os.path.join(WEB, f)) as im:
                 w, h = im.size
             alt = H.escape(str(x.get('name_ja') or ''))
+            if x.get('name_en') and x.get('name_en') != x.get('name_ja'):   # 英語表示のときの読み上げ名
+                alt += '" alt-en="' + H.escape(str(x['name_en']))
             if x.get('float'):   # 浮かぶ部品(トゥーパの玉など)を上に。元のトゥーパ(本体 560×526)の枠 1164:1562 と同じ考え方
                 fig = '<div class="tupa" style="aspect-ratio:%d/%d"><span class="orb"><img src="{{img:%s}}" alt=""></span><img class="body" src="{{img:%s}}" alt="%s" loading="lazy"></div>' % (
                     1164, round(1164 * h / w * 1562 / (1164 * 526 / 560)), imgname(x['float']), f, alt)
@@ -723,7 +725,7 @@ GAMES['trico'] = dict(
                '<figure class="lead-col"><span class="tlab">P3</span><span class="tlead">' + tcard('p24') + '<img class="lead" src="{{img:tc_lead_h.webp}}" alt="リードプレイヤーマーカー"></span></figure>'
                '<span class="tsay">' + L('せーの!', 'Reveal!') + '</span></div>'),
         dict(cls='s2', b=L('場に揃った[[色の数]]で勝敗を決める!', 'The [[number of colors]] on the table decides the winner!'),
-             v='<div class="tjbox" role="img" aria-label="アピールの勝利条件:場の色が1色なら最も大きい数、2色なら同じ色の中で最も小さい数、3色なら最も大きい数。勝ったカードが複数あった場合アピールは無効となり、全て捨て札になる。"><img class="tjp" style="--i:0;top:0.00%;height:16.93%" src="{{img:t_judge_0.webp}}" alt=""><img class="tjp" style="--i:1;top:20.31%;height:20.94%" src="{{img:t_judge_1.webp}}" alt=""><img class="tjp" style="--i:2;top:44.02%;height:20.94%" src="{{img:t_judge_2.webp}}" alt=""><img class="tjp" style="--i:3;top:67.56%;height:20.94%" src="{{img:t_judge_3.webp}}" alt=""><img class="tjp" style="--i:4;top:91.18%;height:5.98%" src="{{img:t_judge_4.webp}}" alt=""></div>'),
+             v='<div class="tjbox" role="img" aria-label="アピールの勝利条件:場の色が1色なら最も大きい数、2色なら同じ色の中で最も小さい数、3色なら最も大きい数。勝ったカードが複数あった場合アピールは無効となり、全て捨て札になる。" aria-label-en="How an Appeal is won: with 1 color on the table, the highest number wins; with 2 colors, the lowest number in the shared color; with 3 colors, the highest number. If more than one card wins, the Appeal is void and all the cards are discarded."><img class="tjp" style="--i:0;top:0.00%;height:16.93%" src="{{img:t_judge_0.webp}}" alt=""><img class="tjp" style="--i:1;top:20.31%;height:20.94%" src="{{img:t_judge_1.webp}}" alt=""><img class="tjp" style="--i:2;top:44.02%;height:20.94%" src="{{img:t_judge_2.webp}}" alt=""><img class="tjp" style="--i:3;top:67.56%;height:20.94%" src="{{img:t_judge_3.webp}}" alt=""><img class="tjp" style="--i:4;top:91.18%;height:5.98%" src="{{img:t_judge_4.webp}}" alt=""></div>'),
         dict(cls='s3', b=L('場の色が2色なので、[[紫の中で最も小さい3の勝ち!]] 勝った人は場の3枚から[[好きなカードを1枚獲得]]し、手元に表向きで置く!', 'Two colors on the table, so [[the lowest purple, 3, wins!]] The winner [[takes any one]] of the 3 cards and places it face up.'),
              v='<div class="tp3">' + tcard('p3', 0) + '<span class="tpick">' + tcard('r27', 1) + '<b>' + L('獲得!', 'Take!') + '</b></span>' + tcard('p24', 2) + '</div>'),
         dict(cls='s4', b=L('手元のカードが2色になったら[[「ニコ!」]]、3色になったら[[「トリコ!」]]と宣言! [[宣言した人がラウンド勝利!]]', 'Declare [[“Nico!”]] at 2 colors and [[“Trico!”]] at 3! [[Whoever declares Trico wins the round!]]'),
@@ -973,7 +975,7 @@ BURST_CSS = '''
 '''
 
 # ===== イカタコ =====
-IKN = {'2': '2', '3': '3', '4': '4', '5': '5', '8': 'タコ(8)', '10': 'イカ(10)', '18': 'イカタコ(18)'}
+IKN = {'2': '2', '3': '3', '4': '4', '5': '5', '8': 'タコ(8)', '10': 'イカ(10)', '18': 'イカタコ(18)', 'ura': '裏向き', '6u': 'うずしお6', 'rep': 'リピート'}   # 読み上げ用の呼び名(英語は build/parts.py の LABEL_EN)
 def icd(k, cls='', st=''):
     return pic('ic_%s.webp' % k, 'icd ' + cls, st, '%sのカード' % IKN.get(k, k))
 def iring(n=14, r=64):   # ドーナツ状に並べた山札
@@ -2142,15 +2144,7 @@ TEMPLATE = r'''<!doctype html>
 </head>
 <body>
 <a class="skip" href="#main"><span class="ja" lang="ja">本文へ移動</span><span class="en" lang="en">Skip to content</span></a>
-<header class="site-header">
-  <div class="bar">
-    <a class="brand" href="../../"><img src="../../img/{{header_logo}}" alt="PANDA KINEMA"></a>
-    <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
-    <nav class="site-nav" aria-label="サイト"><a href="../../#news"><span class="cap">NEWS</span></a><a href="../../#board"><span class="cap">BOARD GAME</span></a><a href="../../#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="../../#movie"><span class="cap">MOVIE</span></a><a href="../../rules/"><span class="cap">HOW TO PLAY</span></a><a href="../../#about"><span class="cap">ABOUT</span></a><a class="shop" href="{{shop}}" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
-    <div class="lang" role="group" aria-label="言語 / Language" hidden><button type="button" data-l="ja" aria-pressed="true"><span class="cap">JA</span></button><button type="button" data-l="en" aria-pressed="false"><span class="cap">EN</span></button></div>
-    <label class="menu-btn" for="navtg"><i></i></label>
-  </div>
-</header>
+{{site_header}}
 
 <main id="main" class="key">
   <!-- 1. メインビジュアル:パッケージの絵をそのまま大きく -->
@@ -2159,7 +2153,7 @@ TEMPLATE = r'''<!doctype html>
     <div class="hero-copy">
       <div class="hero-main">
         {{hero_visual}}
-        <h1 id="title"{{h1_cls}}><img class="logo" src="{{img:{{logo}}}}" alt="{{logo_alt}}" width="{{logo_w}}" height="{{logo_h}}"></h1>
+        <h1 id="title"{{h1_cls}}><img class="logo" src="{{img:{{logo}}}}" alt="{{logo_alt}}" alt-en="{{logo_alt_en}}" width="{{logo_w}}" height="{{logo_h}}"></h1>
         <div class="billing">
           <dl class="spec">
 {{spec_html}}
@@ -2237,7 +2231,7 @@ TEMPLATE = r'''<!doctype html>
     <div class="panel buy-box reveal">
       <img class="pkg" src="{{img:{{pkg}}}}" alt="{{title}}のパッケージ" width="{{pkg_w}}" height="{{pkg_h}}" loading="lazy">
       <div>
-        <img class="buy-logo" src="{{img:{{logo_buy}}}}" alt="{{logo_alt}}" loading="lazy">
+        <img class="buy-logo" src="{{img:{{logo_buy}}}}" alt="{{logo_alt}}" alt-en="{{logo_alt_en}}" loading="lazy">
         <dl class="spec">
 {{spec_html}}
         </dl>
@@ -2258,7 +2252,7 @@ TEMPLATE = r'''<!doctype html>
 
 <!-- 5. クレジット -->
 <section class="credits wrap reveal-credits" aria-label="クレジット">
-  <img class="credits-logo" src="{{img:{{logo_credits}}}}" alt="{{logo_alt}}" loading="lazy">
+  <img class="credits-logo" src="{{img:{{logo_credits}}}}" alt="{{logo_alt}}" alt-en="{{logo_alt_en}}" loading="lazy">
   <dl class="roll">
 {{credits_html}}
   </dl>
@@ -2421,14 +2415,16 @@ TEMPLATE = r'''<!doctype html>
   track.addEventListener("keydown",function(e){ if(e.key==="ArrowRight"){ e.preventDefault(); go(cur+1) } if(e.key==="ArrowLeft"){ e.preventDefault(); go(cur-1) } });
   prev.disabled=true; next.disabled=slides.length<2;
   slides.forEach(function(s){
-    var id=(s.getAttribute("data-yt")||"").trim(), btn=s.querySelector(".vposter"), title=s.getAttribute("data-title");
-    if(!id){ btn.disabled=true; btn.setAttribute("aria-label",title+"(準備中)"); return }
+    var id=(s.getAttribute("data-yt")||"").trim(), btn=s.querySelector(".vposter"), title=s.getAttribute("data-title"), titleEn=s.getAttribute("data-title-en")||title;
+    /* 読み上げ用の名前。英語表示のときは英語に(入れかえは共通のスクリプト parts.LABEL_JS。data-en-〜 / data-ja-〜 の約束はそれに合わせる) */
+    function name(ja,en){ btn.setAttribute("data-en-aria-label",en); if(document.documentElement.lang==="en"){ btn.setAttribute("data-ja-aria-label",ja); btn.setAttribute("aria-label",en) } else btn.setAttribute("aria-label",ja) }
+    if(!id){ btn.disabled=true; name(title+"(準備中)",titleEn+" (coming soon)"); return }
     var soon=s.querySelector(".vsoon"); if(soon) soon.remove();
     /* サムネイルの欄に画像があればそれを使う。なければYouTubeの高画質サムネイル(なければ標準の大きさ) */
     if(!s.hasAttribute("data-poster")){ var im=btn.querySelector("img"), lo="https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
       im.onload=function(){ if(im.naturalWidth<=120&&im.src!==lo) im.src=lo }; im.onerror=function(){ im.onerror=null; im.src=lo };
       im.src="https://i.ytimg.com/vi/"+id+"/maxresdefault.jpg" }
-    btn.setAttribute("aria-label",title+"を再生");
+    name(title+"を再生","Play: "+titleEn);
     btn.addEventListener("click",function(){
       var f=document.createElement("iframe");
       f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0"; f.title=title; f.allow="autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen=true;
@@ -2659,10 +2655,12 @@ def render(key):
         sec_st.pop('rules', None); sec_st.pop('buy', None)
     v = dict(
         footer_nav=parts.footer_nav('../../', 'lang'),
+        site_header=parts.site_header('../../', '{{shop}}', '../../img/{{header_logo}}', lang='button-hidden'),   # ヘッダーは共通パーツ(メニューの項目は build/parts.py の NAV)
         header_logo=imgname(g['site'].get('header_logo') or 'brand.png'),
         title=e(g['title']), description=e(g['description']), theme=g['theme'], booth=e(g['booth']), share_url=e(g.get('share_url') or ''), seats=SEATS,
         hero_cls=g['hero_cls'], hero_art=g['hero_art'], hero_visual=g['hero_visual'], hero_css=g['hero_css'], hero_style=g['hero_style'], h1_cls=g['h1_cls'],
-        logo=g['logo'], logo_w=g['logo_size'][0], logo_h=g['logo_size'][1], logo_alt=e(g['logo_alt']),
+        logo=g['logo'], logo_w=g['logo_size'][0], logo_h=g['logo_size'][1], logo_alt=e(g['logo_alt']), logo_alt_en=e(parts._title_en(key, g['logo_alt'])),   # 英語表示のときの読み上げ名(遊びかた説明書の英語名)
+       
         logo_buy=g['logo_buy'], logo_credits=g['logo_credits'], poster=g['poster'],
         catch=br(e(g['catch'])), intro=rich_L(g['intro']), intro_img=g['intro_img'][0], intro_alt=e(g['intro_img'][1]), intro_cls=g['intro_img'][2],
         summary=rich_L(g['summary']),
@@ -2681,8 +2679,8 @@ def render(key):
         chara_note=e(g.get('chara_note', '')).replace('\n', '<br>'),
         fab_pkg=g.get('fab_pkg', 'bibilu_pkg_sm.webp'),
         # YouTubeのURLがない動画は「準備中」: ポスターを暗くして、▶の代わりに真ん中に「準備中」
-        videos_html='\n'.join('          <figure class="vslide%s"%s data-yt="%s" data-title="%s"><button class="vposter" type="button"><img src="%s" alt="" loading="lazy">%s<span class="vmeta">%s</span></button></figure>' % (
-            '' if v.get('youtube') else ' soon', ' data-poster' if v.get('poster') else '', e(yt(v.get('youtube'))), e(str(v.get('kind_ja') or '')), ('../../img/' + imgname(v['poster'])) if v.get('poster') else uri(g['poster']),
+        videos_html='\n'.join('          <figure class="vslide%s"%s data-yt="%s" data-title="%s" data-title-en="%s"><button class="vposter" type="button"><img src="%s" alt="" loading="lazy">%s<span class="vmeta">%s</span></button></figure>' % (
+            '' if v.get('youtube') else ' soon', ' data-poster' if v.get('poster') else '', e(yt(v.get('youtube'))), e(str(v.get('kind_ja') or '')), e(str(v.get('kind_en') or v.get('kind_ja') or '')), ('../../img/' + imgname(v['poster'])) if v.get('poster') else uri(g['poster']),
             '<span class="vplay" aria-hidden="true">▶</span>' if v.get('youtube') else '<span class="vsoon">{{L:準備中|Coming soon}}</span>', LL(v, 'kind')) for v in g['videos']),
         vdots_html=''.join('<button type="button"%s>%s</button>' % (' aria-current="true"' if i == 0 else '', LL(v, 'kind')) for i, v in enumerate(g['videos'])),
         pk_contents=parts.contents('../../', 'lang', key),   # いちばん下の CONTENTS(共通パーツ)。「contents」は内容物の欄で使っている
@@ -2704,7 +2702,7 @@ def render(key):
         s = re.sub(r'\n  <section class="band band-c" id="photo".*?\n  </section>\n', '\n', s, count=1, flags=re.S)
         # 遊び方と購入がとなり合うので、境目の模様の帯は1本だけに
         s = re.sub(r'(<section class="band tex buy" id="buy"[^>]*>\s*)<div class="gband top" aria-hidden="true"></div>', r'\1', s, count=1)
-    return s
+    return parts.label_attrs(s, 'live', key)   # 読み上げ用の言葉の英語(data-en-〜)。入れかえは parts.LABEL_JS
 
 if __name__ == '__main__':
     for key in GAMES:

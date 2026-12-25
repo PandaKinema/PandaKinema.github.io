@@ -507,15 +507,7 @@
 <body>
 <a class="skip" href="#top"><span class="ja" lang="ja">本文へ移動</span><span class="en" lang="en">Skip to content</span></a>
 <input class="sr" type="radio" name="lang" id="lang-ja" checked aria-label="日本語"><input class="sr" type="radio" name="lang" id="lang-en" aria-label="English">
-<header class="site-header">
-  <div class="bar">
-    <a class="home" href="#top"><img src="img/{{header_logo}}" alt="PANDA KINEMA"></a>
-    <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
-    <nav class="nav cond" aria-label="サイト"><a href="#news"><span class="cap">NEWS</span></a><a href="#board"><span class="cap">BOARD GAME</span></a><a href="#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="#movie"><span class="cap">MOVIE</span></a><a href="rules/"><span class="cap">HOW TO PLAY</span></a><a href="#about"><span class="cap">ABOUT</span></a><a class="shop" href="{{booth}}" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
-    <div class="lang cond" role="group" aria-label="言語 / Language"><label for="lang-ja"><span class="cap">JA</span></label><label for="lang-en"><span class="cap">EN</span></label></div>
-    <label class="menu-btn" for="navtg"><i></i></label>
-  </div>
-</header>
+{{site_header}}
 
 <main id="top">
   <section class="hero" id="hero" style="--total:{{total}}s;--dur:{{slide}}s" aria-roledescription="カルーセル" aria-label="特集">
@@ -566,7 +558,7 @@
         <img class="a-logo" src="img/{{about_logo}}" alt="パンダキネマ PandaKinema" loading="lazy">{{about_copy}}
         <p class="a-text">{{about}}</p>
       </div>
-      <div class="a-card"><p class="lbl"><span class="cap">{{member_label}}</span></p><div class="member"><span class="ava">{{member_ava}}</span><div class="who"><p class="who-n"><b>{{member_name}}</b><a class="mx-link" href="{{member_x}}" target="_blank" rel="noopener" aria-label="ゐするぎのX {{member_handle}}"><img src="img/site/icon_x_mark.svg" alt="">{{member_handle}}</a></p><small>{{member_role}}</small></div></div>{{member_bio}}</div>
+      <div class="a-card"><p class="lbl"><span class="cap">{{member_label}}</span></p><div class="member"><span class="ava">{{member_ava}}</span><div class="who"><p class="who-n"><b>{{member_name}}</b><a class="mx-link" href="{{member_x}}" target="_blank" rel="noopener" aria-label="ゐするぎのX {{member_handle}}" aria-label-en="Isurugi on X {{member_handle}}"><img src="img/site/icon_x_mark.svg" alt="">{{member_handle}}</a></p><small>{{member_role}}</small></div></div>{{member_bio}}</div>
       <div class="socials">
           <a class="soc ic dk" href="{{x}}" target="_blank" rel="noopener" aria-label="X"><img src="img/site/icon_x.svg" alt=""></a>
           <a class="soc ic" href="{{booth}}" target="_blank" rel="noopener" aria-label="BOOTH"><img src="img/site/icon_booth.svg" alt=""></a>

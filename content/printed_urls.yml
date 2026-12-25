@@ -1,0 +1,23 @@
+# 刷るURLの台帳:印刷物(説明書・箱・本など)に載せたURLと、載せる予定のURL
+# ここに書いたURLは、動かさない・消さない(刷ったあとは直せないため)。ページの中身は、あとから差し替えてよい。
+# 保存のたびに build/check_urls.py が「全部まだあるか」を確かめる。無くなっていたら、自動の組み立てがそこで止まって知らせる。
+#
+#   url     … https://pandakinema.com のうしろ。/ で始めて、ページなら / で終える。/preview/ のURLは刷らない
+#   work    … 作品
+#   edition … 版(第2版 など)
+#   place   … 載せた場所(遊びかた説明書のQR、箱の裏、本の奥付 など)
+#   lang    … 言語
+#   printed … 入稿した日(まだなら空のまま。入稿したら 2027-02-01 のように書く)
+#   note    … メモ(なくてよい)
+- url: /games/bibilu/rules/
+  work: ビビルの塔
+  edition: 第2版
+  place: 遊びかた説明書のQR
+  lang: 日本語
+  printed:
+- url: /games/bibilu/rules/en/
+  work: ビビルの塔
+  edition: 第2版
+  place: 遊びかた説明書のQR
+  lang: 英語
+  printed:

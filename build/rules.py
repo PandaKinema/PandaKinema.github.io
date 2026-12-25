@@ -45,7 +45,6 @@ MARKS = {'rule': ('ルール変更', 'Rule change'), 'errata': ('訂正', 'Corre
 GENERATED = '<!-- このページは build/rules.py が content/rules/%s/ から自動で作ります。直接編集しないでください -->'
 CLS = re.compile(r'\bclass="([^"]*)"')
 ATTR_EN = re.compile(r'\s(aria-label|alt|title)-en="([^"]*)"')
-JA_ATTR = re.compile(r'\s(aria-label|alt|title)="([^"]*[぀-ヿ㐀-鿿][^"]*)"')
 
 
 def load(path):
@@ -179,11 +178,8 @@ def localize(p, lang, key, info):
         p = p.replace('{{%s}}' % k, v)
     p = strip_lang(p, 'en' if lang == 'ja' else 'ja')
     p = swap_attrs(p, lang)
-    if lang == 'en':   # 英語版に日本語の読み上げ説明が残っていたら知らせる(aria-label-en などを足す)
-        body = re.sub(r'<(script|style)\b.*?</\1>', '', p[p.index('<body'):], flags=re.S)
-        for a, v in sorted(set(JA_ATTR.findall(body))):
-            print('  英語版に日本語の %s が残っています(%s-en を足してください): %s  [%s]' % (a, a, v[:40], key))
-    return p
+    # 〜-en を書いていない読み上げ用の言葉は、共通の表(build/parts.py の LABEL_EN)から英語にする。表にも無い日本語が英語版に残ったら、組み立ての記録に出る
+    return parts.label_attrs(p, lang, '%s/%s' % (key, lang))
 
 
 # ---------- 目次 ----------
@@ -356,6 +352,8 @@ def build_page(key):
         'generated_note': GENERATED % key,
         'contents': parts.contents('{{root}}', 'class', key),
         'footer_nav': parts.footer_nav('{{root}}', 'class'),
+        # ヘッダーは共通パーツ(メニューの項目は build/parts.py の NAV)
+        'site_header': parts.site_header('{{root}}', '{{shop}}', '{{img:site/logo_icon.png}}', gut=True, cap=False, logo_size=True, home_label=True, rules='{{rules_index}}', lang='link'),
     }
     for k in ('title_ja', 'title_en', 'logo_alt', 'players_ja', 'players_en', 'time_ja', 'time_en', 'age_ja', 'age_en',
               'printed_ja', 'printed_en', 'catch_ja', 'catch_en', 'story_ja', 'story_en', 'booth'):
@@ -410,7 +408,7 @@ def index_page(items, root, link, img_prefix, used, preview=False):
     site = load(os.path.join(ROOT, 'content', 'site.yml'))
     og = str(site.get('ogp_image') or '')
     og = (SITE_URL + 'img/' + og.split('img/', 1)[-1]) if og else ''
-    p = t.replace('{{cards}}', '\n'.join(cards)).replace('{{footer_nav}}', swap_attrs(parts.footer_nav('{{root}}', 'class'), 'ja')).replace('{{root}}', root).replace('{{og_image}}', og).replace('{{shop}}', shop_url())
+    p = t.replace('{{cards}}', '\n'.join(cards)).replace('{{footer_nav}}', parts.footer_nav('{{root}}', 'class')).replace('{{site_header}}', parts.site_header('{{root}}', '{{shop}}', '{{img:site/logo_icon.png}}', gut=True, cap=False, logo_size=True, home_label=True, lang='button')).replace('{{root}}', root).replace('{{og_image}}', og).replace('{{shop}}', shop_url())
     if not og:
         p = re.sub(r'<meta property="og:image"[^>]*>\n', '', p)
     p = phrase_all(p, NOBREAK)
@@ -418,7 +416,7 @@ def index_page(items, root, link, img_prefix, used, preview=False):
         p = p.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
     p = fill_imgs(p, img_prefix, used)
     assert '{{' not in p, re.findall(r'\{\{[^}]*\}\}', p)[:3]
-    return p
+    return parts.label_attrs(p, 'live', '説明書の一覧')   # 読み上げ用の言葉の英語(data-en-〜)。入れかえは parts.LABEL_JS
 
 
 PREVIEW_BACK = '''<a class="pv-back" href="../index.html">← 一覧へ</a>
