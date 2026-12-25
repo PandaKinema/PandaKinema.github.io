@@ -132,6 +132,16 @@ def strip_lang(src, drop):
     return ''.join(out)
 
 
+def logo_wh(name):
+    """画像の幅と高さを width="…" height="…" の形で返す(読めないときは空)"""
+    try:
+        from PIL import Image
+        with Image.open(os.path.join(ROOT, 'img', name)) as im:
+            return ' width="%d" height="%d"' % im.size
+    except Exception:
+        return ''
+
+
 def swap_attrs(src, lang):
     """aria-label-en / alt-en / title-en:英語版ではその値に差し替え、日本語版では消すだけ"""
     def tag(m):
@@ -339,6 +349,7 @@ def build_page(key):
         'body': body, 'video': video, 'history': history_html(hist), 'credits': credits, 'cautions': cautions,
         'updated_ja': date_wd(max((h['date'] for h in hist), default=''), 'ja'), 'updated_en': date_wd(max((h['date'] for h in hist), default=''), 'en'),
         'logo': '{{img:%s}}' % meta['logo'],
+        'logo_wh': logo_wh(meta['logo']),   # 表紙のロゴの幅と高さ。画像が届く前から場所を取っておく(届いたときに下の文が押し下げられないように)
         'logo_alt_en': H.escape(str(meta.get('logo_alt_en') or meta['title_en'])),
         'series': series_band(meta),
         'og_image': og,
@@ -399,7 +410,7 @@ def index_page(items, root, link, img_prefix, used, preview=False):
     site = load(os.path.join(ROOT, 'content', 'site.yml'))
     og = str(site.get('ogp_image') or '')
     og = (SITE_URL + 'img/' + og.split('img/', 1)[-1]) if og else ''
-    p = t.replace('{{cards}}', '\n'.join(cards)).replace('{{footer_nav}}', parts.footer_nav('{{root}}', 'class')).replace('{{root}}', root).replace('{{og_image}}', og).replace('{{shop}}', shop_url())
+    p = t.replace('{{cards}}', '\n'.join(cards)).replace('{{footer_nav}}', swap_attrs(parts.footer_nav('{{root}}', 'class'), 'ja')).replace('{{root}}', root).replace('{{og_image}}', og).replace('{{shop}}', shop_url())
     if not og:
         p = re.sub(r'<meta property="og:image"[^>]*>\n', '', p)
     p = phrase_all(p, NOBREAK)

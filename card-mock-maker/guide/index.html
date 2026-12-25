@@ -249,21 +249,25 @@
 
     .stack{display:flex;flex-direction:column;gap:16px;align-items:center}
 
-  </style>
+      /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
+    .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
+    .skip:focus{top:8px}
+</style>
   <script>document.documentElement.className+=" js"</script>
 </head>
 <body>
+<a class="skip" href="#main"><span class="ja" lang="ja">本文へ移動</span><span class="en" lang="en">Skip to content</span></a>
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="/"><img src="/img/site/logo_icon.png" alt="PANDA KINEMA"></a>
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
     <nav class="site-nav" aria-label="サイト"><a href="/#news"><span class="cap">NEWS</span></a><a href="/#board"><span class="cap">BOARD GAME</span></a><a href="/#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="/#movie"><span class="cap">MOVIE</span></a><a href="/rules/"><span class="cap">HOW TO PLAY</span></a><a href="/#about"><span class="cap">ABOUT</span></a><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true" style="margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75">↗</i></span></a></nav>
     <div class="lang" role="group" aria-label="言語 / Language" hidden><button type="button" data-l="ja" aria-pressed="true"><span class="cap">JA</span></button><button type="button" data-l="en" aria-pressed="false"><span class="cap">EN</span></button></div>
-    <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
+    <label class="menu-btn" for="navtg"><i></i></label>
   </div>
 </header>
 
-<main class="guide">
+<main id="main" class="guide">
   <section class="g-hero">
     <div class="g-hero-in">
       <p class="en" aria-hidden="true">HOW TO USE</p>

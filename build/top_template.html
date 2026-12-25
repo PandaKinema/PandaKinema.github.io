@@ -13,6 +13,7 @@
   <title>{{site_title}}</title>
   <!-- 検索結果の説明文:ABOUTの文(content/site.yml の about_ja)から自動で入ります -->
   <meta name="description" content="{{site_description}}">
+  <link rel="canonical" href="https://pandakinema.com/">
   <meta property="og:title" content="パンダキネマ">
   <meta property="og:site_name" content="パンダキネマ">
   <meta property="og:description" content="{{site_description}}">
@@ -498,9 +499,13 @@
       .sp{display:inline}
       .b-brand .bb-lead{margin-top:-6px;font-size:12.5px;letter-spacing:.04em}
     }
-  </style>
+      /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
+    .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
+    .skip:focus{top:8px}
+</style>
 </head>
 <body>
+<a class="skip" href="#top"><span class="ja" lang="ja">本文へ移動</span><span class="en" lang="en">Skip to content</span></a>
 <input class="sr" type="radio" name="lang" id="lang-ja" checked aria-label="日本語"><input class="sr" type="radio" name="lang" id="lang-en" aria-label="English">
 <header class="site-header">
   <div class="bar">
@@ -508,7 +513,7 @@
     <input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く">
     <nav class="nav cond" aria-label="サイト"><a href="#news"><span class="cap">NEWS</span></a><a href="#board"><span class="cap">BOARD GAME</span></a><a href="#tools"><span class="cap">PLAY&amp;TOOLS</span></a><a href="#movie"><span class="cap">MOVIE</span></a><a href="rules/"><span class="cap">HOW TO PLAY</span></a><a href="#about"><span class="cap">ABOUT</span></a><a class="shop" href="{{booth}}" target="_blank" rel="noopener"><span class="cap">SHOP<i aria-hidden="true">↗</i></span></a></nav>
     <div class="lang cond" role="group" aria-label="言語 / Language"><label for="lang-ja"><span class="cap">JA</span></label><label for="lang-en"><span class="cap">EN</span></label></div>
-    <label class="menu-btn" for="navtg" aria-label="メニュー"><i></i></label>
+    <label class="menu-btn" for="navtg"><i></i></label>
   </div>
 </header>
 
@@ -645,7 +650,7 @@
   var vids=$$(".vid"), last=-1;
   function play(v){ var yt=(v.getAttribute("data-yt")||"").trim(); if(!yt){ v.classList.remove("shake"); void v.offsetWidth; v.classList.add("shake"); return }
     if($("iframe",v)) return; var f=document.createElement("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+yt+"?autoplay=1&rel=0"; f.allow="autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen=true; v.appendChild(f);
-    /* アクセス解析:動画の再生を記録 */ if(window.gtag) gtag("event","video_start",{video_title:v.getAttribute("aria-label")||"",video_url:"https://www.youtube.com/watch?v="+yt,video_provider:"youtube",video_place:"top"}) }
+    /* アクセス解析:動画の再生を記録 */ if(window.gtag) gtag("event","video_start",{video_title:v.getAttribute("data-title")||"",video_url:"https://www.youtube.com/watch?v="+yt,video_provider:"youtube",video_place:"top"}) }
   vids.forEach(function(v){ v.addEventListener("click",function(){ play(v) }) });
   /* バナーの「詳しく見る」(ミニシアター):カードを開いて見える位置へ */
   $$("label.wb[for^='c-']",hero).forEach(function(b){ b.addEventListener("click",function(){ setTimeout(function(){ $("#board").scrollIntoView({behavior:"smooth"}) },30) }) });
