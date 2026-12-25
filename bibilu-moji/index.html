@@ -159,7 +159,7 @@ textarea:focus{outline:none;border-color:var(--ink3);box-shadow:0 0 0 3px var(--
 .table summary::-webkit-details-marker{display:none}
 .table summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg) translateY(-3px);transition:transform .2s ease}
 .table[open] summary::after{transform:rotate(-135deg) translate(-2px,0)}
-.table summary small{font-weight:600;font-size:11px;color:var(--ink2);letter-spacing:.04em}
+.table summary small{font-weight:600;font-size:12px;color:var(--ink2);letter-spacing:.04em}
 .tableBody{padding-top:10px}
 .sheetHead{display:flex;gap:8px;align-items:center;margin-bottom:10px}
 .tabs{flex:1;display:flex;gap:4px;padding:3px;background:var(--tile);border-radius:999px}
@@ -170,14 +170,13 @@ textarea:focus{outline:none;border-color:var(--ink3);box-shadow:0 0 0 3px var(--
 .grid.col{grid-auto-flow:column;grid-template-rows:repeat(5,auto)}
 .k{appearance:none;border:0;background:var(--tile);color:var(--ink);border-radius:6px;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;cursor:pointer;min-width:0}
 .k svg{width:min(19px,70%);height:auto;aspect-ratio:1;display:block}
-.k i{font-style:normal;font-size:10px;font-weight:700;color:var(--ink2);line-height:1}
+.k i{font-style:normal;font-size:12px;font-weight:700;color:var(--ink2);line-height:1}
 .k.blank{visibility:hidden}
 .k.flash{background:var(--tile-on)}
 .hintGrid{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .hintGrid .k{width:48px;padding:9px 0 6px;gap:5px;cursor:default}
 .hintGrid .k svg{width:30px}
-.hintGrid .k i{font-size:11px}
-@media(min-width:900px){.hintGrid{gap:6px}.hintGrid .k{width:56px;padding:10px 0 7px}.hintGrid .k svg{width:36px}.hintGrid .k i{font-size:12px}}
+@media(min-width:900px){.hintGrid{gap:6px}.hintGrid .k{width:56px;padding:10px 0 7px}.hintGrid .k svg{width:36px}}
 .is-challenge .k{cursor:default}
 .keys{margin-top:10px}
 .keys .btn{font-size:13px;padding:9px}
@@ -207,7 +206,7 @@ textarea:focus{outline:none;border-color:var(--ink3);box-shadow:0 0 0 3px var(--
 .sLine{display:flex;justify-content:center;gap:2.13%;min-height:12px}
 .sg{display:flex;flex-direction:column;align-items:center;gap:4px;width:14.89%}
 .sg svg{width:100%;height:auto;aspect-ratio:1;display:block}
-.sg i{display:block;height:12px;font-style:normal;font-size:10px;font-weight:700;line-height:12px;color:#fff5d7}
+.sg i{display:block;height:12px;font-style:normal;font-size:12px;font-weight:700;line-height:12px;color:#fff5d7}
 .sg i::before{content:"？";color:rgba(255,245,215,.45)}
 .sg i:empty::before{content:""}
 .sg b{display:none;font-weight:700}
@@ -228,7 +227,7 @@ textarea:focus{outline:none;border-color:var(--ink3);box-shadow:0 0 0 3px var(--
 /* 関連コンテンツ(作品ページと同じ形) */
 .related{padding:56px 16px 64px;text-align:center}
 .secHead{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 26px}
-.secHead .en{margin:0;padding-left:.34em;font-size:11px;font-weight:800;letter-spacing:.34em;opacity:.72}
+.secHead .en{margin:0;padding-left:.34em;font-size:12px;font-weight:800;letter-spacing:.34em;opacity:.72}
 .secRow{display:flex;align-items:center;gap:16px}
 .secRow::before,.secRow::after{content:"";flex:none;width:26px;height:26px;background:currentColor;-webkit-mask:url(/img/page/b_tupa_sten.png) center/contain no-repeat;mask:url(/img/page/b_tupa_sten.png) center/contain no-repeat}
 .pill{display:inline-block;margin:0;padding:.42em 1.15em .46em;border-radius:999px;font-weight:800;line-height:1.25;letter-spacing:.03em;background:var(--pri-bg);color:var(--pri-fg);font-size:clamp(17px,1.9vw,21px)}
@@ -241,14 +240,15 @@ textarea:focus{outline:none;border-color:var(--ink3);box-shadow:0 0 0 3px var(--
 .bl-t{display:flex;flex-direction:column;gap:8px;padding:12px 14px 14px}
 .bl-t b{font-size:14px;line-height:1.55}
 .ro-intro{margin-top:-2px;font-size:12px;font-weight:600;line-height:1.6;opacity:.8}
-.bl-t small{font-size:11.5px;font-weight:700;opacity:.55}
+.bl-t small{font-size:12px;font-weight:700;opacity:.55}
 
 /* 下部(黒):作品ページと同じ */
 .tail{background:var(--black);color:#f4f4f0;padding-top:28px}
 .wrap{width:min(1100px,calc(100% - 40px));margin-inline:auto}
 .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 0/16px 4px repeat-x;font-size:12px;color:#cdd2d4}
 .site-footer a{font-family:var(--cond);font-size:14px;letter-spacing:.08em;text-decoration:none}
-.site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
+.site-footer .ga-note{display:block;margin-top:4px;font-size:12px;opacity:.7}
+.site-footer .ga-note .gn{display:inline-block}   /* 狭い画面では「…解析に」のあとで折り返す(最後の1文字だけが次の行に残らないように) */
 .site-footer .ga-note a{font:inherit;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:650px){.wrap{width:calc(100% - 28px)}.site-footer{flex-direction:column;gap:8px}}
 
@@ -301,17 +301,17 @@ textarea:focus{outline:none;border-color:var(--ink3);box-shadow:0 0 0 3px var(--
  :root{--tw:62px}
  .hero{padding-top:12px}
  .titleLogo{width:380px}
- .hero p{font-size:11px;margin-top:4px}
+ .hero p{font-size:12px;margin-top:4px}
  .layout{padding-top:12px}
  .lbl{margin-bottom:5px}
- .note{font-size:11px;margin-top:6px;line-height:1.55}
- .row{margin-top:10px}
+ .note{font-size:12px;margin-top:6px;line-height:1.55}
+ .row{margin-top:8px}
  .btn{padding:10px}
- .table{margin-top:10px}
- .table summary{padding-top:8px}
- .tableBody{padding-top:8px}
+ .table{margin-top:8px}
+ .table summary{padding-top:6px}
+ .tableBody{padding-top:7px}
  .sheetHead{margin-bottom:7px}
- .k{padding:5px 0 3px}
+ .k{padding:4px 0 3px}   /* キーの読みを12pxにしたぶん、すき間で高さを戻す(文字は小さくしない) */
  .k svg{width:min(17px,70%)}
  .keys .btn{padding:7px}
 }
@@ -504,7 +504,7 @@ textarea:focus{outline:none;border-color:var(--ink3);box-shadow:0 0 0 3px var(--
 <style>
   /* 共通フッターの案内(build/parts.py)。2列(ご利用案内 / パンダキネマ)。PCは左寄せ、スマホは横いっぱいを半分ずつ */
   .pkf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;max-width:480px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
-  .pkf-h{margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
+  .pkf-h{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
   .pkf ul{margin:0;padding:0;list-style:none}
   .pkf li{margin:0;padding:0}
   .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:600;text-decoration:none}
@@ -535,7 +535,7 @@ textarea:focus{outline:none;border-color:var(--ink3);box-shadow:0 0 0 3px var(--
   <div class="pkf-g"><p class="pkf-h">パンダキネマ</p><ul><li><a href="/#about">パンダキネマについて</a></li><li><a href="/#news">新着情報</a></li><li><a href="/#event">出展情報</a></li></ul></div>
 </nav>
 <!-- pkf:end -->
-  <footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note">このサイトはアクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</small></span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer>
+  <footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note"><span class="gn">このサイトはアクセス解析に</span><span class="gn"><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</span></small></span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer>
  </div>
 </section>
 <div id="toast" class="toast" role="status"></div>

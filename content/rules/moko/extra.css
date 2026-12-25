@@ -46,15 +46,16 @@
   .fld .pc.sel img{outline:.3em solid var(--hl);outline-offset:.15em}
   .fld .pc.slot{height:5.6em;border:.2em dashed var(--ink-soft);border-radius:.4em;background:var(--paper)}
   .fld .tok{position:absolute;left:calc((var(--x) - 2.4) * var(--fs));top:calc((var(--y) - 2.3) * var(--fs));width:calc(4.8 * var(--fs));z-index:3;filter:drop-shadow(0 .2em .3em rgba(0,0,0,.25))}
-  .fld .t{position:absolute;left:calc(var(--x) * var(--fs));top:calc(var(--y) * var(--fs));translate:-50% -50%;font-size:1.35em;font-weight:900;white-space:nowrap;z-index:5}
-  .fld .t.hl{color:var(--hl);font-size:1.25em;line-height:1.35;text-align:center}
+  .fld .t{position:absolute;left:calc(var(--x) * var(--fs));top:calc(var(--y) * var(--fs));translate:-50% -50%;width:max-content;font-size:max(12px,1.35em);font-weight:900;white-space:nowrap;z-index:5}   /* width:max-content … 行の切れ目を <br> だけにする(箱の右はしまでの幅で折り返されて、ブラウザによって行数が変わっていた) */
+  .fld .t.hl{color:var(--hl);font-size:max(12px,1.25em);line-height:1.35;text-align:center}
+  html[data-lang="en"] .fld .t.hl{font-size:1.25em}   /* 英語は12pxにすると、トークンと「Hand」の間に入りきらない(左右のすき間が5px前後になる)ので、もとの大きさ */
   .fhand{display:flex;flex-direction:column;align-items:center;gap:.5em}
   .fhand .dk{position:relative;width:4.6em;height:6.2em}
   .fhand .dk img{position:absolute;width:4em;border-radius:.35em;box-shadow:0 .15em .4em rgba(0,0,0,.25)}
   .fhand .dk img:nth-child(1){left:0;top:0}
   .fhand .dk img:nth-child(2){left:.3em;top:.3em}
   .fhand .dk img:nth-child(3){left:.6em;top:.6em}
-  .fhand b{font-size:1.35em;font-weight:900}
+  .fhand b{font-size:max(12px,1.35em);font-weight:900}
   .farrow{flex:none;width:0;height:0;border-left:1.4em solid var(--hl);border-block:1em solid transparent}
   /* 準備の例(4人):四隅に手札、真ん中に場 */
   .setup4{display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;align-items:center;justify-items:center;gap:1em 1.2em}

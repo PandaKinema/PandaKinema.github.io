@@ -56,7 +56,7 @@
   .movar{position:absolute;left:var(--a);width:calc(var(--b) - var(--a));top:-14px;height:4px;border-radius:2px;background:var(--hl)}
   .movar::after{content:"";position:absolute;right:-4px;top:-6px;border-block:8px solid transparent;border-left:12px solid var(--hl)}
   .sides{display:flex;justify-content:space-between;width:var(--sw,236px)}
-  .sides .tag{font-size:11.5px}
+  .sides .tag{font-size:12px}
 
   /* 自分の手番にすること */
   .turn{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 18px;padding:14px 16px;border-radius:12px;background:var(--soft)}

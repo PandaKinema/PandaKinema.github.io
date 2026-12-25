@@ -1500,7 +1500,7 @@ TEMPLATE = r'''<!doctype html>
     .pan-h{background:var(--pan-bg);color:var(--pan-ink);font-size:16px}
     /* 見出し:英字ラベル+ピル。左右の飾りだけ作品ごとに差し替え */
     .sec-head{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 24px;text-align:center}
-    .en{margin:0;font-size:11px;font-weight:800;letter-spacing:.34em;opacity:.72}
+    .en{margin:0;font-size:12px;font-weight:800;letter-spacing:.34em;opacity:.72}
     .sec-head .en{padding-left:.34em}
     .sec-row{display:flex;align-items:center;gap:16px}
     .sec-row::before,.sec-row::after{display:var(--orn-d,block);content:"";flex:none;width:26px;height:26px;background:var(--orn-c,currentColor);
@@ -1694,7 +1694,7 @@ TEMPLATE = r'''<!doctype html>
     .duo img{animation:lhop2 3.6s cubic-bezier(.3,.6,.4,1) infinite}
     .duo figure+figure img{animation-delay:-1.8s}
     .duo img{display:block;width:auto;max-width:100%;max-height:calc(100% - 26px);min-height:0}
-    .vlab{font-size:11px;font-weight:900;letter-spacing:.3em;padding-left:.3em;opacity:.85}
+    .vlab{font-size:12px;font-weight:900;letter-spacing:.3em;padding-left:.3em;opacity:.85}
     .chara-name{display:inline-block;padding:.32em 1.3em .36em;border-radius:999px;background:var(--b2-ink);color:var(--b2-bg);font-size:20px;font-weight:900;letter-spacing:.12em}
     .chara h2{margin:0 0 20px;font-size:clamp(24px,3.1vw,34px);font-weight:900;letter-spacing:.02em;line-height:1.35}
     .story>p:not(.en){margin:0;font-size:15.5px;line-height:2.05;max-width:34em;font-weight:500;word-break:auto-phrase}
@@ -1778,7 +1778,7 @@ TEMPLATE = r'''<!doctype html>
     .lb img{max-width:92vw;max-height:88vh;width:auto;height:auto;border-radius:8px}
     .lb-x{position:absolute;top:-16px;right:-16px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#111;font-size:22px;cursor:pointer}
     .lnotes{position:relative;width:118px;align-self:stretch}
-    .lnotes p{position:absolute;left:0;right:0;margin:0;font-size:11.5px;font-weight:800;line-height:1.45;text-align:left}
+    .lnotes p{position:absolute;left:0;right:0;margin:0;font-size:12px;font-weight:800;line-height:1.45;text-align:left}
     .lnotes em{font-style:normal;color:#d4242b}
     .lnotes .n1{top:4px}
     .lnotes .n2{top:62px;font-size:16px;line-height:1.25}
@@ -1885,7 +1885,7 @@ TEMPLATE = r'''<!doctype html>
     .bg-link>.bl-img{height:auto;flex:none}
     .bl-t{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:12px 14px 14px}
     .bl-t b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px;line-height:1.55}
-    .bl-t small{font-size:11.5px;font-weight:700;opacity:.55}
+    .bl-t small{font-size:12px;font-weight:700;opacity:.55}
     /* 関連コンテンツの作品・ツール:開いたカードの中身を、リンクのカードと同じ形に */
     .rel-row .bg-card,.rel-row .bg-link{height:auto;min-height:260px;aspect-ratio:auto}
     .rel-row li{display:flex}   /* 横に並ぶカードの高さをそろえる */
@@ -1921,7 +1921,7 @@ TEMPLATE = r'''<!doctype html>
     .credits-logo{width:min(300px,64vw);margin:0 auto 52px}
     .roll{display:grid;gap:18px;margin:0 auto;max-width:640px}
     .roll div{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:baseline}
-    .roll dt{text-align:right;font-size:11px;letter-spacing:.14em;color:var(--muted)}
+    .roll dt{text-align:right;font-size:12px;letter-spacing:.14em;color:var(--muted)}
     .roll dd{margin:0;text-align:left;font-size:15px;font-weight:700}
 
     /* ===== 6. ほかの作品 ===== */
@@ -1944,7 +1944,8 @@ TEMPLATE = r'''<!doctype html>
     .bg-new{height:24px;padding:0 10px;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.08em}
     .site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:0;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle,rgba(205,210,212,.7) 1.6px,transparent 2px) 0 0/16px 4px repeat-x;font-size:12px;color:#cdd2d4}
     .site-footer a{font-family:var(--cond);font-size:14px;letter-spacing:.08em}
-    .site-footer .ga-note{display:block;margin-top:4px;font-size:10px;opacity:.7}
+    .site-footer .ga-note{display:block;margin-top:4px;font-size:12px;opacity:.7}
+    .site-footer .ga-note .gn{display:inline-block}   /* 狭い画面では「…解析に」のあとで折り返す(最後の1文字だけが次の行に残らないように) */
     .site-footer .ga-note a{font:inherit;letter-spacing:0;color:inherit;text-decoration:underline;text-underline-offset:2px}
 
     /* ===== 追従するBOOTHボタン(メインビジュアルと購入欄が見えていない間だけ) ===== */
@@ -2260,7 +2261,7 @@ TEMPLATE = r'''<!doctype html>
 <!-- 共通フッターの案内(中身は build/parts.py。全ページ同じ) -->
 <div class="wrap"><div class="dotline" aria-hidden="true"></div>
 {{footer_nav}}
-<footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note">{{L:このサイトはアクセス解析に<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています|This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a>}}</small></span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer></div>
+<footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note">{{L:<span class="gn">このサイトはアクセス解析に</span><span class="gn"><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</span>|This site uses <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a>}}</small></span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer></div>
 
 <script>
 (function(){

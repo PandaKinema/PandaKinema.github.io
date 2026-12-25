@@ -57,7 +57,7 @@ def _has_event():
 FOOTER_CSS = '''<style>
   /* 共通フッターの案内(build/parts.py)。2列(ご利用案内 / パンダキネマ)。PCは左寄せ、スマホは横いっぱいを半分ずつ */
   .pkf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;max-width:480px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
-  .pkf-h{margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
+  .pkf-h{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
   .pkf ul{margin:0;padding:0;list-style:none}
   .pkf li{margin:0;padding:0}
   .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:600;text-decoration:none}
