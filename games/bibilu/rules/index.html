@@ -738,8 +738,6 @@
   var pb=pg.querySelector(".pkc-pb span"),prev=pg.querySelector(".prev"),next=pg.querySelector(".next"),items=[].slice.call(row.children);
   function left(it){return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft}
   function go(k){k=Math.max(0,Math.min(items.length-1,k));row.scrollTo({left:left(items[k]),behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
-  function lab(){var en=/^en/i.test(document.documentElement.lang||"");prev.setAttribute("aria-label",en?"Previous":"前へ");next.setAttribute("aria-label",en?"Next":"次へ")}   /* 読み上げ用の言葉は、表示の言語に合わせる */
-  lab();if(window.MutationObserver)new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   function sync(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;
     pb.style.setProperty("--w",(row.clientWidth/row.scrollWidth*100)+"%");pb.style.setProperty("--l",(row.scrollLeft/row.scrollWidth*100)+"%");prev.disabled=row.scrollLeft<4;next.disabled=end;pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
   prev.addEventListener("click",function(){var x=row.scrollLeft,k=0;items.forEach(function(it,i){if(left(it)<x-Math.min(40,it.offsetWidth/4))k=i});go(k)});
@@ -784,13 +782,14 @@
      ボタンは少し縮めて暗く、カードや動画の枠は縮みを小さく、文字のリンクは薄く。端末を問わず出る。
      ホバーの見た目は、各ページで @media (hover:hover) の中(マウスの端末だけ)。スマホで押したあとに浮いたまま残らないように。
      すぐ下の <script> は、iPhone で押している間の見た目(:active)がすぐ出るようにするための空の受け口 */
-  .btn,.wb,.fab,.boxbtn,.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter,.cnav,.gnav,.soc,.c-face,.tri,.pkc-tri,.menu-btn{-webkit-tap-highlight-color:transparent}
+  .btn,.wb,.fab,.boxbtn,.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter,.cnav,.gnav,.soc,.c-face,.tri,.pkc-tri,.menu-btn,.v-info{-webkit-tap-highlight-color:transparent}
   /* :active は、押せないただの箱にも付く(押している間、その箱と親がすべて当てはまる)。だから a と button に限る。.guide は使い方ガイドの <main> にも使っているクラス */
   :is(a,button):is(.btn,.wb,.fab,.boxbtn,.cnav,.gnav,.soc,.tri,.pkc-tri):active:not([disabled],.off){scale:.97;filter:brightness(.93);transition:scale .08s ease,filter .08s ease}
   :is(a,button):is(.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter):active:not([disabled]),.card:has(> .c-face:active){scale:.98;filter:brightness(.93);transition:scale .08s ease,filter .08s ease}
-  :is(.site-nav a,.nav a,.news li a,.event li a,.news-more,.toc a,.pkf a,.mx-link,.rnote a):active{opacity:.6}
+  :is(.site-nav a,.nav a,.news li a,.event li a,.news-more,.toc a,.pkf a,.mx-link,.rnote a,a.v-info):active{opacity:.6}
 </style>
 <script>document.addEventListener("touchstart",function(){},{passive:true})</script>
+<script>(function(){var R=document.documentElement,A=["aria-label","alt","title"],cur="ja";function ap(){var l=R.lang==="en"?"en":"ja";if(l===cur)return;cur=l;A.forEach(function(a){[].forEach.call(document.querySelectorAll("[data-en-"+a+"]"),function(e){if(l==="en"){if(!e.hasAttribute("data-ja-"+a))e.setAttribute("data-ja-"+a,e.getAttribute(a)||"");e.setAttribute(a,e.getAttribute("data-en-"+a))}else if(e.hasAttribute("data-ja-"+a))e.setAttribute(a,e.getAttribute("data-ja-"+a))})})}if(window.MutationObserver)new MutationObserver(ap).observe(R,{attributes:true,attributeFilter:["lang"]});ap()})();</script>
 
 <nav class="pkf" aria-label="フッターの案内">
   <div class="pkf-g"><p class="pkf-h"><span class="ja"><span class="bx">ご利用案内</span></span></p><ul><li><a href="../../../rules/"><span class="ja"><span class="bx">遊びかた説明書</span></span></a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="ja"><span class="bx">公式通販(BOOTH)</span></span><i aria-hidden="true">↗</i></a></li><li><a href="mailto:pandak11415@gmail.com"><span class="ja"><span class="bx">お問い合わせ</span></span></a></li></ul></div>
