@@ -377,9 +377,24 @@ def render():
     def vname(v):   # 動画のカードの作品名。英語表示では、その作品の遊びかた説明書の英語名(日本語のままだった)
         ja = GAME_NAME.get(v.get('work')) or v.get('title') or ''
         return T(ja, parts._title_en(str(v.get('work')), ja) if v.get('work') else ja)
-    vids = '\n'.join('        <li><button class="vid" type="button" data-yt="%s" data-title="%s"><img %s alt="" loading="lazy"><span class="v-play" aria-hidden="true">▶</span><span class="v-t"><b>%s</b><small>%s</small></span>%s</button></li>'
-                     % (e(yt_id(v.get('youtube'))), e(GAME_NAME.get(v.get('work')) or v.get('title') or ''), vposter(v), vname(v), T(v.get('kind_ja'), v.get('kind_en')),
-                        '' if v.get('youtube') else '<span class="v-soon">%s</span>' % L('準備中', 'Coming soon')) for v in VIDEOS if v.get('youtube'))   # 準備中(YouTubeのURLがない)ものは出さない
+    GAME_PAGE = {g['key']: g.get('page') for g in GAMES}
+    def vcard(v):
+        """動画1本:サムネイル(押すと再生)と、その下の行(題と種類。行ごと、その作品の作品ページへのリンク)。
+        題をサムネイルの上に重ねない(絵の文字とぶつかる)・動画が始まっても行き先が残る、ようにこの形にした(2026-12-26)"""
+        name_ja = GAME_NAME.get(v.get('work')) or v.get('title') or ''
+        name_en = parts._title_en(str(v.get('work')), name_ja) if v.get('work') else name_ja
+        kind_ja = str(v.get('kind_ja') or ''); kind_en = str(v.get('kind_en') or kind_ja)
+        # サムネイルの中に文字が無いので、ボタンには読み上げ用の名前を付ける。data-title はアクセス解析に送る作品名
+        btn = '<button class="vid" type="button" data-yt="%s" data-title="%s" aria-label="%s" aria-label-en="%s"><img %s alt="" loading="lazy"><span class="v-play" aria-hidden="true">▶</span></button>' % (
+            e(yt_id(v.get('youtube'))), e(name_ja), e(('%s %sを再生' % (name_ja, kind_ja)).replace('  ', ' ')), e('Play: %s, %s' % (name_en, kind_en)), vposter(v))
+        txt = '<span class="v-it"><b>%s</b><small>%s</small></span>' % (vname(v), T(kind_ja, kind_en))
+        pg = GAME_PAGE.get(v.get('work'))
+        if pg:
+            info = '<a class="v-info" href="%s"%s>%s<span class="v-go">%s<i aria-hidden="true">→</i></span></a>' % (e(pg), ext(pg), txt, L('作品ページ', 'Game page'))
+        else:   # 作品ページが無い動画:題と種類だけ(リンクにしない)
+            info = '<div class="v-info">%s</div>' % txt
+        return '        <li>%s%s</li>' % (btn, info)
+    vids = '\n'.join(vcard(v) for v in VIDEOS if v.get('youtube'))   # 準備中(YouTubeのURLがない)ものは出さない
     tools = '\n'.join(card(t, tool=True) for t in TOOLS)
     tools += '\n        <li class="card soon"><span>COMING SOON</span></li>'
 
@@ -388,6 +403,7 @@ def render():
         ogp = '  <meta property="og:url" content="%s">\n  <meta property="og:image" content="%simg/%s">' % (SITE_URL, SITE_URL, img(SITE['ogp_image']))
     v = dict(catw='%.2f' % catw, total=total, radios=radios, bars=bars, cyc=cyc, pick=pick, slides='\n'.join(slides), slide=slide, news=news, cards='\n'.join(cards), vids=vids, tools=tools,
              site_title=e(SITE.get('site_title') or 'パンダキネマ'), event=events_html(), footer_nav=parts.footer_nav('', 'lang'), news_more=news_more_html(),
+             site_header=parts.site_header('', '{{booth}}', 'img/{{header_logo}}', top=True, lang='radio'),   # ヘッダーは共通パーツ(メニューの項目は build/parts.py の NAV)
              booth=e(SITE['booth']), x=e(SITE['x']), gm=e(SITE['gamemarket']), mail=e(SITE['mail']), note=e(SITE['note']), member_x=e(SITE['member_x']),
              about=TW(SITE.get('about_ja'), SITE.get('about_en')), ogp=ogp, modals=modals,
              site_description=e(''.join(l.strip() for l in str(SITE.get('about_ja') or '').split('\n')) or 'パンダキネマ:世界観から遊びまでを1つの作品として制作する創作サークル。'),
@@ -408,7 +424,7 @@ def render():
     missing = sorted({m for m in re.findall(r'img/([\w.\-/]+\.(?:png|webp|jpg|jpeg|gif|svg))', s) if not os.path.exists(os.path.join(IMG_DIR, m))})
     if missing:
         sys.exit('見つからない画像があります: ' + ', '.join(missing))
-    return s
+    return parts.label_attrs(s, 'live', 'トップ')   # 読み上げ用の言葉の英語(data-en-〜)。入れかえは parts.LABEL_JS
 
 def colors():
     """色見本:編集画面では色コードしか見えないので、今の設定の色を並べたページを作る(colors.html)"""

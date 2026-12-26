@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
 """共通パーツ:どのページにも「同じ中身」で入るもの。直すのはここ1か所。
 
-あるのは2つ。どちらも「CONTENTS → フッターの案内」の順で、セットで置く。
+あるのは4つ。
+  ・ヘッダー(ロゴ・メニュー・言語の切り替え)……………… site_header(root, shop, logo, …)。メニューの項目は NAV
   ・CONTENTS(ほかのボードゲーム → ツールのカードの列)… contents(root, mode, here)
   ・フッターの案内(ご利用案内 / パンダキネマ の2列)…… footer_nav(root, mode)
+  ・読み上げ用の言葉(aria-label・alt・title)の英語…… label_attrs(html, how)。英語の表は LABEL_EN
+CONTENTS とフッターの案内は「CONTENTS → フッターの案内」の順で、セットで置く。
 トップ(build.py)・作品ページ(game_pages.py)・遊びかた説明書と一覧(rules.py)が、同じ関数を呼ぶ。
 CONTENTS を置かないのは、ページ自体が作品の並びになっているトップと、遊びかた説明書の一覧だけ。
 手で作ってあるページ(404・ビビル文字ジェネレータ・カードモックツクールの使い方ガイド)には、build/sync_parts.py が同じ中身を差し込む。
@@ -30,6 +33,7 @@ CONTENTS を置かないのは、ページ自体が作品の並びになって�
 import datetime
 import html as H
 import os
+import re
 
 import yaml
 
@@ -51,6 +55,212 @@ def _has_event():
         return False
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()   # 日本時間
     return any(str(ev.get('date') or '') >= today for ev in (_load('events.yml') or []))
+
+
+# ---------- ヘッダー(ロゴ・メニュー・言語の切り替え・スマホのメニューボタン) ----------
+# メニューの項目。ここを直すと、全ページのメニューが変わる(トップ・作品ページ・遊びかた説明書と一覧は組み立てのとき、
+# 404・ビビル文字ジェネレータ・カードモックツクールの使い方ガイドは build/sync_parts.py が差し込む)。
+# 行き先が '#…' のものはトップの欄。最後に SHOP(サークルのBOOTH。別タブ)が付く。
+NAV = [
+    ('NEWS', '#news'),
+    ('BOARD GAME', '#board'),
+    ('PLAY&TOOLS', '#tools'),
+    ('MOVIE', '#movie'),
+    ('HOW TO PLAY', 'rules/'),
+    ('ABOUT', '#about'),
+]
+
+
+def site_header(root, shop, logo, *, top=False, gut=False, cap=True, logo_alt='PANDA KINEMA', logo_size=False,
+                home_label=False, rules=None, shop_inline=False, lang=None):
+    """ヘッダーを1つ作る。7種類のページ(トップ・作品ページ・遊びかた説明書・その一覧・404・ビビル文字ジェネレータ・
+    カードモックツクールの使い方ガイド)が、みんなこの関数を呼ぶ。見た目(CSS)は、まだ各ページのテンプレートにある。
+
+      root  … そのページからトップへのパス。トップは ''、作品ページは '../../'、説明書は '{{root}}'、手で作ったページは '/'
+      shop  … SHOP の行き先(サークルのBOOTH)
+      logo  … 左上のロゴの画像のパス(そのページから見た場所)
+      top   … トップページ(メニューはページの中の欄へ飛ぶ。ロゴはページの上へ)
+      gut   … 左右の余白を .gut で取るページ(遊びかた説明書と一覧)
+      cap   … 英字を .cap で包む(大文字の高さに切りつめて、上下のまんなかにそろえる書き方。説明書と一覧は使っていない)
+      home_label … ロゴのリンクに「トップへ」の読み上げ名を付ける(説明書と一覧)
+      rules … HOW TO PLAY の行き先(説明書は、言語ごとの一覧へ。なければ root + 'rules/')
+      shop_inline … SHOP の「↗」の見た目を、その場に書く(手で作ったページ。CSS に .shop が無い)
+      lang  … 言語の切り替え。None=なし(404・ビビル文字ジェネレータ)/'radio'=トップ/'button-hidden'=作品ページ・使い方ガイド
+              (スクリプトが動くまで隠しておく)/'button'=説明書の一覧/'link'=説明書(日本語版と英語版は別のURL)
+    読み上げ用の言葉の英語(aria-label-en)も一緒に書く。ページの種類に合わせて label_attrs() が処理する。
+    """
+    C = (lambda t: '<span class="cap">%s</span>' % t) if cap else (lambda t: t)
+    e = lambda v: H.escape(str(v or ''), quote=True)
+    links = []
+    for name, to in NAV:
+        if to == 'rules/' and rules:
+            href = rules
+        else:
+            href = (to if top and to.startswith('#') else root + to)
+        links.append('<a href="%s">%s</a>' % (href, C(H.escape(name))))
+    if shop_inline:
+        links.append('<a href="%s" target="_blank" rel="noopener">%s</a>' % (
+            shop, C('SHOP<i aria-hidden="true" style="margin-left:.25em;font-style:normal;font-size:.72em;opacity:.75">↗</i>')))
+    else:
+        links.append('<a class="shop" href="%s" target="_blank" rel="noopener">%s</a>' % (shop, C('SHOP<i aria-hidden="true">↗</i>')))
+    nav = '<nav class="%s" aria-label="サイト" aria-label-en="Site">%s</nav>' % ('nav cond' if top else 'site-nav', ''.join(links))
+    brand = '<a class="%s" href="%s"%s><img src="%s" alt="%s"%s></a>' % (
+        'home' if top else 'brand', '#top' if top else root,
+        ' aria-label="PANDA KINEMA トップへ" aria-label-en="PANDA KINEMA home"' if home_label else '',
+        logo, e(logo_alt), ' width="240" height="240"' if logo_size else '')
+    LL = ' aria-label="言語 / Language" aria-label-en="Language"'
+    sw = {
+        None: [],
+        'radio': ['<div class="lang cond" role="group"%s><label for="lang-ja">%s</label><label for="lang-en">%s</label></div>' % (LL, C('JA'), C('EN'))],
+        'button-hidden': ['<div class="lang" role="group"%s hidden><button type="button" data-l="ja" aria-pressed="true">%s</button><button type="button" data-l="en" aria-pressed="false">%s</button></div>' % (LL, C('JA'), C('EN'))],
+        'button': ['<div class="lang" role="group"%s><button type="button" data-l="ja" aria-pressed="true">%s</button><button type="button" data-l="en" aria-pressed="false">%s</button></div>' % (LL, C('JA'), C('EN'))],
+        'link': ['<!-- 言語:日本語版と英語版は別のURL。押すと、いま読んでいる章の位置のままもう一方へ -->',
+                 '<nav class="lang"%s><a href="{{href_ja}}" hreflang="ja" lang="ja" data-l="ja"{{cur_ja}}>JA</a><a href="{{href_en}}" hreflang="en" lang="en" data-l="en"{{cur_en}}>EN</a></nav>' % LL],
+    }[lang]
+    rows = [brand, '<input class="navtg" type="checkbox" id="navtg" aria-label="メニューを開く" aria-label-en="Open menu">', nav] + sw + ['<label class="menu-btn" for="navtg"><i></i></label>']
+    return '<header class="site-header">\n  <div class="bar%s">\n%s\n  </div>\n</header>' % (' gut' if gut else '', '\n'.join('    ' + r for r in rows))
+
+
+# ---------- 読み上げ用の言葉(aria-label・alt・title)の英語 ----------
+# 画面には出ない、読み上げソフト向けの名前。英語表示のときは英語で読まれるようにする。
+#   ・その場で言語が切り替わるページ(トップ・作品ページ・説明書の一覧・使い方ガイド)… 英語を data-en-〜 に入れておき、
+#     下の LABEL_JS(フッターと一緒に全ページに入る)が、言語の切り替えに合わせて入れかえる
+#   ・言語ごとに別のページ(遊びかた説明書)… 英語版では値そのものを英語にする
+#   ・日本語だけのページ(404・ビビル文字ジェネレータ)… 何もしない
+# 英語は (1) タグに書いた aria-label-en / alt-en / title-en、(2) 下の表、(3) 作品・ツールの名前、の順に探す。
+# どこにも無い日本語は、組み立ての記録に「英語がありません」と出る(ページには出ない)。そのときは、下の表に1行足すか、タグに 〜-en を書く。
+LABEL_EN = {
+    # サイトの共通の部品
+    'サイト': 'Site', 'メニューを開く': 'Open menu', '言語 / Language': 'Language', 'PANDA KINEMA トップへ': 'PANDA KINEMA home',
+    'フッターの案内': 'Footer', '前へ': 'Previous', '次へ': 'Next', 'とじる': 'Close', '閉じる': 'Close',
+    '日本語': '日本語',   # 言語の名前は、その言語のまま
+    'パンダキネマ PANDA KINEMA': 'PANDA KINEMA', 'パンダキネマ PandaKinema': 'Panda Kinema',
+    # トップ
+    '特集': 'Featured', 'ゲームマーケット': 'Game Market', '準備中': 'Coming soon', '作品の一覧': 'Games',
+    # 作品ページ
+    'クレジット': 'Credits', '購入': 'Buy', '写真': 'Photo', '遊びかた動画': 'How to play',
+    '前のカード': 'Previous card', '次のカード': 'Next card', '前の動画': 'Previous video', '次の動画': 'Next video',
+    '前のキャラクター': 'Previous character', '次のキャラクター': 'Next character', '前の写真': 'Previous photo', '次の写真': 'Next photo',
+    '遊びかたの流れ(横にスクロール)': 'How to play, step by step (scroll sideways)', 'ギャラリー(横に切り替え)': 'Gallery (swipe sideways)',
+    # 作品ごとの図(呼び名は、それぞれの遊びかた説明書の英語と同じ)
+    'バッティング': 'Clash', 'トゥーパ': 'Tupa',
+    '赤のトリコ': 'Red Trico', '黄のトリコ': 'Yellow Trico', '紫のトリコ': 'Purple Trico', 'ニコ': 'Nico', 'ニコとトリコ': 'Nico and a Trico',
+    'リードプレイヤーマーカー': 'Lead player marker',
+    'モコ': 'Moko', 'パカ': 'Paka', 'ポメ': 'Pome', 'ガブ': 'Gabu', 'トークン': 'Token', '手札': 'Hand',
+    'タコ(8)のカード': 'Octopus (8) card', 'イカ(10)のカード': 'Squid (10) card', 'イカタコ(18)のカード': 'Ikatako (18) card',
+    '裏向きのカード': 'Face-down card', 'うずしお6のカード': 'Uzushio 6 card', 'リピートのカード': 'Repeat card',
+    'おさかなトークン': 'Fish token', 'そらカード': 'Sky card',
+    'バッシュ': 'Bash', '勝利セリフ(バッシュ)': 'Victory line (Bash)',
+}
+_COLOR_EN = {'黄': 'Yellow', '紫': 'Purple', '赤': 'Red', '青': 'Blue', '緑': 'Green', '黒': 'Black'}
+_ORD = {'1': '1st', '2': '2nd', '3': '3rd'}
+LABEL_EN_RE = [   # 数字などが入る形
+    (re.compile(r'^(\d+)枚目$'), lambda m: 'Slide %s' % m.group(1)),
+    (re.compile(r'^ステップ(\d+)$'), lambda m: 'Step %s' % m.group(1)),
+    (re.compile(r'^(\d+)位$'), lambda m: '%s place' % _ORD.get(m.group(1), m.group(1) + 'th')),
+    (re.compile(r'^(\d+)のカード$'), lambda m: 'Card %s' % m.group(1)),
+    (re.compile(r'^(黄|紫|赤|青|緑|黒)の(\d+)$'), lambda m: '%s %s' % (_COLOR_EN[m.group(1)], m.group(2))),
+    (re.compile(r'^(モコ|パカ|ポメ|ガブ)が(\d+)匹のカード$'), lambda m: '%s %s card' % (m.group(2), LABEL_EN[m.group(1)])),
+]
+_JA = re.compile(r'[\u3040-\u30ff\u4e00-\u9fff]')
+_LABEL_ATTRS = ('aria-label', 'alt', 'title')
+_names_cache = None
+
+
+def _names_en():
+    """作品・ツールの名前(日本語 → 英語)。作品は遊びかた説明書の英語名、ツールは tools.yml の name_en"""
+    global _names_cache
+    if _names_cache is None:
+        d = {}
+        for g in (_load('games.yml') or []):
+            if g.get('name') and g.get('key'):
+                d[str(g['name'])] = _title_en(str(g['key']), str(g['name']))
+        for t in (_load('tools.yml') or []):
+            if t.get('name') and t.get('name_en'):
+                d[str(t['name'])] = str(t['name_en'])
+        _names_cache = d
+    return _names_cache
+
+
+def label_en(ja):
+    """読み上げ用の言葉の英語。見つからなければ None"""
+    ja = H.unescape(ja).strip()
+    if not _JA.search(ja):
+        return ja
+    if ja in LABEL_EN:
+        return LABEL_EN[ja]
+    names = _names_en()
+    if ja in names:
+        return names[ja]
+    for suf, en in (('のパッケージ', '%s package'), ('の画面', '%s screenshot')):
+        if ja.endswith(suf) and ja[:-len(suf)] in names:
+            return en % names[ja[:-len(suf)]]
+    for rx, fn in LABEL_EN_RE:
+        m = rx.match(ja)
+        if m:
+            return fn(m)
+    return None
+
+
+_TAG = re.compile(r'<[a-zA-Z][^<>]*>')
+_ATTR_EN = re.compile(r'\s(aria-label|alt|title)-en="([^"]*)"')
+
+
+def label_attrs(src, how, where='', quiet=False):
+    """ページの HTML の、読み上げ用の言葉を言語に合わせる。
+      how = 'live' … その場で切り替わるページ。英語を data-en-aria-label / data-en-alt / data-en-title に入れる
+            'en'   … 英語版のページ。値を英語にする
+            'ja'   … 日本語だけ、または日本語版のページ。〜-en を消すだけ
+    <script> と <style> の中は触らない。日本語のときだけ見える所(lang="ja" や class="ja" のタグ)は、英語を探さない。"""
+    missing = []
+
+    def tag(m):
+        t = m.group(0)
+        pairs = dict(_ATTR_EN.findall(t))
+        if pairs:
+            t = _ATTR_EN.sub('', t)
+        if how == 'ja':
+            return t
+        ja_only = bool(re.search(r'\slang="ja"|\sclass="(?:[^"]*\s)?ja(?:\s[^"]*)?"', t))
+        for a in _LABEL_ATTRS:
+            mm = re.search(r'(\s%s=")([^"]*)(")' % a, t)
+            if not mm or not _JA.search(mm.group(2)):
+                continue
+            en = pairs.get(a)
+            if en is None and not ja_only:
+                v = label_en(mm.group(2))
+                if v is None:
+                    missing.append((a, H.unescape(mm.group(2))))
+                    continue
+                en = H.escape(v, quote=True)
+            if en is None or en == mm.group(2):
+                continue
+            if how == 'en':
+                t = t[:mm.start(2)] + en + t[mm.end(2):]
+            else:
+                t = t[:mm.end()] + ' data-en-%s="%s"' % (a, en) + t[mm.end():]
+        return t
+
+    out = []
+    pos = 0
+    for blk in re.finditer(r'<(script|style)\b.*?</\1>', src, re.S):
+        out.append(_TAG.sub(tag, src[pos:blk.start()]))
+        out.append(blk.group(0))
+        pos = blk.end()
+    out.append(_TAG.sub(tag, src[pos:]))
+    if missing and not quiet:
+        for a, v in sorted(set(missing)):
+            print('  お知らせ:英語がない読み上げ用の言葉(%s): %s  [%s]  → build/parts.py の LABEL_EN に足すか、タグに %s-en を書く' % (a, v[:50], where, a))
+    return ''.join(out)
+
+
+# 言語の切り替えに合わせて、読み上げ用の言葉を入れかえる(その場で切り替わるページ用。<html lang> が変わるのを見ている)
+LABEL_JS = ('<script>(function(){var R=document.documentElement,A=["aria-label","alt","title"],cur="ja";'
+            'function ap(){var l=R.lang==="en"?"en":"ja";if(l===cur)return;cur=l;A.forEach(function(a){'
+            '[].forEach.call(document.querySelectorAll("[data-en-"+a+"]"),function(e){'
+            'if(l==="en"){if(!e.hasAttribute("data-ja-"+a))e.setAttribute("data-ja-"+a,e.getAttribute(a)||"");e.setAttribute(a,e.getAttribute("data-en-"+a))}'
+            'else if(e.hasAttribute("data-ja-"+a))e.setAttribute(a,e.getAttribute("data-ja-"+a))})})}'
+            'if(window.MutationObserver)new MutationObserver(ap).observe(R,{attributes:true,attributeFilter:["lang"]});ap()})();</script>')
 
 
 # 見た目。どのページでも同じに見えるよう、色は直接書く(置かれる場所はどこも暗い地)
@@ -88,11 +298,11 @@ FOOTER_CSS = '''<style>
      ボタンは少し縮めて暗く、カードや動画の枠は縮みを小さく、文字のリンクは薄く。端末を問わず出る。
      ホバーの見た目は、各ページで @media (hover:hover) の中(マウスの端末だけ)。スマホで押したあとに浮いたまま残らないように。
      すぐ下の <script> は、iPhone で押している間の見た目(:active)がすぐ出るようにするための空の受け口 */
-  .btn,.wb,.fab,.boxbtn,.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter,.cnav,.gnav,.soc,.c-face,.tri,.pkc-tri,.menu-btn{-webkit-tap-highlight-color:transparent}
+  .btn,.wb,.fab,.boxbtn,.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter,.cnav,.gnav,.soc,.c-face,.tri,.pkc-tri,.menu-btn,.v-info{-webkit-tap-highlight-color:transparent}
   /* :active は、押せないただの箱にも付く(押している間、その箱と親がすべて当てはまる)。だから a と button に限る。.guide は使い方ガイドの <main> にも使っているクラス */
   :is(a,button):is(.btn,.wb,.fab,.boxbtn,.cnav,.gnav,.soc,.tri,.pkc-tri):active:not([disabled],.off){scale:.97;filter:brightness(.93);transition:scale .08s ease,filter .08s ease}
   :is(a,button):is(.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter):active:not([disabled]),.card:has(> .c-face:active){scale:.98;filter:brightness(.93);transition:scale .08s ease,filter .08s ease}
-  :is(.site-nav a,.nav a,.news li a,.event li a,.news-more,.toc a,.pkf a,.mx-link,.rnote a):active{opacity:.6}
+  :is(.site-nav a,.nav a,.news li a,.event li a,.news-more,.toc a,.pkf a,.mx-link,.rnote a,a.v-info):active{opacity:.6}
 </style>
 <script>document.addEventListener("touchstart",function(){},{passive:true})</script>
 '''
@@ -126,8 +336,8 @@ def footer_nav(root, mode='lang'):
             inner('新着情報', 'News', '#news'),   # トップの見出し「NEWS 新着情報」と同じ言葉(「お知らせ」は NEWS のカテゴリ名と重なるので使わない。2026-12-24)
         ] + ([inner('出展情報', 'Events', '#event')] if _has_event() else [])),
     ]
-    label = ' aria-label="フッターの案内"' + (' aria-label-en="Footer"' if mode == 'class' else '')
-    out = [FOOTER_CSS, '<nav class="pkf"%s>' % label]
+    label = ' aria-label="フッターの案内" aria-label-en="Footer"'
+    out = [FOOTER_CSS + ('' if mode == 'ja' else LABEL_JS + '\n'), '<nav class="pkf"%s>' % label]   # 日本語だけのページには、入れかえのスクリプトは要らない
     for (ja, en), links in groups:
         out.append('  <div class="pkf-g"><p class="pkf-h">%s</p><ul>%s</ul></div>' % (
             T(ja, en), ''.join('<li>%s</li>' % a for a in links)))
@@ -141,8 +351,6 @@ CONTENTS_PAGER = '''<div class="pkc-pg" hidden><button class="pkc-tri prev" type
   var pb=pg.querySelector(".pkc-pb span"),prev=pg.querySelector(".prev"),next=pg.querySelector(".next"),items=[].slice.call(row.children);
   function left(it){return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft}
   function go(k){k=Math.max(0,Math.min(items.length-1,k));row.scrollTo({left:left(items[k]),behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
-  function lab(){var en=/^en/i.test(document.documentElement.lang||"");prev.setAttribute("aria-label",en?"Previous":"前へ");next.setAttribute("aria-label",en?"Next":"次へ")}   /* 読み上げ用の言葉は、表示の言語に合わせる */
-  lab();if(window.MutationObserver)new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   function sync(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;
     pb.style.setProperty("--w",(row.clientWidth/row.scrollWidth*100)+"%");pb.style.setProperty("--l",(row.scrollLeft/row.scrollWidth*100)+"%");prev.disabled=row.scrollLeft<4;next.disabled=end;pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
   prev.addEventListener("click",function(){var x=row.scrollLeft,k=0;items.forEach(function(it,i){if(left(it)<x-Math.min(40,it.offsetWidth/4))k=i});go(k)});
