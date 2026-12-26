@@ -298,11 +298,11 @@ FOOTER_CSS = '''<style>
      ボタンは少し縮めて暗く、カードや動画の枠は縮みを小さく、文字のリンクは薄く。端末を問わず出る。
      ホバーの見た目は、各ページで @media (hover:hover) の中(マウスの端末だけ)。スマホで押したあとに浮いたまま残らないように。
      すぐ下の <script> は、iPhone で押している間の見た目(:active)がすぐ出るようにするための空の受け口 */
-  .btn,.wb,.fab,.boxbtn,.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter,.cnav,.gnav,.soc,.c-face,.tri,.pkc-tri,.menu-btn{-webkit-tap-highlight-color:transparent}
+  .btn,.wb,.fab,.boxbtn,.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter,.cnav,.gnav,.soc,.c-face,.tri,.pkc-tri,.menu-btn,.v-info{-webkit-tap-highlight-color:transparent}
   /* :active は、押せないただの箱にも付く(押している間、その箱と親がすべて当てはまる)。だから a と button に限る。.guide は使い方ガイドの <main> にも使っているクラス */
   :is(a,button):is(.btn,.wb,.fab,.boxbtn,.cnav,.gnav,.soc,.tri,.pkc-tri):active:not([disabled],.off){scale:.97;filter:brightness(.93);transition:scale .08s ease,filter .08s ease}
   :is(a,button):is(.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter):active:not([disabled]),.card:has(> .c-face:active){scale:.98;filter:brightness(.93);transition:scale .08s ease,filter .08s ease}
-  :is(.site-nav a,.nav a,.news li a,.event li a,.news-more,.toc a,.pkf a,.mx-link,.rnote a):active{opacity:.6}
+  :is(.site-nav a,.nav a,.news li a,.event li a,.news-more,.toc a,.pkf a,.mx-link,.rnote a,a.v-info):active{opacity:.6}
 </style>
 <script>document.addEventListener("touchstart",function(){},{passive:true})</script>
 '''

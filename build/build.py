@@ -377,9 +377,24 @@ def render():
     def vname(v):   # 動画のカードの作品名。英語表示では、その作品の遊びかた説明書の英語名(日本語のままだった)
         ja = GAME_NAME.get(v.get('work')) or v.get('title') or ''
         return T(ja, parts._title_en(str(v.get('work')), ja) if v.get('work') else ja)
-    vids = '\n'.join('        <li><button class="vid" type="button" data-yt="%s" data-title="%s"><img %s alt="" loading="lazy"><span class="v-play" aria-hidden="true">▶</span><span class="v-t"><b>%s</b><small>%s</small></span>%s</button></li>'
-                     % (e(yt_id(v.get('youtube'))), e(GAME_NAME.get(v.get('work')) or v.get('title') or ''), vposter(v), vname(v), T(v.get('kind_ja'), v.get('kind_en')),
-                        '' if v.get('youtube') else '<span class="v-soon">%s</span>' % L('準備中', 'Coming soon')) for v in VIDEOS if v.get('youtube'))   # 準備中(YouTubeのURLがない)ものは出さない
+    GAME_PAGE = {g['key']: g.get('page') for g in GAMES}
+    def vcard(v):
+        """動画1本:サムネイル(押すと再生)と、その下の行(題と種類。行ごと、その作品の作品ページへのリンク)。
+        題をサムネイルの上に重ねない(絵の文字とぶつかる)・動画が始まっても行き先が残る、ようにこの形にした(2026-12-26)"""
+        name_ja = GAME_NAME.get(v.get('work')) or v.get('title') or ''
+        name_en = parts._title_en(str(v.get('work')), name_ja) if v.get('work') else name_ja
+        kind_ja = str(v.get('kind_ja') or ''); kind_en = str(v.get('kind_en') or kind_ja)
+        # サムネイルの中に文字が無いので、ボタンには読み上げ用の名前を付ける。data-title はアクセス解析に送る作品名
+        btn = '<button class="vid" type="button" data-yt="%s" data-title="%s" aria-label="%s" aria-label-en="%s"><img %s alt="" loading="lazy"><span class="v-play" aria-hidden="true">▶</span></button>' % (
+            e(yt_id(v.get('youtube'))), e(name_ja), e(('%s %sを再生' % (name_ja, kind_ja)).replace('  ', ' ')), e('Play: %s, %s' % (name_en, kind_en)), vposter(v))
+        txt = '<span class="v-it"><b>%s</b><small>%s</small></span>' % (vname(v), T(kind_ja, kind_en))
+        pg = GAME_PAGE.get(v.get('work'))
+        if pg:
+            info = '<a class="v-info" href="%s"%s>%s<span class="v-go">%s<i aria-hidden="true">→</i></span></a>' % (e(pg), ext(pg), txt, L('作品ページ', 'Game page'))
+        else:   # 作品ページが無い動画:題と種類だけ(リンクにしない)
+            info = '<div class="v-info">%s</div>' % txt
+        return '        <li>%s%s</li>' % (btn, info)
+    vids = '\n'.join(vcard(v) for v in VIDEOS if v.get('youtube'))   # 準備中(YouTubeのURLがない)ものは出さない
     tools = '\n'.join(card(t, tool=True) for t in TOOLS)
     tools += '\n        <li class="card soon"><span>COMING SOON</span></li>'
 
