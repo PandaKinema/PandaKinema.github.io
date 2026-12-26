@@ -143,7 +143,7 @@ LABEL_EN = {
     '前のキャラクター': 'Previous character', '次のキャラクター': 'Next character', '前の写真': 'Previous photo', '次の写真': 'Next photo',
     '遊びかたの流れ(横にスクロール)': 'How to play, step by step (scroll sideways)', 'ギャラリー(横に切り替え)': 'Gallery (swipe sideways)',
     # 作品ごとの図(呼び名は、それぞれの遊びかた説明書の英語と同じ)
-    'バッティング': 'Clash', 'トゥーパ': 'Tupa',
+    'バッティング': 'Clash', 'トゥーパ': 'Túpa',
     '赤のトリコ': 'Red Trico', '黄のトリコ': 'Yellow Trico', '紫のトリコ': 'Purple Trico', 'ニコ': 'Nico', 'ニコとトリコ': 'Nico and a Trico',
     'リードプレイヤーマーカー': 'Lead player marker',
     'モコ': 'Moko', 'パカ': 'Paka', 'ポメ': 'Pome', 'ガブ': 'Gabu', 'トークン': 'Token', '手札': 'Hand',

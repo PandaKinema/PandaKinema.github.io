@@ -37,6 +37,7 @@ jobs:
             python build/sync_parts.py      # 手で作ってあるページ(404・ツール)に、共通のヘッダー・CONTENTS・フッターの案内を差し込む
             python build/sync_cms.py        # 編集画面の選択肢(カテゴリ・役割・作品)を最新に
             python build/sitemap.py         # 検索エンジン向けのページ一覧(sitemap.xml)
+            python build/en_check.py        # 日本語だけ変わった欄・英語がまだ無い欄を、この記録に知らせる(止めない。公開ページには出ない)
             python build/check_urls.py      # 刷るURLの台帳(content/printed_urls.yml)のURLが全部あるか。欠けていたら、ここで止まる(保存しない)
             git add -A index.html colors.html post.html games rules news img content build/ogp_cache.json .pages.yml sitemap.xml 404.html bibilu-moji/index.html card-mock-maker/guide/index.html
             if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
