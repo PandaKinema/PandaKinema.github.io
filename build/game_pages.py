@@ -3,7 +3,8 @@
 # このファイルには、各作品のデザイン(色・背景・遊び方の図の動き)が入っています。新しい作品のページを足すときは GAMES に追加します。
 # 手元で動かすとき:  pip install pyyaml pillow  →  python build/game_pages.py
 #
-# パンダキネマ 作品ページ 共通フォーマット v46
+# パンダキネマ 作品ページ 共通フォーマット v47
+#     v47: 境目の帯と、見出しの左右の飾りを、作りごと外した(2026-12-25 に全作品で使うのをやめたもの。スクロールで帯を流す処理も一緒に。戻すときは 2026-12-26 より前の版を見る)
 #     v46: TRICO!の4コマを遊び方動画どおりに(リードマーカーはカードの横)
 #     v45: ビビルの塔の重ね方を説明シートどおりに(下のカードは下の4割=窓と土台が見え、真ん中の紺が隠れる)
 #     v44: 帯の画像は1周期に自動で切りそろえてループ/強調の下線はなし
@@ -148,37 +149,6 @@ def tint_tile(v, color):
         o.putalpha(a)
         o.save(os.path.join(WEB, out))
     return out
-
-def loop_band(v):
-    """帯の画像を、横にきれいにつながる幅(模様の1周期ぶん)に自動で切りそろえる。つながる幅が見つからなければそのまま"""
-    from PIL import Image
-    f = imgname(v)
-    src = os.path.join(WEB, f)
-    with Image.open(src) as im:
-        im = im.convert('RGBA'); W, H = im.size
-        a = im.getchannel('A').resize((W, max(4, min(H, 24))))
-        hh = a.height; px = a.load()
-        cols = [[px[x, y] for y in range(hh)] for x in range(W)]
-        def diff(p):
-            n = W - p
-            return sum(abs(cols[x][y] - cols[x + p][y]) for x in range(0, n, 2) for y in range(hh)) / max(1, (n // 2) * hh)
-        ds = {p: diff(p) for p in range(max(8, W // 40), W // 2 + 1)}   # 2回以上くり返している幅だけ調べる
-        base = sum(ds.values()) / len(ds)
-        best = next((p for p, dv in ds.items() if dv < base * .12), None)   # いちばん短いくり返しの幅
-        if not best:
-            return f   # くり返しが見つからない=画像の幅ぴったりで作ってある
-        per = best
-        # 周期はぴったりの整数とは限らないので、何周期か先で本当にぴったり重なる幅を探す(半分くらい重なる範囲で一番長く)
-        m = max(1, (W // 2) // per)
-        L = min(range(m * per - 3, m * per + 4), key=lambda q: diff(q) if 0 < q < W else 1e9)
-        x0 = 0
-        crop = im.crop((x0, 0, x0 + L, H))
-        if L % 2:   # 半分の大きさで並べるので幅は偶数に(半端なピクセルで継ぎ目が出ないように)
-            crop = crop.resize((L + 1, H), Image.LANCZOS)
-        stem, ext = os.path.splitext(f)
-        out = stem + '_loop.png'
-        crop.save(os.path.join(WEB, out))
-        return out
 
 def aw_ah(f):
     from PIL import Image
@@ -378,7 +348,7 @@ def apply(key):
     g['games'] = games
     g['tools'] = load('content/tools.yml') or []
     g['series'] = load('content/series.yml') or []
-    # 背景2色(色か画像)と帯・見出しの飾り:編集画面の値を CSS の変数で上書き
+    # 背景2色(色か画像)と模様・遊び方の番号:編集画面の値を CSS の変数で上書き
     def tile(v):   # 2倍の大きさで作った画像を半分の大きさで敷き詰める
         f = imgname(v)
         with Image.open(os.path.join(WEB, f)) as im:
@@ -456,32 +426,13 @@ def apply(key):
         css.append('--tex-c:none')
     if d.get('bg2_image'):
         f, w, h = tile(d['bg2_image']); css.append('--b2-img:url(../../img/%s);--b2-size:%dpx %dpx' % (f, w, h))
-    if d.get('band_image'):
-        f, w, h = tile(loop_band(d['band_image'])); css.append('--band:url(../../img/%s);--band-h:%dpx;--band-d:block' % (f, h))
-    else:
-        css.append('--band-d:none')
     for k, var in (('step_num_x', '--snum-x'), ('step_num_y', '--snum-y')):   # 遊び方の番号の位置(px)
         if d.get(k) not in (None, ''):
             css.append('%s:%gpx' % (var, num(d[k], 0)))
-    oc = str(d.get('heading_icon_color') or '')
-    if M and A and oc:
-        cc = {'main': M, 'accent': A, 'white': '#ffffff', 'black': '#000000', 'third': pick.get('third')}.get(oc)
-        if cc:
-            css.append('--orn-c:%s' % cc)   # 見出しの飾りの色(背景の色のところ。帯の色のところは自動)
-    if d.get('heading_icon_r'):
-        css.append('--orn-r:url(../../img/%s)' % imgname(d['heading_icon_r']))   # 見出しの右側の飾り(空なら左と同じ)
-    bc = str(d.get('band_image_color') or '')
-    if bc:
-        cc = {'main': M, 'accent': A, 'white': '#ffffff', 'black': '#000000', 'third': pick.get('third')}.get(bc) if M and A else None
-        if cc:
-            css.append('--gband-c:%s' % cc)   # 帯の模様の色(空なら帯の色)
-    for k, var in (('heading_icon', '--orn'), ('step_icon', '--snum')):
-        if d.get(k):
-            css.append('%s:url(../../img/%s)' % (var, imgname(d[k])))
-        elif k == 'heading_icon':
-            css.append('--orn-d:none')    # 見出しの飾りなし
-        else:
-            css.append('--snum:none;--snum-r:50%')   # 番号はただの丸に
+    if d.get('step_icon'):   # 遊び方の番号の形
+        css.append('--snum:url(../../img/%s)' % imgname(d['step_icon']))
+    else:
+        css.append('--snum:none;--snum-r:50%')   # 番号はただの丸に
     if css:
         g['theme'] += '\n      ' + ';'.join(css) + ';'
     # STORY のキャラクター:1体ずつ表示。複数いるときは ◀▶ で切り替え。それぞれ名前とプロフィール
@@ -580,10 +531,9 @@ GAMES['trico'] = dict(
     theme='''
       /* 色はトップ(ボードゲーム)のメインカラー・アクセントカラーから自動(build の apply) */
       --glow:255,236,150;
-      --band:url({{img:t_band.png}}); --band-h:22px;          /* 帯の模様:パッケージの三角 */
       --tex-c:url({{img:t_tex_c.png}}); --tex-size:92px 160px;
       --orb-glow:255,236,150;
-      --orn:url({{img:t_bird_sten.png}}); --snum:url({{img:t_bird_sil.png}});   /* 見出しの飾り:トリコのシルエット。反転しない */
+      --snum:url({{img:t_bird_sil.png}});   /* 遊び方の番号の形 */
     ''',
     hero_css='''
     /* STORY:トリコとニコ */
@@ -753,10 +703,9 @@ GAMES['bibilu'] = dict(
     theme='''
       /* 色はトップ(ボードゲーム)のメインカラー・アクセントカラーから自動(build の apply) */
       --glow:170,215,225;
-      --band:url({{img:b_band.png}}); --band-h:24px;          /* 帯の境目:塔の模様(ビビル文字) */
       --tex-c:url({{img:b_tex_c.png}}); --tex-size:525px 175px; --tex-a:rgba(255,241,207,.035);
       --orb-glow:27,185,238;
-      --orn:url({{img:b_tupa_sten.png}}); --snum:url({{img:b_tupa_sil.png}});   /* 見出しの飾り:トゥーパ(トークン)のシルエット。反転しない */
+      --snum:url({{img:b_tupa_sil.png}});   /* 遊び方の番号の形 */
     ''',
     hero_css='',
     logo='b_logo_cream.png', logo_size=(1100, 305), logo_alt='ビビルの塔 THE TOWER OF BIBILU',
@@ -833,10 +782,9 @@ GAMES['moko'] = dict(
     theme='''
       /* 色はトップ(ボードゲーム)のメインカラー・アクセントカラーから自動(build の apply) */
       --glow:241,158,188;
-      --band:url({{img:m_band.png}}); --band-h:20px;            /* 帯の模様:カードの「### Moko ###」の柵 */
       --tex-c:url({{img:m_tex_c.png}}); --tex-size:36px 36px;   /* 背景:説明書の方眼 */
       --orb-glow:241,158,188;
-      --orn:url({{img:m_moko_sten.png}}); --snum:url({{img:m_moko_sil.png}});   /* 見出しの飾り:モコのシルエット */
+      --snum:url({{img:m_moko_sil.png}});   /* 遊び方の番号の形 */
     ''',
     hero_css='''
     /* ===== モコチャカ:トップ ===== */
@@ -990,10 +938,9 @@ GAMES['ikatako'] = dict(
     description='イカタコ:めくられたカードに正しく反応し、できるだけ多くの得点を集めて生還を目指す潜水系リアクションゲーム。1〜6人。パンダキネマ。',
     theme='''
       --glow:150,210,255;
-      --band:url({{img:i_band.png}}); --band-h:20px;              /* 帯の模様:泡 */
       --tex-c:url({{img:i_tex_c.png}}); --tex-size:80px 48px;     /* 背景:海溝の石壁 */
       --orb-glow:150,210,255;
-      --orn:url({{img:i_squid_sten.png}}); --snum:url({{img:i_squid_sil.png}});   /* 見出しの飾り:ロゴのイカ */
+      --snum:url({{img:i_squid_sil.png}});   /* 遊び方の番号の形 */
     ''',
     hero_css=BURST_CSS + '''
     .cast img{width:30%;border-radius:6px;box-shadow:0 8px 16px rgba(0,0,0,.25)}
@@ -1214,10 +1161,9 @@ GAMES['koikoi'] = dict(
     description='こいこいのぼり 真打:花札の「こいこい」をもとにした、鯉のぼりのカードゲーム。2人用。パンダキネマ。',
     theme='''
       --glow:255,255,255;
-      --band:url({{img:k_band.png}}); --band-h:16px;            /* 帯の模様:青海波 */
       --tex-c:url({{img:k_tex_c.png}}); --tex-size:64px 32px;    /* 背景:青海波 */
       --orb-glow:255,255,255;
-      --orn:url({{img:k_koi_sten.png}}); --snum:url({{img:k_fish.png}});   /* 見出しの飾り:こいのぼり */
+      --snum:url({{img:k_fish.png}});   /* 遊び方の番号の形 */
     ''',
     hero_css='''
 
@@ -1347,10 +1293,9 @@ GAMES['bash'] = dict(
     description='BASH&SMASH!(バッシュ&スマッシュ):手札から1枚出すだけの、格闘ゲーム風の読み合いゲーム。2人用。パンダキネマ。',
     theme='''
       --glow:255,220,120;
-      --band:url({{img:s_band.png}}); --band-h:20px;            /* 帯の模様:星(星トークン) */
       --tex-c:url({{img:s_tex_c.png}}); --tex-size:24px 24px;    /* 背景:取説の市松 */
       --orb-glow:255,220,120;
-      --orn:url({{img:s_star_sten.png}}); --snum:url({{img:s_star_sil.png}});   /* 見出しの飾り:星 */
+      --snum:url({{img:s_star_sil.png}});   /* 遊び方の番号の形 */
     ''',
     hero_css=BURST_CSS + '''
 
@@ -1505,9 +1450,6 @@ TEMPLATE = r'''<!doctype html>
     .en{margin:0;font-size:12px;font-weight:800;letter-spacing:.34em;opacity:.72}
     .sec-head .en{padding-left:.34em}
     .sec-row{display:flex;align-items:center;gap:16px}
-    .sec-row::before,.sec-row::after{display:var(--orn-d,block);content:"";flex:none;width:26px;height:26px;background:var(--orn-c,currentColor);
-      -webkit-mask:var(--orn) center/contain no-repeat;mask:var(--orn) center/contain no-repeat}
-    .sec-row::after{-webkit-mask-image:var(--orn-r,var(--orn));mask-image:var(--orn-r,var(--orn))}   /* 右側だけ別の飾りも */
     .sec-head .sec-h{margin:0}
     .btn{display:inline-flex;align-items:center;gap:.6em;padding:13px 26px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:800;letter-spacing:.04em;transition:translate .15s ease,box-shadow .15s ease}
     @media (hover:hover){.btn:hover{translate:0 -2px;box-shadow:0 6px 16px rgba(0,0,0,.18)}}
@@ -1636,20 +1578,13 @@ TEMPLATE = r'''<!doctype html>
     /* 同じ背景でとなり合う項目(「どんなゲーム?」と購入)の間は、余白1つ分。色の境目が無い所で上下の余白が2つ重なると、そこだけ倍に空いて見える */
     .texrun>.band+.band{padding-top:0}
     .band>.wrap{position:relative;z-index:1}
-    .band-c{z-index:2;background:var(--b2-bg);color:var(--b2-ink);--orn-c:currentColor;
+    .band-c{z-index:2;background:var(--b2-bg);color:var(--b2-ink);
       --sec-bg:var(--b2-ink);--sec-ink:var(--b2-bg);--accent:var(--b2-ink);--on-accent:var(--b2-bg)}
-    /* ビビル文字の帯(素材 bibilu_line):色の境目には置かず、紺の帯の内側に */
-    .gband{position:absolute;left:0;right:0;z-index:1;height:var(--band-h);background:var(--gband-c,var(--b2-bg));pointer-events:none;
-      -webkit-mask:var(--band) repeat-x;mask:var(--band) repeat-x;-webkit-mask-size:auto var(--band-h);mask-size:auto var(--band-h);
-      -webkit-mask-position:calc(var(--sx,0) * 1px) 0;mask-position:calc(var(--sx,0) * 1px) 0}
-    .gband.top{top:18px}
-    .gband.bottom{bottom:18px;-webkit-mask-position:calc(var(--sx,0) * -1px) 0;mask-position:calc(var(--sx,0) * -1px) 0}
     .tex{background-image:var(--tex-c);background-size:var(--tex-size)}
     /* 「どんなゲーム?」と購入がとなり合うときは、2つを1つの箱(.texrun)で包んで、模様をその箱に1枚で敷く。
        項目ごとに敷くと、項目の高さが模様の高さの倍数にならないので、境目で模様が切れて見える(2026-12-25) */
     .texrun>.tex{background-image:none}
     .band-c{background-image:var(--b2-img,none);background-size:var(--b2-size,auto)}
-    .gband{display:var(--band-d,block)}
     .cast{display:flex;align-items:flex-end;justify-content:center;gap:4px;width:min(520px,90vw)}
     .cast img{animation:lhop2 3.6s cubic-bezier(.3,.6,.4,1) infinite;animation-delay:calc(var(--i) * -.9s)}
     .fig-wrap:has(.cast){width:auto}
@@ -2093,7 +2028,6 @@ TEMPLATE = r'''<!doctype html>
       .vplay{width:56px;height:56px;font-size:19px}
       .cinema{padding:40px 0 44px}
       .band{padding:40px 0 44px}
-      .gband.top{top:14px}.gband.bottom{bottom:14px}
       .panel{padding:20px 16px;border-radius:16px}
       .chara-in{gap:28px}
       .fig-wrap{width:min(130px,36vw)}
@@ -2166,7 +2100,6 @@ TEMPLATE = r'''<!doctype html>
 
   <!-- 2. 動画:画面幅いっぱいの黒帯をスクリーンに(data-yt に YouTube の動画IDを入れると再生できる) -->
   <section class="cinema reveal-cinema" id="video" aria-labelledby="video-title"{{video_hidden}}{{st_video}}>
-    <div class="gband top" aria-hidden="true"></div>
     <div class="wrap">
       <header class="sec-head reveal"><p class="en" aria-hidden="true">MOVIE</p><div class="sec-row"><h2 class="pill sec-h" id="video-title">{{L:紹介動画|Videos}}</h2></div></header>
     </div>
@@ -2179,7 +2112,6 @@ TEMPLATE = r'''<!doctype html>
         <button class="vnav next" type="button" aria-label="次の動画">›</button>
       </div>
     </div>
-    <div class="gband bottom" aria-hidden="true"></div>
     <div class="vdots">{{vdots_html}}</div>
   </section>
 
@@ -2199,7 +2131,6 @@ TEMPLATE = r'''<!doctype html>
 
   <!-- 4. どんなゲーム?(目的の要約+図) -->
 {{tex_open}}  <section class="band tex" id="rules" aria-labelledby="rules-title"{{st_rules}}>
-    <div class="gband top" aria-hidden="true"></div><div class="gband bottom" aria-hidden="true"></div>
     <div class="wrap">
       <header class="sec-head reveal"><p class="en" aria-hidden="true">OVERVIEW</p><div class="sec-row"><h2 class="pill sec-h" id="rules-title">{{L:どんなゲーム?|What kind of game?}}</h2></div></header>
       <p class="summary">{{summary}}</p>
@@ -2226,7 +2157,6 @@ TEMPLATE = r'''<!doctype html>
   </section>
 
   <section class="band tex buy" id="buy" aria-label="購入"{{st_buy}}>
-    <div class="gband top" aria-hidden="true"></div><div class="gband bottom" aria-hidden="true"></div>
     <div class="wrap">
     <div class="panel buy-box reveal">
       <img class="pkg" src="{{img:{{pkg}}}}" alt="{{title}}のパッケージ" width="{{pkg_w}}" height="{{pkg_h}}" loading="lazy">
@@ -2275,7 +2205,7 @@ TEMPLATE = r'''<!doctype html>
 (function(){
   document.querySelectorAll(".site-nav a").forEach(function(a){ a.addEventListener("click",function(){ document.getElementById("navtg").checked=false }) });
   var shd=document.querySelector(".site-header"); function shs(){ shd.classList.toggle("scrolled",scrollY>4) } addEventListener("scroll",shs,{passive:true}); shs();
-  var root=document.documentElement, motion=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root=document.documentElement;
   var done=false; function lit(){ if(done) return; done=true; requestAnimationFrame(function(){ root.classList.add("lit") }) }
   var hero=[].slice.call(document.querySelectorAll(".hero img")), left=hero.filter(function(i){return !i.complete}).length;
   if(!left) lit(); else hero.forEach(function(i){ if(!i.complete){ i.addEventListener("load",function(){ if(--left<=0) lit() }); i.addEventListener("error",lit) } });
@@ -2308,17 +2238,6 @@ TEMPLATE = r'''<!doctype html>
     } else fab.classList.add("show");
   }
 
-  /* スクロールに合わせて:メインビジュアルのパララックス/境目の模様が流れる */
-  var art=document.querySelector(".hero-art"), heroSec=document.querySelector(".hero");
-  if(motion){
-    var ticking=false;
-    function frame(){
-      ticking=false; var sy=window.scrollY, vh=window.innerHeight;
-      root.style.setProperty("--sx",(sy*.25).toFixed(1))
-    }
-    window.addEventListener("scroll",function(){ if(ticking) return; ticking=true; requestAnimationFrame(frame) },{passive:true});
-    window.addEventListener("resize",frame); frame();
-  }
 
   /* キャラクター:◀▶ で1体ずつ */
   [].forEach.call(document.querySelectorAll(".chara-fig"),function(fig){
@@ -2700,8 +2619,6 @@ def render(key):
         s = re.sub(r'\n  <a class="fab buy"[^\n]*</a>', '', s, count=1)
     if not g.get('gallery_show'):
         s = re.sub(r'\n  <section class="band band-c" id="photo".*?\n  </section>\n', '\n', s, count=1, flags=re.S)
-        # 遊び方と購入がとなり合うので、境目の模様の帯は1本だけに
-        s = re.sub(r'(<section class="band tex buy" id="buy"[^>]*>\s*)<div class="gband top" aria-hidden="true"></div>', r'\1', s, count=1)
     return parts.label_attrs(s, 'live', key)   # 読み上げ用の言葉の英語(data-en-〜)。入れかえは parts.LABEL_JS
 
 if __name__ == '__main__':
