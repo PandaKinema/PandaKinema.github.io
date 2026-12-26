@@ -711,12 +711,12 @@ GAMES['bibilu'] = dict(
     logo='b_logo_cream.png', logo_size=(1100, 305), logo_alt='ビビルの塔 THE TOWER OF BIBILU',
     logo_buy='b_logo_navy.png', logo_credits='b_logo_white.png',
     # キャラクター(readme:キャラとして見せるときは tupa_1、木のコマとして見せるときは tokun)
-    chara_name=L('トゥーパ [túpa]', 'Tupa [túpa]'),
+    chara_name=L('トゥーパ [túpa]', 'Túpa [túpa]'),
     chara_fig='<div class="tupa"><span class="orb"><img src="{{img:b_tupa_orb.webp}}" alt=""></span><img class="body" src="{{img:b_tupa_body.webp}}" alt="トゥーパ" width="560" height="526" loading="lazy"></div>',
     piece_img='b_token_lg.webp', piece_alt='トゥーパ トークン',
     chara_note=L('遠い未来のどこかの惑星にいる生命体。\n塔を建てる力を持つ。\n古代の言い伝えを信じ、塔を建てることを大事にしている。', 'A lifeform on a planet somewhere in the distant future.\nIt has the power to build towers.\nIt believes in ancient legends and holds tower building dear.'),
     catch=L('ビビっている場合じゃない', 'No time to be scared!'),
-    intro=L('遠い未来、どこかの惑星に、トゥーパという生命体がいました。彼らにとって、塔を建てることは何よりも大事です。高い塔ほど立派ですが、高くしすぎると神の天罰がくだり、たちまち崩れてしまいます。あなたもトゥーパとなり、ときには慎重に、ときには思いきって、誰よりも立派な塔を完成させましょう!', 'In the distant future, on a planet somewhere, lived beings called Tupa. To them, nothing mattered more than building towers. The taller the tower, the grander it is, but build it too high and divine punishment strikes, bringing it crashing down. Become a Tupa and, sometimes careful and sometimes bold, finish the grandest tower of all!'),
+    intro=L('遠い未来、どこかの惑星に、トゥーパという生命体がいました。彼らにとって、塔を建てることは何よりも大事です。高い塔ほど立派ですが、高くしすぎると神の天罰がくだり、たちまち崩れてしまいます。あなたもトゥーパとなり、ときには慎重に、ときには思いきって、誰よりも立派な塔を完成させましょう!', 'In the distant future, on a planet somewhere, lived beings called Túpa. To them, nothing mattered more than building towers. The taller the tower, the grander it is, but build it too high and divine punishment strikes, bringing it crashing down. Become a Túpa and, sometimes careful and sometimes bold, finish the grandest tower of all!'),
     intro_img=('b_tupa.webp', 'トゥーパ', 'intro-tupa'),
     summary=L('『ビビルの塔』は、[[数字カードを同時に出し、高い塔を建てて得点を競うゲームです。]]出した数字の大きさが[[1位と2位]]のプレイヤーは、そのカードを自分の前に重ねて塔を建てます。同じ数字を出したプレイヤーが複数いた場合は[[バッティング]]となり、そのプレイヤーだけが塔を建てます。塔は高いほど高得点を狙えますが、[[6枚になると天罰が発生し、天罰マークの数だけ下から崩れてしまいます。]]手札がなくなったら塔の得点を計算し、最も得点の高かったプレイヤーがラウンドの勝者です。最初に[[2回]]ラウンド勝利をしたプレイヤーがこのゲームの勝者となります。', 'In The Tower of Bibilu, [[players reveal number cards at the same time and build tall towers to score points.]] The players who played the [[highest and second-highest]] numbers stack their cards in front of them to build their towers. If several players played the same number, it is a [[clash]], and only those players build. Taller towers can score more, but [[when a tower reaches six cards, divine punishment strikes and cards crumble from the bottom by the number of punishment marks.]] When hands run out, towers are scored and the highest score wins the round. The first player to win [[2]] rounds wins the game.'),
     spec=[(L('人数', 'Players'), L('2〜4人', '2–4')), (L('時間', 'Time'), L('10〜15分', '10–15 min')), (L('年齢', 'Age'), L('6歳から', '6+'))],
@@ -735,7 +735,7 @@ GAMES['bibilu'] = dict(
     gallery=[('g_rule.webp', '説明シート「ビビルの塔はこんなゲーム!」', 'Rules summary sheet', 'wide'), ('g_pkg_front.webp', 'パッケージ(表)', 'Box (front)', ''), ('g_pkg_back.webp', 'パッケージ(裏)', 'Box (back)', '')],
     gallery_todo=[('プレイ中の写真', 'Gameplay photos'), ('内容物の写真', 'Components photo')],
     pkg='b_pkg.webp', pkg_size=(498, 760),
-    contents=L('カード40枚(1〜10が4セット)、トゥーパ トークン5個、遊びかた説明書(JA/EN)各1枚', '40 cards (1–10 ×4), 5 Tupa tokens, rulebook (JA/EN)'),
+    contents=L('カード40枚(1〜10が4セット)、トゥーパ トークン5個、遊びかた説明書(JA/EN)各1枚', '40 cards (1–10 ×4), 5 Túpa tokens, rulebook (JA/EN)'),
     price=L('3,300円', '¥3,300'),
     credits=[(L('ゲームデザイン・アートワーク', 'Game Design & Artwork'), L('ゐするぎ', 'Isurugi')), (L('印刷', 'Printing'), L('萬印堂 様', '萬印堂')), (L('トークン製造', 'Tokens'), L('Sui Works 様', 'Sui Works')), ('Special Thanks', L('テストプレイをしてくれた皆さん', 'Everyone who playtested')), (L('発行', 'Published'), L('2026年10月', 'October 2026'))],
 )

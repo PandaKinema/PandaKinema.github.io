@@ -22,10 +22,10 @@ intro_ja: |-
   高い塔ほど立派ですが、高くしすぎると**神の天罰**がくだり、たちまち崩れてしまいます。
 
   あなたもトゥーパとなり、ときには慎重に、ときには思いきって、誰よりも立派な塔を完成させましょう!
-intro_en: In the distant future, on a planet somewhere, lived beings called **Tupa**.
+intro_en: In the distant future, on a planet somewhere, lived beings called **Túpa**.
   To them, nothing mattered more than building towers. The taller the
   tower, the grander it is, but build it too high and **divine punishment** strikes,
-  bringing it crashing down. Become a Tupa and, sometimes careful and sometimes
+  bringing it crashing down. Become a Túpa and, sometimes careful and sometimes
   bold, finish the grandest tower of all!
 summary_ja: |-
   『ビビルの塔』は、**数字カードを同時に出し、高い塔を建てて得点を競うゲームです**。
@@ -48,7 +48,7 @@ characters:
   - image: img/chara/b_tupa_body.webp
     float: img/chara/b_tupa_orb.webp
     name_ja: トゥーパ [túpa]
-    name_en: Tupa [túpa]
+    name_en: Túpa [túpa]
     note_ja: |-
       遠い未来のどこかの惑星にいる生命体。
 
@@ -62,7 +62,7 @@ characters:
 
       It believes in ancient legends and holds tower building dear.
 contents_ja: カード40枚、トゥーパ トークン5個、遊びかた説明書(JA/EN)各1枚
-contents_en: 40 cards (1–10 ×4), 5 Tupa tokens, rulebook (JA/EN)
+contents_en: 40 cards (1–10 ×4), 5 Túpa tokens, rulebook (JA/EN)
 price_ja: 3,300円
 price_en: ¥3,300
 steps:
