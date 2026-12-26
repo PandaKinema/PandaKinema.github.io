@@ -27,12 +27,11 @@
     .key{
       /* 色はトップ(ボードゲーム)のメインカラー・アクセントカラーから自動(build の apply) */
       --glow:170,215,225;
-      --band:url(../../img/page/b_band.png?v=2fbc6c74); --band-h:24px;          /* 帯の境目:塔の模様(ビビル文字) */
       --tex-c:url(../../img/page/b_tex_c.png?v=5818d645); --tex-size:525px 175px; --tex-a:rgba(255,241,207,.035);
       --orb-glow:27,185,238;
-      --orn:url(../../img/page/b_tupa_sten.png?v=7bd22fa3); --snum:url(../../img/page/b_tupa_sil.png?v=e687c2a3);   /* 見出しの飾り:トゥーパ(トークン)のシルエット。反転しない */
+      --snum:url(../../img/page/b_tupa_sil.png?v=e687c2a3);   /* 遊び方の番号の形 */
     
-      --k-bg:#153e53;--k-ink:#fff5d7;--hl:#f2d756;--b2-bg:#fff5d7;--b2-ink:#153e53;--hl2:#d4242b;--sec-bg:#fff5d7;--sec-ink:#153e53;--accent:#fff5d7;--on-accent:#153e53;--buy-bg:#153e53;--buy-ink:#fff5d7;--p-ink:#153e53;--soft:#dce2e5;--pan-bg:#153e53;--pan-ink:#fff;--lt:#fff5d7;--on-lt:#153e53;--dk:#153e53;--on-dk:#fff5d7;--hl-deco:none;--hl2-deco:none;--tex-c:url(../../img/page/b_tex_c.png?v=5818d645);--tex-size:525px 175px;--band-d:none;--snum-y:-2px;--orn-d:none;--snum:url(../../img/page/b_tupa.png?v=e687c2a3);}
+      --k-bg:#153e53;--k-ink:#fff5d7;--hl:#f2d756;--b2-bg:#fff5d7;--b2-ink:#153e53;--hl2:#d4242b;--sec-bg:#fff5d7;--sec-ink:#153e53;--accent:#fff5d7;--on-accent:#153e53;--buy-bg:#153e53;--buy-ink:#fff5d7;--p-ink:#153e53;--soft:#dce2e5;--pan-bg:#153e53;--pan-ink:#fff;--lt:#fff5d7;--on-lt:#153e53;--dk:#153e53;--on-dk:#fff5d7;--hl-deco:none;--hl2-deco:none;--tex-c:url(../../img/page/b_tex_c.png?v=5818d645);--tex-size:525px 175px;--snum-y:-2px;--snum:url(../../img/page/b_tupa.png?v=e687c2a3);}
 
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
@@ -98,9 +97,6 @@
     .en{margin:0;font-size:12px;font-weight:800;letter-spacing:.34em;opacity:.72}
     .sec-head .en{padding-left:.34em}
     .sec-row{display:flex;align-items:center;gap:16px}
-    .sec-row::before,.sec-row::after{display:var(--orn-d,block);content:"";flex:none;width:26px;height:26px;background:var(--orn-c,currentColor);
-      -webkit-mask:var(--orn) center/contain no-repeat;mask:var(--orn) center/contain no-repeat}
-    .sec-row::after{-webkit-mask-image:var(--orn-r,var(--orn));mask-image:var(--orn-r,var(--orn))}   /* 右側だけ別の飾りも */
     .sec-head .sec-h{margin:0}
     .btn{display:inline-flex;align-items:center;gap:.6em;padding:13px 26px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:800;letter-spacing:.04em;transition:translate .15s ease,box-shadow .15s ease}
     @media (hover:hover){.btn:hover{translate:0 -2px;box-shadow:0 6px 16px rgba(0,0,0,.18)}}
@@ -229,20 +225,13 @@
     /* 同じ背景でとなり合う項目(「どんなゲーム?」と購入)の間は、余白1つ分。色の境目が無い所で上下の余白が2つ重なると、そこだけ倍に空いて見える */
     .texrun>.band+.band{padding-top:0}
     .band>.wrap{position:relative;z-index:1}
-    .band-c{z-index:2;background:var(--b2-bg);color:var(--b2-ink);--orn-c:currentColor;
+    .band-c{z-index:2;background:var(--b2-bg);color:var(--b2-ink);
       --sec-bg:var(--b2-ink);--sec-ink:var(--b2-bg);--accent:var(--b2-ink);--on-accent:var(--b2-bg)}
-    /* ビビル文字の帯(素材 bibilu_line):色の境目には置かず、紺の帯の内側に */
-    .gband{position:absolute;left:0;right:0;z-index:1;height:var(--band-h);background:var(--gband-c,var(--b2-bg));pointer-events:none;
-      -webkit-mask:var(--band) repeat-x;mask:var(--band) repeat-x;-webkit-mask-size:auto var(--band-h);mask-size:auto var(--band-h);
-      -webkit-mask-position:calc(var(--sx,0) * 1px) 0;mask-position:calc(var(--sx,0) * 1px) 0}
-    .gband.top{top:18px}
-    .gband.bottom{bottom:18px;-webkit-mask-position:calc(var(--sx,0) * -1px) 0;mask-position:calc(var(--sx,0) * -1px) 0}
     .tex{background-image:var(--tex-c);background-size:var(--tex-size)}
     /* 「どんなゲーム?」と購入がとなり合うときは、2つを1つの箱(.texrun)で包んで、模様をその箱に1枚で敷く。
        項目ごとに敷くと、項目の高さが模様の高さの倍数にならないので、境目で模様が切れて見える(2026-12-25) */
     .texrun>.tex{background-image:none}
     .band-c{background-image:var(--b2-img,none);background-size:var(--b2-size,auto)}
-    .gband{display:var(--band-d,block)}
     .cast{display:flex;align-items:flex-end;justify-content:center;gap:4px;width:min(520px,90vw)}
     .cast img{animation:lhop2 3.6s cubic-bezier(.3,.6,.4,1) infinite;animation-delay:calc(var(--i) * -.9s)}
     .fig-wrap:has(.cast){width:auto}
@@ -686,7 +675,6 @@
       .vplay{width:56px;height:56px;font-size:19px}
       .cinema{padding:40px 0 44px}
       .band{padding:40px 0 44px}
-      .gband.top{top:14px}.gband.bottom{bottom:14px}
       .panel{padding:20px 16px;border-radius:16px}
       .chara-in{gap:28px}
       .fig-wrap{width:min(130px,36vw)}
@@ -769,7 +757,6 @@
 
   <!-- 2. 動画:画面幅いっぱいの黒帯をスクリーンに(data-yt に YouTube の動画IDを入れると再生できる) -->
   <section class="cinema reveal-cinema" id="video" aria-labelledby="video-title">
-    <div class="gband top" aria-hidden="true"></div>
     <div class="wrap">
       <header class="sec-head reveal"><p class="en" aria-hidden="true">MOVIE</p><div class="sec-row"><h2 class="pill sec-h" id="video-title"><span lang="ja">紹介動画</span><span lang="en">Videos</span></h2></div></header>
     </div>
@@ -783,7 +770,6 @@
         <button class="vnav next" type="button" aria-label="次の動画" data-en-aria-label="Next video">›</button>
       </div>
     </div>
-    <div class="gband bottom" aria-hidden="true"></div>
     <div class="vdots"><button type="button" aria-current="true"><span lang="ja">遊びかた動画</span><span lang="en">How to play</span></button><button type="button"><span lang="ja">PV</span><span lang="en">Promo video</span></button></div>
   </section>
 
@@ -793,10 +779,10 @@
       <div class="story reveal">
         <p class="en" aria-hidden="true">STORY</p>
         <h2 id="intro-title"><span lang="ja">ビビっている場合じゃない</span><span lang="en">No time to be scared!</span></h2>
-        <p class="story-t"><span lang="ja"><span class="bx">遠い<wbr>未来、<wbr>どこかの<wbr>惑星に、<em><wbr>トゥーパ</em>と<wbr>いう<wbr>生命体が<wbr>いました。<br>彼らに<wbr>とって、<wbr>塔を<wbr>建てる<wbr>ことは<wbr>何よりも<wbr>大事です。<br>高い<wbr>塔ほど<wbr>立派ですが、<wbr>高くしすぎると<em><wbr>神の<wbr>天罰</em>が<wbr>くだり、<wbr>たちまち崩れてしまいます。<br>あなたも<wbr>トゥーパと<wbr>なり、<wbr>ときには<wbr>慎重に、<wbr>ときには<wbr>思いきって、<wbr>誰よりも<wbr>立派な<wbr>塔を<wbr>完成させましょう!</span></span><span lang="en">In the distant future, on a planet somewhere, lived beings called Tupa. To them, nothing mattered more than building towers. The taller the tower, the grander it is, but build it too high and divine punishment strikes, bringing it crashing down. Become a Tupa and, sometimes careful and sometimes bold, finish the grandest tower of all!</span></p>
+        <p class="story-t"><span lang="ja"><span class="bx">遠い<wbr>未来、<wbr>どこかの<wbr>惑星に、<em><wbr>トゥーパ</em>と<wbr>いう<wbr>生命体が<wbr>いました。<br>彼らに<wbr>とって、<wbr>塔を<wbr>建てる<wbr>ことは<wbr>何よりも<wbr>大事です。<br>高い<wbr>塔ほど<wbr>立派ですが、<wbr>高くしすぎると<em><wbr>神の<wbr>天罰</em>が<wbr>くだり、<wbr>たちまち崩れてしまいます。<br>あなたも<wbr>トゥーパと<wbr>なり、<wbr>ときには<wbr>慎重に、<wbr>ときには<wbr>思いきって、<wbr>誰よりも<wbr>立派な<wbr>塔を<wbr>完成させましょう!</span></span><span lang="en">In the distant future, on a planet somewhere, lived beings called <em>Túpa</em>. To them, nothing mattered more than building towers. The taller the tower, the grander it is, but build it too high and <em>divine punishment</em> strikes, bringing it crashing down. Become a Túpa and, sometimes careful and sometimes bold, finish the grandest tower of all!</span></p>
       </div>
       <figure class="chara-fig reveal-chara">
-        <div class="chara-slides"><div class="chara-slide cur"><div class="fig-wrap"><div class="tupa" style="aspect-ratio:1164/1562"><span class="orb"><img src="../../img/chara/b_tupa_orb.webp?v=3f820354" alt=""></span><img class="body" src="../../img/chara/b_tupa_body.webp?v=f35a06f0" alt="トゥーパ [túpa]" data-en-alt="Tupa [túpa]" loading="lazy"></div></div><figcaption><span class="chara-name"><span lang="ja">トゥーパ [túpa]</span><span lang="en">Tupa [túpa]</span></span><span class="chara-note"><span lang="ja"><span class="bx">遠い<wbr>未来の<wbr>どこかの<wbr>惑星に<wbr>いる<wbr>生命体。<br>塔を<wbr>建てる<wbr>力を<wbr>持つ。<br>古代の<wbr>言い<wbr>伝えを<wbr>信じ、<wbr>塔を<wbr>建てる<wbr>ことを<wbr>大事に<wbr>している。</span></span><span lang="en">A lifeform on a planet somewhere in the distant future.<br>It has the power to build towers.<br>It believes in ancient legends and holds tower building dear.</span></span></figcaption></div></div>
+        <div class="chara-slides"><div class="chara-slide cur"><div class="fig-wrap"><div class="tupa" style="aspect-ratio:1164/1562"><span class="orb"><img src="../../img/chara/b_tupa_orb.webp?v=3f820354" alt=""></span><img class="body" src="../../img/chara/b_tupa_body.webp?v=f35a06f0" alt="トゥーパ [túpa]" data-en-alt="Túpa [túpa]" loading="lazy"></div></div><figcaption><span class="chara-name"><span lang="ja">トゥーパ [túpa]</span><span lang="en">Túpa [túpa]</span></span><span class="chara-note"><span lang="ja"><span class="bx">遠い<wbr>未来の<wbr>どこかの<wbr>惑星に<wbr>いる<wbr>生命体。<br>塔を<wbr>建てる<wbr>力を<wbr>持つ。<br>古代の<wbr>言い<wbr>伝えを<wbr>信じ、<wbr>塔を<wbr>建てる<wbr>ことを<wbr>大事に<wbr>している。</span></span><span lang="en">A lifeform on a planet somewhere in the distant future.<br>It has the power to build towers.<br>It believes in ancient legends and holds tower building dear.</span></span></figcaption></div></div>
       </figure>
     </div>
   </section>
@@ -804,7 +790,6 @@
   <!-- 4. どんなゲーム?(目的の要約+図) -->
   <div class="tex texrun">
   <section class="band tex" id="rules" aria-labelledby="rules-title">
-    <div class="gband top" aria-hidden="true"></div><div class="gband bottom" aria-hidden="true"></div>
     <div class="wrap">
       <header class="sec-head reveal"><p class="en" aria-hidden="true">OVERVIEW</p><div class="sec-row"><h2 class="pill sec-h" id="rules-title"><span lang="ja">どんなゲーム?</span><span lang="en">What kind of game?</span></h2></div></header>
       <p class="summary"><span lang="ja"><span class="bx">『ビビルの<wbr>塔』は、<em><wbr>数字カードを<wbr>同時に<wbr>出し、<wbr>高い<wbr>塔を<wbr>建てて<wbr>得点を<wbr>競う<wbr>ゲームです</em>。<br>出した<wbr>数字の<wbr>大きさが<em><wbr>1位と<wbr>2位</em>の<wbr>プレイヤーは、<wbr>その<wbr>カードを<wbr>自分の<wbr>前に<wbr>重ねて<wbr>塔を<wbr>建てます。<br>同じ<wbr>数字を<wbr>出した<wbr>プレイヤーが<wbr>複数いた<wbr>場合は<em><wbr>バッティング</em>となり、<wbr>その<wbr>プレイヤーだけが<wbr>塔を<wbr>建てます。<br>塔は<wbr>高い<wbr>ほど<wbr>高得点を<wbr>狙えますが、<em><wbr>6枚に<wbr>なると<wbr>天罰が<wbr>発生し、<wbr>天罰マークの<wbr>数だけ<wbr>下から<wbr>崩れてしまいます</em>。<br>手札が<wbr>なくなったら<wbr>塔の<wbr>得点を<wbr>計算し、<wbr>最も<wbr>得点の<wbr>高かった<wbr>プレイヤーが<wbr>ラウンドの<wbr>勝者です。<wbr>最初に<em><wbr>2回</em>ラウンド勝利を<wbr>した<wbr>プレイヤーが<wbr>この<wbr>ゲームの<wbr>勝者と<wbr>なります。</span></span><span lang="en">In The Tower of Bibilu, <em>players reveal number cards at the same time and build tall towers to score points.</em> The players who played the <em>highest and second-highest</em> numbers stack their cards in front of them to build their towers. If several players played the same number, it is a <em>clash</em>, and only those players build. Taller towers can score more, but <em>when a tower reaches six cards, divine punishment strikes and cards crumble from the bottom by the number of punishment marks.</em> When hands run out, towers are scored and the highest score wins the round. The first player to win <em>2</em> rounds wins the game.</span></p>
@@ -825,7 +810,7 @@
           </li>
           <li class="step s4">
             <div class="step-head"><span class="snum" aria-label="ステップ4" data-en-aria-label="Step 4"><b>4</b></span><p class="step-lead"><span><span lang="ja"><span class="bx">手札が<wbr>なくなったら<wbr>ゲーム終了! <em>「塔の<wbr>1番上の<wbr>数字×高さ」が<wbr>最も<wbr>大きい<wbr>人が<wbr>勝ち!</em></span></span><span lang="en">When hands run out, the game ends! <em>Highest “top number × height” wins!</em></span></span></p></div>
-            <div class="viz"><div class="lscene"><div class="ltw"><ol class="ruler" aria-hidden="true"><li style="--i:0">1</li><li style="--i:1">2</li><li style="--i:2">3</li><li style="--i:3">4</li><li style="--i:4">5</li></ol><div class="ltower" style="--n:5;--fall:0"><img class="lt" style="--i:0" src="../../img/parts/bc_3.webp?v=cdaa3531" alt="3のカード" data-en-alt="Card 3"><img class="lt" style="--i:1" src="../../img/parts/bc_5.webp?v=b948c317" alt="5のカード" data-en-alt="Card 5"><img class="lt" style="--i:2" src="../../img/parts/bc_2.webp?v=0b5747b7" alt="2のカード" data-en-alt="Card 2"><img class="lt" style="--i:3" src="../../img/parts/bc_7.webp?v=6f4e2c32" alt="7のカード" data-en-alt="Card 7"><img class="lt" style="--i:4" src="../../img/parts/bc_8.webp?v=f9211e57" alt="8のカード" data-en-alt="Card 8"></div></div><div class="lscore"><p><span lang="ja">8×5=<b>40点!</b></span><span lang="en">8×5=<b>40 pts!</b></span></p><span class="hop"><img class="hop-orb" src="../../img/chara/b_tupa_orb.webp?v=3f820354" alt=""><img class="hop-tok" src="../../img/chara/b_tupa_body.webp?v=f35a06f0" alt="トゥーパ" data-en-alt="Tupa"></span></div></div></div>
+            <div class="viz"><div class="lscene"><div class="ltw"><ol class="ruler" aria-hidden="true"><li style="--i:0">1</li><li style="--i:1">2</li><li style="--i:2">3</li><li style="--i:3">4</li><li style="--i:4">5</li></ol><div class="ltower" style="--n:5;--fall:0"><img class="lt" style="--i:0" src="../../img/parts/bc_3.webp?v=cdaa3531" alt="3のカード" data-en-alt="Card 3"><img class="lt" style="--i:1" src="../../img/parts/bc_5.webp?v=b948c317" alt="5のカード" data-en-alt="Card 5"><img class="lt" style="--i:2" src="../../img/parts/bc_2.webp?v=0b5747b7" alt="2のカード" data-en-alt="Card 2"><img class="lt" style="--i:3" src="../../img/parts/bc_7.webp?v=6f4e2c32" alt="7のカード" data-en-alt="Card 7"><img class="lt" style="--i:4" src="../../img/parts/bc_8.webp?v=f9211e57" alt="8のカード" data-en-alt="Card 8"></div></div><div class="lscore"><p><span lang="ja">8×5=<b>40点!</b></span><span lang="en">8×5=<b>40 pts!</b></span></p><span class="hop"><img class="hop-orb" src="../../img/chara/b_tupa_orb.webp?v=3f820354" alt=""><img class="hop-tok" src="../../img/chara/b_tupa_body.webp?v=f35a06f0" alt="トゥーパ" data-en-alt="Túpa"></span></div></div></div>
           </li>
         </ol>
         <div class="flow-ui" hidden><button class="fnav prev" type="button" aria-label="前のカード" data-en-aria-label="Previous card">‹</button><div class="flow-bar" aria-hidden="true"><span></span></div><button class="fnav next" type="button" aria-label="次のカード" data-en-aria-label="Next card">›</button></div>
@@ -836,7 +821,6 @@
 
 
   <section class="band tex buy" id="buy" aria-label="購入" data-en-aria-label="Buy">
-    <div class="gband bottom" aria-hidden="true"></div>
     <div class="wrap">
     <div class="panel buy-box reveal">
       <img class="pkg" src="../../img/package/b_pkg.webp?v=6415acb1" alt="ビビルの塔のパッケージ" data-en-alt="The Tower of BIBILU package" width="498" height="760" loading="lazy">
@@ -847,7 +831,7 @@
             <div><dt><span lang="ja">時間</span><span lang="en">Time</span></dt><dd><span lang="ja">10〜15分</span><span lang="en">10–15 min</span></dd></div>
             <div><dt><span lang="ja">年齢</span><span lang="en">Age</span></dt><dd><span lang="ja">6歳から</span><span lang="en">6+</span></dd></div>
         </dl>
-        <p class="contents"><span lang="ja"><span class="it">カード40枚、</span><span class="it">トゥーパ トークン5個、</span><span class="it">遊びかた説明書(JA/EN)各1枚</span></span><span lang="en">40 cards (1–10 ×4), 5 Tupa tokens, rulebook (JA/EN)</span></p>
+        <p class="contents"><span lang="ja"><span class="it">カード40枚、</span><span class="it">トゥーパ トークン5個、</span><span class="it">遊びかた説明書(JA/EN)各1枚</span></span><span lang="en">40 cards (1–10 ×4), 5 Túpa tokens, rulebook (JA/EN)</span></p>
         <p class="soldout"><b>SOLD OUT</b><span lang="ja">現在は<wbr>在庫切れです。<br>再販を<wbr>検討しています。<wbr>決まり次第<wbr>お知らせします。<br>BOOTHで<wbr>「入荷お知らせメール」に<wbr>登録すると、<wbr>再入荷のときに<wbr>メールが<wbr>届きます。</span><span lang="en">Currently out of stock. We’re considering a reprint, and will announce it here once it’s decided.<br>Sign up on BOOTH to get an email when it’s restocked.</span></p>
         <div class="buy-btns restock"><a class="btn buy" href="https://pandakinema.booth.pm/items/8795134" target="_blank" rel="noopener"><span lang="ja">入荷お知らせを受け取る(BOOTH)</span><span lang="en">Get restock alerts on BOOTH</span> <span aria-hidden="true">↗</span></a><a class="btn xshare" href="https://x.com/intent/post?text=%E3%80%8E%E3%83%93%E3%83%93%E3%83%AB%E3%81%AE%E5%A1%94%E3%80%8F%E3%83%93%E3%83%93%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%98%E3%82%83%E3%81%AA%E3%81%84&amp;url=https%3A%2F%2Fpandakinema.com%2Fgames%2Fbibilu%2F&amp;hashtags=%E3%83%91%E3%83%B3%E3%83%80%E3%82%AD%E3%83%8D%E3%83%9E%2C%E3%83%93%E3%83%93%E3%83%AB%E3%81%AE%E5%A1%94" target="_blank" rel="noopener"><img src="../../img/site/icon_x_mark.svg?v=1f13369f" alt="" width="14" height="14"><span lang="ja">Xでシェア</span><span lang="en">Share on X</span></a></div>
       </div>
@@ -997,7 +981,7 @@
 (function(){
   document.querySelectorAll(".site-nav a").forEach(function(a){ a.addEventListener("click",function(){ document.getElementById("navtg").checked=false }) });
   var shd=document.querySelector(".site-header"); function shs(){ shd.classList.toggle("scrolled",scrollY>4) } addEventListener("scroll",shs,{passive:true}); shs();
-  var root=document.documentElement, motion=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root=document.documentElement;
   var done=false; function lit(){ if(done) return; done=true; requestAnimationFrame(function(){ root.classList.add("lit") }) }
   var hero=[].slice.call(document.querySelectorAll(".hero img")), left=hero.filter(function(i){return !i.complete}).length;
   if(!left) lit(); else hero.forEach(function(i){ if(!i.complete){ i.addEventListener("load",function(){ if(--left<=0) lit() }); i.addEventListener("error",lit) } });
@@ -1030,17 +1014,6 @@
     } else fab.classList.add("show");
   }
 
-  /* スクロールに合わせて:メインビジュアルのパララックス/境目の模様が流れる */
-  var art=document.querySelector(".hero-art"), heroSec=document.querySelector(".hero");
-  if(motion){
-    var ticking=false;
-    function frame(){
-      ticking=false; var sy=window.scrollY, vh=window.innerHeight;
-      root.style.setProperty("--sx",(sy*.25).toFixed(1))
-    }
-    window.addEventListener("scroll",function(){ if(ticking) return; ticking=true; requestAnimationFrame(frame) },{passive:true});
-    window.addEventListener("resize",frame); frame();
-  }
 
   /* キャラクター:◀▶ で1体ずつ */
   [].forEach.call(document.querySelectorAll(".chara-fig"),function(fig){

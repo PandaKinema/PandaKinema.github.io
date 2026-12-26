@@ -26,12 +26,11 @@
     /* ===== 作品ごとの色(メインカラー・アクセントカラーから自動) ===== */
     .key{
       --glow:150,210,255;
-      --band:url(../../img/page/i_band.png?v=edcb0594); --band-h:20px;              /* 帯の模様:泡 */
       --tex-c:url(../../img/page/i_tex_c.png?v=57cfa8f8); --tex-size:80px 48px;     /* 背景:海溝の石壁 */
       --orb-glow:150,210,255;
-      --orn:url(../../img/page/i_squid_sten.png?v=c2c3394e); --snum:url(../../img/page/i_squid_sil.png?v=c2c3394e);   /* 見出しの飾り:ロゴのイカ */
+      --snum:url(../../img/page/i_squid_sil.png?v=c2c3394e);   /* 遊び方の番号の形 */
     
-      --k-bg:#00215d;--k-ink:#ffffff;--hl:#ffffff;--b2-bg:#0073bd;--b2-ink:#ffffff;--hl2:#ffffff;--sec-bg:#0073bd;--sec-ink:#ffffff;--accent:#0073bd;--on-accent:#ffffff;--buy-bg:#0073bd;--buy-ink:#ffffff;--p-ink:#00215d;--soft:#d9eaf5;--pan-bg:#00215d;--pan-ink:#fff;--lt:#0073bd;--on-lt:#ffffff;--dk:#00215d;--on-dk:#ffffff;--hl-deco:underline;--hl2-deco:underline;--tex-c:none;--b2-img:url(../../img/page/i_bg_tex2.webp?v=6d877522);--b2-size:726px 730px;--band-d:none;--orn-d:none;--snum:url(../../img/page/i_ika.png?v=47808107);}
+      --k-bg:#00215d;--k-ink:#ffffff;--hl:#ffffff;--b2-bg:#0073bd;--b2-ink:#ffffff;--hl2:#ffffff;--sec-bg:#0073bd;--sec-ink:#ffffff;--accent:#0073bd;--on-accent:#ffffff;--buy-bg:#0073bd;--buy-ink:#ffffff;--p-ink:#00215d;--soft:#d9eaf5;--pan-bg:#00215d;--pan-ink:#fff;--lt:#0073bd;--on-lt:#ffffff;--dk:#00215d;--on-dk:#ffffff;--hl-deco:underline;--hl2-deco:underline;--tex-c:none;--b2-img:url(../../img/page/i_bg_tex2.webp?v=6d877522);--b2-size:726px 730px;--snum:url(../../img/page/i_ika.png?v=47808107);}
 
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
@@ -97,9 +96,6 @@
     .en{margin:0;font-size:12px;font-weight:800;letter-spacing:.34em;opacity:.72}
     .sec-head .en{padding-left:.34em}
     .sec-row{display:flex;align-items:center;gap:16px}
-    .sec-row::before,.sec-row::after{display:var(--orn-d,block);content:"";flex:none;width:26px;height:26px;background:var(--orn-c,currentColor);
-      -webkit-mask:var(--orn) center/contain no-repeat;mask:var(--orn) center/contain no-repeat}
-    .sec-row::after{-webkit-mask-image:var(--orn-r,var(--orn));mask-image:var(--orn-r,var(--orn))}   /* 右側だけ別の飾りも */
     .sec-head .sec-h{margin:0}
     .btn{display:inline-flex;align-items:center;gap:.6em;padding:13px 26px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:800;letter-spacing:.04em;transition:translate .15s ease,box-shadow .15s ease}
     @media (hover:hover){.btn:hover{translate:0 -2px;box-shadow:0 6px 16px rgba(0,0,0,.18)}}
@@ -374,20 +370,13 @@
     /* 同じ背景でとなり合う項目(「どんなゲーム?」と購入)の間は、余白1つ分。色の境目が無い所で上下の余白が2つ重なると、そこだけ倍に空いて見える */
     .texrun>.band+.band{padding-top:0}
     .band>.wrap{position:relative;z-index:1}
-    .band-c{z-index:2;background:var(--b2-bg);color:var(--b2-ink);--orn-c:currentColor;
+    .band-c{z-index:2;background:var(--b2-bg);color:var(--b2-ink);
       --sec-bg:var(--b2-ink);--sec-ink:var(--b2-bg);--accent:var(--b2-ink);--on-accent:var(--b2-bg)}
-    /* ビビル文字の帯(素材 bibilu_line):色の境目には置かず、紺の帯の内側に */
-    .gband{position:absolute;left:0;right:0;z-index:1;height:var(--band-h);background:var(--gband-c,var(--b2-bg));pointer-events:none;
-      -webkit-mask:var(--band) repeat-x;mask:var(--band) repeat-x;-webkit-mask-size:auto var(--band-h);mask-size:auto var(--band-h);
-      -webkit-mask-position:calc(var(--sx,0) * 1px) 0;mask-position:calc(var(--sx,0) * 1px) 0}
-    .gband.top{top:18px}
-    .gband.bottom{bottom:18px;-webkit-mask-position:calc(var(--sx,0) * -1px) 0;mask-position:calc(var(--sx,0) * -1px) 0}
     .tex{background-image:var(--tex-c);background-size:var(--tex-size)}
     /* 「どんなゲーム?」と購入がとなり合うときは、2つを1つの箱(.texrun)で包んで、模様をその箱に1枚で敷く。
        項目ごとに敷くと、項目の高さが模様の高さの倍数にならないので、境目で模様が切れて見える(2026-12-25) */
     .texrun>.tex{background-image:none}
     .band-c{background-image:var(--b2-img,none);background-size:var(--b2-size,auto)}
-    .gband{display:var(--band-d,block)}
     .cast{display:flex;align-items:flex-end;justify-content:center;gap:4px;width:min(520px,90vw)}
     .cast img{animation:lhop2 3.6s cubic-bezier(.3,.6,.4,1) infinite;animation-delay:calc(var(--i) * -.9s)}
     .fig-wrap:has(.cast){width:auto}
@@ -831,7 +820,6 @@
       .vplay{width:56px;height:56px;font-size:19px}
       .cinema{padding:40px 0 44px}
       .band{padding:40px 0 44px}
-      .gband.top{top:14px}.gband.bottom{bottom:14px}
       .panel{padding:20px 16px;border-radius:16px}
       .chara-in{gap:28px}
       .fig-wrap{width:min(130px,36vw)}
@@ -914,7 +902,6 @@
 
   <!-- 2. 動画:画面幅いっぱいの黒帯をスクリーンに(data-yt に YouTube の動画IDを入れると再生できる) -->
   <section class="cinema reveal-cinema" id="video" aria-labelledby="video-title">
-    <div class="gband top" aria-hidden="true"></div>
     <div class="wrap">
       <header class="sec-head reveal"><p class="en" aria-hidden="true">MOVIE</p><div class="sec-row"><h2 class="pill sec-h" id="video-title"><span lang="ja">紹介動画</span><span lang="en">Videos</span></h2></div></header>
     </div>
@@ -927,7 +914,6 @@
         <button class="vnav next" type="button" aria-label="次の動画" data-en-aria-label="Next video">›</button>
       </div>
     </div>
-    <div class="gband bottom" aria-hidden="true"></div>
     <div class="vdots"><button type="button" aria-current="true"><span lang="ja">遊びかた動画</span><span lang="en">How to play</span></button></div>
   </section>
 
@@ -948,7 +934,6 @@
   <!-- 4. どんなゲーム?(目的の要約+図) -->
   <div class="tex texrun">
   <section class="band tex" id="rules" aria-labelledby="rules-title">
-    <div class="gband top" aria-hidden="true"></div><div class="gband bottom" aria-hidden="true"></div>
     <div class="wrap">
       <header class="sec-head reveal"><p class="en" aria-hidden="true">OVERVIEW</p><div class="sec-row"><h2 class="pill sec-h" id="rules-title"><span lang="ja">どんなゲーム?</span><span lang="en">What kind of game?</span></h2></div></header>
       <p class="summary"><span lang="ja"><span class="bx">イカタコとは<wbr>山札から<wbr>カードを<wbr>めくり、<wbr>対応する<wbr>リアクションを<wbr>していく<wbr>ゲームです。<br>めくった<wbr>カードの<wbr>数字を<wbr>最も<wbr>早く<wbr>叫んだ<wbr>人が<wbr>獲得できる<wbr>争奪戦!ただし<wbr>「イカ」や<wbr>「タコ」が<wbr>出たら<wbr>名前を<wbr>叫んでいずれかの<wbr>手を<wbr>あげなければいけない!<br>得点を<wbr>奪い合う<em><wbr>「対戦ルール」</em>、<wbr>力を<wbr>合わせて<wbr>クリアを<wbr>目指す<em><wbr>「協力ルール」</em>、<wbr>ひとりで<wbr>じっくり挑む<em><wbr>「ソロルール」</em>の<wbr>3つの<wbr>遊び方が<wbr>あります。</span></span><span lang="en">Ikatako is a game where you flip cards from the deck and react to them.<br>The first to shout the number on the flipped card takes it! But if a squid or octopus shows up, you must shout its name and raise one of your hands!<br>There are 3 ways to play: compete for points in the <em>“Versus rules,”</em> work together in the <em>“Co-op rules,”</em> or take it on alone in the <em>“Solo rules.”</em></span></p>
@@ -1016,7 +1001,6 @@
 
 
   <section class="band tex buy" id="buy" aria-label="購入" data-en-aria-label="Buy">
-    <div class="gband bottom" aria-hidden="true"></div>
     <div class="wrap">
     <div class="panel buy-box reveal">
       <img class="pkg" src="../../img/package/pkg_ikatako.webp?v=09232251" alt="イカタコのパッケージ" data-en-alt="IKATAKO package" width="520" height="825" loading="lazy">
@@ -1170,7 +1154,7 @@
 (function(){
   document.querySelectorAll(".site-nav a").forEach(function(a){ a.addEventListener("click",function(){ document.getElementById("navtg").checked=false }) });
   var shd=document.querySelector(".site-header"); function shs(){ shd.classList.toggle("scrolled",scrollY>4) } addEventListener("scroll",shs,{passive:true}); shs();
-  var root=document.documentElement, motion=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root=document.documentElement;
   var done=false; function lit(){ if(done) return; done=true; requestAnimationFrame(function(){ root.classList.add("lit") }) }
   var hero=[].slice.call(document.querySelectorAll(".hero img")), left=hero.filter(function(i){return !i.complete}).length;
   if(!left) lit(); else hero.forEach(function(i){ if(!i.complete){ i.addEventListener("load",function(){ if(--left<=0) lit() }); i.addEventListener("error",lit) } });
@@ -1203,17 +1187,6 @@
     } else fab.classList.add("show");
   }
 
-  /* スクロールに合わせて:メインビジュアルのパララックス/境目の模様が流れる */
-  var art=document.querySelector(".hero-art"), heroSec=document.querySelector(".hero");
-  if(motion){
-    var ticking=false;
-    function frame(){
-      ticking=false; var sy=window.scrollY, vh=window.innerHeight;
-      root.style.setProperty("--sx",(sy*.25).toFixed(1))
-    }
-    window.addEventListener("scroll",function(){ if(ticking) return; ticking=true; requestAnimationFrame(frame) },{passive:true});
-    window.addEventListener("resize",frame); frame();
-  }
 
   /* キャラクター:◀▶ で1体ずつ */
   [].forEach.call(document.querySelectorAll(".chara-fig"),function(fig){
