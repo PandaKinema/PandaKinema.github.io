@@ -67,7 +67,7 @@ NAV = [
     ('PLAY&TOOLS', '#tools'),
     ('MOVIE', '#movie'),
     ('HOW TO PLAY', 'rules/'),
-    ('ABOUT', '#about'),
+    ('ABOUT', 'about/'),     # ABOUT のページ(2026-12-27 から。それまではトップの中の欄 #about)
 ]
 
 
@@ -339,11 +339,11 @@ def footer_nav(root, mode='lang'):
     # 言葉は6つとも英語(日本語表示でも。2026-12-27 本人「フッターは2でいいかー わかるだろうし」。ヘッダーのメニューと同じ言葉・同じ書体)。
     # それまでは日本語(パンダキネマについて/新着情報/出展情報/遊びかた説明書/お問い合わせ/公式通販(BOOTH))
     links = ([
-        inner('ABOUT', '#about'),
+        inner('ABOUT', 'about/'),
         inner('NEWS', '#news'),
     ] + ([inner('EVENT', '#event')] if _has_event() else []) + [
         inner('HOW TO PLAY', 'rules/'),
-        '<a href="mailto:%s">CONTACT</a>' % e(site.get('mail')),
+        inner('CONTACT', 'about/#contact'),   # ABOUT のページのお問い合わせの所へ(それまではメールを直接開いていた)
         outer('SHOP', site.get('booth')),
     ])
     label = ' aria-label="フッターの案内" aria-label-en="Footer"'

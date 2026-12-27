@@ -343,7 +343,7 @@ def render():
     for i, b in enumerate(BANNERS):
         if b.get('key') == 'brand':   # 看板バナー:パンダキネマの英字ロゴ
             copy = T(SITE.get('brand_copy_ja') or str(SITE.get('about_ja') or '').split('\n')[0], SITE.get('brand_copy_en') or str(SITE.get('about_en') or '').split('\n')[0])
-            slides.append('      <article class="slide s%d b-brand" style="--d:%ds"><h1 class="bb-h1"><img class="bb-logo" src="img/%s" alt="パンダキネマ PANDA KINEMA" fetchpriority="high"%s></h1>%s%s<div class="bb-btns"><a class="wb" href="#board"><b class="ar" aria-hidden="true">▶︎</b>%s</a><a class="wb" href="#about"><b class="ar" aria-hidden="true">▶︎</b>%s</a></div></article>' % (
+            slides.append('      <article class="slide s%d b-brand" style="--d:%ds"><h1 class="bb-h1"><img class="bb-logo" src="img/%s" alt="パンダキネマ PANDA KINEMA" fetchpriority="high"%s></h1>%s%s<div class="bb-btns"><a class="wb" href="#board"><b class="ar" aria-hidden="true">▶︎</b>%s</a><a class="wb" href="about/"><b class="ar" aria-hidden="true">▶︎</b>%s</a></div></article>' % (
                 i + 1, i * slide, img(SITE.get('brand_logo') or 'logo_en.png'), '' if i == 0 else ' loading="lazy"',
                 ('<img class="bb-copyimg" src="img/%s" alt="%s">' % (img(SITE['brand_copy_image']), e(str(SITE.get('brand_copy_ja') or '')))) if SITE.get('brand_copy_image') else '<p class="bb-copy">%s</p>' % copy,
                 ('<p class="bb-lead">%s</p>' % lead(SITE.get('brand_lead_ja'), SITE.get('brand_lead_en'))) if SITE.get('brand_lead_ja') else '',
@@ -418,7 +418,7 @@ def render():
              site_header=parts.site_header('', '{{booth}}', 'img/{{header_logo}}', top=True, lang='radio'),   # ヘッダーは共通パーツ(メニューの項目は build/parts.py の NAV)
              booth=e(SITE['booth']), x=e(SITE['x']), gm=e(SITE['gamemarket']), mail=e(SITE['mail']), note=e(SITE['note']), member_x=e(SITE['member_x']),
              about=TWS(SITE.get('about_ja'), SITE.get('about_en')), ogp=ogp, modals=modals,
-             site_description=e(''.join(l.strip() for l in str(SITE.get('about_ja') or '').split('\n')) or 'パンダキネマ:世界観から遊びまでを1つの作品として制作する創作サークル。'),
+             site_description=e(''.join(l.strip() for l in str(SITE.get('description_ja') or SITE.get('about_ja') or '').split('\n')) or 'パンダキネマ:世界観から遊びまでを1つの作品として制作する創作サークル。'),
              header_logo=img(SITE.get('header_logo') or 'brand.png'), member_handle=e('@' + (re.search(r'(?:x|twitter)\.com/([\w]+)', str(SITE.get('member_x') or '')) or re.search(r'(.*)', 'panda_kinema')).group(1)), about_copy=('<img class="a-copy" src="img/%s" alt="%s" loading="lazy">' % (img(SITE['brand_copy_image']), e(str(SITE.get('brand_copy_ja') or '')))) if SITE.get('brand_copy_image') else '', about_logo=img(SITE.get('about_logo') or 'logo_pk_kana.png'), icon=img(SITE.get('icon') or 'pk_icon.png'),
              member_label=e(SITE.get('member_label') or 'MEMBER'), member_name=T(SITE.get('member_name_ja') or 'ゐするぎ', SITE.get('member_name_en') or 'Isurugi'),
              member_role=e(SITE.get('member_role') or ''),

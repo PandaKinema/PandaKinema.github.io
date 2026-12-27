@@ -24,7 +24,7 @@ BADGE = ('<div class="pv-badge" aria-hidden="true">PREVIEW</div>\n'
 
 
 def pages():
-    out = ['index.html', 'rules/index.html']
+    out = ['index.html', 'rules/index.html', 'about/index.html']
     for pat in ('games/*/index.html', 'games/*/rules/index.html', 'games/*/rules/en/index.html'):
         out += sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, pat)))
     return out
@@ -47,7 +47,7 @@ def convert_static(s, rel):
             path += '/'
         return '%s=%s%s%s' % (m.group(1), m.group(2), path, m.group(2))
     s = re.sub(r'\b(src|href|poster)=(["\'])([^"\']*)\2', absolute, s)
-    inside = ('/games/', '/rules/', '/bibilu-moji/', '/card-mock-maker/guide/')
+    inside = ('/games/', '/rules/', '/about/', '/bibilu-moji/', '/card-mock-maker/guide/')
     def a(m):
         def h(k):
             u = k.group(2)
@@ -69,8 +69,8 @@ def convert(s):
     # このサイトの中のページへ、絶対の書き方で張ってあるリンク(<a> だけ)は preview/ の中へ
     def a(m):
         t = m.group(0)
-        t = re.sub(r'(\s(?:href|data-href-en)=")https://pandakinema\.com/((?:games|rules)/[^"]*)?(?=["#])', lambda k: k.group(1) + BASE + (k.group(2) or ''), t)
-        t = re.sub(r'(\s(?:href|data-href-en)=")/((?:games|rules)/)', lambda k: k.group(1) + BASE + k.group(2), t)
+        t = re.sub(r'(\s(?:href|data-href-en)=")https://pandakinema\.com/((?:games|rules|about)/[^"]*)?(?=["#])', lambda k: k.group(1) + BASE + (k.group(2) or ''), t)
+        t = re.sub(r'(\s(?:href|data-href-en)=")/((?:games|rules|about)/)', lambda k: k.group(1) + BASE + k.group(2), t)
         t = t.replace('href="https://pandakinema.com/bibilu-moji/"', 'href="' + BASE + 'bibilu-moji/"')   # 写しを置いてあるツール
         return t
     s = re.sub(r'<a\b[^>]*>', a, s)
