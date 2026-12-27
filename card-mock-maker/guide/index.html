@@ -767,18 +767,19 @@
 <!-- pkf:start 共通フッターの案内(中身は build/parts.py。build/sync_parts.py が入れるので、この間は手で直さない) -->
 <style>
   /* 共通フッターの案内(build/parts.py)。左にロゴ、右にリンク6つ。**6つは同じ扱い**(同じ大きさ・太さ)。小見出しは置かない。
-     並び:PC(幅1080px以上)は横1行/その下の幅は3つずつ2行/スマホは2列×3行(左の列を上から、次に右の列。順番は HTML の順のまま)
+     言葉は英語で、ヘッダーのメニューと同じ書体(--cond。スマホのメニューと同じ17px)。
+     並び:PC(幅900px以上)は横1行/その下の幅は3つずつ2行/スマホは2列×3行(左の列を上から、次に右の列。順番は HTML の順のまま)
      2026-12-27 本人「カバヤのを参考に少し変えたい。ご利用案内・パンダキネマがしっくりこない」→「アバウト、ニュース、イベント、取説、お問い合わせ、通販の順。そして同じ扱いに」。
      それまでは小見出しつきの2列だった */
   .pkf{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:0 48px;margin:0;padding:36px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
   .pkf-logo{display:block;line-height:0}
   .pkf-logo img{display:block;width:auto;height:26px}
-  .pkf ul{display:grid;grid-template-columns:repeat(3,auto);gap:0 28px;margin:0;padding:0;list-style:none}
+  .pkf ul{display:grid;grid-template-columns:repeat(3,auto);gap:0 30px;margin:0;padding:0;list-style:none}
   .pkf li{margin:0;padding:0}
-  .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:700;text-decoration:none}
+  .pkf a{display:inline-block;padding:5px 0;color:inherit;font-family:var(--cond);font-size:17px;font-weight:700;line-height:1.3;letter-spacing:.02em;text-transform:uppercase;font-stretch:condensed;white-space:nowrap;text-decoration:none}
   @media (hover:hover){.pkf ul a:hover{text-decoration:underline;text-underline-offset:4px}}
-  .pkf i{margin-left:.35em;font-style:normal;font-size:.85em;opacity:.65}
-  @media (min-width:1080px){ .pkf ul{grid-template-columns:none;grid-auto-flow:column} }
+  .pkf i{margin-left:.35em;font-style:normal;font-size:.8em;opacity:.65}
+  @media (min-width:900px){ .pkf ul{grid-template-columns:none;grid-auto-flow:column} }
   @media (max-width:650px){
     .pkf{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}
     .pkf-logo{justify-self:start;margin-bottom:14px}
@@ -819,7 +820,7 @@
 
 <nav class="pkf" aria-label="フッターの案内" data-en-aria-label="Footer">
   <a class="pkf-logo" href="/" aria-label="PANDA KINEMA トップへ" data-en-aria-label="PANDA KINEMA home"><img src="/img/site/logo_en.png" alt="" width="166" height="26" loading="lazy"></a>
-  <ul><li><a href="/#about"><span lang="ja">パンダキネマについて</span><span lang="en">About</span></a></li><li><a href="/#news"><span lang="ja">新着情報</span><span lang="en">News</span></a></li><li><a href="/#event"><span lang="ja">出展情報</span><span lang="en">Events</span></a></li><li><a href="/rules/"><span lang="ja">遊びかた説明書</span><span lang="en">How to Play</span></a></li><li><a href="mailto:pandak11415@gmail.com"><span lang="ja">お問い合わせ</span><span lang="en">Contact</span></a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span lang="ja">公式通販(BOOTH)</span><span lang="en">Shop (BOOTH)</span><i aria-hidden="true">↗</i></a></li></ul>
+  <ul><li><a href="/#about">ABOUT</a></li><li><a href="/#news">NEWS</a></li><li><a href="/#event">EVENT</a></li><li><a href="/rules/">HOW TO PLAY</a></li><li><a href="mailto:pandak11415@gmail.com">CONTACT</a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener">SHOP<i aria-hidden="true">↗</i></a></li></ul>
 </nav>
 <!-- pkf:end -->
     <footer class="site-footer"><span>©2015-2026 Panda Kinema</span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer>

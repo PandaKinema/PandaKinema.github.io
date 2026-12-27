@@ -266,18 +266,19 @@ LABEL_JS = ('<script>(function(){var R=document.documentElement,A=["aria-label",
 # 見た目。どのページでも同じに見えるよう、色は直接書く(置かれる場所はどこも暗い地)
 FOOTER_CSS = '''<style>
   /* 共通フッターの案内(build/parts.py)。左にロゴ、右にリンク6つ。**6つは同じ扱い**(同じ大きさ・太さ)。小見出しは置かない。
-     並び:PC(幅1080px以上)は横1行/その下の幅は3つずつ2行/スマホは2列×3行(左の列を上から、次に右の列。順番は HTML の順のまま)
+     言葉は英語で、ヘッダーのメニューと同じ書体(--cond。スマホのメニューと同じ17px)。
+     並び:PC(幅900px以上)は横1行/その下の幅は3つずつ2行/スマホは2列×3行(左の列を上から、次に右の列。順番は HTML の順のまま)
      2026-12-27 本人「カバヤのを参考に少し変えたい。ご利用案内・パンダキネマがしっくりこない」→「アバウト、ニュース、イベント、取説、お問い合わせ、通販の順。そして同じ扱いに」。
      それまでは小見出しつきの2列だった */
   .pkf{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:0 48px;margin:0;padding:36px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
   .pkf-logo{display:block;line-height:0}
   .pkf-logo img{display:block;width:auto;height:26px}
-  .pkf ul{display:grid;grid-template-columns:repeat(3,auto);gap:0 28px;margin:0;padding:0;list-style:none}
+  .pkf ul{display:grid;grid-template-columns:repeat(3,auto);gap:0 30px;margin:0;padding:0;list-style:none}
   .pkf li{margin:0;padding:0}
-  .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:700;text-decoration:none}
+  .pkf a{display:inline-block;padding:5px 0;color:inherit;font-family:var(--cond);font-size:17px;font-weight:700;line-height:1.3;letter-spacing:.02em;text-transform:uppercase;font-stretch:condensed;white-space:nowrap;text-decoration:none}
   @media (hover:hover){.pkf ul a:hover{text-decoration:underline;text-underline-offset:4px}}
-  .pkf i{margin-left:.35em;font-style:normal;font-size:.85em;opacity:.65}
-  @media (min-width:1080px){ .pkf ul{grid-template-columns:none;grid-auto-flow:column} }
+  .pkf i{margin-left:.35em;font-style:normal;font-size:.8em;opacity:.65}
+  @media (min-width:900px){ .pkf ul{grid-template-columns:none;grid-auto-flow:column} }
   @media (max-width:650px){
     .pkf{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}
     .pkf-logo{justify-self:start;margin-bottom:14px}
@@ -328,20 +329,22 @@ def footer_nav(root, mode='lang'):
             return '<span class="ja">%s</span><span class="en">%s</span>' % (ja, en)
         return '<span lang="ja">%s</span><span lang="en">%s</span>' % (ja, en)
 
-    def inner(ja, en, frag):            # サイトの中(トップの各欄など)
-        return '<a href="%s%s">%s</a>' % (root, frag, T(ja, en))
+    def inner(word, frag):            # サイトの中(トップの各欄など)
+        return '<a href="%s%s">%s</a>' % (root, frag, word)
 
-    def outer(ja, en, url):             # 外のサイト(別タブ)
-        return '<a href="%s" target="_blank" rel="noopener">%s<i aria-hidden="true">↗</i></a>' % (e(url), T(ja, en))
+    def outer(word, url):             # 外のサイト(別タブ)
+        return '<a href="%s" target="_blank" rel="noopener">%s<i aria-hidden="true">↗</i></a>' % (e(url), word)
 
-    # 6つを同じ扱いで1つのまとまりに。順番は 2026-12-27 本人の指定(アバウト、ニュース、イベント、取説、お問い合わせ、通販)。小見出しは出さない
+    # 6つを同じ扱いで1つのまとまりに。順番は 2026-12-27 本人の指定(アバウト、ニュース、イベント、取説、お問い合わせ、通販)。小見出しは出さない。
+    # 言葉は6つとも英語(日本語表示でも。2026-12-27 本人「フッターは2でいいかー わかるだろうし」。ヘッダーのメニューと同じ言葉・同じ書体)。
+    # それまでは日本語(パンダキネマについて/新着情報/出展情報/遊びかた説明書/お問い合わせ/公式通販(BOOTH))
     links = ([
-        inner('パンダキネマについて', 'About', '#about'),
-        inner('新着情報', 'News', '#news'),   # トップの見出し「NEWS 新着情報」と同じ言葉(「お知らせ」は NEWS のカテゴリ名と重なるので使わない。2026-12-24)
-    ] + ([inner('出展情報', 'Events', '#event')] if _has_event() else []) + [
-        inner('遊びかた説明書', 'How to Play', 'rules/'),
-        '<a href="mailto:%s">%s</a>' % (e(site.get('mail')), T('お問い合わせ', 'Contact')),
-        outer('公式通販(BOOTH)', 'Shop (BOOTH)', site.get('booth')),
+        inner('ABOUT', '#about'),
+        inner('NEWS', '#news'),
+    ] + ([inner('EVENT', '#event')] if _has_event() else []) + [
+        inner('HOW TO PLAY', 'rules/'),
+        '<a href="mailto:%s">CONTACT</a>' % e(site.get('mail')),
+        outer('SHOP', site.get('booth')),
     ])
     label = ' aria-label="フッターの案内" aria-label-en="Footer"'
     out = [FOOTER_CSS + ('' if mode == 'ja' else LABEL_JS + '\n'), '<nav class="pkf"%s>' % label]   # 日本語だけのページには、入れかえのスクリプトは要らない
