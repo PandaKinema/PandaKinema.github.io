@@ -191,16 +191,6 @@ def date_wd(v):
         except ValueError:
             return e(date(v))
     return '%s<small>%s</small>' % (d.strftime('%Y.%m.%d'), L('(%s)' % WD_JA[d.weekday()], ' ' + WD_EN[d.weekday()]))
-def news_more_html():
-    """NEWS は3件まで見えて、4件目からは枠の中でスクロール。隠れている分があるときの印(押すと送る)"""
-    rest = len(NEWS or []) - 3
-    if rest <= 0:
-        return ''
-    return ('    <button class="news-more" id="newsmore" type="button" hidden>'
-            '<span class="m"><span lang="ja">ほか%d件 ▾</span><span lang="en">%d more ▾</span></span>'
-            '<span class="b"><span lang="ja">最新へ ▴</span><span lang="en">Latest ▴</span></span></button>\n' % (rest, rest))
-
-
 def events_html():
     """EVENT(出展するイベント):日付の早い順。過ぎたものは出さない(ページを開いたときにも、過ぎたものを隠す)。なければ欄ごと出さない"""
     import datetime
@@ -230,7 +220,7 @@ def events_html():
         box = '<a href="%s"%s>%s</a>' % (e(link), ext(link), inner) if link else '<span class="ev">%s</span>' % inner
         out.append('        <li data-d="%s">%s</li>' % (d.isoformat(), box))
     return ('  <section class="news event" id="event" aria-labelledby="event-title">\n    <h2 class="cond" id="event-title"><span class="cap">EVENT</span><small class="jl" lang="ja">出展情報</small></h2>\n'
-            '    <ul id="eventlist">\n%s\n    </ul>\n  </section>\n') % '\n'.join(out)
+            '    <div class="vscroll" data-rows="4"><ul id="eventlist">\n%s\n    </ul><div class="vb" aria-hidden="true"><span></span></div></div>\n  </section>\n') % '\n'.join(out)
 def genre(g):   # 日本語は「・」のあとでだけ折り返す(「バッティン/グ」のように語の途中で切れていた)
     ja = '<wbr>'.join(e(x) for x in re.findall(r'[^・]+・?', str(g.get('genre_ja') or '').strip()))
     return '<span lang="ja" class="kw">ジャンル:<wbr>%s</span><span lang="en">Genre: %s</span>' % (ja, e(str(g.get('genre_en') or g.get('genre_ja') or '').strip()))   # 箱がせまいカードでは「ジャンル:」のあとでも折り返せるように
@@ -424,7 +414,7 @@ def render():
     if SITE.get('ogp_image'):
         ogp = '  <meta property="og:url" content="%s">\n  <meta property="og:image" content="%simg/%s">' % (SITE_URL, SITE_URL, img(SITE['ogp_image']))
     v = dict(catw='%.2f' % catw, total=total, radios=radios, bars=bars, cyc=cyc, pick=pick, slides='\n'.join(slides), slide=slide, news=news, cards='\n'.join(cards), vids=vids, tools=tools,
-             site_title=e(SITE.get('site_title') or 'パンダキネマ'), event=events_html(), footer_nav=parts.footer_nav('', 'lang'), news_more=news_more_html(),
+             site_title=e(SITE.get('site_title') or 'パンダキネマ'), event=events_html(), footer_nav=parts.footer_nav('', 'lang'),
              site_header=parts.site_header('', '{{booth}}', 'img/{{header_logo}}', top=True, lang='radio'),   # ヘッダーは共通パーツ(メニューの項目は build/parts.py の NAV)
              booth=e(SITE['booth']), x=e(SITE['x']), gm=e(SITE['gamemarket']), mail=e(SITE['mail']), note=e(SITE['note']), member_x=e(SITE['member_x']),
              about=TWS(SITE.get('about_ja'), SITE.get('about_en')), ogp=ogp, modals=modals,
