@@ -35,6 +35,13 @@
 "intro|cf80fced6e|d5203918dd",
 "restock|202ae91e21|7d87a1bbfe"
 ],
+"content/history.yml": [
+"text|249cf8e873|046f582ca5",
+"text|8cf8f471b2|84d721a1cc",
+"text|badc707d04|20823e1921",
+"text|da6edfc383|29b0f5386c",
+"text|fb9ccfc8e5|70b550dc66"
+],
 "content/news.yml": [
 "body|0b563b8d86|00549a9c25",
 "body|1b564626cb|eb891daf1b",
@@ -931,7 +938,7 @@
 "title|7b567c9fad|f0f5950954"
 ],
 "content/site.yml": [
-"about|f8151e3271|91d5e3c18d",
+"about|41edb9e5f0|1c42e07e2a",
 "brand_copy|bae6fdf2dd|bae6fdf2dd",
 "brand_lead|64afd84fc4|e78ea34c97",
 "member_bio|3267295150|d7c31e5f18",

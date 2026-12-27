@@ -1,0 +1,26 @@
+# ABOUT のページの HISTORY(沿革)。上から順に出ます。
+# できごとの中で、作品名は {trico} のように作品の key で書くと、作品ページへのリンクつきの題になります。改行すると、同じ年月の中で行が分かれます。
+- year: 2015
+  month: 11
+  text_ja: COMITIA114にて活動を開始
+  text_en: Started activities at COMITIA114
+- year: 2025
+  month: 11
+  text_ja: |-
+    ゲームマーケットへの出展を開始
+    {trico}{ikatako}を発行
+  text_en: |-
+    First exhibited at Game Market
+    Published {trico} and {ikatako}
+- year: 2026
+  month: 5
+  text_ja: "{moko}{koikoi}{bash}を発行"
+  text_en: "Published {moko}, {koikoi} and {bash}"
+- year: 2026
+  month: 10
+  text_ja: "{bibilu}を発行"
+  text_en: "Published {bibilu}"
+- year: 2026
+  month: 11
+  text_ja: 公式サイトを公開
+  text_en: Launched the official website

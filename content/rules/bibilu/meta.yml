@@ -33,8 +33,6 @@ theme:
   on-body: "#fff5d7"
   tex: "url({{img:page/b_tex_c.png}})"
   tex-size: 525px 175px
-  band: "url({{img:page/b_band.png}})"
-  band-h: 24px
   step-icon: "url({{img:page/b_tupa.png}})"
   num: '"Abril Fatface","Didot","Bodoni 72",Georgia,serif'   # カードの数字と同じアールデコ調
   num-y: 54%

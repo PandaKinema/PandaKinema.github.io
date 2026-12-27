@@ -35,8 +35,6 @@ theme:
   on-body: "#ffffff"
   tex: "url({{img:page/k_sei_ura.png}})"
   tex-size: 122px 122px
-  band: "url({{img:page/mt_sprocket.svg}})"
-  band-h: 20px
   step-icon: "url({{img:page/k_fish.png}})"
   num: '"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Arial Rounded MT Bold",sans-serif'
   num-weight: "800"
@@ -44,7 +42,6 @@ theme:
   logo-w: 340px
   cover-tex: "url({{img:page/k_sei_top.png}})"
   cover-tex-size: 122px 122px
-  band-c: "#4c5155"
   soft: "#e4f3fb"
 nobreak: [こいのぼりカード, そらカード, おさかなトークン, 獲得したカード, こいこい, あがり, 自分側, 相手側, 矢車]
 # 更新履歴は content/pages/koikoi.yml の rules_history(編集画面「作品ページ」)

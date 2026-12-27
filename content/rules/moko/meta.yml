@@ -33,8 +33,6 @@ theme:
   on-body: "#f19ebc"
   tex: "url({{img:page/m_tex_c.png}})"   # 説明書の方眼
   tex-size: 36px 36px
-  band: "url({{img:page/saku_loop.png}})"
-  band-h: 24px
   step-icon: "url({{img:page/m_moko_sil.png}})"
   num: '"Dela Gothic One","Hiragino Sans",sans-serif'   # 遊び方動画と同じ書体
   num-y: 47%

@@ -1396,8 +1396,7 @@ TEMPLATE = r'''<!doctype html>
     .wrap.tailw{width:auto;margin-inline:max(16px,min(3vw,42px),calc((100vw - 1380px) / 2))}   /* CONTENTS とフッターの左右の余白は、ヘッダーと同じ決まり(どのページも同じ位置。中身は最大1380px) */
 
     /* ヘッダー:トップページと同じ形 */
-    .site-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:#000;transition:background .3s ease}
-    .site-header.scrolled{background:rgba(27,34,40,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+    .site-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:#000}   /* ヘッダーは、スクロールしても黒のまま(2026-12-27 本人「透かさずに黒のまま」。それまでは、下に重なったら曇りガラスにしていた) */
     .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:56px;padding-inline:max(16px,min(3vw,42px),calc((100vw - 1380px) / 2))}   /* ヘッダーの左右の余白は、どのページもトップと同じ決まり(ページを移ってもロゴとメニューが動かない。2026-12-25) */
     .brand{flex:none;display:flex;align-items:center;height:28px}
     .brand img{height:30px;width:auto}
@@ -1427,7 +1426,7 @@ TEMPLATE = r'''<!doctype html>
       .navtg:checked~.menu-btn i::before{transform:translateY(6px) rotate(45deg)}
       .navtg:checked~.menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
       .navtg:focus-visible~.menu-btn{outline:2px solid #fff;outline-offset:2px}
-      .site-header .site-nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;gap:0;overflow:visible;padding:6px 0 14px;background:rgba(0,0,0,.94);font-size:17px;box-shadow:0 14px 24px rgba(0,0,0,.35)}
+      .site-header .site-nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;gap:0;overflow:visible;padding:6px 0 14px;background:#000;font-size:17px;box-shadow:0 14px 24px rgba(0,0,0,.35)}
       .navtg:checked~.site-nav.site-nav{display:flex}
       .site-header .site-nav a{height:auto;padding:12px max(16px,4vw);border-top:1px solid rgba(255,255,255,.08)}
       .site-nav a:first-child{border-top:0}
@@ -2012,8 +2011,15 @@ TEMPLATE = r'''<!doctype html>
       .site-nav{gap:12px;font-size:14px}
       html{scroll-padding-top:calc(66px + env(safe-area-inset-top,0px))}
       .hero{min-height:clamp(540px,calc(100svh - 56px),900px)}
-      .hero.hero-cover .logo{width:min(calc(var(--lar,3) * 120px),88vw)}
+      /* メインビジュアル(絵が1枚の型):スマホでは、最初の画面の高さを「画面の高さ」ではなく「幅」から決める(幅の1.66倍)。
+         絵は横長(2001×1401)。高さいっぱいに広げると、縦に長いスマホほど左右が大きく切れた(幅402×高さ812で、見えるのは絵の幅の37%。主役が画面のはしで切れていた)。
+         幅から決めると、どの機種でも絵の幅の約42%が見える。下限は前と同じ540px、上限は前と同じ「画面の高さ」(2026-12-27 本人「少し引いたのでいい」)。
+         ロゴの高さも幅から決める(幅の26.9%。幅402pxで108px)。ロゴが主役に被らないようにするため(本人「キャラに被らなければロゴと近づいてもいい」)。
+         縦に長いロゴ(BASH&SMASH! など)は、そのままだと幅が小さくなるので、幅は画面の48%より小さくしない(本人「被っていいからロゴもっと大きくていい」) */
+      .hero.hero-cover{min-height:clamp(540px,calc(100vw * 1.66),calc(100svh - 56px))}
+      .hero.hero-cover .logo{width:max(min(calc(var(--lar,3) * 26.9vw),88vw),48vw)}
       .hero-copy{padding:16px 14px 30px}
+      .hero.hero-cover .hero-copy{padding-bottom:24px}
       .hero.hero-stage{min-height:0}
       .hero.hero-stage .hero-main{margin-block:36px 0}
       .billing{flex-direction:column;gap:14px;width:100%}
@@ -2068,7 +2074,6 @@ TEMPLATE = r'''<!doctype html>
       .bg-card{height:180px}
       .rel-row .bg-card{height:200px}
       .rel-row .bg-link{width:min(260px,72vw)}
-      .site-footer{flex-direction:column;gap:8px;text-align:center}
     }
       /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
     .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
@@ -2204,7 +2209,6 @@ TEMPLATE = r'''<!doctype html>
 <script>
 (function(){
   document.querySelectorAll(".site-nav a").forEach(function(a){ a.addEventListener("click",function(){ document.getElementById("navtg").checked=false }) });
-  var shd=document.querySelector(".site-header"); function shs(){ shd.classList.toggle("scrolled",scrollY>4) } addEventListener("scroll",shs,{passive:true}); shs();
   var root=document.documentElement;
   var done=false; function lit(){ if(done) return; done=true; requestAnimationFrame(function(){ root.classList.add("lit") }) }
   var hero=[].slice.call(document.querySelectorAll(".hero img")), left=hero.filter(function(i){return !i.complete}).length;
@@ -2226,10 +2230,11 @@ TEMPLATE = r'''<!doctype html>
     els.forEach(function(el){ io.observe(el) });
   } else els.forEach(function(el){ el.classList.add("on") });
 
-  /* 追従するBOOTHボタン:メインビジュアルのボタン・購入欄・フッターが見えていない間だけ出す */
+  /* 追従するBOOTHボタン:メインビジュアルのボタン・購入欄・フッターが見えていない間だけ出す。
+     フッターは、案内(ロゴとリンク)が見えた時点で引っこめる(2026-12-27。PCではリンクが右に並ぶので、©の行が見えるまで出していると、ボタンがリンクの上に乗る) */
   var fab=document.querySelector(".fab");
   if(fab){
-    var watch=[document.querySelector(".hero .billing"),document.querySelector("#buy .buy-box"),document.querySelector(".site-footer")].filter(Boolean);
+    var watch=[document.querySelector(".hero .billing"),document.querySelector("#buy .buy-box"),document.querySelector("nav.pkf"),document.querySelector(".site-footer")].filter(Boolean);
     if("IntersectionObserver" in window){
       var seen=[]; watch.forEach(function(){ seen.push(true) });
       var fo=new IntersectionObserver(function(es){ es.forEach(function(e){ seen[watch.indexOf(e.target)]=e.isIntersecting });

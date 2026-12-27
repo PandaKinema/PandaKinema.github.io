@@ -32,6 +32,8 @@ for key in sorted(os.listdir(games_dir)):   # 遊びかた説明書(WEB版)の�
         pages.append(('games/%s/rules/en/' % key, 'games/%s/rules/en/index.html' % key))
 if os.path.isfile(os.path.join(ROOT, 'rules', 'index.html')):
     pages.append(('rules/', 'rules/index.html'))
+if os.path.isfile(os.path.join(ROOT, 'about', 'index.html')):   # ABOUT のページ(パンダキネマについて・お問い合わせ)
+    pages.append(('about/', 'about/index.html'))
 for t in load('tools'):   # ツールはこのサイトの中にあるものだけ
     u = (t.get('url') or '').strip()
     if u.startswith(SITE_URL):

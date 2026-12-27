@@ -34,8 +34,6 @@ theme:
   on-body: "#ffffff"
   tex: none
   tex-size: 80px 48px
-  band: "url({{img:page/i_band.png}})"
-  band-h: 20px
   step-icon: "url({{img:page/i_ika.png}})"   # ロゴのイカ
   num: '"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",var(--sans)'
   num-weight: "800"
@@ -43,7 +41,6 @@ theme:
   logo-w: 420px
   cover-tex: "url({{img:page/i_bg_tex2.webp}})"
   cover-tex-size: 726px 730px
-  band-c: "#ffffff"
   soft: "#d9eaf5"
 nobreak: [ノーマルカード, 特殊カード, 危険カード, トラブルカード, ミス山, 得点カード, スタートプレイヤー, ゲームオーバー, ゲームクリア, 潜水艇, トリトーン号, イカタコ海溝, 上下逆さま, 最終得点評価, ソロルール用サマリー, 対戦ルール, 協力ルール, ソロルール, うずしお, サルベージ, リピート, ミラー, ナンバー, テンタクルズ]
 # 更新履歴は content/pages/ikatako.yml の rules_history(編集画面「作品ページ」)

@@ -34,12 +34,13 @@ jobs:
             python build/news_cards.py      # ニュースの共有カード(タイトルと日付入りの画像)と共有用ページ(news/)
             python build/game_pages.py
             python build/rules.py           # 遊びかた説明書(WEB版)と一覧(rules/)
+            python build/about.py           # ABOUT のページ(about/。紹介文・主宰・沿革・リンク・お問い合わせ)
             python build/sync_parts.py      # 手で作ってあるページ(404・ツール)に、共通のヘッダー・CONTENTS・フッターの案内を差し込む
             python build/sync_cms.py        # 編集画面の選択肢(カテゴリ・役割・作品)を最新に
             python build/sitemap.py         # 検索エンジン向けのページ一覧(sitemap.xml)
             python build/en_check.py        # 日本語だけ変わった欄・英語がまだ無い欄を、この記録に知らせる(止めない。公開ページには出ない)
             python build/check_urls.py      # 刷るURLの台帳(content/printed_urls.yml)のURLが全部あるか。欠けていたら、ここで止まる(保存しない)
-            git add -A index.html colors.html post.html games rules news img content build/ogp_cache.json .pages.yml sitemap.xml 404.html bibilu-moji/index.html card-mock-maker/guide/index.html
+            git add -A index.html colors.html post.html games rules about news img content build/ogp_cache.json .pages.yml sitemap.xml 404.html bibilu-moji/index.html card-mock-maker/guide/index.html
             if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
             git commit -q -m "ページを組み立て直し"
             if git push -q origin HEAD:main; then exit 0; fi
