@@ -808,17 +808,13 @@
   .pkc-row{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
   .pkc-row::-webkit-scrollbar{display:none}
   .pkc-row li{flex:none;margin:0;padding:0}
-  /* 列の下の ◀ ▬ ▶(トップの列と同じ形。2026-12-25 本人の指示「将来のことも考えて矢印つける」)。列が入りきらないときだけ出る。スクリプトが動かないときは出ない */
-  .pkc-pg{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0 0}
+  /* 列の下の棒(トップの列と同じ形)。左右の三角は置かない(2026-12-27 本人「三角はPCでも取っていい」。12/25 に足した矢印をやめた)。棒は押す・なぞると列が動く(.pkc-pbh が押せる範囲)。
+     列が入りきらないときだけ出る。スクリプトが動かないときは出ない */
+  .pkc-pg{display:flex;justify-content:center;margin:0}
+  .pkc-pbh{padding:12px 0;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
   .pkc-pg[hidden]{display:none}
   .pkc-pb{position:relative;width:min(220px,40vw);height:4px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}   /* 列の位置を示すバー(トップの列、作品ページの .flow-bar と同じ形) */
   .pkc-pb span{position:absolute;top:0;bottom:0;left:var(--l,0%);width:var(--w,40%);border-radius:4px;background:#fff}
-  .pkc-tri{position:relative;display:grid;place-items:center;flex:none;width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer}
-  .pkc-tri::after{content:"";position:absolute;inset:-12px 0 -12px -18px}.pkc-tri.next::after{inset:-12px -18px -12px 0}
-  .pkc-tri::before{content:"";border-style:solid;border-color:transparent}
-  .pkc-tri.prev::before{border-width:5px 7px 5px 0;border-right-color:#fff}
-  .pkc-tri.next::before{border-width:5px 0 5px 7px;border-left-color:#fff}
-  .pkc-tri[disabled]{opacity:.25;cursor:default}
   .pkc-card{position:relative;display:block;width:163px;height:230px;border-radius:10px;overflow:hidden;text-decoration:none;transition:translate .2s ease}
   @media (hover:hover){.pkc-card:hover{translate:0 -4px}}
   .pkc-card>img{display:block;width:100%;height:100%;object-fit:cover}
@@ -844,15 +840,15 @@
     <li><a class="pkc-card pkc-tool" href="/preview/bibilu-moji/" target="_blank" rel="noopener" style="background:#163f53;color:#ffffff"><span class="pkc-tupa"><img class="tb" src="/img/chara/b_tupa_body.webp" alt=""><img class="to" src="/img/chara/b_tupa_orb.webp" alt=""></span><span class="pkc-name"><img src="/img/logo/moji_title.png" alt="ビビル文字ジェネレータ" loading="lazy"></span></a></li>
     <li><a class="pkc-card" href="https://pandakinema.com/card-mock-maker/" target="_blank" rel="noopener"><img src="/img/tools/tool_cmm_front.webp" alt="カードモックツクール" loading="lazy"></a></li>
 </ul>
-<div class="pkc-pg" hidden><button class="pkc-tri prev" type="button" aria-label="前へ"></button><div class="pkc-pb" aria-hidden="true"><span></span></div><button class="pkc-tri next" type="button" aria-label="次へ"></button></div>
+<div class="pkc-pg" hidden><div class="pkc-pbh" aria-hidden="true"><div class="pkc-pb"><span></span></div></div></div>
 <script>(function(){var pg=document.currentScript.previousElementSibling,row=pg&&pg.previousElementSibling;if(!row||!pg)return;
-  var pb=pg.querySelector(".pkc-pb span"),prev=pg.querySelector(".prev"),next=pg.querySelector(".next"),items=[].slice.call(row.children);
-  function left(it){return it.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft}
-  function go(k){k=Math.max(0,Math.min(items.length-1,k));row.scrollTo({left:left(items[k]),behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
-  function sync(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;
-    pb.style.setProperty("--w",(row.clientWidth/row.scrollWidth*100)+"%");pb.style.setProperty("--l",(row.scrollLeft/row.scrollWidth*100)+"%");prev.disabled=row.scrollLeft<4;next.disabled=end;pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
-  prev.addEventListener("click",function(){var x=row.scrollLeft,k=0;items.forEach(function(it,i){if(left(it)<x-Math.min(40,it.offsetWidth/4))k=i});go(k)});
-  next.addEventListener("click",function(){var x=row.scrollLeft,k=items.length-1;for(var i=0;i<items.length;i++){if(left(items[i])>x+4){k=i;break}}go(k)});
+  var hit=pg.querySelector(".pkc-pbh"),bar=pg.querySelector(".pkc-pb"),pb=pg.querySelector(".pkc-pb span"),drag=false;
+  function sync(){pb.style.setProperty("--w",(row.clientWidth/row.scrollWidth*100)+"%");pb.style.setProperty("--l",(row.scrollLeft/row.scrollWidth*100)+"%");pg.hidden=!(row.scrollWidth>row.clientWidth+4)}
+  /* 棒を押す・なぞる:押した所に、白い部分(いま見えている範囲)のまんなかが来るように列を送る(トップの列の棒と同じ) */
+  function seek(e){var r=bar.getBoundingClientRect(),w=row.clientWidth/row.scrollWidth,f=(e.clientX-r.left)/r.width;row.scrollLeft=Math.max(0,Math.min(1,(f-w/2)/Math.max(.0001,1-w)))*(row.scrollWidth-row.clientWidth)}
+  hit.addEventListener("pointerdown",function(e){drag=true;try{hit.setPointerCapture(e.pointerId)}catch(_){}seek(e);e.preventDefault()});
+  hit.addEventListener("pointermove",function(e){if(drag)seek(e)});
+  function end(){drag=false}hit.addEventListener("pointerup",end);hit.addEventListener("pointercancel",end);
   row.addEventListener("scroll",function(){requestAnimationFrame(sync)},{passive:true});window.addEventListener("resize",sync);window.addEventListener("load",sync);sync()})();</script>
   <div class="dotline" aria-hidden="true"></div>
 </section>
@@ -860,26 +856,25 @@
 <!-- 共通フッターの案内(中身は build/parts.py。全ページ同じ) -->
 <div class="pkf-box gut">
 <style>
-  /* 共通フッターの案内(build/parts.py)。左にロゴ、右にリンクを2行(上=よく使う3つ、下=パンダキネマのこと。小さめ)。小見出しは置かない。
-     スマホは縦に:ロゴ → 上の3つを1行ずつ → 下の3つを小さく1行で。
-     2026-12-27 本人「カバヤのを参考に少し変えたい。ご利用案内・パンダキネマがしっくりこない」。それまでは小見出しつきの2列だった */
-  .pkf{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:6px 48px;margin:0;padding:36px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
-  .pkf-logo{grid-row:1 / span 2;display:block;line-height:0}
+  /* 共通フッターの案内(build/parts.py)。左にロゴ、右にリンク6つ。**6つは同じ扱い**(同じ大きさ・太さ)。小見出しは置かない。
+     並び:PC(幅1080px以上)は横1行/その下の幅は3つずつ2行/スマホは2列×3行(左の列を上から、次に右の列。順番は HTML の順のまま)
+     2026-12-27 本人「カバヤのを参考に少し変えたい。ご利用案内・パンダキネマがしっくりこない」→「アバウト、ニュース、イベント、取説、お問い合わせ、通販の順。そして同じ扱いに」。
+     それまでは小見出しつきの2列だった */
+  .pkf{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:0 48px;margin:0;padding:36px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
+  .pkf-logo{display:block;line-height:0}
   .pkf-logo img{display:block;width:auto;height:26px}
-  .pkf ul{display:flex;flex-wrap:wrap;gap:0 28px;margin:0;padding:0;list-style:none}
+  .pkf ul{display:grid;grid-template-columns:repeat(3,auto);gap:0 28px;margin:0;padding:0;list-style:none}
   .pkf li{margin:0;padding:0}
   .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:700;text-decoration:none}
-  .pkf .pkf-sub{font-size:13px;color:#cdd2d4}
-  .pkf .pkf-sub a{font-weight:400}
   @media (hover:hover){.pkf ul a:hover{text-decoration:underline;text-underline-offset:4px}}
   .pkf i{margin-left:.35em;font-style:normal;font-size:.85em;opacity:.65}
+  @media (min-width:1080px){ .pkf ul{grid-template-columns:none;grid-auto-flow:column} }
   @media (max-width:650px){
-    .pkf{grid-template-columns:minmax(0,1fr);gap:0;padding:30px 0 24px}
-    .pkf-logo{grid-row:auto;justify-self:start;margin-bottom:16px}
+    .pkf{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}
+    .pkf-logo{justify-self:start;margin-bottom:14px}
     .pkf-logo img{height:24px}
-    .pkf .pkf-main{flex-direction:column}
+    .pkf ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:0 16px}
     .pkf a{padding:7px 0}
-    .pkf .pkf-sub{margin-top:10px;gap:0 20px}
   }
   /* いちばん下の行(© ・ アクセス解析の注記 ・ BACK TO TOP)。置き場所と余白は各ページの .site-footer のまま、文字の見た目と押せる大きさだけ、ここで全ページそろえる。
      この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
@@ -903,19 +898,18 @@
      ボタンは少し縮めて暗く、カードや動画の枠は縮みを小さく、文字のリンクは薄く。端末を問わず出る。
      ホバーの見た目は、各ページで @media (hover:hover) の中(マウスの端末だけ)。スマホで押したあとに浮いたまま残らないように。
      すぐ下の <script> は、iPhone で押している間の見た目(:active)がすぐ出るようにするための空の受け口 */
-  .btn,.wb,.fab,.boxbtn,.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter,.cnav,.gnav,.soc,.c-face,.tri,.pkc-tri,.menu-btn,.v-info{-webkit-tap-highlight-color:transparent}
+  .btn,.wb,.fab,.boxbtn,.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter,.cnav,.gnav,.soc,.c-face,.menu-btn,.v-info{-webkit-tap-highlight-color:transparent}
   /* :active は、押せないただの箱にも付く(押している間、その箱と親がすべて当てはまる)。だから a と button に限る。.guide は使い方ガイドの <main> にも使っているクラス */
-  :is(a,button):is(.btn,.wb,.fab,.boxbtn,.cnav,.gnav,.soc,.tri,.pkc-tri):active:not([disabled],.off){scale:.97;filter:brightness(.93);transition:scale .08s ease,filter .08s ease}
+  :is(a,button):is(.btn,.wb,.fab,.boxbtn,.cnav,.gnav,.soc):active:not([disabled],.off){scale:.97;filter:brightness(.93);transition:scale .08s ease,filter .08s ease}
   :is(a,button):is(.guide,.tool,.bg-card,.pkc-card,.rb,.relCard,.vid,.vposter):active:not([disabled]),.card:has(> .c-face:active){scale:.98;filter:brightness(.93);transition:scale .08s ease,filter .08s ease}
-  :is(.site-nav a,.nav a,.news li a,.event li a,.news-more,.toc a,.pkf a,.mx-link,.rnote a,a.v-info):active{opacity:.6}
+  :is(.site-nav a,.nav a,.news li a,.event li a,.toc a,.pkf a,.mx-link,.rnote a,a.v-info):active{opacity:.6}
 </style>
 <script>document.addEventListener("touchstart",function(){},{passive:true})</script>
 <script>(function(){var R=document.documentElement,A=["aria-label","alt","title"],cur="ja";function ap(){var l=R.lang==="en"?"en":"ja";if(l===cur)return;cur=l;A.forEach(function(a){[].forEach.call(document.querySelectorAll("[data-en-"+a+"]"),function(e){if(l==="en"){if(!e.hasAttribute("data-ja-"+a))e.setAttribute("data-ja-"+a,e.getAttribute(a)||"");e.setAttribute(a,e.getAttribute("data-en-"+a))}else if(e.hasAttribute("data-ja-"+a))e.setAttribute(a,e.getAttribute("data-ja-"+a))})})}if(window.MutationObserver)new MutationObserver(ap).observe(R,{attributes:true,attributeFilter:["lang"]});ap()})();</script>
 
 <nav class="pkf" aria-label="フッターの案内">
   <a class="pkf-logo" href="../../../" aria-label="PANDA KINEMA トップへ"><img src="/img/site/logo_en.png" alt="" width="166" height="26" loading="lazy"></a>
-  <ul class="pkf-main"><li><a href="../../../rules/"><span class="ja"><span class="bx">遊びかた説明書</span></span></a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="ja"><span class="bx">公式通販(BOOTH)</span></span><i aria-hidden="true">↗</i></a></li><li><a href="mailto:pandak11415@gmail.com"><span class="ja"><span class="bx">お問い合わせ</span></span></a></li></ul>
-  <ul class="pkf-sub"><li><a href="../../../#about"><span class="ja"><span class="bx">パンダキネマに<wbr>ついて</span></span></a></li><li><a href="../../../#news"><span class="ja"><span class="bx">新着情報</span></span></a></li><li><a href="../../../#event"><span class="ja"><span class="bx">出展情報</span></span></a></li></ul>
+  <ul><li><a href="../../../#about"><span class="ja"><span class="bx">パンダキネマに<wbr>ついて</span></span></a></li><li><a href="../../../#news"><span class="ja"><span class="bx">新着情報</span></span></a></li><li><a href="../../../#event"><span class="ja"><span class="bx">出展情報</span></span></a></li><li><a href="../../../rules/"><span class="ja"><span class="bx">遊びかた説明書</span></span></a></li><li><a href="mailto:pandak11415@gmail.com"><span class="ja"><span class="bx">お問い合わせ</span></span></a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener"><span class="ja"><span class="bx">公式通販(BOOTH)</span></span><i aria-hidden="true">↗</i></a></li></ul>
 </nav>
   <div class="dotline" aria-hidden="true"></div>
 </div>
