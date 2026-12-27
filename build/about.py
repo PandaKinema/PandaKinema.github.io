@@ -124,7 +124,6 @@ def page():
         'og_image': (SITE_URL + 'img/' + og.split('img/', 1)[-1]) if og else '',
         'site_header': parts.site_header('{{root}}', '{{shop}}', '{{img:site/logo_icon.png}}', gut=True, cap=False, logo_size=True, home_label=True, lang='button'),
         'logo': '<img class="ab-logo" src="%s" alt="パンダキネマ" alt-en="Panda Kinema" width="1200" height="244">' % img(site.get('about_logo') or 'img/site/logo_kana.png'),
-        'logo_head': '<img class="ab-logo-h" src="%s" alt="パンダキネマ" alt-en="Panda Kinema" width="1200" height="244">' % img(site.get('about_logo') or 'img/site/logo_kana.png'),
         'copy': copy,
         'about': about_html(site.get('about_ja'), site.get('about_en')),
         'member_label': e(site.get('member_label') or 'DIRECTOR'),
