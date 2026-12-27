@@ -76,24 +76,20 @@
      かたまりの頭に罫線を1本。罫線から次の罫線までが1つのかたまり(2026-12-27 本人が選んだ「案A」。枠で囲む案Bは見送り)。
      見出しは1種類(英字22px+小さい日本語名。トップの見出しと同じ組み)。表の中の行の線(--row)は、かたまりの罫線(--line)より一段うすい。
      文字の大きさ:34〜48 ページの題/22 見出し・名前/17 沿革の年月(フッターの英字と同じ)/15 紹介文/14 ふつうの文/13 補足・ラベル/12 小さい注記・ボタン */
-  main{--sec:44px;--trim:calc((1em - 1lh) / 2);padding-top:56px}   /* --trim:文の最後の行の下にある「行の高さの余り」を引く値。かたまりの最後が文のとき、下の空きが上より広く見えないように */
+  main{--sec:40px;--trim:calc((1em - 1lh) / 2);padding-top:56px}   /* --trim:文の最後の行の下にある「行の高さの余り」を引く値。かたまりの最後が文のとき、下の空きが上より広く見えないように */
   h1{margin:0;font:700 clamp(34px,4.4vw,48px)/1 var(--cond);letter-spacing:.01em;text-transform:uppercase}
   .ab-head{padding-bottom:40px}
-  .ab-head p{display:none;margin:14px 0 0;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--soft)}
-  /* スマホ:題のすぐ下にロゴを置く(「ABOUT パンダキネマ」と読める。日本語名の行は出さない)。
-     罫線の下にロゴだけを大きく置くと、題のあとにもう1つ題が来たように見えて唐突だった(2026-12-27 本人「スマホだとロゴが唐突感ある」)。
-     PC(幅900px以上)は、日本語名の行を出し、ロゴは最初の段の左の列に置く(下の @media) */
-  .ab-logo-h{width:min(250px,66%);margin-top:20px}
-  .ab-lg{display:none}
-  .ab-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:var(--sec) 0;border-top:1.5px solid var(--line)}   /* 罫線の下と、かたまりの下の空きは同じ(--sec。2026-12-27 本人「上下の開き…揃えたい」。それまでは上22・下52px) */
+  .ab-head p{margin:14px 0 0;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--soft)}
+  .ab-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:var(--sec) 0;border-top:1.5px solid var(--line)}   /* 罫線の下と、かたまりの下の空きは同じ(--sec。2026-12-27 本人「上下の開き…揃えたい」。それまでは上22・下52px) */
   .ab-h{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--cond);font-size:22px;font-weight:700;line-height:1;letter-spacing:.04em;text-transform:uppercase}
   .ab-h span{display:block;text-box:trim-both cap alphabetic}   /* 英字を大文字の高さに切りつめて、日本語名と上下のまんなかでそろえる(トップの見出しと同じ) */
   .ab-h small{font-family:var(--sans);font-size:12px;font-weight:700;line-height:1.2;letter-spacing:.08em;color:var(--soft);text-transform:none}
 
   /* 最初の段:(PCは左にロゴ)一言(紹介文の見出し)+紹介文。
      一言はロゴの下に小さく置くと浮く(相手がいない)ので、ロゴから離して、説明する文のすぐ上に置く(2026-12-27 本人「コピーは3」「スマホはもう少し文章によせる」) */
-  .ab-logo{width:300px}
-  .ab-copy{width:min(236px,62%);margin:0 0 6px}
+  .ab-logo{width:min(210px,62%)}   /* スマホ:ロゴは、このかたまりの見出しの場所に、見出しとして置く(PCで左の列=見出しの場所にあるのと同じ役)。
+     罫線の下に画面いっぱいの大きさで置くと唐突で、題(ABOUT)の下に入れると ABOUT と噛み合わず、PCとも並びが変わる(2026-12-27 本人) */
+  .ab-copy{width:min(200px,58%);margin:0 0 6px}   /* スマホ:一言はロゴより少し小さく(ロゴ210・一言200px) */
   .ab-text{margin:0 0 var(--trim);max-width:40em;font-size:15px;line-height:2;color:var(--soft);text-wrap:pretty}
   .ab-text .ln{display:block}.ab-text .pt{display:inline-block;max-width:100%}   /* 1文=1行の箱。文の途中の改行(.pt の切れ目)は、1行に入りきらないときだけ出る(トップにあったときと同じ作り) */
 
@@ -140,11 +136,9 @@
   @media (min-width:900px){   /* PC:左に見出し、右に中身 */
     main{--sec:52px;padding-top:88px}
     .ab-head{padding-bottom:64px}
-    .ab-head p{display:block}
-    .ab-logo-h{display:none}
-    .ab-lg{display:block}
     .ab-sec{grid-template-columns:300px minmax(0,1fr);gap:0 64px}
     .ab-sec.intro{gap:0 64px}
+    .ab-logo{width:300px}
     .ab-h{align-self:start;padding-top:2px}   /* 見出しの文字の底を、右の1行目(沿革の年月、お問い合わせの文)の底にそろえる */
     .ab-copy{width:236px;margin:2px 0 14px}
     .ab-dir{display:flex;align-items:center;gap:48px}   /* プロフィールの文は名前の右(2026-12-27 本人) */
@@ -155,7 +149,7 @@
 
   /* CONTENTS とフッター */
   .pkc-box{padding-bottom:44px}
-  .pkc-box .pk-rule{margin-bottom:44px}
+  .pkc-box .pk-rule{margin-bottom:40px}
   @media (min-width:900px){ .pkc-box .pk-rule{margin-bottom:52px} }   /* PC:このページのかたまりと同じ空き */
 
   /* ヘッダーとフッターの左右の余白は、どのページもトップと同じ決まり(中身は最大1380px) */
@@ -187,7 +181,6 @@
   <div class="ab-head">
     <h1>About</h1>
     <p class="ja">パンダキネマについて</p>
-    <img class="ab-logo-h" src="/img/site/logo_kana.png?v=e0437b04" alt="パンダキネマ" data-en-alt="Panda Kinema" width="1200" height="244">
   </div>
 
   <section class="ab-sec intro" aria-label="パンダキネマ" data-en-aria-label="Panda Kinema">
