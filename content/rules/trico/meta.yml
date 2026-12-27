@@ -34,8 +34,6 @@ theme:
   on-body: "#fdd000"
   tex: "url({{img:page/t_tex_c.png}})"
   tex-size: 92px 160px
-  band: none
-  band-h: 0px
   step-icon: "url({{img:page/dia.png}})"
   num: '"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",var(--sans)'   # 遊び方動画と同じ丸ゴシックの太字
   num-weight: "800"

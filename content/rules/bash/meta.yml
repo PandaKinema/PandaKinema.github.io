@@ -35,7 +35,6 @@ theme:
   on-body: "#ffffff"
   tex: "url({{img:page/s_tex_c_ffffff.png}})"
   tex-size: 24px 24px
-  band-h: 20px
   step-icon: "url({{img:page/s_star_sil.png}})"
   num: '"Bangers","Impact","Arial Narrow",sans-serif'   # 遊び方動画と同じ書体
   num-weight: "400"
@@ -45,8 +44,6 @@ theme:
   warn-bg: "#ffffff"
   cover-tex: "url({{img:page/s_tex_w.png}})"
   cover-tex-size: 24px 24px
-  band: "url({{img:page/mt_sprocket.svg}})"
-  band-c: "#4c5155"
   soft: "#fbd9e1"
 nobreak: [ヒット, パリィ, ラッシュ, プレイヤーカード, 星トークン, 打ち消し, グリッドシティ, チャイナタウン, スピードファイター, 赤プレイヤー, 使いこなす,
   "(攻め)", "(受け)", "「せーの!」", "(WEB版)", 2026年5月, 遊びかた動画, "とき:", "1枚ずつ)", "ありません)", "お読みください)",

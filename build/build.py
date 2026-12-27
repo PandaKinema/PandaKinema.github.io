@@ -35,24 +35,46 @@ try:   # 日本語の折り返し位置(BudouX)。入っていなければ、ふ
 except ImportError:
     _BX = None
 KEEP = ('作品として', 'ビビルの塔')   # 途中で折り返さない言葉
+def _wbr(line):
+    """日本語の1行を、文節の切れ目(<wbr>)でだけ折り返せる形に"""
+    if not _BX:
+        return e(line)
+    segs = []
+    for c in _BX.parse(line):   # 「!」「。」などで始まるかたまりは、前のかたまりにつなぐ(行の頭に来させない)
+        if segs and re.match(r'[!！?？、。，．）)」』】・…ー]', c):
+            segs[-1] += c
+        else:
+            segs.append(c)
+    out = '<wbr>'.join(e(c) for c in segs)
+    for k in KEEP:
+        out = re.sub('(?:<wbr>)?'.join(map(re.escape, k)), k, out)
+    return out
+
 def TW(ja, en):
     """T と同じ(改行はそのまま反映)。日本語は文節の切れ目でだけ折り返す:スマホで言葉の途中で改行しない"""
-    def w(line):
-        if not _BX:
-            return e(line)
-        segs = []
-        for c in _BX.parse(line):   # 「!」「。」などで始まるかたまりは、前のかたまりにつなぐ(行の頭に来させない)
-            if segs and re.match(r'[!！?？、。，．）)」』】・…ー]', c):
-                segs[-1] += c
-            else:
-                segs.append(c)
-        out = '<wbr>'.join(e(c) for c in segs)
-        for k in KEEP:
-            out = re.sub('(?:<wbr>)?'.join(map(re.escape, k)), k, out)
-        return out
-    j = '<br>'.join(w(l) for l in str(ja or '').strip().replace('\r\n', '\n').split('\n'))
+    j = '<br>'.join(_wbr(l) for l in str(ja or '').strip().replace('\r\n', '\n').split('\n'))
     en = e(str(en or '')).strip().replace('\r\n', '\n').replace('\n', '<br>')
     return '<span lang="ja" class="kw">%s</span><span lang="en">%s</span>' % (j, en or j)
+
+def TWS(ja, en):
+    """ABOUT の文用。TW と同じだが、文の途中の改行は「その文が1行に入りきらないときだけ」出る。
+    書きかた:「。」「!」「?」で終わる行までが1文。文の途中に入れた改行は「入りきらないときに折り返す場所」になる。
+    1文が1行に入る幅(PCなど)では、文の途中の改行は出ず、1文1行になる。
+    (2026-12-27 本人「それぞれ1行で入る時はそのままでいい。改行が必要な時はさっきの」)
+    しくみ:1文を .ln(1行の箱)に、改行で分けたかたまりを .pt(inline-block)にする。並んで入れば1行、入らなければ次のかたまりが丸ごと次の行へ"""
+    sents, cur = [], []
+    for l in str(ja or '').strip().replace('\r\n', '\n').split('\n'):
+        l = l.strip()
+        if not l:
+            continue
+        cur.append(l)
+        if re.search(r'[。!！?？]$', l):
+            sents.append(cur); cur = []
+    if cur:
+        sents.append(cur)
+    j = ''.join('<span class="ln">%s</span>' % ''.join('<span class="pt">%s</span>' % _wbr(part) for part in sn) for sn in sents)
+    en = e(str(en or '')).strip().replace('\r\n', '\n').replace('\n', '<br>')
+    return '<span lang="ja" class="kw">%s</span><span lang="en">%s</span>' % (j, en or e(''.join(''.join(sn) for sn in sents)))
 
 def img(v):
     """画像の欄の値(img/trico/foo.png、foo.png など)を img からの場所に(フォルダが違っても名前で見つける)"""
@@ -405,7 +427,7 @@ def render():
              site_title=e(SITE.get('site_title') or 'パンダキネマ'), event=events_html(), footer_nav=parts.footer_nav('', 'lang'), news_more=news_more_html(),
              site_header=parts.site_header('', '{{booth}}', 'img/{{header_logo}}', top=True, lang='radio'),   # ヘッダーは共通パーツ(メニューの項目は build/parts.py の NAV)
              booth=e(SITE['booth']), x=e(SITE['x']), gm=e(SITE['gamemarket']), mail=e(SITE['mail']), note=e(SITE['note']), member_x=e(SITE['member_x']),
-             about=TW(SITE.get('about_ja'), SITE.get('about_en')), ogp=ogp, modals=modals,
+             about=TWS(SITE.get('about_ja'), SITE.get('about_en')), ogp=ogp, modals=modals,
              site_description=e(''.join(l.strip() for l in str(SITE.get('about_ja') or '').split('\n')) or 'パンダキネマ:世界観から遊びまでを1つの作品として制作する創作サークル。'),
              header_logo=img(SITE.get('header_logo') or 'brand.png'), member_handle=e('@' + (re.search(r'(?:x|twitter)\.com/([\w]+)', str(SITE.get('member_x') or '')) or re.search(r'(.*)', 'panda_kinema')).group(1)), about_copy=('<img class="a-copy" src="img/%s" alt="%s" loading="lazy">' % (img(SITE['brand_copy_image']), e(str(SITE.get('brand_copy_ja') or '')))) if SITE.get('brand_copy_image') else '', about_logo=img(SITE.get('about_logo') or 'logo_pk_kana.png'), icon=img(SITE.get('icon') or 'pk_icon.png'),
              member_label=e(SITE.get('member_label') or 'MEMBER'), member_name=T(SITE.get('member_name_ja') or 'ゐするぎ', SITE.get('member_name_en') or 'Isurugi'),

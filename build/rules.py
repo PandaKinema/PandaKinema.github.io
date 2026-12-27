@@ -319,11 +319,6 @@ def build_page(key):
                  '      </section>\n') % (H.escape(yt), H.escape(meta['title_ja']), H.escape(meta['title_en']))
 
     th = dict(meta['theme'])
-    try:   # 帯があれば、本文の上下に帯ぶんの余白(18px + 帯 + 18px)
-        bh = int(str(th.get('band-h', '0')).replace('px', '')) if th.get('band') not in (None, '', 'none') else 0
-    except ValueError:
-        bh = 0
-    th['band-space'] = '%dpx' % (bh + 36 if bh else 0)
     th.setdefault('film-icon', 'url({{img:page/mt_film.svg}})')
     theme = '\n'.join('    --%s:%s;' % (k, v) for k, v in th.items())
     fonts = ''

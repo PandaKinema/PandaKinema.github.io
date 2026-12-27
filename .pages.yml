@@ -1105,5 +1105,5 @@ content:
       - { name: member_bio_en, label: プロフィール(英語), type: text, hidden: true }
       - { name: member_icon, label: メンバーのアイコン, type: image, options: { path: img/site }, description: "丸く切り抜いて表示します(正方形がおすすめ)。空ならサークルのマーク" }
       - { name: icon, label: サークルのマーク, type: image, options: { path: img/site }, description: "アイコンが空のときに丸の中に出るマーク(背景透明・単色)" }
-      - { name: about_ja, label: ABOUT の文, type: text }
+      - { name: about_ja, label: ABOUT の文, type: text, description: "「。」で終わる行までが1文です。文の途中に入れた改行は、その文が1行に入りきらない幅(スマホなど)のときだけ出ます。1行に入る幅では1文1行になります。" }
       - { name: about_en, label: ABOUT の文(英語), type: text, hidden: true }

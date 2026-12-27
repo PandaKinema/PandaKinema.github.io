@@ -265,17 +265,26 @@ LABEL_JS = ('<script>(function(){var R=document.documentElement,A=["aria-label",
 
 # 見た目。どのページでも同じに見えるよう、色は直接書く(置かれる場所はどこも暗い地)
 FOOTER_CSS = '''<style>
-  /* 共通フッターの案内(build/parts.py)。2列(ご利用案内 / パンダキネマ)。PCは左寄せ、スマホは横いっぱいを半分ずつ */
-  .pkf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;max-width:480px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
-  .pkf-h{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
-  .pkf ul{margin:0;padding:0;list-style:none}
+  /* 共通フッターの案内(build/parts.py)。左にロゴ、右にリンクを2行(上=よく使う3つ、下=パンダキネマのこと。小さめ)。小見出しは置かない。
+     スマホは縦に:ロゴ → 上の3つを1行ずつ → 下の3つを小さく1行で。
+     2026-12-27 本人「カバヤのを参考に少し変えたい。ご利用案内・パンダキネマがしっくりこない」。それまでは小見出しつきの2列だった */
+  .pkf{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:6px 48px;margin:0;padding:36px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
+  .pkf-logo{grid-row:1 / span 2;display:block;line-height:0}
+  .pkf-logo img{display:block;width:auto;height:26px}
+  .pkf ul{display:flex;flex-wrap:wrap;gap:0 28px;margin:0;padding:0;list-style:none}
   .pkf li{margin:0;padding:0}
-  .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:600;text-decoration:none}
-  @media (hover:hover){.pkf a:hover{text-decoration:underline;text-underline-offset:4px}}
+  .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:700;text-decoration:none}
+  .pkf .pkf-sub{font-size:13px;color:#cdd2d4}
+  .pkf .pkf-sub a{font-weight:400}
+  @media (hover:hover){.pkf ul a:hover{text-decoration:underline;text-underline-offset:4px}}
   .pkf i{margin-left:.35em;font-style:normal;font-size:.85em;opacity:.65}
   @media (max-width:650px){
-    .pkf{gap:22px 16px;max-width:none;padding:28px 0 26px}
+    .pkf{grid-template-columns:minmax(0,1fr);gap:0;padding:30px 0 24px}
+    .pkf-logo{grid-row:auto;justify-self:start;margin-bottom:16px}
+    .pkf-logo img{height:24px}
+    .pkf .pkf-main{flex-direction:column}
     .pkf a{padding:7px 0}
+    .pkf .pkf-sub{margin-top:10px;gap:0 20px}
   }
   /* いちばん下の行(© ・ アクセス解析の注記 ・ BACK TO TOP)。置き場所と余白は各ページの .site-footer のまま、文字の見た目と押せる大きさだけ、ここで全ページそろえる。
      この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
@@ -291,8 +300,9 @@ FOOTER_CSS = '''<style>
   body{line-break:strict}
   .site-footer>a{display:inline-flex;align-items:center;font-family:var(--cond);font-size:14px;font-weight:400;letter-spacing:.08em;color:inherit;text-decoration:none}
   @media (max-width:650px){
-    .site-footer{flex-direction:column;gap:2px;text-align:center;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
-    .site-footer>a{min-height:44px;padding:0 20px}   /* 指で押せる高さにする。文字だけだと高さ10pxほどで、すぐ上の注記のリンクとの間も10pxしかなかった */
+    /* スマホ:上のロゴ・リンクと同じ左のはしにそろえる(2026-12-27。それまでは、ここだけまんなか揃えだった) */
+    .site-footer{flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+    .site-footer>a{min-height:44px;padding:0 20px 0 0}   /* 指で押せる高さにする。文字だけだと高さ10pxほどで、すぐ上の注記のリンクとの間も10pxしかなかった */
   }
   /* ===== 押したときの反応(全ページ共通。2026-12 の監査から)=====
      ボタンは少し縮めて暗く、カードや動画の枠は縮みを小さく、文字のリンクは薄く。端末を問わず出る。
@@ -325,22 +335,23 @@ def footer_nav(root, mode='lang'):
     def outer(ja, en, url):             # 外のサイト(別タブ)
         return '<a href="%s" target="_blank" rel="noopener">%s<i aria-hidden="true">↗</i></a>' % (e(url), T(ja, en))
 
-    groups = [
-        (('ご利用案内', 'Support'), [
+    groups = [   # 小見出しは出さない(2026-12-27)。上の行=よく使うもの、下の行=パンダキネマのこと
+        ('pkf-main', [
             inner('遊びかた説明書', 'How to Play', 'rules/'),
             outer('公式通販(BOOTH)', 'Shop (BOOTH)', site.get('booth')),
             '<a href="mailto:%s">%s</a>' % (e(site.get('mail')), T('お問い合わせ', 'Contact')),
         ]),
-        (('パンダキネマ', 'Panda Kinema'), [
+        ('pkf-sub', [
             inner('パンダキネマについて', 'About', '#about'),
             inner('新着情報', 'News', '#news'),   # トップの見出し「NEWS 新着情報」と同じ言葉(「お知らせ」は NEWS のカテゴリ名と重なるので使わない。2026-12-24)
         ] + ([inner('出展情報', 'Events', '#event')] if _has_event() else [])),
     ]
     label = ' aria-label="フッターの案内" aria-label-en="Footer"'
     out = [FOOTER_CSS + ('' if mode == 'ja' else LABEL_JS + '\n'), '<nav class="pkf"%s>' % label]   # 日本語だけのページには、入れかえのスクリプトは要らない
-    for (ja, en), links in groups:
-        out.append('  <div class="pkf-g"><p class="pkf-h">%s</p><ul>%s</ul></div>' % (
-            T(ja, en), ''.join('<li>%s</li>' % a for a in links)))
+    # 左のロゴ(トップへ)。絵は 1600×250。高さ26pxで出す
+    out.append('  <a class="pkf-logo" href="%s" aria-label="PANDA KINEMA トップへ" aria-label-en="PANDA KINEMA home"><img src="%simg/site/logo_en.png" alt="" width="166" height="26" loading="lazy"></a>' % (root or './', root))
+    for cls, links in groups:
+        out.append('  <ul class="%s">%s</ul>' % (cls, ''.join('<li>%s</li>' % a for a in links)))
     out.append('</nav>')
     return '\n'.join(out)
 

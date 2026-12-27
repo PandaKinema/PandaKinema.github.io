@@ -23,8 +23,7 @@
     .cond{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.01em;font-stretch:condensed}
 
     /* サイト共通のヘッダー(作品ページと同じ形) */
-    .site-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:#000;transition:background .3s ease}
-    .site-header.scrolled{background:rgba(27,34,40,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}   /* いちばん上=真っ黒、スクロールして下に重なったら曇りガラス(トップ・作品ページと同じ。2026-12-25 に全ページでそろえた) */
+    .site-header{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:#000}   /* ヘッダーは、スクロールしても黒のまま(2026-12-27 本人「透かさずに黒のまま」。それまでは、下に重なったら曇りガラスにしていた) */
     .site-header .bar{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);min-height:56px;padding-inline:var(--side)}
     .brand{flex:none;display:flex;align-items:center;height:28px}
     .brand img{height:30px;width:auto;display:block}
@@ -47,7 +46,7 @@
      .navtg:checked~.menu-btn i::before{transform:translateY(6px) rotate(45deg)}
      .navtg:checked~.menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
      .navtg:focus-visible~.menu-btn{outline:2px solid #fff;outline-offset:2px}
-     .site-header .site-nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;gap:0;overflow:visible;padding:6px 0 14px;background:rgba(0,0,0,.94);font-size:17px;box-shadow:0 14px 24px rgba(0,0,0,.35)}
+     .site-header .site-nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;gap:0;overflow:visible;padding:6px 0 14px;background:#000;font-size:17px;box-shadow:0 14px 24px rgba(0,0,0,.35)}
      .navtg:checked~.site-nav.site-nav{display:flex}
      .site-header .site-nav a{height:auto;padding:12px max(16px,4vw);border-top:1px solid rgba(255,255,255,.08)}
      .site-nav a:first-child{border-top:0}
@@ -74,9 +73,6 @@
     .site-footer .ga-note .gn{display:inline-block}   /* 狭い画面では「…解析に」のあとで折り返す(最後の1文字だけが次の行に残らないように) */
     .site-footer .ga-note a{text-decoration:underline;text-underline-offset:2px}
     .site-footer>a{font-family:var(--cond);font-size:14px;letter-spacing:.08em}
-    @media (max-width:640px){
-      .site-footer{flex-direction:column;gap:10px;text-align:center}
-    }
     @media (prefers-reduced-motion:reduce){.screen{animation:none}.wb{transition:none}}
       /* 本文へ飛ぶリンク(キーボードで最初に Tab を押したときだけ出る。2026-12 の監査から) */
     .skip{position:absolute;left:8px;top:-64px;z-index:1000;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:800;line-height:1.4;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:top .15s ease}
@@ -170,17 +166,26 @@
 <div class="pkf-box">
 <!-- pkf:start 共通フッターの案内(中身は build/parts.py。build/sync_parts.py が入れるので、この間は手で直さない) -->
 <style>
-  /* 共通フッターの案内(build/parts.py)。2列(ご利用案内 / パンダキネマ)。PCは左寄せ、スマホは横いっぱいを半分ずつ */
-  .pkf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;max-width:480px;margin:0;padding:34px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
-  .pkf-h{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#9aa3a9}
-  .pkf ul{margin:0;padding:0;list-style:none}
+  /* 共通フッターの案内(build/parts.py)。左にロゴ、右にリンクを2行(上=よく使う3つ、下=パンダキネマのこと。小さめ)。小見出しは置かない。
+     スマホは縦に:ロゴ → 上の3つを1行ずつ → 下の3つを小さく1行で。
+     2026-12-27 本人「カバヤのを参考に少し変えたい。ご利用案内・パンダキネマがしっくりこない」。それまでは小見出しつきの2列だった */
+  .pkf{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:6px 48px;margin:0;padding:36px 0 32px;font-size:14px;line-height:1.5;text-align:left;color:#f3f2ee}
+  .pkf-logo{grid-row:1 / span 2;display:block;line-height:0}
+  .pkf-logo img{display:block;width:auto;height:26px}
+  .pkf ul{display:flex;flex-wrap:wrap;gap:0 28px;margin:0;padding:0;list-style:none}
   .pkf li{margin:0;padding:0}
-  .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:600;text-decoration:none}
-  @media (hover:hover){.pkf a:hover{text-decoration:underline;text-underline-offset:4px}}
+  .pkf a{display:inline-block;padding:5px 0;color:inherit;font-weight:700;text-decoration:none}
+  .pkf .pkf-sub{font-size:13px;color:#cdd2d4}
+  .pkf .pkf-sub a{font-weight:400}
+  @media (hover:hover){.pkf ul a:hover{text-decoration:underline;text-underline-offset:4px}}
   .pkf i{margin-left:.35em;font-style:normal;font-size:.85em;opacity:.65}
   @media (max-width:650px){
-    .pkf{gap:22px 16px;max-width:none;padding:28px 0 26px}
+    .pkf{grid-template-columns:minmax(0,1fr);gap:0;padding:30px 0 24px}
+    .pkf-logo{grid-row:auto;justify-self:start;margin-bottom:16px}
+    .pkf-logo img{height:24px}
+    .pkf .pkf-main{flex-direction:column}
     .pkf a{padding:7px 0}
+    .pkf .pkf-sub{margin-top:10px;gap:0 20px}
   }
   /* いちばん下の行(© ・ アクセス解析の注記 ・ BACK TO TOP)。置き場所と余白は各ページの .site-footer のまま、文字の見た目と押せる大きさだけ、ここで全ページそろえる。
      この <style> は各ページの CSS より後ろに入るので、同じ強さの指定ならこちらが効く(ページごとに太さ・字間・色がちがっていた。2026-12-24) */
@@ -196,8 +201,9 @@
   body{line-break:strict}
   .site-footer>a{display:inline-flex;align-items:center;font-family:var(--cond);font-size:14px;font-weight:400;letter-spacing:.08em;color:inherit;text-decoration:none}
   @media (max-width:650px){
-    .site-footer{flex-direction:column;gap:2px;text-align:center;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
-    .site-footer>a{min-height:44px;padding:0 20px}   /* 指で押せる高さにする。文字だけだと高さ10pxほどで、すぐ上の注記のリンクとの間も10pxしかなかった */
+    /* スマホ:上のロゴ・リンクと同じ左のはしにそろえる(2026-12-27。それまでは、ここだけまんなか揃えだった) */
+    .site-footer{flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+    .site-footer>a{min-height:44px;padding:0 20px 0 0}   /* 指で押せる高さにする。文字だけだと高さ10pxほどで、すぐ上の注記のリンクとの間も10pxしかなかった */
   }
   /* ===== 押したときの反応(全ページ共通。2026-12 の監査から)=====
      ボタンは少し縮めて暗く、カードや動画の枠は縮みを小さく、文字のリンクは薄く。端末を問わず出る。
@@ -212,15 +218,15 @@
 <script>document.addEventListener("touchstart",function(){},{passive:true})</script>
 
 <nav class="pkf" aria-label="フッターの案内">
-  <div class="pkf-g"><p class="pkf-h">ご利用案内</p><ul><li><a href="/rules/">遊びかた説明書</a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener">公式通販(BOOTH)<i aria-hidden="true">↗</i></a></li><li><a href="mailto:pandak11415@gmail.com">お問い合わせ</a></li></ul></div>
-  <div class="pkf-g"><p class="pkf-h">パンダキネマ</p><ul><li><a href="/#about">パンダキネマについて</a></li><li><a href="/#news">新着情報</a></li><li><a href="/#event">出展情報</a></li></ul></div>
+  <a class="pkf-logo" href="/" aria-label="PANDA KINEMA トップへ"><img src="/img/site/logo_en.png" alt="" width="166" height="26" loading="lazy"></a>
+  <ul class="pkf-main"><li><a href="/rules/">遊びかた説明書</a></li><li><a href="https://pandakinema.booth.pm/" target="_blank" rel="noopener">公式通販(BOOTH)<i aria-hidden="true">↗</i></a></li><li><a href="mailto:pandak11415@gmail.com">お問い合わせ</a></li></ul>
+  <ul class="pkf-sub"><li><a href="/#about">パンダキネマについて</a></li><li><a href="/#news">新着情報</a></li><li><a href="/#event">出展情報</a></li></ul>
 </nav>
 <!-- pkf:end -->
 </div>
 <footer class="site-footer"><span>©2015-2026 Panda Kinema<small class="ga-note"><span class="gn">このサイトはアクセス解析に</span><span class="gn"><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleアナリティクス</a>を使用しています</span></small></span><a href="#"><span class="cap">BACK TO TOP ↑</span></a></footer>
 <script>
   /* ヘッダー:スクロールしたら曇りガラスに(トップ・作品ページと同じ) */
-  (function(){ var shd=document.querySelector(".site-header"); if(!shd) return; function shs(){ shd.classList.toggle("scrolled",(window.scrollY||window.pageYOffset)>4) } addEventListener("scroll",shs,{passive:true}); shs() })();
 </script>
 </body>
 </html>
